@@ -1,0 +1,13 @@
+package pe.armatupc.backend.common.constants;
+
+public final class DatabaseConstants {
+
+    private DatabaseConstants() {
+    }
+
+    public static final int NAME_LENGTH = 100;
+    public static final int SLUG_LENGTH = 100;
+    public static final int URL_LENGTH = 500;
+    public static final int SKU_LENGTH = 100;
+
+}

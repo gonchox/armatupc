@@ -1,5 +1,8 @@
 spring:
 
+  application:
+    name: backend
+
   datasource:
     url: jdbc:postgresql://localhost:5432/armatupc
     username: postgres
@@ -14,9 +17,12 @@ spring:
     properties:
       hibernate:
         format_sql: true
+        highlight_sql: true
 
-  application:
-    name: backend
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
 
 server:
   port: 8080

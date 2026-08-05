@@ -1,4 +1,4 @@
-package pe.armatupc.backend.entity.base;
+package pe.armatupc.backend.common.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
