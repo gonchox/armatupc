@@ -88,6 +88,12 @@
 			<version>1.6.3</version>
 			<scope>provided</scope>
 		</dependency>
+
+		<dependency>
+		<groupId>com.microsoft.playwright</groupId>
+		<artifactId>playwright</artifactId>
+		<version>1.54.0</version>
+		</dependency>
 	</dependencies>
 
 	<build>

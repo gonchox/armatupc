@@ -21,7 +21,9 @@ public record ScrapedListingData(
 
                 ScrapeResult result,
 
-                LocalDateTime scrapedAt
+                LocalDateTime scrapedAt,
+
+                String message
 
 ) {
 }
