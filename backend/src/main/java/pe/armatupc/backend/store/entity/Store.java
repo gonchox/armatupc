@@ -8,11 +8,15 @@ import jakarta.validation.constraints.Size;
 import lombok.*;
 
 import pe.armatupc.backend.common.entity.BaseEntity;
+import pe.armatupc.backend.common.constants.DatabaseConstants;
 
 @Entity
 @Table(name = "stores", uniqueConstraints = {
-                @UniqueConstraint(columnNames = "name"),
-                @UniqueConstraint(columnNames = "slug")
+                @UniqueConstraint(name = "uk_store_name", columnNames = "name"),
+                @UniqueConstraint(name = "uk_store_slug", columnNames = "slug")
+}, indexes = {
+                @Index(name = "idx_store_name", columnList = "name"),
+                @Index(name = "idx_store_slug", columnList = "slug")
 })
 @Getter
 @Setter
@@ -26,23 +30,24 @@ public class Store extends BaseEntity {
         private Long id;
 
         @NotBlank
-        @Size(max = 100)
-        @Column(nullable = false, unique = true)
+        @Size(max = DatabaseConstants.NAME_LENGTH)
+        @Column(name = "name", nullable = false)
         private String name;
 
         @NotBlank
-        @Size(max = 100)
-        @Column(nullable = false, unique = true)
+        @Size(max = DatabaseConstants.SLUG_LENGTH)
+        @Column(name = "slug", nullable = false)
         private String slug;
 
-        @Size(max = 500)
+        @Size(max = DatabaseConstants.URL_LENGTH)
         @Column(name = "logo_url")
         private String logoUrl;
 
-        @Size(max = 500)
+        @Size(max = DatabaseConstants.URL_LENGTH)
+        @Column(name = "website")
         private String website;
 
-        @Column(nullable = false)
+        @Column(name = "active", nullable = false)
         @Builder.Default
         private Boolean active = true;
 

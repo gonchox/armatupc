@@ -17,4 +17,8 @@ public final class ErrorMessages {
 
     public static final String PRODUCT_SKU_ALREADY_EXISTS = "Product SKU already exists.";
 
+    public static final String STORE_NAME_ALREADY_EXISTS = "Store name already exists.";
+
+    public static final String STORE_SLUG_ALREADY_EXISTS = "Store slug already exists.";
+
 }
