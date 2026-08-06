@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import pe.armatupc.backend.catalog.dto.request.ProductRequest;
 import pe.armatupc.backend.catalog.dto.response.ProductResponse;
 import pe.armatupc.backend.catalog.service.ProductService;
+import pe.armatupc.backend.store.dto.response.ListingResponse;
 
 import pe.armatupc.backend.common.constants.ApiMessages;
 import pe.armatupc.backend.common.constants.ApiRoutes;
@@ -27,81 +28,92 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ProductController {
 
-    private final ProductService service;
+        private final ProductService service;
 
-    // =========================================================
-    // CREATE
-    // =========================================================
+        // =========================================================
+        // CREATE
+        // =========================================================
 
-    @Operation(summary = "Create a new product", description = "Creates a new product in the catalog.")
-    @PostMapping
-    public ResponseEntity<ApiResponse<ProductResponse>> create(
-            @Valid @RequestBody ProductRequest request) {
+        @Operation(summary = "Create a new product", description = "Creates a new product in the catalog.")
+        @PostMapping
+        public ResponseEntity<ApiResponse<ProductResponse>> create(
+                        @Valid @RequestBody ProductRequest request) {
 
-        ProductResponse response = service.create(request);
+                ProductResponse response = service.create(request);
 
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.success(
-                        ApiMessages.PRODUCT_CREATED,
-                        response));
-    }
+                return ResponseEntity.status(HttpStatus.CREATED)
+                                .body(ApiResponse.success(
+                                                ApiMessages.PRODUCT_CREATED,
+                                                response));
+        }
 
-    // =========================================================
-    // READ
-    // =========================================================
+        // =========================================================
+        // READ
+        // =========================================================
 
-    @Operation(summary = "Get all products", description = "Returns all registered products.")
-    @GetMapping
-    public ResponseEntity<ApiResponse<List<ProductResponse>>> findAll() {
+        @Operation(summary = "Get all products", description = "Returns all registered products.")
+        @GetMapping
+        public ResponseEntity<ApiResponse<List<ProductResponse>>> findAll() {
 
-        return ResponseEntity.ok(
-                ApiResponse.success(
-                        ApiMessages.PRODUCTS_FOUND,
-                        service.findAll()));
-    }
+                return ResponseEntity.ok(
+                                ApiResponse.success(
+                                                ApiMessages.PRODUCTS_FOUND,
+                                                service.findAll()));
+        }
 
-    @Operation(summary = "Get product by ID", description = "Returns a product by its identifier.")
-    @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<ProductResponse>> findById(
-            @PathVariable("id") Long id) {
+        @Operation(summary = "Get product by ID", description = "Returns a product by its identifier.")
+        @GetMapping("/{id}")
+        public ResponseEntity<ApiResponse<ProductResponse>> findById(
+                        @PathVariable("id") Long id) {
 
-        return ResponseEntity.ok(
-                ApiResponse.success(
-                        ApiMessages.PRODUCT_FOUND,
-                        service.findById(id)));
-    }
+                return ResponseEntity.ok(
+                                ApiResponse.success(
+                                                ApiMessages.PRODUCT_FOUND,
+                                                service.findById(id)));
+        }
 
-    // =========================================================
-    // UPDATE
-    // =========================================================
+        // =========================================================
+        // UPDATE
+        // =========================================================
 
-    @Operation(summary = "Update product", description = "Updates an existing product.")
-    @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<ProductResponse>> update(
-            @PathVariable("id") Long id,
-            @Valid @RequestBody ProductRequest request) {
+        @Operation(summary = "Update product", description = "Updates an existing product.")
+        @PutMapping("/{id}")
+        public ResponseEntity<ApiResponse<ProductResponse>> update(
+                        @PathVariable("id") Long id,
+                        @Valid @RequestBody ProductRequest request) {
 
-        return ResponseEntity.ok(
-                ApiResponse.success(
-                        ApiMessages.PRODUCT_UPDATED,
-                        service.update(id, request)));
-    }
+                return ResponseEntity.ok(
+                                ApiResponse.success(
+                                                ApiMessages.PRODUCT_UPDATED,
+                                                service.update(id, request)));
+        }
 
-    // =========================================================
-    // DELETE
-    // =========================================================
+        // =========================================================
+        // DELETE
+        // =========================================================
 
-    @Operation(summary = "Delete product", description = "Deletes a product by its identifier.")
-    @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> delete(
-            @PathVariable("id") Long id) {
+        @Operation(summary = "Delete product", description = "Deletes a product by its identifier.")
+        @DeleteMapping("/{id}")
+        public ResponseEntity<ApiResponse<Void>> delete(
+                        @PathVariable("id") Long id) {
 
-        service.delete(id);
+                service.delete(id);
 
-        return ResponseEntity.ok(
-                ApiResponse.success(
-                        ApiMessages.PRODUCT_DELETED,
-                        null));
-    }
+                return ResponseEntity.ok(
+                                ApiResponse.success(
+                                                ApiMessages.PRODUCT_DELETED,
+                                                null));
+        }
+
+        @Operation(summary = "Get product listings", description = "Returns all listings of a product ordered by price.")
+        @GetMapping("/{id}/listings")
+        public ResponseEntity<ApiResponse<List<ListingResponse>>> getListings(
+                        @PathVariable Long id) {
+
+                return ResponseEntity.ok(
+                                ApiResponse.success(
+                                                ApiMessages.LISTINGS_FOUND,
+                                                service.getListings(id)));
+        }
 
 }

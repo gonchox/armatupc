@@ -20,6 +20,9 @@ import pe.armatupc.backend.common.constants.EntityNames;
 import pe.armatupc.backend.common.constants.ErrorMessages;
 import pe.armatupc.backend.common.exception.DuplicateResourceException;
 import pe.armatupc.backend.common.exception.ResourceNotFoundException;
+import pe.armatupc.backend.store.dto.response.ListingResponse;
+import pe.armatupc.backend.store.mapper.ListingMapper;
+import pe.armatupc.backend.store.repository.ListingRepository;
 
 import java.util.List;
 
@@ -35,6 +38,10 @@ public class ProductServiceImpl implements ProductService {
     private final CategoryRepository categoryRepository;
 
     private final ProductMapper mapper;
+
+    private final ListingRepository listingRepository;
+
+    private final ListingMapper listingMapper;
 
     @Override
     public ProductResponse create(ProductRequest request) {
@@ -100,6 +107,17 @@ public class ProductServiceImpl implements ProductService {
     public void delete(Long id) {
 
         repository.delete(getProduct(id));
+
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ListingResponse> getListings(Long productId) {
+
+        getProduct(productId);
+
+        return listingMapper.toResponse(
+                listingRepository.findByProductIdOrderByPriceAsc(productId));
 
     }
 

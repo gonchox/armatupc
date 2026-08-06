@@ -2,6 +2,7 @@ package pe.armatupc.backend.catalog.service;
 
 import pe.armatupc.backend.catalog.dto.request.ProductRequest;
 import pe.armatupc.backend.catalog.dto.response.ProductResponse;
+import pe.armatupc.backend.store.dto.response.ListingResponse;
 
 import java.util.List;
 
@@ -16,5 +17,7 @@ public interface ProductService {
     ProductResponse update(Long id, ProductRequest request);
 
     void delete(Long id);
+
+    List<ListingResponse> getListings(Long productId);
 
 }

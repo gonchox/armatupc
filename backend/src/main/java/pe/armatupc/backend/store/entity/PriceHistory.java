@@ -1,3 +1,18 @@
+package pe.armatupc.backend.store.entity;
+
+import jakarta.persistence.*;
+
+import jakarta.validation.constraints.NotNull;
+
+import lombok.*;
+
+import pe.armatupc.backend.common.constants.DatabaseConstants;
+import pe.armatupc.backend.common.entity.BaseEntity;
+import pe.armatupc.backend.common.enums.Currency;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "price_history", indexes = {
         @Index(name = "idx_price_history_listing", columnList = "listing_id"),
