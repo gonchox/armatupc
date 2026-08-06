@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import pe.armatupc.backend.catalog.repository.BrandRepository;
 import pe.armatupc.backend.catalog.repository.CategoryRepository;
 import pe.armatupc.backend.catalog.repository.ProductRepository;
+import pe.armatupc.backend.dashboard.repository.DashboardRepository;
 import pe.armatupc.backend.dashboard.dto.response.DashboardStatisticsResponse;
 import pe.armatupc.backend.dashboard.service.DashboardService;
 import pe.armatupc.backend.store.repository.ListingRepository;
@@ -15,6 +16,7 @@ import pe.armatupc.backend.store.repository.PriceHistoryRepository;
 import pe.armatupc.backend.store.repository.StoreRepository;
 import pe.armatupc.backend.dashboard.dto.response.LatestProductResponse;
 import pe.armatupc.backend.dashboard.dto.response.BestDealResponse;
+import pe.armatupc.backend.dashboard.dto.response.RecentPriceDropResponse;
 import pe.armatupc.backend.dashboard.mapper.DashboardMapper;
 
 import java.util.List;
@@ -33,6 +35,8 @@ public class DashboardServiceImpl implements DashboardService {
     private final StoreRepository storeRepository;
 
     private final ListingRepository listingRepository;
+
+    private final DashboardRepository dashboardRepository;
 
     private final PriceHistoryRepository priceHistoryRepository;
 
@@ -72,6 +76,14 @@ public class DashboardServiceImpl implements DashboardService {
 
         return dashboardMapper.toBestDeals(
                 listingRepository.findBestDeals());
+
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<RecentPriceDropResponse> getRecentPriceDrops() {
+
+        return dashboardRepository.findRecentPriceDrops();
 
     }
 
