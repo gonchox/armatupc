@@ -10,15 +10,19 @@ import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
-import pe.armatupc.backend.common.entity.BaseEntity;
 import pe.armatupc.backend.common.constants.DatabaseConstants;
+import pe.armatupc.backend.common.entity.BaseEntity;
 
-import java.util.HashMap;
 import java.util.Map;
 
 @Entity
 @Table(name = "products", uniqueConstraints = {
-                @UniqueConstraint(columnNames = "slug")
+                @UniqueConstraint(columnNames = "slug"),
+                @UniqueConstraint(columnNames = "sku")
+}, indexes = {
+                @Index(name = "idx_product_slug", columnList = "slug"),
+                @Index(name = "idx_product_brand", columnList = "brand_id"),
+                @Index(name = "idx_product_category", columnList = "category_id")
 })
 @Getter
 @Setter
@@ -31,9 +35,9 @@ public class Product extends BaseEntity {
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         private Long id;
 
-        // ==========================
-        // Relaciones
-        // ==========================
+        // ============================================
+        // Relationships
+        // ============================================
 
         @ManyToOne(fetch = FetchType.LAZY)
         @JoinColumn(name = "brand_id", nullable = false)
@@ -43,48 +47,42 @@ public class Product extends BaseEntity {
         @JoinColumn(name = "category_id", nullable = false)
         private Category category;
 
-        // ==========================
-        // Información general
-        // ==========================
+        // ============================================
+        // Product Information
+        // ============================================
 
         @NotBlank
         @Size(max = DatabaseConstants.NAME_LENGTH)
-        @Column(nullable = false)
+        @Column(name = "name", nullable = false)
         private String name;
 
         @NotBlank
         @Size(max = DatabaseConstants.SLUG_LENGTH)
-        @Column(nullable = false, unique = true)
+        @Column(name = "slug", nullable = false, unique = true)
         private String slug;
 
-        @Size(max = DatabaseConstants.NAME_LENGTH)
-        private String model;
-
         @Size(max = DatabaseConstants.SKU_LENGTH)
+        @Column(name = "sku", nullable = false)
         private String sku;
 
         @Size(max = DatabaseConstants.URL_LENGTH)
         @Column(name = "image_url")
         private String imageUrl;
 
-        @Column(columnDefinition = "TEXT")
+        @Size(max = DatabaseConstants.URL_LENGTH)
+        @Column(name = "thumbnail_url")
+        private String thumbnailUrl;
+
+        @Size(max = DatabaseConstants.DESCRIPTION_LENGTH)
+        @Column(name = "description", columnDefinition = "TEXT")
         private String description;
 
-        // ==========================
-        // Especificaciones técnicas
-        // ==========================
-
         @JdbcTypeCode(SqlTypes.JSON)
-        @Column(columnDefinition = "jsonb")
-        @Builder.Default
-        private Map<String, Object> specifications = new HashMap<>();
-
-        // ==========================
-        // Estado
-        // ==========================
+        @Column(name = "specifications", columnDefinition = "jsonb")
+        private Map<String, Object> specifications;
 
         @Builder.Default
-        @Column(nullable = false)
+        @Column(name = "active", nullable = false)
         private Boolean active = true;
 
 }

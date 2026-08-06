@@ -25,4 +25,14 @@ public final class ApiMessages {
 
     public static final String CATEGORIES_FOUND = "Categories retrieved successfully.";
 
+    public static final String PRODUCT_CREATED = "Product created successfully.";
+
+    public static final String PRODUCT_UPDATED = "Product updated successfully.";
+
+    public static final String PRODUCT_DELETED = "Product deleted successfully.";
+
+    public static final String PRODUCT_FOUND = "Product retrieved successfully.";
+
+    public static final String PRODUCTS_FOUND = "Products retrieved successfully.";
+
 }

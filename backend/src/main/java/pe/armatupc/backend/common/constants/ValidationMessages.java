@@ -11,4 +11,8 @@ public final class ValidationMessages {
 
     public static final String INVALID_URL = "Invalid URL.";
 
+    public static final String REQUIRED_BRAND = "Brand is required.";
+
+    public static final String REQUIRED_CATEGORY = "Category is required.";
+
 }

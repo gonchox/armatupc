@@ -1,0 +1,165 @@
+package pe.armatupc.backend.catalog.service.impl;
+
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import pe.armatupc.backend.catalog.dto.request.ProductRequest;
+import pe.armatupc.backend.catalog.dto.response.ProductResponse;
+import pe.armatupc.backend.catalog.entity.Brand;
+import pe.armatupc.backend.catalog.entity.Category;
+import pe.armatupc.backend.catalog.entity.Product;
+import pe.armatupc.backend.catalog.mapper.ProductMapper;
+import pe.armatupc.backend.catalog.repository.BrandRepository;
+import pe.armatupc.backend.catalog.repository.CategoryRepository;
+import pe.armatupc.backend.catalog.repository.ProductRepository;
+import pe.armatupc.backend.catalog.service.ProductService;
+
+import pe.armatupc.backend.common.constants.EntityNames;
+import pe.armatupc.backend.common.constants.ErrorMessages;
+import pe.armatupc.backend.common.exception.DuplicateResourceException;
+import pe.armatupc.backend.common.exception.ResourceNotFoundException;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+@Transactional
+public class ProductServiceImpl implements ProductService {
+
+    private final ProductRepository repository;
+
+    private final BrandRepository brandRepository;
+
+    private final CategoryRepository categoryRepository;
+
+    private final ProductMapper mapper;
+
+    @Override
+    public ProductResponse create(ProductRequest request) {
+
+        validateCreate(request);
+
+        Brand brand = getBrand(request.getBrandId());
+
+        Category category = getCategory(request.getCategoryId());
+
+        Product product = mapper.toEntity(request);
+
+        product.setBrand(brand);
+        product.setCategory(category);
+
+        return mapper.toResponse(repository.save(product));
+
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductResponse> findAll() {
+
+        return mapper.toResponse(repository.findAll());
+
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ProductResponse findById(Long id) {
+
+        return mapper.toResponse(getProduct(id));
+
+    }
+
+    @Override
+    public ProductResponse update(Long id, ProductRequest request) {
+
+        Product product = getProduct(id);
+
+        validateUpdate(id, request);
+
+        Brand brand = getBrand(request.getBrandId());
+
+        Category category = getCategory(request.getCategoryId());
+
+        product.setBrand(brand);
+        product.setCategory(category);
+
+        product.setName(request.getName());
+        product.setSlug(request.getSlug());
+        product.setSku(request.getSku());
+        product.setImageUrl(request.getImageUrl());
+        product.setThumbnailUrl(request.getThumbnailUrl());
+        product.setDescription(request.getDescription());
+        product.setSpecifications(request.getSpecifications());
+
+        return mapper.toResponse(repository.save(product));
+
+    }
+
+    @Override
+    public void delete(Long id) {
+
+        repository.delete(getProduct(id));
+
+    }
+
+    // =========================================================
+    // Private Methods
+    // =========================================================
+
+    private Product getProduct(Long id) {
+
+        return repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        EntityNames.PRODUCT,
+                        id));
+
+    }
+
+    private Brand getBrand(Long id) {
+
+        return brandRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        EntityNames.BRAND,
+                        id));
+
+    }
+
+    private Category getCategory(Long id) {
+
+        return categoryRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        EntityNames.CATEGORY,
+                        id));
+
+    }
+
+    private void validateCreate(ProductRequest request) {
+
+        if (repository.existsBySlug(request.getSlug())) {
+            throw new DuplicateResourceException(
+                    ErrorMessages.PRODUCT_SLUG_ALREADY_EXISTS);
+        }
+
+        if (repository.existsBySku(request.getSku())) {
+            throw new DuplicateResourceException(
+                    ErrorMessages.PRODUCT_SKU_ALREADY_EXISTS);
+        }
+
+    }
+
+    private void validateUpdate(Long id, ProductRequest request) {
+
+        if (repository.existsBySlugAndIdNot(request.getSlug(), id)) {
+            throw new DuplicateResourceException(
+                    ErrorMessages.PRODUCT_SLUG_ALREADY_EXISTS);
+        }
+
+        if (repository.existsBySkuAndIdNot(request.getSku(), id)) {
+            throw new DuplicateResourceException(
+                    ErrorMessages.PRODUCT_SKU_ALREADY_EXISTS);
+        }
+
+    }
+
+}

@@ -13,4 +13,8 @@ public final class ErrorMessages {
 
     public static final String CATEGORY_SLUG_ALREADY_EXISTS = "Category slug already exists.";
 
+    public static final String PRODUCT_SLUG_ALREADY_EXISTS = "Product slug already exists.";
+
+    public static final String PRODUCT_SKU_ALREADY_EXISTS = "Product SKU already exists.";
+
 }
