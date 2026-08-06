@@ -20,4 +20,8 @@ public interface ProductService {
 
     List<ListingResponse> getListings(Long productId);
 
+    ListingResponse getBestPrice(Long productId);
+
+    List<ProductResponse> search(String query);
+
 }

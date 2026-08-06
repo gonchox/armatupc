@@ -116,4 +116,27 @@ public class ProductController {
                                                 service.getListings(id)));
         }
 
+        @Operation(summary = "Get best product price", description = "Returns the cheapest available listing of a product.")
+        @GetMapping("/{id}/best-price")
+        public ResponseEntity<ApiResponse<ListingResponse>> getBestPrice(
+                        @PathVariable Long id) {
+
+                return ResponseEntity.ok(
+                                ApiResponse.success(
+                                                ApiMessages.LISTING_FOUND,
+                                                service.getBestPrice(id)));
+        }
+
+        @Operation(summary = "Search products", description = "Searches products by name.")
+        @GetMapping("/search")
+        public ResponseEntity<ApiResponse<List<ProductResponse>>> search(
+                        @RequestParam String query) {
+
+                return ResponseEntity.ok(
+                                ApiResponse.success(
+                                                ApiMessages.PRODUCTS_FOUND,
+                                                service.search(query)));
+
+        }
+
 }

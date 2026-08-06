@@ -23,6 +23,7 @@ import pe.armatupc.backend.common.exception.ResourceNotFoundException;
 import pe.armatupc.backend.store.dto.response.ListingResponse;
 import pe.armatupc.backend.store.mapper.ListingMapper;
 import pe.armatupc.backend.store.repository.ListingRepository;
+import pe.armatupc.backend.store.entity.Listing;
 
 import java.util.List;
 
@@ -118,6 +119,31 @@ public class ProductServiceImpl implements ProductService {
 
         return listingMapper.toResponse(
                 listingRepository.findByProductIdOrderByPriceAsc(productId));
+
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ListingResponse getBestPrice(Long productId) {
+
+        getProduct(productId);
+
+        Listing listing = listingRepository
+                .findFirstByProductIdAndAvailableTrueOrderByPriceAsc(productId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        EntityNames.LISTING,
+                        productId));
+
+        return listingMapper.toResponse(listing);
+
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductResponse> search(String query) {
+
+        return mapper.toResponse(
+                repository.findByNameContainingIgnoreCaseOrderByNameAsc(query));
 
     }
 

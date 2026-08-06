@@ -24,4 +24,6 @@ public interface ListingRepository extends JpaRepository<Listing, Long> {
 
     List<Listing> findByProductIdOrderByPriceAsc(Long productId);
 
+    Optional<Listing> findFirstByProductIdAndAvailableTrueOrderByPriceAsc(Long productId);
+
 }
