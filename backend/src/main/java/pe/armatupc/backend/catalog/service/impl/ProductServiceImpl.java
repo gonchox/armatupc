@@ -143,7 +143,7 @@ public class ProductServiceImpl implements ProductService {
     public List<ProductResponse> search(String query) {
 
         return mapper.toResponse(
-                repository.findByNameContainingIgnoreCaseOrderByNameAsc(query));
+                repository.search(query));
 
     }
 

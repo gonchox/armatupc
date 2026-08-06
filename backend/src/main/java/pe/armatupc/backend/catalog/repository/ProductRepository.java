@@ -4,6 +4,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import pe.armatupc.backend.catalog.entity.Product;
 
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
 import java.util.Optional;
 
 import java.util.List;
@@ -22,6 +25,20 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     boolean existsBySkuAndIdNot(String sku, Long id);
 
-    List<Product> findByNameContainingIgnoreCaseOrderByNameAsc(String name);
+    @Query("""
+                SELECT p
+                FROM Product p
+                JOIN p.brand b
+                JOIN p.category c
+                WHERE p.active = true
+                AND (
+                    LOWER(p.name) LIKE LOWER(CONCAT('%', :query, '%'))
+                    OR LOWER(p.sku) LIKE LOWER(CONCAT('%', :query, '%'))
+                    OR LOWER(b.name) LIKE LOWER(CONCAT('%', :query, '%'))
+                    OR LOWER(c.name) LIKE LOWER(CONCAT('%', :query, '%'))
+                )
+                ORDER BY p.name ASC
+            """)
+    List<Product> search(@Param("query") String query);
 
 }
