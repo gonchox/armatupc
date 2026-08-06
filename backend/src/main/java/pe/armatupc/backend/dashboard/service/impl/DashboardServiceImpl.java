@@ -1,0 +1,55 @@
+package pe.armatupc.backend.dashboard.service.impl;
+
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import pe.armatupc.backend.catalog.repository.BrandRepository;
+import pe.armatupc.backend.catalog.repository.CategoryRepository;
+import pe.armatupc.backend.catalog.repository.ProductRepository;
+import pe.armatupc.backend.dashboard.dto.response.DashboardStatisticsResponse;
+import pe.armatupc.backend.dashboard.service.DashboardService;
+import pe.armatupc.backend.store.repository.ListingRepository;
+import pe.armatupc.backend.store.repository.PriceHistoryRepository;
+import pe.armatupc.backend.store.repository.StoreRepository;
+
+@Service
+@RequiredArgsConstructor
+@Transactional(readOnly = true)
+public class DashboardServiceImpl implements DashboardService {
+
+    private final ProductRepository productRepository;
+
+    private final BrandRepository brandRepository;
+
+    private final CategoryRepository categoryRepository;
+
+    private final StoreRepository storeRepository;
+
+    private final ListingRepository listingRepository;
+
+    private final PriceHistoryRepository priceHistoryRepository;
+
+    @Override
+    public DashboardStatisticsResponse getStatistics() {
+
+        return DashboardStatisticsResponse.builder()
+
+                .products(productRepository.count())
+
+                .brands(brandRepository.count())
+
+                .categories(categoryRepository.count())
+
+                .stores(storeRepository.count())
+
+                .listings(listingRepository.count())
+
+                .priceHistory(priceHistoryRepository.count())
+
+                .build();
+
+    }
+
+}

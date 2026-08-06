@@ -63,4 +63,6 @@ public final class ApiMessages {
 
     public static final String PRICE_HISTORIES_FOUND = "Price histories retrieved successfully.";
 
+    public static final String DASHBOARD_STATISTICS_FOUND = "Dashboard statistics retrieved successfully.";
+
 }
