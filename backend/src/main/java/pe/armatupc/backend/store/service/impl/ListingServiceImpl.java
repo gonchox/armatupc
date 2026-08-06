@@ -10,19 +10,25 @@ import pe.armatupc.backend.catalog.repository.ProductRepository;
 import pe.armatupc.backend.common.constants.EntityNames;
 import pe.armatupc.backend.common.constants.ErrorMessages;
 import pe.armatupc.backend.common.enums.ScrapeResult;
+import pe.armatupc.backend.common.enums.Currency;
 import pe.armatupc.backend.common.exception.DuplicateResourceException;
 import pe.armatupc.backend.common.exception.ResourceNotFoundException;
 import pe.armatupc.backend.store.dto.request.ListingRequest;
 import pe.armatupc.backend.store.dto.response.ListingResponse;
 import pe.armatupc.backend.store.entity.Listing;
 import pe.armatupc.backend.store.entity.Store;
+import pe.armatupc.backend.store.entity.PriceHistory;
 import pe.armatupc.backend.store.mapper.ListingMapper;
 import pe.armatupc.backend.store.repository.ListingRepository;
 import pe.armatupc.backend.store.repository.StoreRepository;
+import pe.armatupc.backend.store.repository.PriceHistoryRepository;
 import pe.armatupc.backend.store.service.ListingService;
+import pe.armatupc.backend.scraper.dto.ScrapedListingData;
 
 import java.time.LocalDateTime;
 import java.util.List;
+
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -37,6 +43,8 @@ public class ListingServiceImpl implements ListingService {
 
     private final ListingMapper mapper;
 
+    private final PriceHistoryRepository priceHistoryRepository;
+
     @Override
     public ListingResponse create(ListingRequest request) {
 
@@ -48,9 +56,17 @@ public class ListingServiceImpl implements ListingService {
 
         Listing listing = mapper.toEntity(request);
 
-        updateListing(listing, request, product, store);
+        updateListing(
+                listing,
+                request,
+                product,
+                store);
 
-        return mapper.toResponse(repository.save(listing));
+        listing = persistListing(
+                listing,
+                true);
+
+        return mapper.toResponse(listing);
 
     }
 
@@ -81,9 +97,21 @@ public class ListingServiceImpl implements ListingService {
 
         Store store = getStore(request.getStoreId());
 
-        updateListing(listing, request, product, store);
+        boolean createHistory = shouldCreateHistory(
+                listing,
+                request);
 
-        return mapper.toResponse(repository.save(listing));
+        updateListing(
+                listing,
+                request,
+                product,
+                store);
+
+        listing = persistListing(
+                listing,
+                createHistory);
+
+        return mapper.toResponse(listing);
 
     }
 
@@ -91,6 +119,40 @@ public class ListingServiceImpl implements ListingService {
     public void delete(Long id) {
 
         repository.delete(getListing(id));
+
+    }
+
+    @Override
+    public Listing updateFromScraper(
+            Long listingId,
+            ScrapedListingData data) {
+
+        Listing listing = getListing(listingId);
+
+        listing.setScrapeResult(data.result());
+        listing.setLastScrapedAt(LocalDateTime.now());
+
+        if (data.result() != ScrapeResult.SUCCESS) {
+            return persistListing(listing, false);
+        }
+
+        boolean createHistory = listing.getPrice().compareTo(data.price()) != 0
+                || listing.getCurrency() != data.currency()
+                || !Objects.equals(listing.getStock(), data.stock())
+                || !Objects.equals(listing.getAvailable(), data.available());
+
+        listing.setPrice(data.price());
+        listing.setCurrency(data.currency());
+        listing.setStock(data.stock());
+        listing.setAvailable(data.available());
+        listing.setLastScrapedAt(
+                data.scrapedAt() != null
+                        ? data.scrapedAt()
+                        : LocalDateTime.now());
+
+        return persistListing(
+                listing,
+                createHistory);
 
     }
 
@@ -173,6 +235,53 @@ public class ListingServiceImpl implements ListingService {
 
         listing.setLastScrapedAt(LocalDateTime.now());
         listing.setScrapeResult(ScrapeResult.SUCCESS);
+
+    }
+
+    private void savePriceHistory(Listing listing) {
+
+        PriceHistory history = PriceHistory.builder()
+
+                .listing(listing)
+
+                .price(listing.getPrice())
+
+                .currency(listing.getCurrency())
+
+                .stock(listing.getStock())
+
+                .available(listing.getAvailable())
+
+                .scrapedAt(listing.getLastScrapedAt())
+
+                .build();
+
+        priceHistoryRepository.save(history);
+
+    }
+
+    private Listing persistListing(
+            Listing listing,
+            boolean createHistory) {
+
+        listing = repository.save(listing);
+
+        if (createHistory) {
+            savePriceHistory(listing);
+        }
+
+        return listing;
+
+    }
+
+    private boolean shouldCreateHistory(
+            Listing listing,
+            ListingRequest request) {
+
+        return listing.getPrice().compareTo(request.getPrice()) != 0
+                || listing.getCurrency() != request.getCurrency()
+                || !Objects.equals(listing.getStock(), request.getStock())
+                || !Objects.equals(listing.getAvailable(), request.getAvailable());
 
     }
 
