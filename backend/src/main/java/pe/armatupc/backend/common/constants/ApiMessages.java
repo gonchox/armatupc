@@ -45,4 +45,14 @@ public final class ApiMessages {
 
     public static final String STORES_FOUND = "Stores retrieved successfully.";
 
+    public static final String LISTING_CREATED = "Listing created successfully.";
+
+    public static final String LISTING_UPDATED = "Listing updated successfully.";
+
+    public static final String LISTING_DELETED = "Listing deleted successfully.";
+
+    public static final String LISTING_FOUND = "Listing retrieved successfully.";
+
+    public static final String LISTINGS_FOUND = "Listings retrieved successfully.";
+
 }

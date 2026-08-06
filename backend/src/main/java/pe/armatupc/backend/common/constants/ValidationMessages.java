@@ -15,4 +15,16 @@ public final class ValidationMessages {
 
     public static final String REQUIRED_CATEGORY = "Category is required.";
 
+    public static final String REQUIRED_PRODUCT = "Product is required.";
+
+    public static final String REQUIRED_STORE = "Store is required.";
+
+    public static final String REQUIRED_PRICE = "Price is required.";
+
+    public static final String REQUIRED_CURRENCY = "Currency is required.";
+
+    public static final String REQUIRED_AVAILABILITY = "Availability is required.";
+
+    public static final String REQUIRED_URL = "URL is required.";
+
 }

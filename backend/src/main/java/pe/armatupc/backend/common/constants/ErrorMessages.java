@@ -21,4 +21,6 @@ public final class ErrorMessages {
 
     public static final String STORE_SLUG_ALREADY_EXISTS = "Store slug already exists.";
 
+    public static final String LISTING_ALREADY_EXISTS = "Listing already exists for this product and store.";
+
 }
