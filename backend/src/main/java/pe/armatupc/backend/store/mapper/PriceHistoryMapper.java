@@ -17,7 +17,11 @@ public interface PriceHistoryMapper {
     @Mapping(target = "scrapedAt", ignore = true)
     PriceHistory toEntity(PriceHistoryRequest request);
 
+    @Mapping(target = "productId", source = "listing.product.id")
+    @Mapping(target = "productName", source = "listing.product.name")
     @Mapping(target = "listingId", source = "listing.id")
+    @Mapping(target = "storeId", source = "listing.store.id")
+    @Mapping(target = "storeName", source = "listing.store.name")
     PriceHistoryResponse toResponse(PriceHistory priceHistory);
 
     List<PriceHistoryResponse> toResponse(List<PriceHistory> priceHistories);

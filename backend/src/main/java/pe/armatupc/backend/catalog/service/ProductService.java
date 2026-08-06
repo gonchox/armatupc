@@ -4,6 +4,7 @@ import pe.armatupc.backend.catalog.dto.request.ProductRequest;
 import pe.armatupc.backend.catalog.dto.request.ProductFilterRequest;
 import pe.armatupc.backend.catalog.dto.response.ProductResponse;
 import pe.armatupc.backend.store.dto.response.ListingResponse;
+import pe.armatupc.backend.store.dto.response.PriceHistoryResponse;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -29,5 +30,7 @@ public interface ProductService {
     List<ProductResponse> search(String query);
 
     Page<ProductResponse> findProducts(ProductFilterRequest filter);
+
+    List<PriceHistoryResponse> getPriceHistory(Long productId);
 
 }

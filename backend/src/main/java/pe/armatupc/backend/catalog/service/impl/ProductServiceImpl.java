@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import pe.armatupc.backend.catalog.dto.request.ProductRequest;
 import pe.armatupc.backend.catalog.dto.request.ProductFilterRequest;
 import pe.armatupc.backend.catalog.dto.response.ProductResponse;
+import pe.armatupc.backend.store.dto.response.PriceHistoryResponse;
 import pe.armatupc.backend.catalog.entity.Brand;
 import pe.armatupc.backend.catalog.entity.Category;
 import pe.armatupc.backend.catalog.entity.Product;
@@ -33,6 +34,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
+import pe.armatupc.backend.store.repository.PriceHistoryRepository;
+import pe.armatupc.backend.store.mapper.PriceHistoryMapper;
 
 import java.util.List;
 
@@ -52,6 +55,10 @@ public class ProductServiceImpl implements ProductService {
     private final ListingRepository listingRepository;
 
     private final ListingMapper listingMapper;
+
+    private final PriceHistoryRepository priceHistoryRepository;
+
+    private final PriceHistoryMapper priceHistoryMapper;
 
     @Override
     public ProductResponse create(ProductRequest request) {
@@ -178,6 +185,18 @@ public class ProductServiceImpl implements ProductService {
         return repository
                 .findAll(specification, pageable)
                 .map(mapper::toResponse);
+
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<PriceHistoryResponse> getPriceHistory(Long productId) {
+
+        getProduct(productId);
+
+        return priceHistoryMapper.toResponse(
+                priceHistoryRepository
+                        .findByListingProductIdOrderByScrapedAtAsc(productId));
 
     }
 

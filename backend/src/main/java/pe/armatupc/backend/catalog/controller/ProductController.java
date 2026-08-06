@@ -20,6 +20,7 @@ import pe.armatupc.backend.store.dto.response.ListingResponse;
 import pe.armatupc.backend.common.constants.ApiMessages;
 import pe.armatupc.backend.common.constants.ApiRoutes;
 import pe.armatupc.backend.common.dto.ApiResponse;
+import pe.armatupc.backend.store.dto.response.PriceHistoryResponse;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -154,6 +155,17 @@ public class ProductController {
                                 ApiResponse.success(
                                                 ApiMessages.PRODUCTS_FOUND,
                                                 service.findProducts(filter)));
+        }
+
+        @Operation(summary = "Get product price history", description = "Returns the historical prices of a product.")
+        @GetMapping("/{id}/price-history")
+        public ResponseEntity<ApiResponse<List<PriceHistoryResponse>>> getPriceHistory(
+                        @PathVariable Long id) {
+
+                return ResponseEntity.ok(
+                                ApiResponse.success(
+                                                ApiMessages.PRICE_HISTORY_FOUND,
+                                                service.getPriceHistory(id)));
         }
 
 }

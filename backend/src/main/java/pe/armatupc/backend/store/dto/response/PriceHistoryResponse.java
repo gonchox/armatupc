@@ -23,6 +23,18 @@ public class PriceHistoryResponse {
     @Schema(example = "1")
     private Long listingId;
 
+    @Schema(example = "1")
+    private Long storeId;
+
+    @Schema(example = "CompuVision")
+    private String storeName;
+
+    @Schema(example = "1")
+    private Long productId;
+
+    @Schema(example = "Ryzen 7 7800X3D")
+    private String productName;
+
     @Schema(example = "1899.90")
     private BigDecimal price;
 
