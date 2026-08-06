@@ -14,7 +14,10 @@ import pe.armatupc.backend.common.constants.ApiMessages;
 import pe.armatupc.backend.common.constants.ApiRoutes;
 import pe.armatupc.backend.common.dto.ApiResponse;
 import pe.armatupc.backend.dashboard.dto.response.DashboardStatisticsResponse;
+import pe.armatupc.backend.dashboard.dto.response.LatestProductResponse;
 import pe.armatupc.backend.dashboard.service.DashboardService;
+
+import java.util.List;
 
 @Tag(name = "Dashboard", description = "Dashboard endpoints.")
 @RestController
@@ -32,6 +35,17 @@ public class DashboardController {
                 ApiResponse.success(
                         ApiMessages.DASHBOARD_STATISTICS_FOUND,
                         service.getStatistics()));
+
+    }
+
+    @Operation(summary = "Get latest products", description = "Returns latest products.")
+    @GetMapping("/latest-products")
+    public ResponseEntity<ApiResponse<List<LatestProductResponse>>> getLatestProducts() {
+
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        ApiMessages.LATEST_PRODUCTS_FOUND,
+                        service.getLatestProducts()));
 
     }
 

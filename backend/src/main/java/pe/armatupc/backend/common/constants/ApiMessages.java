@@ -65,4 +65,6 @@ public final class ApiMessages {
 
     public static final String DASHBOARD_STATISTICS_FOUND = "Dashboard statistics retrieved successfully.";
 
+    public static final String LATEST_PRODUCTS_FOUND = "Latest products retrieved successfully.";
+
 }

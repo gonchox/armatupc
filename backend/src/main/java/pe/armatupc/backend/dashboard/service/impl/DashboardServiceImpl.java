@@ -13,6 +13,10 @@ import pe.armatupc.backend.dashboard.service.DashboardService;
 import pe.armatupc.backend.store.repository.ListingRepository;
 import pe.armatupc.backend.store.repository.PriceHistoryRepository;
 import pe.armatupc.backend.store.repository.StoreRepository;
+import pe.armatupc.backend.dashboard.dto.response.LatestProductResponse;
+import pe.armatupc.backend.dashboard.mapper.DashboardMapper;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -30,6 +34,8 @@ public class DashboardServiceImpl implements DashboardService {
     private final ListingRepository listingRepository;
 
     private final PriceHistoryRepository priceHistoryRepository;
+
+    private final DashboardMapper dashboardMapper;
 
     @Override
     public DashboardStatisticsResponse getStatistics() {
@@ -49,6 +55,14 @@ public class DashboardServiceImpl implements DashboardService {
                 .priceHistory(priceHistoryRepository.count())
 
                 .build();
+
+    }
+
+    @Override
+    public List<LatestProductResponse> getLatestProducts() {
+
+        return dashboardMapper.toLatestProducts(
+                productRepository.findTop10ByActiveTrueOrderByCreatedAtDesc());
 
     }
 
