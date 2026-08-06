@@ -14,6 +14,9 @@ import pe.armatupc.backend.common.constants.DatabaseConstants;
 @Table(name = "categories", uniqueConstraints = {
                 @UniqueConstraint(columnNames = "name"),
                 @UniqueConstraint(columnNames = "slug")
+}, indexes = {
+                @Index(name = "idx_category_name", columnList = "name"),
+                @Index(name = "idx_category_slug", columnList = "slug")
 })
 @Getter
 @Setter
@@ -28,12 +31,12 @@ public class Category extends BaseEntity {
 
         @NotBlank
         @Size(max = DatabaseConstants.NAME_LENGTH)
-        @Column(nullable = false, unique = true)
+        @Column(name = "name", nullable = false)
         private String name;
 
         @NotBlank
         @Size(max = DatabaseConstants.SLUG_LENGTH)
-        @Column(nullable = false, unique = true)
+        @Column(name = "slug", nullable = false)
         private String slug;
 
         @Column(nullable = false)
