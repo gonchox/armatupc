@@ -51,15 +51,16 @@ public class ProductController {
         // READ
         // =========================================================
 
-        @Operation(summary = "Get all products", description = "Returns all registered products.")
-        @GetMapping
-        public ResponseEntity<ApiResponse<List<ProductResponse>>> findAll() {
+        // @Operation(summary = "Get all products", description = "Returns all
+        // registered products.")
+        // @GetMapping
+        // public ResponseEntity<ApiResponse<List<ProductResponse>>> findAll() {
 
-                return ResponseEntity.ok(
-                                ApiResponse.success(
-                                                ApiMessages.PRODUCTS_FOUND,
-                                                service.findAll()));
-        }
+        // return ResponseEntity.ok(
+        // ApiResponse.success(
+        // ApiMessages.PRODUCTS_FOUND,
+        // service.findAll()));
+        // }
 
         @Operation(summary = "Get product by ID", description = "Returns a product by its identifier.")
         @GetMapping("/{id}")
@@ -137,6 +138,22 @@ public class ProductController {
                                                 ApiMessages.PRODUCTS_FOUND,
                                                 service.search(query)));
 
+        }
+
+        @Operation(summary = "Search and filter products", description = "Returns products filtered by name, brand and category.")
+        @GetMapping
+        public ResponseEntity<ApiResponse<List<ProductResponse>>> findProducts(
+
+                        @RequestParam(required = false) String query,
+
+                        @RequestParam(required = false) Long brand,
+
+                        @RequestParam(required = false) Long category) {
+
+                return ResponseEntity.ok(
+                                ApiResponse.success(
+                                                ApiMessages.PRODUCTS_FOUND,
+                                                service.findProducts(query, brand, category)));
         }
 
 }

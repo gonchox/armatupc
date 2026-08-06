@@ -24,6 +24,9 @@ import pe.armatupc.backend.store.dto.response.ListingResponse;
 import pe.armatupc.backend.store.mapper.ListingMapper;
 import pe.armatupc.backend.store.repository.ListingRepository;
 import pe.armatupc.backend.store.entity.Listing;
+import org.springframework.data.jpa.domain.Specification;
+
+import pe.armatupc.backend.catalog.specification.ProductSpecification;
 
 import java.util.List;
 
@@ -144,6 +147,24 @@ public class ProductServiceImpl implements ProductService {
 
         return mapper.toResponse(
                 repository.search(query));
+
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductResponse> findProducts(
+            String query,
+            Long brandId,
+            Long categoryId) {
+
+        Specification<Product> specification = Specification
+                .where(ProductSpecification.isActive())
+                .and(ProductSpecification.hasName(query))
+                .and(ProductSpecification.hasBrand(brandId))
+                .and(ProductSpecification.hasCategory(categoryId));
+
+        return mapper.toResponse(
+                repository.findAll(specification));
 
     }
 

@@ -24,4 +24,9 @@ public interface ProductService {
 
     List<ProductResponse> search(String query);
 
+    List<ProductResponse> findProducts(
+            String query,
+            Long brandId,
+            Long categoryId);
+
 }
