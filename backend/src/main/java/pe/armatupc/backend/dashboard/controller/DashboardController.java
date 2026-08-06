@@ -15,6 +15,7 @@ import pe.armatupc.backend.common.constants.ApiRoutes;
 import pe.armatupc.backend.common.dto.ApiResponse;
 import pe.armatupc.backend.dashboard.dto.response.DashboardStatisticsResponse;
 import pe.armatupc.backend.dashboard.dto.response.LatestProductResponse;
+import pe.armatupc.backend.dashboard.dto.response.BestDealResponse;
 import pe.armatupc.backend.dashboard.service.DashboardService;
 
 import java.util.List;
@@ -46,6 +47,17 @@ public class DashboardController {
                 ApiResponse.success(
                         ApiMessages.LATEST_PRODUCTS_FOUND,
                         service.getLatestProducts()));
+
+    }
+
+    @Operation(summary = "Get best deals", description = "Returns the cheapest available offer for each product.")
+    @GetMapping("/best-deals")
+    public ResponseEntity<ApiResponse<List<BestDealResponse>>> getBestDeals() {
+
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        ApiMessages.BEST_DEALS_FOUND,
+                        service.getBestDeals()));
 
     }
 

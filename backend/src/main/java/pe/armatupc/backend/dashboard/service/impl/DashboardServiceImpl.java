@@ -14,6 +14,7 @@ import pe.armatupc.backend.store.repository.ListingRepository;
 import pe.armatupc.backend.store.repository.PriceHistoryRepository;
 import pe.armatupc.backend.store.repository.StoreRepository;
 import pe.armatupc.backend.dashboard.dto.response.LatestProductResponse;
+import pe.armatupc.backend.dashboard.dto.response.BestDealResponse;
 import pe.armatupc.backend.dashboard.mapper.DashboardMapper;
 
 import java.util.List;
@@ -63,6 +64,14 @@ public class DashboardServiceImpl implements DashboardService {
 
         return dashboardMapper.toLatestProducts(
                 productRepository.findTop10ByActiveTrueOrderByCreatedAtDesc());
+
+    }
+
+    @Override
+    public List<BestDealResponse> getBestDeals() {
+
+        return dashboardMapper.toBestDeals(
+                listingRepository.findBestDeals());
 
     }
 

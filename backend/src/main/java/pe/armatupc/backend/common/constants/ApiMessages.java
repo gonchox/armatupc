@@ -67,4 +67,6 @@ public final class ApiMessages {
 
     public static final String LATEST_PRODUCTS_FOUND = "Latest products retrieved successfully.";
 
+    public static final String BEST_DEALS_FOUND = "Best deals retrieved successfully.";
+
 }
