@@ -15,4 +15,6 @@ public final class EntityNames {
 
     public static final String LISTING = "Listing";
 
+    public static final String PRICE_HISTORY = "Price History";
+
 }

@@ -27,4 +27,6 @@ public final class ValidationMessages {
 
     public static final String REQUIRED_URL = "URL is required.";
 
+    public static final String REQUIRED_LISTING = "Listing is required.";
+
 }

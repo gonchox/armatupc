@@ -55,4 +55,12 @@ public final class ApiMessages {
 
     public static final String LISTINGS_FOUND = "Listings retrieved successfully.";
 
+    public static final String PRICE_HISTORY_CREATED = "Price history created successfully.";
+
+    public static final String PRICE_HISTORY_FOUND = "Price history retrieved successfully.";
+
+    public static final String PRICE_HISTORY_DELETED = "Price history deleted successfully.";
+
+    public static final String PRICE_HISTORIES_FOUND = "Price histories retrieved successfully.";
+
 }

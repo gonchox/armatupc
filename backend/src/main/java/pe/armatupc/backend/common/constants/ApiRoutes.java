@@ -17,4 +17,6 @@ public final class ApiRoutes {
 
     public static final String LISTINGS = API_V1 + "/listings";
 
+    public static final String PRICE_HISTORY = "/price-history";
+
 }
