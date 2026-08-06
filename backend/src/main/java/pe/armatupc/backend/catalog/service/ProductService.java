@@ -1,8 +1,12 @@
 package pe.armatupc.backend.catalog.service;
 
 import pe.armatupc.backend.catalog.dto.request.ProductRequest;
+import pe.armatupc.backend.catalog.dto.request.ProductFilterRequest;
 import pe.armatupc.backend.catalog.dto.response.ProductResponse;
 import pe.armatupc.backend.store.dto.response.ListingResponse;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
@@ -24,9 +28,6 @@ public interface ProductService {
 
     List<ProductResponse> search(String query);
 
-    List<ProductResponse> findProducts(
-            String query,
-            Long brandId,
-            Long categoryId);
+    Page<ProductResponse> findProducts(ProductFilterRequest filter);
 
 }

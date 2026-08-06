@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import pe.armatupc.backend.catalog.dto.request.ProductRequest;
+import pe.armatupc.backend.catalog.dto.request.ProductFilterRequest;
 import pe.armatupc.backend.catalog.dto.response.ProductResponse;
 import pe.armatupc.backend.catalog.entity.Brand;
 import pe.armatupc.backend.catalog.entity.Category;
@@ -27,6 +28,11 @@ import pe.armatupc.backend.store.entity.Listing;
 import org.springframework.data.jpa.domain.Specification;
 
 import pe.armatupc.backend.catalog.specification.ProductSpecification;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 import java.util.List;
 
@@ -152,19 +158,26 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<ProductResponse> findProducts(
-            String query,
-            Long brandId,
-            Long categoryId) {
+    public Page<ProductResponse> findProducts(ProductFilterRequest filter) {
+
+        Sort sort = filter.getDirection().equalsIgnoreCase("desc")
+                ? Sort.by(filter.getSort()).descending()
+                : Sort.by(filter.getSort()).ascending();
+
+        PageRequest pageable = PageRequest.of(
+                filter.getPage(),
+                filter.getSize(),
+                sort);
 
         Specification<Product> specification = Specification
                 .where(ProductSpecification.isActive())
-                .and(ProductSpecification.hasName(query))
-                .and(ProductSpecification.hasBrand(brandId))
-                .and(ProductSpecification.hasCategory(categoryId));
+                .and(ProductSpecification.hasName(filter.getQuery()))
+                .and(ProductSpecification.hasBrand(filter.getBrand()))
+                .and(ProductSpecification.hasCategory(filter.getCategory()));
 
-        return mapper.toResponse(
-                repository.findAll(specification));
+        return repository
+                .findAll(specification, pageable)
+                .map(mapper::toResponse);
 
     }
 

@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import pe.armatupc.backend.catalog.dto.request.ProductRequest;
+import pe.armatupc.backend.catalog.dto.request.ProductFilterRequest;
 import pe.armatupc.backend.catalog.dto.response.ProductResponse;
 import pe.armatupc.backend.catalog.service.ProductService;
 import pe.armatupc.backend.store.dto.response.ListingResponse;
@@ -19,6 +20,10 @@ import pe.armatupc.backend.store.dto.response.ListingResponse;
 import pe.armatupc.backend.common.constants.ApiMessages;
 import pe.armatupc.backend.common.constants.ApiRoutes;
 import pe.armatupc.backend.common.dto.ApiResponse;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springdoc.core.annotations.ParameterObject;
 
 import java.util.List;
 
@@ -140,20 +145,15 @@ public class ProductController {
 
         }
 
-        @Operation(summary = "Search and filter products", description = "Returns products filtered by name, brand and category.")
         @GetMapping
-        public ResponseEntity<ApiResponse<List<ProductResponse>>> findProducts(
+        public ResponseEntity<ApiResponse<Page<ProductResponse>>> findProducts(
 
-                        @RequestParam(required = false) String query,
-
-                        @RequestParam(required = false) Long brand,
-
-                        @RequestParam(required = false) Long category) {
+                        @ParameterObject ProductFilterRequest filter) {
 
                 return ResponseEntity.ok(
                                 ApiResponse.success(
                                                 ApiMessages.PRODUCTS_FOUND,
-                                                service.findProducts(query, brand, category)));
+                                                service.findProducts(filter)));
         }
 
 }
