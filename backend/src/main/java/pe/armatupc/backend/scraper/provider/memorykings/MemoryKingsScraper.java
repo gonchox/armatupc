@@ -1,33 +1,23 @@
 package pe.armatupc.backend.scraper.provider.memorykings;
 
-import com.microsoft.playwright.BrowserContext;
-import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
-import com.microsoft.playwright.options.LoadState;
-
-import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Component;
 
-import pe.armatupc.backend.common.enums.Currency;
-import pe.armatupc.backend.common.enums.ScrapeResult;
 import pe.armatupc.backend.scraper.config.PlaywrightFactory;
-import pe.armatupc.backend.scraper.dto.ScrapedListingData;
-import pe.armatupc.backend.scraper.provider.ScraperProvider;
+import pe.armatupc.backend.scraper.constants.Selectors;
+import pe.armatupc.backend.scraper.provider.AbstractPlaywrightScraper;
+import pe.armatupc.backend.scraper.util.ScraperUtils;
 import pe.armatupc.backend.store.entity.Store;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 @Component
-@RequiredArgsConstructor
-public class MemoryKingsScraper implements ScraperProvider {
+public class MemoryKingsScraper extends AbstractPlaywrightScraper {
 
-    private final PlaywrightFactory playwrightFactory;
-
-    private static final String PRICE_SELECTOR = "div.price.pt-1";
-
-    private static final String STOCK_SELECTOR = "div.body-text:has-text('Stock:') strong";
+    public MemoryKingsScraper(PlaywrightFactory playwrightFactory) {
+        super(playwrightFactory);
+    }
 
     @Override
     public boolean supports(Store store) {
@@ -37,109 +27,42 @@ public class MemoryKingsScraper implements ScraperProvider {
     }
 
     @Override
-    public ScrapedListingData scrape(String productUrl) {
+    protected BigDecimal extractPrice(Page page) {
 
-        BrowserContext context = playwrightFactory
-                .newBrowser()
-                .newContext();
+        String rawPrice = ScraperUtils.getRequiredLocator(
 
-        Page page = context.newPage();
+                page,
 
-        try {
+                Selectors.MemoryKings.PRICE,
 
-            page.setDefaultTimeout(30000);
+                "Price")
 
-            page.navigate(productUrl);
+                .textContent();
 
-            page.waitForLoadState(LoadState.NETWORKIDLE);
+        System.out.println("--------------------------------");
 
-            BigDecimal price = extractPrice(page);
+        System.out.println(rawPrice);
 
-            Integer stock = extractStock(page);
+        System.out.println("--------------------------------");
 
-            Boolean available = extractAvailability(stock);
-
-            return ScrapedListingData.builder()
-
-                    .price(price)
-
-                    .currency(Currency.PEN)
-
-                    .stock(stock)
-
-                    .available(available)
-
-                    .result(ScrapeResult.SUCCESS)
-
-                    .scrapedAt(LocalDateTime.now())
-
-                    .message("Product scraped successfully.")
-
-                    .build();
-
-        } catch (Exception ex) {
-
-            ex.printStackTrace();
-
-            return ScrapedListingData.builder()
-
-                    .result(ScrapeResult.ERROR)
-
-                    .currency(Currency.PEN)
-
-                    .scrapedAt(LocalDateTime.now())
-
-                    .message(ex.getMessage())
-
-                    .build();
-
-        } finally {
-
-            context.close();
-
-        }
+        return ScraperUtils.parsePrice(rawPrice);
 
     }
 
-    // =====================================================
-    // Private Methods
-    // =====================================================
+    @Override
+    protected Integer extractStock(Page page) {
 
-    private BigDecimal extractPrice(Page page) {
+        return ScraperUtils.parseStock(
 
-        Locator priceLocator = page.locator(PRICE_SELECTOR);
+                ScraperUtils.getRequiredLocator(
 
-        if (priceLocator.count() == 0) {
-            throw new RuntimeException("Price element not found.");
-        }
+                        page,
 
-        String priceText = priceLocator.textContent();
+                        Selectors.MemoryKings.STOCK,
 
-        String penPrice = priceText
-                .replaceAll(".*S/\\.?\\s*", "")
-                .replace(",", "")
-                .trim();
+                        "Stock")
 
-        return new BigDecimal(penPrice);
-
-    }
-
-    private Integer extractStock(Page page) {
-
-        Locator stockLocator = page.locator(STOCK_SELECTOR);
-
-        if (stockLocator.count() == 0) {
-            return 0;
-        }
-
-        return Integer.parseInt(
-                stockLocator.textContent().trim());
-
-    }
-
-    private Boolean extractAvailability(Integer stock) {
-
-        return stock > 0;
+                        .textContent());
 
     }
 
