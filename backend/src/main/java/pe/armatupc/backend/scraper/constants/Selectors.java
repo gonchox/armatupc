@@ -21,4 +21,13 @@ public final class Selectors {
 
     }
 
+    public static final class CompuVision {
+
+        private CompuVision() {
+        }
+
+        public static final String PRICE_BOX = "div.product_price";
+
+    }
+
 }

@@ -96,19 +96,19 @@ public final class ScraperUtils {
             return 0;
         }
 
-        text = text.trim();
+        text = text.toLowerCase();
 
-        if (text.toLowerCase().contains("sin")) {
+        if (text.contains("sin")) {
             return 0;
         }
 
-        text = text
+        Matcher matcher = Pattern.compile("\\d+").matcher(text);
 
-                .replace("+", "")
+        if (matcher.find()) {
+            return Integer.parseInt(matcher.group());
+        }
 
-                .trim();
-
-        return Integer.parseInt(text);
+        return 0;
 
     }
 
