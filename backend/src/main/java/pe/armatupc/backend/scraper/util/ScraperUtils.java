@@ -45,18 +45,7 @@ public final class ScraperUtils {
             throw new RuntimeException("Price is empty.");
         }
 
-        /*
-         * Extrae TODOS los precios encontrados.
-         *
-         * Ejemplos:
-         *
-         * S/. 256.28
-         * S/ 1,031.50
-         * $299.00 ó S/ 1,031.50
-         * Antes S/.304.44 Ahora S/.256.28
-         */
-
-        Pattern pattern = Pattern.compile("(\\d{1,3}(?:,\\d{3})*\\.\\d{2})");
+        Pattern pattern = Pattern.compile("(\\d{1,3}(?:,\\d{3})*(?:\\.\\d{2})?)");
 
         Matcher matcher = pattern.matcher(text);
 
@@ -65,7 +54,6 @@ public final class ScraperUtils {
         while (matcher.find()) {
 
             String value = matcher.group(1)
-
                     .replace(",", "");
 
             lastPrice = new BigDecimal(value);

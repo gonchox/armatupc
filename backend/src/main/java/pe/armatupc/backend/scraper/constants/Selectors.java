@@ -30,4 +30,13 @@ public final class Selectors {
 
     }
 
+    public static final class Infotec {
+
+        private Infotec() {
+        }
+
+        public static final String PRICE = "span.product-price.current-price-value";
+
+    }
+
 }
