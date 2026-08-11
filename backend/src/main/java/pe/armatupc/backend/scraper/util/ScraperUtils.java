@@ -45,27 +45,187 @@ public final class ScraperUtils {
             throw new RuntimeException("Price is empty.");
         }
 
-        Pattern pattern = Pattern.compile("(\\d{1,3}(?:,\\d{3})*(?:\\.\\d{2})?)");
+        String value = text
+                .replace("\u00A0", " ")
+                .trim();
 
-        Matcher matcher = pattern.matcher(text);
+        /*
+         * =========================================================
+         * CASO 1: Precio en soles explícito
+         *
+         * Ejemplos:
+         *
+         * S/. 328.32
+         * (S/. 328.32)
+         * S/ 1389.00
+         * S/ 3.053,60
+         * $ 880,00 (S/ 3.053,60)
+         *
+         * Si existe S/, tomamos el precio en soles.
+         * =========================================================
+         */
 
-        BigDecimal lastPrice = null;
+        int solesIndex = value.lastIndexOf("S/");
+
+        if (solesIndex >= 0) {
+
+            String solesValue = value
+                    .substring(solesIndex + 2)
+                    .trim();
+
+            /*
+             * Eliminar punto de la moneda:
+             *
+             * S/. 328.32
+             *
+             * Después de S/ puede quedar:
+             *
+             * . 328.32
+             */
+
+            if (solesValue.startsWith(".")) {
+                solesValue = solesValue.substring(1).trim();
+            }
+
+            /*
+             * Nos quedamos únicamente con la parte numérica.
+             */
+
+            java.util.regex.Matcher matcher = java.util.regex.Pattern
+                    .compile("[0-9][0-9.,]*")
+                    .matcher(solesValue);
+
+            if (!matcher.find()) {
+
+                throw new RuntimeException(
+                        "Invalid soles price: " + text);
+
+            }
+
+            solesValue = matcher.group();
+
+            /*
+             * Formato peruano:
+             *
+             * 3.053,60
+             *
+             * . = miles
+             * , = decimal
+             *
+             * Resultado:
+             *
+             * 3053.60
+             */
+
+            if (solesValue.contains(".")
+                    && solesValue.contains(",")) {
+
+                solesValue = solesValue
+                        .replace(".", "")
+                        .replace(",", ".");
+
+            }
+
+            /*
+             * Formato:
+             *
+             * 328,32
+             *
+             * Resultado:
+             *
+             * 328.32
+             */
+
+            else if (solesValue.contains(",")) {
+
+                solesValue = solesValue
+                        .replace(",", ".");
+
+            }
+
+            /*
+             * Formato:
+             *
+             * 328.32
+             *
+             * Se deja igual.
+             */
+
+            try {
+
+                return new BigDecimal(
+                        solesValue.trim());
+
+            } catch (NumberFormatException ex) {
+
+                throw new RuntimeException(
+                        "Invalid soles price: " + text,
+                        ex);
+
+            }
+
+        }
+
+        /*
+         * =========================================================
+         * CASO 2: Precio sin S/
+         *
+         * Ejemplos:
+         *
+         * 1389.00
+         * $299.00
+         * 1,031.50
+         * =========================================================
+         */
+
+        java.util.regex.Matcher matcher = java.util.regex.Pattern
+                .compile("[0-9][0-9.,]*")
+                .matcher(value);
+
+        String lastNumber = null;
 
         while (matcher.find()) {
 
-            String value = matcher.group(1)
-                    .replace(",", "");
-
-            lastPrice = new BigDecimal(value);
+            lastNumber = matcher.group();
 
         }
 
-        if (lastPrice == null) {
-            throw new RuntimeException("Invalid price: " + text);
+        if (lastNumber == null) {
+
+            throw new RuntimeException(
+                    "Invalid price: " + text);
+
         }
 
-        return lastPrice;
+        /*
+         * Formato con coma como separador de miles:
+         *
+         * 1,031.50
+         *
+         * -> 1031.50
+         */
 
+        if (lastNumber.contains(",")
+                && lastNumber.contains(".")) {
+
+            lastNumber = lastNumber.replace(",", "");
+
+        }
+
+        else if (lastNumber.contains(",")) {
+
+            /*
+             * Si solamente hay coma:
+             *
+             * 328,32 -> 328.32
+             */
+
+            lastNumber = lastNumber.replace(",", ".");
+
+        }
+
+        return new BigDecimal(
+                lastNumber.trim());
     }
 
     /**

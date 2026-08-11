@@ -39,4 +39,26 @@ public final class Selectors {
 
     }
 
+    public static final class Cybercat {
+
+        private Cybercat() {
+        }
+
+        public static final String PRICE = "ins.font-size-36.text-decoration-none:has-text('S/')";
+
+        public static final String STOCK = "span.text-green.font-weight-bold";
+
+    }
+
+    public static final class CycComputer {
+
+        private CycComputer() {
+        }
+
+        public static final String PRICE = "div.current-price span[itemprop='price']";
+
+        public static final String STOCK = "span[data-stock]";
+
+    }
+
 }
