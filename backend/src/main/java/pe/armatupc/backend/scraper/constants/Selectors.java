@@ -69,4 +69,12 @@ public final class Selectors {
 
     }
 
+    public static class PCFactory {
+
+        public static final String PRICE = "p.detail__prices__cash";
+
+        public static final String STOCK = "p.detail__info__stock";
+
+    }
+
 }
