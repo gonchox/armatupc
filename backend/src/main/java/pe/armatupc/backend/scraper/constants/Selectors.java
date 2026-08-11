@@ -61,4 +61,12 @@ public final class Selectors {
 
     }
 
+    public static class GrupoComputerShop {
+
+        public static final String PRICE = ".product-prices-wrapper:first-of-type .current-price";
+
+        public static final String STOCK = ".product-quantities span[data-stock]";
+
+    }
+
 }
