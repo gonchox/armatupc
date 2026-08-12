@@ -49,4 +49,6 @@ public interface ListingRepository extends JpaRepository<Listing, Long> {
             """, nativeQuery = true)
     List<Listing> findBestDeals();
 
+    List<Listing> findByProductIdAndActiveTrue(Long productId);
+
 }
