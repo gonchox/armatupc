@@ -12,4 +12,6 @@ public interface PriceHistoryRepository extends JpaRepository<PriceHistory, Long
 
     List<PriceHistory> findByListingProductIdOrderByScrapedAtAsc(Long productId);
 
+    List<PriceHistory> findByListingIdOrderByScrapedAtAsc(Long listingId);
+
 }
