@@ -1,11 +1,9 @@
 package pe.armatupc.backend.store.service;
 
-import pe.armatupc.backend.store.dto.PriceHistoryDTO;
-
-import java.util.List;
+import pe.armatupc.backend.store.dto.ProductPriceHistoryResponseDTO;
 
 public interface PriceHistoryService {
 
-    List<PriceHistoryDTO> getHistoryByProductSlug(String slug);
+    ProductPriceHistoryResponseDTO getHistoryByProductSlug(String slug);
 
 }

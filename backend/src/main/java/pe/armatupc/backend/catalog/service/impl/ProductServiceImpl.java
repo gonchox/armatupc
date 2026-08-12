@@ -188,18 +188,6 @@ public class ProductServiceImpl implements ProductService {
 
     }
 
-    @Override
-    @Transactional(readOnly = true)
-    public List<PriceHistoryResponse> getPriceHistory(Long productId) {
-
-        getProduct(productId);
-
-        return priceHistoryMapper.toResponse(
-                priceHistoryRepository
-                        .findByListingProductIdOrderByScrapedAtAsc(productId));
-
-    }
-
     // =========================================================
     // Private Methods
     // =========================================================

@@ -157,15 +157,4 @@ public class ProductController {
                                                 service.findProducts(filter)));
         }
 
-        @Operation(summary = "Get product price history", description = "Returns the historical prices of a product.")
-        @GetMapping("/{id}/price-history")
-        public ResponseEntity<ApiResponse<List<PriceHistoryResponse>>> getPriceHistory(
-                        @PathVariable Long id) {
-
-                return ResponseEntity.ok(
-                                ApiResponse.success(
-                                                ApiMessages.PRICE_HISTORY_FOUND,
-                                                service.getPriceHistory(id)));
-        }
-
 }

@@ -31,6 +31,4 @@ public interface ProductService {
 
     Page<ProductResponse> findProducts(ProductFilterRequest filter);
 
-    List<PriceHistoryResponse> getPriceHistory(Long productId);
-
 }
