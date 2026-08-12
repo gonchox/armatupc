@@ -86,4 +86,13 @@ public final class Selectors {
         public static final String OUT_OF_STOCK = ".out-of-stock";
     }
 
+    public static class EmSolutions {
+
+        public static final String PRICE = "p.price .woocommerce-Price-amount";
+
+        public static final String ADD_TO_CART = "button.single_add_to_cart_button";
+
+        public static final String OUT_OF_STOCK = ".out-of-stock";
+    }
+
 }
