@@ -1,0 +1,115 @@
+/* =========================================================
+   COMPATIBILITY SUMMARY
+========================================================= */
+
+.compatibility-summary {
+    margin: 0 20px 18px 20px;
+    padding: 0;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.compatibility-summary-header {
+    display: flex;
+    align-items: center;
+
+    margin-bottom: 12px;
+}
+
+.compatibility-summary-header strong {
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #111827;
+}
+
+
+/* =========================================================
+   LISTA DE INCOMPATIBILIDADES
+========================================================= */
+
+.compatibility-issues {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+/* =========================================================
+   INCOMPATIBILIDAD
+========================================================= */
+
+.compatibility-issue {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    padding: 12px 14px;
+
+    border: 1px solid #fecaca;
+
+    border-radius: 10px;
+
+    background: #fff7f7;
+}
+
+
+/* =========================================================
+   ICONO
+========================================================= */
+
+.compatibility-issue-icon {
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50%;
+
+    background: #ef4444;
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1;
+}
+
+
+/* =========================================================
+   MENSAJE
+========================================================= */
+
+.compatibility-issue p {
+    margin: 1px 0 0 0;
+
+    color: #374151;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .compatibility-summary {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+}
