@@ -31,4 +31,6 @@ public interface ProductService {
 
     Page<ProductResponse> findProducts(ProductFilterRequest filter);
 
+    List<ProductResponse> getFeaturedProducts();
+
 }

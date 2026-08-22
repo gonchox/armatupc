@@ -1,0 +1,164 @@
+.price-history {
+    margin-top: 40px;
+    padding: 50px;
+    background: #ffffff;
+    border: 1px solid #e1e6ef;
+    border-radius: 28px;
+}
+
+.history-header h2 {
+    margin: 12px 0 8px;
+    font-size: 42px;
+    color: #111827;
+}
+
+.history-header p {
+    margin: 0;
+    font-size: 20px;
+    color: #64748b;
+}
+
+.section-label {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #2864e6;
+}
+
+.history-divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 42px 0;
+}
+
+.history-store {
+    margin-bottom: 30px;
+}
+
+.history-store-name {
+    margin: 14px 0 30px;
+    font-size: 32px;
+    color: #111827;
+}
+
+.price-stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    padding: 28px;
+    background: #f7f9fc;
+    border-radius: 20px;
+}
+
+.stat-card span {
+    display: block;
+    margin-bottom: 14px;
+    color: #64748b;
+    font-size: 16px;
+}
+
+.stat-card strong {
+    font-size: 29px;
+    color: #2864e6;
+}
+
+.variation-negative {
+    color: #16a34a !important;
+}
+
+.variation-positive {
+    color: #dc2626 !important;
+}
+
+.variation-neutral {
+    color: #64748b !important;
+}
+
+.history-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0 18px;
+}
+
+.period-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.period-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.period-buttons button {
+    padding: 11px 20px;
+    border: 1px solid #d8dee8;
+    background: #ffffff;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.2s ease;
+}
+
+.period-buttons button:hover {
+    border-color: #2864e6;
+    color: #2864e6;
+}
+
+.period-buttons button.active {
+    background: #2864e6;
+    border-color: #2864e6;
+    color: #ffffff;
+}
+
+.chart-container {
+    width: 100%;
+    height: 420px;
+    margin-top: 10px;
+}
+
+.chart-empty,
+.price-history-loading,
+.price-history-error {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+    color: #64748b;
+}
+
+@media (max-width: 1100px) {
+    .price-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .price-history {
+        padding: 25px;
+    }
+
+    .history-header h2 {
+        font-size: 32px;
+    }
+
+    .price-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .history-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .period-buttons {
+        flex-wrap: wrap;
+    }
+}

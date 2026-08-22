@@ -1,0 +1,1601 @@
+/* ============================================================
+   BUILDER PAGE
+   ============================================================ */
+
+.builder-page {
+    min-height: 100vh;
+    background: #f5f7fb;
+}
+
+.builder-container {
+    width: min(1400px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 48px 0 80px;
+}
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.builder-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 36px;
+}
+
+.builder-label {
+    display: inline-block;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    margin-bottom: 10px;
+}
+
+.builder-header h1 {
+    margin: 0;
+    color: #111827;
+    font-size: clamp(34px, 4vw, 48px);
+    line-height: 1.1;
+    font-weight: 800;
+}
+
+.builder-header p {
+    max-width: 680px;
+    margin: 14px 0 0;
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   STATUS SUPERIOR
+   ============================================================ */
+
+.builder-status {
+    min-width: 210px;
+    padding: 20px 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    text-align: right;
+}
+
+.builder-status span {
+    display: block;
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.builder-status strong {
+    color: #2563eb;
+    font-size: 25px;
+}
+
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+
+.builder-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 28px;
+    align-items: start;
+}
+
+
+/* ============================================================
+   COMPONENTES
+   ============================================================ */
+
+.builder-components {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.builder-section-title {
+    padding: 30px 32px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.builder-section-title span {
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.builder-section-title h2 {
+    margin: 7px 0 0;
+    color: #111827;
+    font-size: 25px;
+}
+
+.builder-section-title p {
+    margin: 8px 0 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   LISTA DE COMPONENTES
+   ============================================================ */
+
+.component-list {
+    padding: 0 28px;
+}
+
+
+/* ============================================================
+   FILA NORMAL
+   ============================================================ */
+
+.component-row {
+    min-height: 92px;
+
+    display: grid;
+
+    grid-template-columns:
+        34px 52px 180px minmax(0, 1fr);
+
+    align-items: center;
+
+    column-gap: 18px;
+
+    border-bottom: 1px solid #edf0f4;
+
+    box-sizing: border-box;
+}
+
+.component-row:last-child {
+    border-bottom: none;
+}
+
+
+/* ============================================================
+   NÚMERO
+   ============================================================ */
+
+.component-number {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f1f5f9;
+    color: #64748b;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   ICONO
+   ============================================================ */
+
+.component-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    font-size: 25px;
+}
+
+
+/* ============================================================
+   INFORMACIÓN DEL COMPONENTE
+   ============================================================ */
+
+.component-info {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.component-name {
+    color: #111827;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.component-description {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   BOTÓN SELECCIONAR
+   ============================================================ */
+
+.select-component-button {
+    width: 100%;
+
+    border: 1px solid #2563eb;
+
+    background: #ffffff;
+    color: #2563eb;
+
+    padding: 10px 16px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.select-component-button:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+
+/* ============================================================
+   COMPONENTE SELECCIONADO
+   ============================================================ */
+
+.component-row.component-selected {
+    background: #f8fbff;
+    min-height: 96px;
+    box-sizing: border-box;
+}
+
+.component-row.component-selected .component-info {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.component-row.component-selected .component-name {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.component-row.component-selected .component-description {
+    display: block;
+}
+
+
+/* ============================================================
+   PRODUCTO SELECCIONADO
+   ============================================================ */
+
+.component-row.component-selected .selected-product {
+    display: grid;
+
+    /*
+        Producto | Datos comerciales | Eliminar
+    */
+
+    grid-template-columns:
+        190px 285px 45px;
+
+    column-gap: 18px;
+
+    align-items: center;
+
+    width: fit-content;
+    max-width: 100%;
+}
+
+
+/* ============================================================
+   INFORMACIÓN DEL PRODUCTO
+   ============================================================ */
+
+.component-row.component-selected .selected-product-main {
+    width: 190px;
+    min-width: 0;
+
+    overflow: hidden;
+}
+
+.component-row.component-selected .selected-product-name-row {
+    min-width: 0;
+}
+
+.component-row.component-selected .selected-product-name-row strong {
+    display: block;
+
+    color: #111827;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    line-height: 1.3;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.component-row.component-selected .selected-product-brand {
+    display: block;
+
+    color: #2563eb;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+}
+
+.component-row.component-selected .selected-product-sku {
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 9px;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* ============================================================
+   INFORMACIÓN COMERCIAL
+   PRECIO | DISPONIBILIDAD | TIENDA
+   ============================================================ */
+
+.component-row.component-selected .selected-product-commercial {
+    width: 285px;
+    min-width: 285px;
+
+    display: grid;
+
+    /*
+        Cada columna representa un bloque completo.
+        Todo queda centrado dentro de su columna.
+    */
+
+    grid-template-columns:
+        85px 105px 95px;
+
+    align-items: center;
+
+    justify-items: center;
+
+    column-gap: 0;
+}
+
+
+/* ============================================================
+   ELEMENTOS COMERCIALES
+   ============================================================ */
+
+.component-row.component-selected .selected-product-commercial-item {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 4px;
+
+    overflow: hidden;
+
+    text-align: center;
+}
+
+
+/* ============================================================
+   ETIQUETAS
+   ============================================================ */
+
+.component-row.component-selected .commercial-label {
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+
+    color: #94a3b8;
+
+    font-size: 8px;
+    font-weight: 800;
+
+    line-height: 1;
+
+    letter-spacing: 0.04em;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    text-align: center;
+}
+
+
+/* ============================================================
+   PRECIO
+   ============================================================ */
+
+.component-row.component-selected .selected-product-price {
+    display: block;
+
+    width: 100%;
+
+    color: #2563eb;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+
+    text-align: center;
+}
+
+
+/* ============================================================
+   DISPONIBILIDAD
+   ============================================================ */
+
+.component-row.component-selected .availability-value {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    gap: 5px;
+
+    min-width: 0;
+
+    color: #15803d;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+
+    text-align: center;
+}
+
+.component-row.component-selected .availability-available {
+    color: #15803d;
+}
+
+.component-row.component-selected .availability-unavailable {
+    color: #dc2626;
+}
+
+.component-row.component-selected .availability-dot {
+    width: 6px;
+    height: 6px;
+
+    min-width: 6px;
+
+    border-radius: 50%;
+
+    background: #16a34a;
+}
+
+.component-row.component-selected .availability-unavailable .availability-dot {
+    background: #dc2626;
+}
+
+
+/* ============================================================
+   STOCK
+   ============================================================ */
+
+.component-row.component-selected .stock-value {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 1px;
+
+    color: #94a3b8;
+
+    font-size: 8px;
+
+    white-space: nowrap;
+
+    text-align: center;
+}
+
+
+/* ============================================================
+   TIENDA
+   LINK DIRECTO AL PRODUCT_URL
+   ============================================================ */
+
+.component-row.component-selected .selected-product-store {
+    display: block;
+
+    width: 100%;
+    max-width: 95px;
+
+    color: #334155;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    text-align: center;
+
+    transition:
+        color 0.15s ease,
+        opacity 0.15s ease;
+}
+
+.component-row.component-selected .selected-product-store:hover {
+    color: #2563eb;
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+   SI LA TIENDA USA LOGO
+   ============================================================ */
+
+.component-row.component-selected .selected-product-store img {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 68px;
+    max-height: 24px;
+
+    margin: 0 auto;
+
+    object-fit: contain;
+
+    transition: opacity 0.15s ease;
+}
+
+.component-row.component-selected .selected-product-store:hover img {
+    opacity: 0.75;
+}
+
+
+/* ============================================================
+   ACCIONES
+   SOLO ELIMINAR
+   ============================================================ */
+
+.component-row.component-selected .selected-product-actions {
+    width: 45px;
+    min-width: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ============================================================
+   ELIMINAR
+   ============================================================ */
+
+.component-row.component-selected .remove-button {
+    width: 30px;
+    height: 30px;
+
+    min-width: 30px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #fee2e2;
+
+    color: #dc2626;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease;
+}
+
+.component-row.component-selected .remove-button:hover {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+
+/* ============================================================
+   OCULTAR CAMBIAR
+   ============================================================ */
+
+.change-button {
+    display: none !important;
+}
+
+
+/* ============================================================
+   COMPONENTES OPCIONALES
+   ============================================================ */
+
+.optional-section-title {
+    margin-top: 12px;
+    background: #fafbff;
+}
+
+.optional-component-row {
+    background: #fcfdff;
+}
+
+.optional-component-row:hover {
+    background: #f8fafc;
+}
+
+.optional-number {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.optional-badge {
+    display: inline-block;
+
+    margin-left: 8px;
+
+    padding: 3px 7px;
+
+    border-radius: 5px;
+
+    background: #eff6ff;
+    color: #2563eb;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 0.05em;
+
+    vertical-align: middle;
+}
+
+
+/* ============================================================
+   SUMMARY / MI PC
+   ============================================================ */
+
+.build-summary {
+    position: sticky;
+    top: 25px;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.summary-header {
+    padding: 28px 28px 22px;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.summary-header span {
+    color: #2563eb;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 0.12em;
+}
+
+.summary-header h2 {
+    margin: 7px 0 0;
+
+    color: #111827;
+
+    font-size: 24px;
+}
+
+
+/* ============================================================
+   SUMMARY STATUS
+   ============================================================ */
+
+.summary-status {
+    margin: 20px 24px;
+
+    padding: 14px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    background: #f0fdf4;
+
+    border: 1px solid #bbf7d0;
+
+    border-radius: 12px;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.status-icon {
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #16a34a;
+
+    color: #ffffff;
+
+    border-radius: 50%;
+
+    font-weight: 800;
+}
+
+.summary-status strong {
+    display: block;
+
+    color: #166534;
+
+    font-size: 13px;
+}
+
+.summary-status p {
+    margin: 3px 0 0;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+
+/* ============================================================
+   STATUS - INCOMPATIBLE
+   ============================================================ */
+
+.summary-status-error {
+    background: #fff7f7;
+    border-color: #fecaca;
+}
+
+.summary-status-error .status-icon {
+    background: #dc2626;
+}
+
+.summary-status-error strong {
+    color: #b91c1c;
+}
+
+
+/* ============================================================
+   ALERTA DE COMPATIBILIDAD
+   ============================================================ */
+
+.compatibility-alert {
+    margin: 0 24px 20px;
+
+    padding: 15px 16px;
+
+    background: #fff7f7;
+
+    border: 1px solid #fecaca;
+
+    border-radius: 12px;
+
+    animation: compatibilityAlertIn 0.2s ease;
+}
+
+.compatibility-alert-title {
+    display: flex;
+
+    align-items: center;
+
+    margin-bottom: 11px;
+
+    color: #b91c1c;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    line-height: 1.3;
+}
+
+.compatibility-alert-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+.compatibility-alert-item {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 9px;
+
+    color: #7f1d1d;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+.compatibility-alert-dot {
+    width: 18px;
+    height: 18px;
+
+    min-width: 18px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 1px;
+
+    border-radius: 50%;
+
+    background: #ef4444;
+
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: 800;
+}
+
+@keyframes compatibilityAlertIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ============================================================
+   SUMMARY GROUP
+   ============================================================ */
+
+.summary-group {
+    padding-bottom: 8px;
+}
+
+.summary-group-title {
+    padding: 12px 24px 5px;
+
+    color: #2563eb;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+}
+
+
+/* ============================================================
+   SUMMARY COMPONENTES
+   ============================================================ */
+
+.summary-components {
+    padding: 0 24px;
+}
+
+.summary-item {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.summary-item span {
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+.summary-item strong {
+    color: #111827;
+
+    font-size: 13px;
+}
+
+.optional-summary {
+    margin-top: 4px;
+
+    padding-top: 8px;
+
+    border-top: 1px solid #e5e7eb;
+}
+
+
+/* ============================================================
+   DESGLOSE DE PRECIO
+   ============================================================ */
+
+.summary-price-breakdown {
+    margin: 12px 24px 0;
+
+    padding: 15px 0;
+
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.summary-price-breakdown div {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 5px 0;
+}
+
+.summary-price-breakdown span {
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+.summary-price-breakdown strong {
+    color: #111827;
+
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   TOTAL
+   ============================================================ */
+
+.summary-total {
+    margin: 20px 24px 0;
+
+    padding-top: 20px;
+
+    border-top: 2px solid #e5e7eb;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+}
+
+.summary-total span {
+    color: #475569;
+
+    font-size: 14px;
+}
+
+.summary-total strong {
+    color: #2563eb;
+
+    font-size: 25px;
+}
+
+
+/* ============================================================
+   ESTIMACIÓN DE CONSUMO
+   ============================================================ */
+
+.power-estimate {
+    margin: 20px 24px;
+    padding: 16px 18px;
+
+    background: #f8fafc;
+
+    border-radius: 12px;
+}
+
+
+/* ============================================================
+   ENCABEZADO DEL CONSUMO
+   Consumo estimado | 444W
+   ============================================================ */
+
+.power-estimate-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin: 0;
+}
+
+.power-estimate-header span {
+    color: #475569;
+
+    font-size: 13px;
+
+    line-height: 1.3;
+}
+
+.power-estimate-header strong {
+    color: #111827;
+
+    font-size: 18px;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   INFORMACIÓN DE LA FUENTE
+   Fuente seleccionada | Margen disponible
+   ============================================================ */
+
+.power-psu-info {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1fr);
+
+    gap: 18px;
+
+    margin-top: 14px;
+
+    padding-top: 12px;
+
+    border-top: 1px solid #e5e7eb;
+}
+
+.power-psu-info>div {
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+    gap: 4px;
+}
+
+.power-psu-info span {
+    color: #64748b;
+
+    font-size: 11px;
+
+    line-height: 1.3;
+}
+
+.power-psu-info strong {
+    color: #111827;
+
+    font-size: 17px;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   MARGEN DE POTENCIA
+   ============================================================ */
+
+.psu-margin-ok strong {
+    color: #111827;
+}
+
+.psu-margin-error strong {
+    color: #dc2626;
+}
+
+
+/* ============================================================
+   TEXTO SIN FUENTE
+   ============================================================ */
+
+.power-estimate>p {
+    margin: 8px 0 0;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   ADVERTENCIA DE POTENCIA
+   ============================================================ */
+
+.power-warning {
+    margin-top: 12px;
+
+    padding: 10px 12px;
+
+    border-radius: 8px;
+
+    background: #fff1f2;
+
+    color: #dc2626;
+
+    font-size: 11px;
+
+    line-height: 1.45;
+}
+
+
+/* ============================================================
+   BOTÓN FINAL
+   ============================================================ */
+
+.finish-build-button {
+    width: calc(100% - 48px);
+
+    margin: 0 24px 24px;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        opacity 0.2s ease,
+        cursor 0.2s ease;
+}
+
+.finish-build-button:hover {
+    background: #1d4ed8;
+}
+
+
+/* ============================================================
+   BOTÓN FINAL - DESHABILITADO POR INCOMPATIBILIDAD
+   ============================================================ */
+
+.finish-build-button:disabled {
+    background: #cbd5e1;
+
+    color: #64748b;
+
+    cursor: not-allowed;
+
+    opacity: 0.9;
+}
+
+.finish-build-button:disabled:hover {
+    background: #cbd5e1;
+}
+
+
+/* ============================================================
+   TIP
+   ============================================================ */
+
+.builder-tip {
+    margin-top: 28px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 20px 24px;
+
+    background: #eff6ff;
+
+    border: 1px solid #bfdbfe;
+
+    border-radius: 16px;
+}
+
+.tip-icon {
+    font-size: 25px;
+}
+
+.builder-tip strong {
+    color: #1e3a8a;
+
+    font-size: 14px;
+}
+
+.builder-tip p {
+    margin: 4px 0 0;
+
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   RESPONSIVE - 1200px
+   ============================================================ */
+
+@media (max-width: 1200px) {
+
+    .builder-layout {
+        grid-template-columns:
+            minmax(0, 1fr) 340px;
+
+        gap: 22px;
+    }
+
+    .component-row {
+        grid-template-columns:
+            34px 50px 165px minmax(0, 1fr);
+
+        column-gap: 12px;
+    }
+
+    .component-row.component-selected .selected-product {
+        grid-template-columns:
+            minmax(120px, 1fr) 220px 32px;
+
+        column-gap: 8px;
+    }
+
+    .component-row.component-selected .selected-product-commercial {
+        width: 220px;
+        min-width: 220px;
+
+        grid-template-columns:
+            70px 85px 65px;
+
+        justify-items: center;
+    }
+
+    .component-row.component-selected .selected-product-commercial-item {
+        align-items: center;
+    }
+
+    .component-row.component-selected .selected-product-store {
+        width: 100%;
+        max-width: 65px;
+
+        text-align: center;
+    }
+
+    .component-row.component-selected .selected-product-actions {
+        width: 32px;
+        min-width: 32px;
+    }
+
+    .compatibility-alert {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE - 1000px
+   ============================================================ */
+
+@media (max-width: 1000px) {
+
+    .builder-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .build-summary {
+        position: static;
+    }
+
+    .component-row {
+        grid-template-columns:
+            34px 50px 145px minmax(0, 1fr);
+    }
+
+    .component-row.component-selected .selected-product {
+        grid-template-columns:
+            minmax(110px, 1fr) 205px 32px;
+
+        column-gap: 7px;
+    }
+
+    .component-row.component-selected .selected-product-commercial {
+        width: 205px;
+        min-width: 205px;
+
+        grid-template-columns:
+            65px 80px 60px;
+
+        justify-items: center;
+    }
+
+    .component-row.component-selected .selected-product-commercial-item {
+        align-items: center;
+    }
+
+    .component-row.component-selected .selected-product-store {
+        width: 100%;
+        max-width: 60px;
+
+        text-align: center;
+    }
+
+    .component-row.component-selected .selected-product-actions {
+        width: 32px;
+        min-width: 32px;
+    }
+
+    .compatibility-alert {
+        margin-left: 24px;
+        margin-right: 24px;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE - 700px
+   ============================================================ */
+
+@media (max-width: 700px) {
+
+    .builder-container {
+        width: min(100% - 24px, 1400px);
+
+        padding: 30px 0 50px;
+    }
+
+    .builder-header {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .builder-status {
+        text-align: left;
+    }
+
+    .component-list {
+        padding: 0 18px;
+    }
+
+    .component-row {
+        grid-template-columns:
+            34px 45px 1fr;
+
+        gap: 12px;
+
+        padding: 15px 0;
+    }
+
+    .component-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .select-component-button {
+        grid-column: 3;
+
+        width: 100%;
+    }
+
+
+    /* ========================================================
+       PRODUCTO SELECCIONADO - MOBILE
+       ======================================================== */
+
+    .component-row.component-selected {
+        grid-template-columns:
+            34px 45px minmax(0, 1fr);
+
+        gap: 10px;
+
+        padding: 15px 0;
+    }
+
+    .component-row.component-selected .selected-product {
+        grid-column: 3;
+
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+
+        padding: 8px 0 0;
+    }
+
+    .component-row.component-selected .selected-product-commercial {
+        width: 100%;
+        min-width: 0;
+
+        grid-template-columns:
+            1fr 1fr 1fr;
+
+        gap: 10px;
+    }
+
+    .component-row.component-selected .selected-product-commercial-item {
+        width: 100%;
+
+        align-items: center;
+
+        text-align: center;
+    }
+
+    .component-row.component-selected .selected-product-commercial-item:nth-child(3) {
+        display: flex;
+    }
+
+    .component-row.component-selected .selected-product-store {
+        width: 100%;
+        max-width: 100%;
+
+        text-align: center;
+    }
+
+    .component-row.component-selected .selected-product-actions {
+        width: 100%;
+        min-width: 0;
+
+        justify-content: flex-start;
+
+        gap: 8px;
+    }
+
+    .component-row.component-selected .remove-button {
+        width: 30px;
+        min-width: 30px;
+    }
+
+
+    /* ========================================================
+       CONSUMO - MOBILE
+       ======================================================== */
+
+    .power-estimate {
+        margin-left: 16px;
+        margin-right: 16px;
+
+        padding: 15px;
+    }
+
+    .power-psu-info {
+        grid-template-columns:
+            1fr 1fr;
+
+        gap: 12px;
+    }
+
+    .power-psu-info>div {
+        align-items: flex-start;
+    }
+
+    .power-estimate-header strong {
+        font-size: 17px;
+    }
+
+    .power-psu-info strong {
+        font-size: 16px;
+    }
+
+
+    /* ========================================================
+       COMPATIBILIDAD - MOBILE
+       ======================================================== */
+
+    .summary-status {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .compatibility-alert {
+        margin-left: 16px;
+        margin-right: 16px;
+
+        padding: 13px 14px;
+    }
+
+    .compatibility-alert-item {
+        font-size: 11px;
+    }
+
+    .compatibility-alert-dot {
+        width: 17px;
+        height: 17px;
+
+        min-width: 17px;
+    }
+}

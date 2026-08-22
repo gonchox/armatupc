@@ -188,6 +188,15 @@ public class ProductServiceImpl implements ProductService {
 
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductResponse> getFeaturedProducts() {
+
+        return mapper.toResponse(
+                repository.findTop10ByActiveTrueOrderByCreatedAtDesc());
+
+    }
+
     // =========================================================
     // Private Methods
     // =========================================================

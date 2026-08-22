@@ -53,6 +53,16 @@ public class ProductController {
                                                 response));
         }
 
+        @Operation(summary = "Get featured products", description = "Returns the latest active products.")
+        @GetMapping("/featured")
+        public ResponseEntity<ApiResponse<List<ProductResponse>>> getFeaturedProducts() {
+
+                return ResponseEntity.ok(
+                                ApiResponse.success(
+                                                ApiMessages.PRODUCTS_FOUND,
+                                                service.getFeaturedProducts()));
+        }
+
         // =========================================================
         // READ
         // =========================================================

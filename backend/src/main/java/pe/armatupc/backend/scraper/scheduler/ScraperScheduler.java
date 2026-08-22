@@ -15,7 +15,7 @@ public class ScraperScheduler {
 
     private final ScraperService scraperService;
 
-    @Scheduled(fixedRate = 30000)
+    // @Scheduled(fixedRate = 30000)
     public void scrapeAllListings() {
 
         log.info("======================================");
