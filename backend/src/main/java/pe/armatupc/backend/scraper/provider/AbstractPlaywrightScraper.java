@@ -2,6 +2,7 @@ package pe.armatupc.backend.scraper.provider;
 
 import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.Response;
 import com.microsoft.playwright.options.LoadState;
 
 import lombok.RequiredArgsConstructor;
@@ -18,118 +19,209 @@ import java.time.LocalDateTime;
 @Slf4j
 @RequiredArgsConstructor
 public abstract class AbstractPlaywrightScraper
-        implements ScraperProvider {
+                implements ScraperProvider {
 
-    protected final PlaywrightFactory playwrightFactory;
+        protected final PlaywrightFactory playwrightFactory;
 
-    @Override
-    public ScrapedListingData scrape(String productUrl) {
+        @Override
+        public ScrapedListingData scrape(String productUrl) {
 
-        BrowserContext context = playwrightFactory
-                .newBrowser()
-                .newContext();
+                BrowserContext context = playwrightFactory
+                                .newBrowser()
+                                .newContext();
 
-        Page page = context.newPage();
+                Page page = context.newPage();
 
-        try {
+                try {
 
-            log.info("[{}] Opening URL: {}",
-                    getScraperName(),
-                    productUrl);
+                        log.info(
+                                        "[{}] Opening URL: {}",
+                                        getScraperName(),
+                                        productUrl);
 
-            page.setDefaultTimeout(30000);
+                        page.setDefaultTimeout(
+                                        30000);
 
-            page.navigate(productUrl);
+                        // =====================================================
+                        // ABRIR PÁGINA
+                        // =====================================================
 
-            page.waitForLoadState(LoadState.NETWORKIDLE);
+                        Response response = page.navigate(
+                                        productUrl);
 
-            BigDecimal price = extractPrice(page);
+                        page.waitForLoadState(
+                                        LoadState.NETWORKIDLE);
 
-            Integer stock = extractStock(page);
+                        // =====================================================
+                        // PRODUCTO NO ENCONTRADO
+                        // =====================================================
 
-            Boolean available = stock > 0;
+                        if (response != null &&
+                                        (response.status() == 404 ||
+                                                        response.status() == 410)) {
 
-            Currency currency = getCurrency();
+                                log.warn(
+                                                "[{}] Product not found. HTTP status: {} - URL: {}",
+                                                getScraperName(),
+                                                response.status(),
+                                                productUrl);
 
-            log.info("[{}] Price      : {}",
-                    getScraperName(),
-                    price);
+                                return ScrapedListingData.builder()
 
-            log.info("[{}] Currency   : {}",
-                    getScraperName(),
-                    currency);
+                                                .result(
+                                                                ScrapeResult.NOT_FOUND)
 
-            log.info("[{}] Stock      : {}",
-                    getScraperName(),
-                    stock);
+                                                .currency(
+                                                                getCurrency())
 
-            log.info("[{}] Available  : {}",
-                    getScraperName(),
-                    available);
+                                                .scrapedAt(
+                                                                LocalDateTime.now())
 
-            return ScrapedListingData.builder()
+                                                .message(
+                                                                "Product not found in store.")
 
-                    .price(price)
+                                                .build();
 
-                    .currency(currency)
+                        }
 
-                    .stock(stock)
+                        // =====================================================
+                        // EXTRAER PRECIO
+                        // =====================================================
 
-                    .available(available)
+                        BigDecimal price = extractPrice(
+                                        page);
 
-                    .result(ScrapeResult.SUCCESS)
+                        // =====================================================
+                        // EXTRAER STOCK
+                        // =====================================================
 
-                    .scrapedAt(LocalDateTime.now())
+                        Integer stock = extractStock(
+                                        page);
 
-                    .message("Product scraped successfully.")
+                        // =====================================================
+                        // DISPONIBILIDAD
+                        // =====================================================
 
-                    .build();
+                        /*
+                         * null = no se pudo determinar
+                         *
+                         * 0 = agotado
+                         *
+                         * > 0 = disponible
+                         */
 
-        } catch (Exception ex) {
+                        Boolean available = stock == null
+                                        ? null
+                                        : stock > 0;
 
-            log.error("[{}] Error scraping URL: {}",
-                    getScraperName(),
-                    productUrl,
-                    ex);
+                        Currency currency = getCurrency();
 
-            return ScrapedListingData.builder()
+                        // =====================================================
+                        // LOGS
+                        // =====================================================
 
-                    .result(ScrapeResult.ERROR)
+                        log.info(
+                                        "[{}] Price      : {}",
+                                        getScraperName(),
+                                        price);
 
-                    .currency(getCurrency())
+                        log.info(
+                                        "[{}] Currency   : {}",
+                                        getScraperName(),
+                                        currency);
 
-                    .scrapedAt(LocalDateTime.now())
+                        log.info(
+                                        "[{}] Stock      : {}",
+                                        getScraperName(),
+                                        stock);
 
-                    .message(ex.getMessage())
+                        log.info(
+                                        "[{}] Available  : {}",
+                                        getScraperName(),
+                                        available);
 
-                    .build();
+                        // =====================================================
+                        // RESULTADO
+                        // =====================================================
 
-        } finally {
+                        return ScrapedListingData.builder()
 
-            context.close();
+                                        .price(
+                                                        price)
+
+                                        .currency(
+                                                        currency)
+
+                                        .stock(
+                                                        stock)
+
+                                        .available(
+                                                        available)
+
+                                        .result(
+                                                        ScrapeResult.SUCCESS)
+
+                                        .scrapedAt(
+                                                        LocalDateTime.now())
+
+                                        .message(
+                                                        "Product scraped successfully.")
+
+                                        .build();
+
+                } catch (Exception ex) {
+
+                        log.error(
+                                        "[{}] Error scraping URL: {}",
+                                        getScraperName(),
+                                        productUrl,
+                                        ex);
+
+                        return ScrapedListingData.builder()
+
+                                        .result(
+                                                        ScrapeResult.ERROR)
+
+                                        .currency(
+                                                        getCurrency())
+
+                                        .scrapedAt(
+                                                        LocalDateTime.now())
+
+                                        .message(
+                                                        ex.getMessage())
+
+                                        .build();
+
+                } finally {
+
+                        context.close();
+
+                }
 
         }
 
-    }
+        // =========================================================
+        // TEMPLATE METHODS
+        // =========================================================
 
-    // =========================================================
-    // Template Methods
-    // =========================================================
+        protected abstract BigDecimal extractPrice(
+                        Page page);
 
-    protected abstract BigDecimal extractPrice(Page page);
+        protected abstract Integer extractStock(
+                        Page page);
 
-    protected abstract Integer extractStock(Page page);
+        protected Currency getCurrency() {
 
-    protected Currency getCurrency() {
+                return Currency.PEN;
 
-        return Currency.PEN;
+        }
 
-    }
+        protected final String getScraperName() {
 
-    protected final String getScraperName() {
+                return getClass()
+                                .getSimpleName();
 
-        return getClass().getSimpleName();
-
-    }
+        }
 
 }
