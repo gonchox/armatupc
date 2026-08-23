@@ -1695,3 +1695,99 @@
 
     line-height: 1.5 !important;
 }
+
+/* =========================================================
+   SAVE BUILD MODAL
+   ========================================================= */
+
+.save-build-modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1000;
+}
+
+
+.save-build-modal {
+    width: min(420px, calc(100% - 32px));
+    padding: 24px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+
+.save-build-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+
+.save-build-modal-header h2 {
+    margin: 0;
+}
+
+
+.save-build-modal-close {
+    border: none;
+    background: transparent;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+
+.save-build-modal label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+
+.save-build-modal input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #d8d8d8;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+
+.save-build-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+
+.save-build-cancel-button,
+.save-build-confirm-button {
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+.save-build-cancel-button {
+    border: 1px solid #d8d8d8;
+    background: #ffffff;
+}
+
+
+.save-build-confirm-button {
+    border: none;
+    background: #111827;
+    color: #ffffff;
+}
+
+
+.save-build-confirm-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

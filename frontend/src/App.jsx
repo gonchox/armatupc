@@ -5,6 +5,7 @@ import Products from "./pages/Products";
 import ProductComparison from "./pages/ProductComparison";
 import Builder from "./pages/Builder";
 import ProductSelector from "./pages/ProductSelector";
+import SavedBuilds from "./pages/SavedBuilds";
 
 function App() {
   return (
@@ -29,6 +30,11 @@ function App() {
         <Route
           path="/builder"
           element={<Builder />}
+        />
+
+        <Route
+          path="/configuraciones"
+          element={<SavedBuilds />}
         />
 
         <Route

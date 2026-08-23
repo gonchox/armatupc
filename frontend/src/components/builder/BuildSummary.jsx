@@ -1,3 +1,8 @@
+import {
+    useState
+} from "react";
+
+
 import CompatibilitySummary
     from "./CompatibilitySummary";
 
@@ -9,6 +14,14 @@ import SummaryComponents
 
 import SummaryPower
     from "./SummaryPower";
+
+import SaveBuildModal
+    from "./SaveBuildModal";
+
+
+import {
+    saveNamedBuild
+} from "../../utils/builder/buildStorage";
 
 
 // =========================================================
@@ -24,9 +37,55 @@ function BuildSummary({
     mainTotal,
     optionalTotal,
     total,
-    power,
-    onFinish
+    power
 }) {
+
+    const [
+        showSaveModal,
+        setShowSaveModal
+    ] = useState(false);
+
+
+    // =====================================================
+    // GUARDAR CONFIGURACIÓN
+    // =====================================================
+
+    const handleSaveBuild =
+        (
+            name
+        ) => {
+
+            const savedBuild =
+                saveNamedBuild(
+                    name,
+                    build
+                );
+
+
+            if (
+                !savedBuild
+            ) {
+
+                console.error(
+                    "No se pudo guardar la configuración."
+                );
+
+                return;
+
+            }
+
+
+            setShowSaveModal(
+                false
+            );
+
+
+            console.log(
+                "Configuración guardada:",
+                savedBuild
+            );
+
+        };
 
 
     return (
@@ -137,7 +196,7 @@ function BuildSummary({
 
 
             {/* =================================================
-                FINALIZAR
+                GUARDAR CONFIGURACIÓN
             ================================================= */}
 
             <button
@@ -150,14 +209,43 @@ function BuildSummary({
                 }
 
                 onClick={
-                    onFinish
+                    () =>
+                        setShowSaveModal(
+                            true
+                        )
                 }
 
             >
 
-                Revisar configuración →
+                💾 Guardar configuración
 
             </button>
+
+
+            {/* =================================================
+                MODAL
+            ================================================= */}
+
+            {
+                showSaveModal && (
+
+                    <SaveBuildModal
+
+                        onClose={
+                            () =>
+                                setShowSaveModal(
+                                    false
+                                )
+                        }
+
+                        onSave={
+                            handleSaveBuild
+                        }
+
+                    />
+
+                )
+            }
 
 
         </aside>

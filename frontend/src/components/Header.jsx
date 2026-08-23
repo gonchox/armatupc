@@ -2,97 +2,236 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 function Header() {
-    const navigate = useNavigate();
-    const [query, setQuery] = useState("");
 
-    const handleSearch = (event) => {
-        event.preventDefault();
+    const navigate =
+        useNavigate();
 
-        const value = query.trim();
 
-        if (!value) {
-            return;
-        }
+    const [query, setQuery] =
+        useState("");
 
-        navigate(`/productos?query=${encodeURIComponent(value)}`);
-    };
+
+    // =========================================================
+    // BUSCAR PRODUCTO
+    // =========================================================
+
+    const handleSearch =
+        (event) => {
+
+            event.preventDefault();
+
+
+            const value =
+                query.trim();
+
+
+            if (!value) {
+
+                return;
+
+            }
+
+
+            navigate(
+                `/productos?query=${encodeURIComponent(value)}`
+            );
+
+        };
+
 
     return (
+
         <header className="header">
 
             <div className="header-content">
 
-                {/* LOGO */}
+
+                {/* =================================================
+                    LOGO
+                ================================================= */}
 
                 <div
+
                     className="logo"
-                    onClick={() => navigate("/")}
-                    style={{ cursor: "pointer" }}
+
+                    onClick={() =>
+                        navigate("/")
+                    }
+
+                    style={{
+                        cursor: "pointer"
+                    }}
+
                 >
-                    <span>Arma</span>TuPC
+
+                    <span>
+                        Arma
+                    </span>
+
+                    TuPC
+
                 </div>
 
 
-                {/* BUSCADOR */}
+                {/* =================================================
+                    BUSCADOR
+                ================================================= */}
 
                 <form
+
                     className="search"
-                    onSubmit={handleSearch}
+
+                    onSubmit={
+                        handleSearch
+                    }
+
                 >
 
                     <input
+
                         type="text"
-                        value={query}
-                        onChange={(event) =>
-                            setQuery(event.target.value)
+
+                        value={
+                            query
                         }
+
+                        onChange={
+                            (event) =>
+                                setQuery(
+                                    event.target.value
+                                )
+                        }
+
                         placeholder="¿Qué componente estás buscando?"
+
                     />
 
-                    <button type="submit">
+
+                    <button
+                        type="submit"
+                    >
+
                         🔍
+
                     </button>
 
                 </form>
 
 
-                {/* NAVEGACIÓN */}
+                {/* =================================================
+                    NAVEGACIÓN
+                ================================================= */}
 
                 <nav>
 
+
+                    {/* INICIO */}
+
                     <a
+
                         href="/"
-                        onClick={(e) => {
-                            e.preventDefault();
-                            navigate("/");
-                        }}
+
+                        onClick={
+                            (event) => {
+
+                                event.preventDefault();
+
+                                navigate("/");
+
+                            }
+                        }
+
                     >
+
                         Inicio
+
                     </a>
 
+
+                    {/* PRODUCTOS */}
+
                     <a
+
                         href="/productos"
-                        onClick={(e) => {
-                            e.preventDefault();
-                            navigate("/productos");
-                        }}
+
+                        onClick={
+                            (event) => {
+
+                                event.preventDefault();
+
+                                navigate(
+                                    "/productos"
+                                );
+
+                            }
+                        }
+
                     >
+
                         Productos
+
                     </a>
 
+
+                    {/* BUILDER */}
+
                     <a
-                        href="#"
-                        onClick={(e) => e.preventDefault()}
+
+                        href="/builder"
+
+                        onClick={
+                            (event) => {
+
+                                event.preventDefault();
+
+                                navigate(
+                                    "/builder"
+                                );
+
+                            }
+                        }
+
                     >
-                        Tiendas
+
+                        Builder
+
                     </a>
+
+
+                    {/* MIS CONFIGURACIONES */}
+
+                    <a
+
+                        href="/configuraciones"
+
+                        onClick={
+                            (event) => {
+
+                                event.preventDefault();
+
+                                navigate(
+                                    "/configuraciones"
+                                );
+
+                            }
+                        }
+
+                    >
+
+                        Mis configuraciones
+
+                    </a>
+
 
                 </nav>
 
             </div>
 
         </header>
+
     );
+
 }
+
 
 export default Header;

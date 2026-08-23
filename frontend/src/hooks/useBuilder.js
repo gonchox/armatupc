@@ -223,9 +223,19 @@ export const useBuilder = () => {
             navigate(
                 `/builder/seleccionar/${component.selectorType}`,
                 {
+
                     state: {
-                        build
+
+                        build,
+
+                        componentType:
+                            component.selectorType,
+
+                        componentKey:
+                            component.key
+
                     }
+
                 }
             );
 

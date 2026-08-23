@@ -94,7 +94,7 @@ function Products() {
 
     const handleCompare = (slug) => {
 
-        navigate(`/producto/${slug}`);
+        navigate(`/comparacion/${slug}`);
 
     };
 

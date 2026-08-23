@@ -238,7 +238,7 @@ function Home() {
                                     {/* RUTA CORREGIDA */}
 
                                     <Link
-                                        to={`/producto/${product.slug}`}
+                                        to={`/comparacion/${product.slug}`}
                                         className="compare-button"
                                     >
                                         Comparar precios →

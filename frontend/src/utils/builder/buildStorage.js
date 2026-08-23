@@ -6,8 +6,12 @@ const STORAGE_KEY =
     "armatupc-build";
 
 
+const SAVED_BUILDS_KEY =
+    "armatupc-saved-builds";
+
+
 // =========================================================
-// OBTENER BUILD GUARDADO
+// OBTENER BUILD ACTUAL
 // =========================================================
 
 export const getSavedBuild = () => {
@@ -28,7 +32,9 @@ export const getSavedBuild = () => {
 
 
         const parsed =
-            JSON.parse(saved);
+            JSON.parse(
+                saved
+            );
 
 
         if (
@@ -59,7 +65,7 @@ export const getSavedBuild = () => {
 
 
 // =========================================================
-// GUARDAR BUILD
+// GUARDAR BUILD ACTUAL
 // =========================================================
 
 export const saveBuild = (
@@ -69,10 +75,13 @@ export const saveBuild = (
     try {
 
         sessionStorage.setItem(
+
             STORAGE_KEY,
+
             JSON.stringify(
                 build || {}
             )
+
         );
 
     } catch (error) {
@@ -88,7 +97,7 @@ export const saveBuild = (
 
 
 // =========================================================
-// ELIMINAR BUILD GUARDADO
+// ELIMINAR BUILD ACTUAL
 // =========================================================
 
 export const clearSavedBuild = () => {
@@ -107,5 +116,338 @@ export const clearSavedBuild = () => {
         );
 
     }
+
+};
+
+
+// =========================================================
+// OBTENER CONFIGURACIONES GUARDADAS
+// =========================================================
+
+export const getSavedBuilds = () => {
+
+    try {
+
+        const saved =
+            localStorage.getItem(
+                SAVED_BUILDS_KEY
+            );
+
+
+        if (!saved) {
+
+            return [];
+
+        }
+
+
+        const parsed =
+            JSON.parse(
+                saved
+            );
+
+
+        if (
+            !Array.isArray(parsed)
+        ) {
+
+            return [];
+
+        }
+
+
+        return parsed;
+
+    } catch (error) {
+
+        console.error(
+            "Error al recuperar configuraciones:",
+            error
+        );
+
+
+        return [];
+
+    }
+
+};
+
+
+// =========================================================
+// GUARDAR CONFIGURACIÓN CON NOMBRE
+// =========================================================
+
+export const saveNamedBuild = (
+    name,
+    build
+) => {
+
+    if (
+        !name ||
+        !build
+    ) {
+
+        return null;
+
+    }
+
+
+    try {
+
+        const savedBuilds =
+            getSavedBuilds();
+
+
+        const newBuild = {
+
+            id:
+                `${Date.now()}-${Math.random()
+                    .toString(36)
+                    .substring(2, 9)}`,
+
+            name:
+                name.trim(),
+
+            build: {
+
+                ...build
+
+            },
+
+            createdAt:
+                new Date().toISOString(),
+
+            updatedAt:
+                new Date().toISOString()
+
+        };
+
+
+        const updatedBuilds = [
+
+            newBuild,
+
+            ...savedBuilds
+
+        ];
+
+
+        localStorage.setItem(
+
+            SAVED_BUILDS_KEY,
+
+            JSON.stringify(
+                updatedBuilds
+            )
+
+        );
+
+
+        return newBuild;
+
+    } catch (error) {
+
+        console.error(
+            "Error al guardar configuración:",
+            error
+        );
+
+
+        return null;
+
+    }
+
+};
+
+
+// =========================================================
+// ACTUALIZAR CONFIGURACIÓN
+// =========================================================
+
+export const updateSavedBuild = (
+    id,
+    name,
+    build
+) => {
+
+    if (
+        !id ||
+        !build
+    ) {
+
+        return null;
+
+    }
+
+
+    try {
+
+        const savedBuilds =
+            getSavedBuilds();
+
+
+        const index =
+            savedBuilds.findIndex(
+                (
+                    item
+                ) =>
+                    item.id === id
+            );
+
+
+        if (
+            index === -1
+        ) {
+
+            return null;
+
+        }
+
+
+        const updatedBuild = {
+
+            ...savedBuilds[index],
+
+            name:
+                name?.trim() ||
+                savedBuilds[index].name,
+
+            build: {
+
+                ...build
+
+            },
+
+            updatedAt:
+                new Date().toISOString()
+
+        };
+
+
+        savedBuilds[index] =
+            updatedBuild;
+
+
+        localStorage.setItem(
+
+            SAVED_BUILDS_KEY,
+
+            JSON.stringify(
+                savedBuilds
+            )
+
+        );
+
+
+        return updatedBuild;
+
+    } catch (error) {
+
+        console.error(
+            "Error al actualizar configuración:",
+            error
+        );
+
+
+        return null;
+
+    }
+
+};
+
+
+// =========================================================
+// ELIMINAR CONFIGURACIÓN GUARDADA
+// =========================================================
+
+export const deleteSavedBuild = (
+    id
+) => {
+
+    if (
+        !id
+    ) {
+
+        return false;
+
+    }
+
+
+    try {
+
+        const savedBuilds =
+            getSavedBuilds();
+
+
+        const updatedBuilds =
+            savedBuilds.filter(
+
+                (
+                    item
+                ) =>
+                    item.id !== id
+
+            );
+
+
+        localStorage.setItem(
+
+            SAVED_BUILDS_KEY,
+
+            JSON.stringify(
+                updatedBuilds
+            )
+
+        );
+
+
+        return true;
+
+    } catch (error) {
+
+        console.error(
+            "Error al eliminar configuración:",
+            error
+        );
+
+
+        return false;
+
+    }
+
+};
+
+
+// =========================================================
+// OBTENER UNA CONFIGURACIÓN POR ID
+// =========================================================
+
+export const getSavedBuildById = (
+    id
+) => {
+
+    if (
+        !id
+    ) {
+
+        return null;
+
+    }
+
+
+    const savedBuilds =
+        getSavedBuilds();
+
+
+    return (
+
+        savedBuilds.find(
+            (
+                item
+            ) =>
+                item.id === id
+        ) || null
+
+    );
 
 };

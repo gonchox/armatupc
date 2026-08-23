@@ -1,0 +1,303 @@
+/* =========================================================
+   SAVED BUILDS PAGE
+   ========================================================= */
+
+.saved-builds-page {
+    min-height: calc(100vh - 80px);
+    padding: 70px 6%;
+    background: #f5f7fb;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.saved-builds-header {
+    max-width: 900px;
+    margin-bottom: 45px;
+}
+
+
+.saved-builds-header>span {
+    display: block;
+    margin-bottom: 14px;
+    color: #2864e8;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+
+.saved-builds-header h1 {
+    margin: 0 0 12px;
+    color: #111827;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+}
+
+
+.saved-builds-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   LISTA
+   ========================================================= */
+
+.saved-builds-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 1100px;
+}
+
+
+/* =========================================================
+   CARD
+   ========================================================= */
+
+.saved-build-card {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 30px;
+
+    padding: 26px 30px;
+
+    background: #ffffff;
+    border: 1px solid #dce3ee;
+    border-radius: 16px;
+
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.saved-build-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+
+/* =========================================================
+   INFORMACIÓN
+   ========================================================= */
+
+.saved-build-card-label {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #2864e8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+
+.saved-build-card-info h2 {
+    margin: 0 0 7px;
+
+    color: #111827;
+    font-size: 24px;
+    font-weight: 750;
+}
+
+
+.saved-build-card-info p {
+    margin: 0;
+
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   PRECIO
+   ========================================================= */
+
+.saved-build-card-price {
+    min-width: 170px;
+}
+
+
+.saved-build-card-price span {
+    display: block;
+    margin-bottom: 5px;
+
+    color: #64748b;
+    font-size: 12px;
+}
+
+
+.saved-build-card-price strong {
+    color: #2864e8;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   ACCIONES
+   ========================================================= */
+
+.saved-build-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+.saved-build-delete-button {
+    padding: 10px 17px;
+
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+
+    background: #fff5f5;
+    color: #dc2626;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.saved-build-delete-button:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+}
+
+
+/* =========================================================
+   ESTADO VACÍO
+   ========================================================= */
+
+.saved-builds-empty {
+    max-width: 700px;
+    padding: 60px 30px;
+
+    background: #ffffff;
+    border: 1px solid #dce3ee;
+    border-radius: 16px;
+
+    text-align: center;
+}
+
+
+.saved-builds-empty-icon {
+    margin-bottom: 15px;
+    font-size: 42px;
+}
+
+
+.saved-builds-empty h2 {
+    margin: 0 0 10px;
+
+    color: #111827;
+    font-size: 24px;
+}
+
+
+.saved-builds-empty p {
+    margin: 0;
+
+    color: #64748b;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .saved-builds-page {
+        padding: 50px 25px;
+    }
+
+
+    .saved-build-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+
+    .saved-build-card-price {
+        min-width: 0;
+    }
+
+
+    .saved-build-card-actions {
+        justify-content: flex-start;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .saved-builds-page {
+        padding: 40px 18px;
+    }
+
+
+    .saved-builds-header h1 {
+        font-size: 40px;
+    }
+
+
+    .saved-build-card {
+        padding: 22px;
+    }
+
+}
+
+/* =========================================================
+   CARGAR CONFIGURACIÓN
+   ========================================================= */
+
+.saved-build-load-button {
+    padding: 10px 17px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #2864e8;
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.saved-build-load-button:hover {
+    background: #1f55ca;
+    transform: translateY(-1px);
+}
+
+
+.saved-build-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
