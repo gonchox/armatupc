@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 import java.util.Optional;
+import pe.armatupc.backend.common.enums.ScrapeResult;
 
 public interface ListingRepository extends JpaRepository<Listing, Long> {
 
@@ -25,7 +26,9 @@ public interface ListingRepository extends JpaRepository<Listing, Long> {
 
     List<Listing> findByProductIdOrderByPriceAsc(Long productId);
 
-    Optional<Listing> findFirstByProductIdAndAvailableTrueOrderByPriceAsc(Long productId);
+    Optional<Listing> findFirstByProductIdAndActiveTrueAndAvailableTrueAndScrapeResultOrderByPriceAsc(
+            Long productId,
+            ScrapeResult scrapeResult);
 
     @Query(value = """
             SELECT *

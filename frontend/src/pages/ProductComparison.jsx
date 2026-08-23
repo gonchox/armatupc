@@ -61,20 +61,17 @@ function ProductComparison() {
 
                 try {
 
-                    setLoading(
-                        true
-                    );
-
+                    setLoading(true);
 
                     const data =
                         await getProductComparison(
                             slug
                         );
 
-
                     setProduct(
                         data
                     );
+
 
                 } catch (error) {
 
@@ -83,10 +80,10 @@ function ProductComparison() {
                         error
                     );
 
-
                     setError(
                         true
                     );
+
 
                 } finally {
 
@@ -326,24 +323,23 @@ function ProductComparison() {
 
                         <div className="best-price">
 
-
                             <div>
 
                                 <span>
-
                                     Mejor precio
-
                                 </span>
 
 
                                 <strong>
 
-                                    S/{" "}
-
                                     {
-                                        Number(
-                                            product.bestPrice
-                                        ).toFixed(2)
+                                        product.bestPrice != null
+
+                                            ? `S/ ${Number(
+                                                product.bestPrice
+                                            ).toFixed(2)}`
+
+                                            : "Precio no disponible"
                                     }
 
                                 </strong>
@@ -351,13 +347,20 @@ function ProductComparison() {
                             </div>
 
 
-                            <div className="best-price-badge">
+                            {
+                                product.bestPrice != null && (
 
-                                🏷️ Mejor oferta
+                                    <div className="best-price-badge">
 
-                            </div>
+                                        🏷️ Mejor oferta
+
+                                    </div>
+
+                                )
+                            }
 
                         </div>
+
 
                     </div>
 
@@ -463,7 +466,8 @@ function ProductComparison() {
                                     <article
 
                                         className={
-                                            `store-card ${listing.bestPrice
+                                            `store-card ${listing.bestPrice &&
+                                                listing.active !== false
                                                 ? "best-store"
                                                 : ""
                                             }`
@@ -481,7 +485,8 @@ function ProductComparison() {
                                         ================================================= */}
 
                                         {
-                                            listing.bestPrice && (
+                                            listing.bestPrice &&
+                                            listing.active !== false && (
 
                                                 <div className="best-store-label">
 
@@ -555,32 +560,70 @@ function ProductComparison() {
                                                 </h3>
 
 
+                                                {/* =================================================
+                                                    DISPONIBILIDAD
+                                                ================================================= */}
+
                                                 <div className="availability">
 
 
-                                                    <span
+                                                    {
+                                                        listing.active === false
 
-                                                        className={
-                                                            listing.available
-                                                                ? "available"
-                                                                : "unavailable"
-                                                        }
+                                                            ? (
 
-                                                    >
+                                                                <span className="unavailable">
 
-                                                        {
-                                                            listing.available
+                                                                    ⚠ Producto no disponible
 
-                                                                ? "● Disponible"
+                                                                </span>
 
-                                                                : "● No disponible"
-                                                        }
+                                                            )
 
-                                                    </span>
+                                                            : listing.available === true
 
+                                                                ? (
+
+                                                                    <span className="available">
+
+                                                                        ● Disponible
+
+                                                                    </span>
+
+                                                                )
+
+                                                                : listing.available === false
+
+                                                                    ? (
+
+                                                                        <span className="unavailable">
+
+                                                                            ● No disponible
+
+                                                                        </span>
+
+                                                                    )
+
+                                                                    : (
+
+                                                                        <span className="unavailable">
+
+                                                                            ● Consultar con la tienda
+
+                                                                        </span>
+
+                                                                    )
+                                                    }
+
+
+                                                    {/* =================================================
+                                                        STOCK
+                                                    ================================================= */}
 
                                                     {
-                                                        listing.stock !== null && (
+                                                        listing.active !== false &&
+                                                        listing.stock !== null &&
+                                                        listing.stock !== undefined && (
 
                                                             <span>
 
@@ -630,17 +673,24 @@ function ProductComparison() {
                                                 {" "}
 
                                                 {
-                                                    Number(
-                                                        listing.price
-                                                    ).toFixed(2)
+                                                    listing.price != null
+
+                                                        ? Number(
+                                                            listing.price
+                                                        ).toFixed(2)
+
+                                                        : "No disponible"
                                                 }
 
                                             </strong>
 
 
-                                            {/* DIFERENCIA DE PRECIO */}
+                                            {/* =================================================
+                                                DIFERENCIA DE PRECIO
+                                            ================================================= */}
 
                                             {
+                                                listing.active !== false &&
                                                 listing.available &&
                                                 !listing.bestPrice &&
                                                 product.bestPrice != null && (
@@ -666,10 +716,13 @@ function ProductComparison() {
                                             }
 
 
-                                            {/* MEJOR PRECIO */}
+                                            {/* =================================================
+                                                MEJOR PRECIO
+                                            ================================================= */}
 
                                             {
-                                                listing.bestPrice && (
+                                                listing.bestPrice &&
+                                                listing.active !== false && (
 
                                                     <small className="best-price-text">
 
@@ -687,23 +740,30 @@ function ProductComparison() {
                                             VER TIENDA
                                         ================================================= */}
 
-                                        <a
+                                        {
+                                            listing.active !== false && (
 
-                                            href={
-                                                listing.productUrl
-                                            }
+                                                <a
 
-                                            target="_blank"
+                                                    href={
+                                                        listing.productUrl
+                                                    }
 
-                                            rel="noopener noreferrer"
+                                                    target="_blank"
 
-                                            className="store-button"
+                                                    rel="noopener noreferrer"
 
-                                        >
+                                                    className="store-button"
 
-                                            Ver tienda →
+                                                >
 
-                                        </a>
+                                                    Ver tienda →
+
+                                                </a>
+
+                                            )
+                                        }
+
 
                                     </article>
 

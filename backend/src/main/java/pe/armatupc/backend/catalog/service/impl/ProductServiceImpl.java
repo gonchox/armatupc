@@ -17,6 +17,7 @@ import pe.armatupc.backend.catalog.repository.BrandRepository;
 import pe.armatupc.backend.catalog.repository.CategoryRepository;
 import pe.armatupc.backend.catalog.repository.ProductRepository;
 import pe.armatupc.backend.catalog.service.ProductService;
+import pe.armatupc.backend.common.enums.ScrapeResult;
 
 import pe.armatupc.backend.common.constants.EntityNames;
 import pe.armatupc.backend.common.constants.ErrorMessages;
@@ -145,7 +146,9 @@ public class ProductServiceImpl implements ProductService {
         getProduct(productId);
 
         Listing listing = listingRepository
-                .findFirstByProductIdAndAvailableTrueOrderByPriceAsc(productId)
+                .findFirstByProductIdAndActiveTrueAndAvailableTrueAndScrapeResultOrderByPriceAsc(
+                        productId,
+                        ScrapeResult.SUCCESS)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         EntityNames.LISTING,
                         productId));

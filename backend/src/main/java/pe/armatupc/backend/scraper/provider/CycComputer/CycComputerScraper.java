@@ -16,122 +16,187 @@ import java.math.BigDecimal;
 @Component
 public class CycComputerScraper extends AbstractPlaywrightScraper {
 
-    public CycComputerScraper(PlaywrightFactory playwrightFactory) {
-        super(playwrightFactory);
-    }
+        public CycComputerScraper(PlaywrightFactory playwrightFactory) {
+                super(playwrightFactory);
+        }
 
-    @Override
-    public boolean supports(Store store) {
+        @Override
+        public boolean supports(Store store) {
 
-        return "cyccomputer".equalsIgnoreCase(store.getSlug());
-
-    }
-
-    @Override
-    protected BigDecimal extractPrice(Page page) {
-
-        String rawPrice = ScraperUtils.getRequiredLocator(
-
-                page,
-
-                Selectors.CycComputer.PRICE,
-
-                "Price")
-
-                .textContent();
-
-        System.out.println("---------------- PRICE ----------------");
-        System.out.println(rawPrice);
-        System.out.println("---------------------------------------");
-
-        /*
-         * Ejemplo recibido:
-         *
-         * $ 880,00 (S/ 3.053,60)
-         *
-         * Nos interesa solamente:
-         *
-         * 3.053,60
-         */
-
-        int solesIndex = rawPrice.indexOf("S/");
-
-        if (solesIndex < 0) {
-
-            throw new RuntimeException(
-                    "Soles price not found: " + rawPrice);
+                return "cyccomputer".equalsIgnoreCase(
+                                store.getSlug());
 
         }
 
-        String solesPrice = rawPrice
-                .substring(solesIndex + 2)
-                .replace(")", "")
-                .replace("\u00A0", "")
-                .replaceAll("\\s+", "")
-                .trim();
+        // =========================================================
+        // PRODUCT NOT FOUND
+        // =========================================================
 
-        System.out.println("------------- SOLES PRICE -------------");
-        System.out.println(solesPrice);
-        System.out.println("---------------------------------------");
+        @Override
+        protected boolean isProductNotFound(
+                        Page page,
+                        String originalUrl) {
 
-        /*
-         * Formato peruano:
-         *
-         * 3.053,60
-         *
-         * . = separador de miles
-         * , = separador decimal
-         *
-         * Resultado:
-         *
-         * 3053.60
-         */
+                /*
+                 * C&C Computer puede devolver HTTP 200 aunque
+                 * el producto ya haya sido retirado.
+                 *
+                 * En ese caso la página muestra:
+                 *
+                 * "Este producto ya no está disponible."
+                 */
 
-        solesPrice = solesPrice
-                .replace(".", "")
-                .replace(",", ".");
+                String content = page
+                                .locator("body")
+                                .innerText()
+                                .toLowerCase();
 
-        System.out.println("---------- NORMALIZED PRICE -----------");
-        System.out.println(solesPrice);
-        System.out.println("---------------------------------------");
-
-        try {
-
-            return new BigDecimal(solesPrice);
-
-        } catch (NumberFormatException ex) {
-
-            throw new RuntimeException(
-                    "Invalid CyC Computer price: " + rawPrice,
-                    ex);
+                return content.contains(
+                                "este producto ya no está disponible");
 
         }
 
-    }
+        // =========================================================
+        // PRICE
+        // =========================================================
 
-    @Override
-    protected Integer extractStock(Page page) {
+        @Override
+        protected BigDecimal extractPrice(Page page) {
 
-        Locator stockLocator = ScraperUtils.getRequiredLocator(
+                String rawPrice = ScraperUtils.getRequiredLocator(
 
-                page,
+                                page,
 
-                Selectors.CycComputer.STOCK,
+                                Selectors.CycComputer.PRICE,
 
-                "Stock");
+                                "Price")
 
-        String rawStock = stockLocator.getAttribute(
-                "data-stock");
+                                .textContent();
 
-        System.out.println("---------------- STOCK ----------------");
-        System.out.println(
-                "data-stock: " + rawStock);
-        System.out.println(
-                "text      : " + stockLocator.textContent());
-        System.out.println("---------------------------------------");
+                System.out.println(
+                                "---------------- PRICE ----------------");
 
-        return ScraperUtils.parseStock(rawStock);
+                System.out.println(rawPrice);
 
-    }
+                System.out.println(
+                                "---------------------------------------");
+
+                /*
+                 * Ejemplo recibido:
+                 *
+                 * $ 880,00 (S/ 3.053,60)
+                 *
+                 * Nos interesa solamente:
+                 *
+                 * 3.053,60
+                 */
+
+                int solesIndex = rawPrice.indexOf("S/");
+
+                if (solesIndex < 0) {
+
+                        throw new RuntimeException(
+                                        "Soles price not found: " + rawPrice);
+
+                }
+
+                String solesPrice = rawPrice
+
+                                .substring(solesIndex + 2)
+
+                                .replace(")", "")
+
+                                .replace("\u00A0", "")
+
+                                .replaceAll("\\s+", "")
+
+                                .trim();
+
+                System.out.println(
+                                "------------- SOLES PRICE -------------");
+
+                System.out.println(solesPrice);
+
+                System.out.println(
+                                "---------------------------------------");
+
+                /*
+                 * Formato peruano:
+                 *
+                 * 3.053,60
+                 *
+                 * . = separador de miles
+                 * , = separador decimal
+                 *
+                 * Resultado:
+                 *
+                 * 3053.60
+                 */
+
+                solesPrice = solesPrice
+
+                                .replace(".", "")
+
+                                .replace(",", ".");
+
+                System.out.println(
+                                "---------- NORMALIZED PRICE -----------");
+
+                System.out.println(solesPrice);
+
+                System.out.println(
+                                "---------------------------------------");
+
+                try {
+
+                        return new BigDecimal(
+                                        solesPrice);
+
+                } catch (NumberFormatException ex) {
+
+                        throw new RuntimeException(
+                                        "Invalid CyC Computer price: "
+                                                        + rawPrice,
+                                        ex);
+
+                }
+
+        }
+
+        // =========================================================
+        // STOCK
+        // =========================================================
+
+        @Override
+        protected Integer extractStock(Page page) {
+
+                Locator stockLocator = ScraperUtils.getRequiredLocator(
+
+                                page,
+
+                                Selectors.CycComputer.STOCK,
+
+                                "Stock");
+
+                String rawStock = stockLocator.getAttribute(
+                                "data-stock");
+
+                System.out.println(
+                                "---------------- STOCK ----------------");
+
+                System.out.println(
+                                "data-stock: " + rawStock);
+
+                System.out.println(
+                                "text      : "
+                                                + stockLocator.textContent());
+
+                System.out.println(
+                                "---------------------------------------");
+
+                return ScraperUtils.parseStock(
+                                rawStock);
+
+        }
 
 }

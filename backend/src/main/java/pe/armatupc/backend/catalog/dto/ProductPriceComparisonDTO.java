@@ -27,5 +27,10 @@ public class ProductPriceComparisonDTO {
 
     private Boolean available;
 
+    private String scrapeResult;
+
+    private Boolean active;
+
     private Boolean bestPrice;
+
 }

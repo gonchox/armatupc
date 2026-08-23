@@ -31,11 +31,8 @@ public class CompuVisionScraper extends AbstractPlaywrightScraper {
     protected BigDecimal extractPrice(Page page) {
 
         Locator priceBox = ScraperUtils.getRequiredLocator(
-
                 page,
-
                 Selectors.CompuVision.PRICE_BOX,
-
                 "Price Box");
 
         Locator prices = priceBox.locator("span.price");
@@ -50,8 +47,60 @@ public class CompuVisionScraper extends AbstractPlaywrightScraper {
         System.out.println(rawPrice);
         System.out.println("---------------------------------------");
 
-        return ScraperUtils.parsePrice(rawPrice);
+        if (rawPrice == null || rawPrice.isBlank()) {
+            throw new RuntimeException("Price is empty.");
+        }
 
+        /*
+         * CompuVision muestra:
+         *
+         * $ 850.00
+         * (S/. 2,881.50)
+         *
+         * El valor que necesitamos es:
+         *
+         * 2,881.50
+         */
+
+        String normalizedPrice = rawPrice
+                .replace("S/.", "")
+                .replace("S/", "")
+                .replace("(", "")
+                .replace(")", "")
+                .replace("\u00A0", "")
+                .replaceAll("\\s+", "")
+                .trim();
+
+        /*
+         * Formato CompuVision:
+         *
+         * 2,881.50
+         *
+         * , = separador de miles
+         * . = separador decimal
+         *
+         * Lo convertimos a:
+         *
+         * 2881.50
+         */
+
+        normalizedPrice = normalizedPrice.replace(",", "");
+
+        System.out.println("---------- NORMALIZED PRICE -----------");
+        System.out.println(normalizedPrice);
+        System.out.println("---------------------------------------");
+
+        try {
+
+            return new BigDecimal(normalizedPrice);
+
+        } catch (NumberFormatException ex) {
+
+            throw new RuntimeException(
+                    "Invalid CompuVision price: " + rawPrice,
+                    ex);
+
+        }
     }
 
     @Override

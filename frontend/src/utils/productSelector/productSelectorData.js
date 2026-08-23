@@ -26,8 +26,7 @@ export const loadBestPrices = async (
 
     }
 
-
-    return Promise.all(
+    const productsWithPrices = await Promise.all(
 
         productsList.map(
             async (
@@ -41,12 +40,10 @@ export const loadBestPrices = async (
                             product.id
                         );
 
-
                     console.log(
                         `Mejor precio de ${product.name}:`,
                         bestPrice
                     );
-
 
                     return {
 
@@ -65,13 +62,11 @@ export const loadBestPrices = async (
                         error
                     );
 
-
                     return {
 
                         ...product,
 
-                        bestPrice:
-                            null
+                        bestPrice: null
 
                     };
 
@@ -80,6 +75,16 @@ export const loadBestPrices = async (
             }
         )
 
+    );
+
+    // =========================================================
+    // FILTRAR PRODUCTOS SIN UNA OFERTA VÁLIDA
+    // =========================================================
+
+    return productsWithPrices.filter(
+        product =>
+            product.bestPrice !== null &&
+            product.bestPrice !== undefined
     );
 
 };
@@ -102,7 +107,6 @@ export const findProductCategory = (
         return null;
 
     }
-
 
     return categories.find(
 
@@ -141,7 +145,6 @@ export const loadCategoryProducts =
 
         }
 
-
         const data =
             await getProductsByCategory({
 
@@ -166,7 +169,6 @@ export const loadCategoryProducts =
 
             });
 
-
         return data?.content || [];
 
     };
@@ -184,19 +186,16 @@ export const loadProductSelectorData =
         const categories =
             await getCategories();
 
-
         console.log(
             "Categorías:",
             categories
         );
-
 
         const category =
             findProductCategory(
                 categories,
                 categorySlug
             );
-
 
         if (
             !category
@@ -210,36 +209,30 @@ export const loadProductSelectorData =
 
         }
 
-
         console.log(
             "Categoría seleccionada:",
             category
         );
-
 
         const products =
             await loadCategoryProducts(
                 category.id
             );
 
-
         console.log(
             "Productos de categoría:",
             products
         );
-
 
         const productsWithPrices =
             await loadBestPrices(
                 products
             );
 
-
         console.log(
-            "Productos con precios:",
+            "Productos disponibles para Builder:",
             productsWithPrices
         );
-
 
         return {
 
@@ -269,12 +262,10 @@ export const searchProductSelectorProducts =
                 query
             );
 
-
         console.log(
             "Resultado de búsqueda:",
             products
         );
-
 
         return loadBestPrices(
             products

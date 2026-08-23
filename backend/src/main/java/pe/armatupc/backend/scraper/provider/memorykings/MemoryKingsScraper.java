@@ -66,4 +66,14 @@ public class MemoryKingsScraper extends AbstractPlaywrightScraper {
 
     }
 
+    @Override
+    protected boolean isProductNotFound(
+            Page page,
+            String originalUrl) {
+
+        return page.url()
+                .equalsIgnoreCase(
+                        "https://www.memorykings.pe/");
+    }
+
 }

@@ -53,7 +53,7 @@ public abstract class AbstractPlaywrightScraper
                                         LoadState.NETWORKIDLE);
 
                         // =====================================================
-                        // PRODUCTO NO ENCONTRADO
+                        // PRODUCTO NO ENCONTRADO - HTTP
                         // =====================================================
 
                         if (response != null &&
@@ -79,6 +79,47 @@ public abstract class AbstractPlaywrightScraper
 
                                                 .message(
                                                                 "Product not found in store.")
+
+                                                .build();
+
+                        }
+
+                        // =====================================================
+                        // PRODUCTO NO ENCONTRADO - REGLA DEL SCRAPER
+                        // =====================================================
+
+                        /*
+                         * Algunas tiendas no devuelven 404.
+                         *
+                         * Por ejemplo, Memory Kings puede redirigir
+                         * un producto eliminado hacia su página principal.
+                         *
+                         * Cada scraper puede implementar su propia
+                         * lógica mediante isProductNotFound().
+                         */
+
+                        if (isProductNotFound(
+                                        page,
+                                        productUrl)) {
+
+                                log.warn(
+                                                "[{}] Product no longer exists: {}",
+                                                getScraperName(),
+                                                productUrl);
+
+                                return ScrapedListingData.builder()
+
+                                                .result(
+                                                                ScrapeResult.NOT_FOUND)
+
+                                                .currency(
+                                                                getCurrency())
+
+                                                .scrapedAt(
+                                                                LocalDateTime.now())
+
+                                                .message(
+                                                                "Product no longer exists in store.")
 
                                                 .build();
 
@@ -221,6 +262,26 @@ public abstract class AbstractPlaywrightScraper
 
                 return getClass()
                                 .getSimpleName();
+
+        }
+
+        // =========================================================
+        // PRODUCT NOT FOUND
+        // =========================================================
+
+        /*
+         * Por defecto, el scraper no aplica ninguna
+         * validación adicional.
+         *
+         * Las tiendas que tengan un comportamiento especial
+         * pueden sobrescribir este método.
+         */
+
+        protected boolean isProductNotFound(
+                        Page page,
+                        String originalUrl) {
+
+                return false;
 
         }
 

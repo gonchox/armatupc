@@ -21,118 +21,219 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
-public class ProductComparisonServiceImpl implements ProductComparisonService {
+public class ProductComparisonServiceImpl
+                implements ProductComparisonService {
 
-    private final ProductRepository productRepository;
-    private final ListingRepository listingRepository;
+        private final ProductRepository productRepository;
 
-    @Override
-    public ProductComparisonResponseDTO compareBySlug(String slug) {
+        private final ListingRepository listingRepository;
 
-        Product product = productRepository.findBySlug(slug)
-                .orElseThrow(() -> new RuntimeException(
-                        "Producto no encontrado: " + slug));
+        @Override
+        public ProductComparisonResponseDTO compareBySlug(
+                        String slug) {
 
-        List<Listing> listings = listingRepository.findByProductIdAndActiveTrue(
-                product.getId());
+                Product product = productRepository.findBySlug(slug)
 
-        // =========================================================
-        // Listings válidos para comparación
-        // =========================================================
+                                .orElseThrow(() -> new RuntimeException(
+                                                "Producto no encontrado: " + slug));
 
-        List<Listing> availableListings = listings.stream()
-                .filter(listing -> listing.getScrapeResult() == ScrapeResult.SUCCESS
-                        && Boolean.TRUE.equals(listing.getAvailable())
-                        && listing.getPrice() != null)
-                .toList();
+                /*
+                 * =========================================================
+                 * OBTENER TODAS LAS LISTINGS
+                 * =========================================================
+                 *
+                 * Antes utilizábamos:
+                 *
+                 * findByProductIdAndActiveTrue()
+                 *
+                 * Eso hacía que una listing con active = false
+                 * desapareciera completamente de la comparación.
+                 *
+                 * Ahora queremos mostrarla como:
+                 *
+                 * "Producto no disponible"
+                 *
+                 * cuando el scraper detectó NOT_FOUND o REMOVED.
+                 */
 
-        // =========================================================
-        // Mejor precio
-        // =========================================================
+                List<Listing> listings = listingRepository.findByProductId(
+                                product.getId());
 
-        BigDecimal bestPrice = availableListings.stream()
-                .map(Listing::getPrice)
-                .min(Comparator.naturalOrder())
-                .orElse(null);
+                /*
+                 * =========================================================
+                 * LISTINGS VÁLIDAS PARA PRECIO
+                 * =========================================================
+                 *
+                 * Solamente SUCCESS + disponible + precio.
+                 *
+                 * Las listings NOT_FOUND / REMOVED no participan
+                 * en el cálculo del mejor precio.
+                 */
 
-        // =========================================================
-        // Comparación
-        // =========================================================
+                List<Listing> availableListings = listings.stream()
 
-        List<ProductPriceComparisonDTO> comparison = listings.stream()
-                .map(listing -> {
+                                .filter(listing -> listing.getScrapeResult() == ScrapeResult.SUCCESS)
 
-                    boolean isBestPrice = bestPrice != null
-                            && listing.getScrapeResult() == ScrapeResult.SUCCESS
-                            && Boolean.TRUE.equals(listing.getAvailable())
-                            && listing.getPrice() != null
-                            && listing.getPrice()
-                                    .compareTo(bestPrice) == 0;
+                                .filter(listing -> Boolean.TRUE.equals(
+                                                listing.getAvailable()))
 
-                    return ProductPriceComparisonDTO.builder()
-                            .listingId(listing.getId())
+                                .filter(listing -> listing.getPrice() != null)
 
-                            .storeName(
-                                    listing.getStore().getName())
+                                .toList();
 
-                            .storeSlug(
-                                    listing.getStore().getSlug())
+                /*
+                 * =========================================================
+                 * MEJOR PRECIO
+                 * =========================================================
+                 */
 
-                            .storeLogo(
-                                    listing.getStore().getLogoUrl())
+                BigDecimal bestPrice = availableListings.stream()
 
-                            .productUrl(
-                                    listing.getProductUrl())
+                                .map(Listing::getPrice)
 
-                            .price(
-                                    listing.getPrice())
+                                .min(Comparator.naturalOrder())
 
-                            .currency(
-                                    listing.getCurrency() != null
-                                            ? listing.getCurrency().name()
-                                            : null)
+                                .orElse(null);
 
-                            .stock(
-                                    listing.getStock())
+                /*
+                 * =========================================================
+                 * COMPARACIÓN
+                 * =========================================================
+                 */
 
-                            .available(
-                                    listing.getAvailable())
+                List<ProductPriceComparisonDTO> comparison = listings.stream()
 
-                            .bestPrice(
-                                    isBestPrice)
+                                .map(listing -> {
 
-                            .build();
-                })
-                .sorted(
-                        Comparator.comparing(
-                                ProductPriceComparisonDTO::getPrice,
-                                Comparator.nullsLast(
-                                        Comparator.naturalOrder())))
-                .toList();
+                                        boolean isBestPrice = bestPrice != null
 
-        // =========================================================
-        // Currency
-        // =========================================================
+                                                        && listing.getScrapeResult() == ScrapeResult.SUCCESS
 
-        String currency = availableListings.stream()
-                .map(Listing::getCurrency)
-                .filter(c -> c != null)
-                .findFirst()
-                .map(Enum::name)
-                .orElse(null);
+                                                        && Boolean.TRUE.equals(
+                                                                        listing.getAvailable())
 
-        // =========================================================
-        // Response
-        // =========================================================
+                                                        && listing.getPrice() != null
 
-        return ProductComparisonResponseDTO.builder()
-                .productId(product.getId())
-                .name(product.getName())
-                .slug(product.getSlug())
-                .imageUrl(product.getImageUrl())
-                .bestPrice(bestPrice)
-                .currency(currency)
-                .listings(comparison)
-                .build();
-    }
+                                                        && listing.getPrice()
+                                                                        .compareTo(bestPrice) == 0;
+
+                                        return ProductPriceComparisonDTO.builder()
+
+                                                        .listingId(
+                                                                        listing.getId())
+
+                                                        .storeName(
+                                                                        listing.getStore()
+                                                                                        .getName())
+
+                                                        .storeSlug(
+                                                                        listing.getStore()
+                                                                                        .getSlug())
+
+                                                        .storeLogo(
+                                                                        listing.getStore()
+                                                                                        .getLogoUrl())
+
+                                                        .productUrl(
+                                                                        listing.getProductUrl())
+
+                                                        .price(
+                                                                        listing.getPrice())
+
+                                                        .currency(
+                                                                        listing.getCurrency() != null
+                                                                                        ? listing.getCurrency()
+                                                                                                        .name()
+                                                                                        : null)
+
+                                                        .stock(
+                                                                        listing.getStock())
+
+                                                        .available(
+                                                                        listing.getAvailable())
+
+                                                        .scrapeResult(
+                                                                        listing.getScrapeResult() != null
+                                                                                        ? listing.getScrapeResult()
+                                                                                                        .name()
+                                                                                        : null)
+
+                                                        .active(
+                                                                        listing.getActive())
+
+                                                        .bestPrice(
+                                                                        isBestPrice)
+
+                                                        .build();
+
+                                })
+
+                                /*
+                                 * Los productos disponibles con precio
+                                 * aparecen primero.
+                                 *
+                                 * Los que ya no existen quedan al final.
+                                 */
+
+                                .sorted(
+
+                                                Comparator
+                                                                .comparing(
+                                                                                ProductPriceComparisonDTO::getPrice,
+                                                                                Comparator.nullsLast(
+                                                                                                Comparator.naturalOrder()))
+
+                                )
+
+                                .toList();
+
+                /*
+                 * =========================================================
+                 * CURRENCY
+                 * =========================================================
+                 */
+
+                String currency = availableListings.stream()
+
+                                .map(Listing::getCurrency)
+
+                                .filter(c -> c != null)
+
+                                .findFirst()
+
+                                .map(Enum::name)
+
+                                .orElse(null);
+
+                /*
+                 * =========================================================
+                 * RESPONSE
+                 * =========================================================
+                 */
+
+                return ProductComparisonResponseDTO.builder()
+
+                                .productId(
+                                                product.getId())
+
+                                .name(
+                                                product.getName())
+
+                                .slug(
+                                                product.getSlug())
+
+                                .imageUrl(
+                                                product.getImageUrl())
+
+                                .bestPrice(
+                                                bestPrice)
+
+                                .currency(
+                                                currency)
+
+                                .listings(
+                                                comparison)
+
+                                .build();
+        }
 }
