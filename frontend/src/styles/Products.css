@@ -356,3 +356,167 @@
         font-size: 30px;
     }
 }
+
+/* ================================
+   TOP BAR
+================================ */
+
+.products-topbar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.back-button {
+    border: none;
+    background: transparent;
+    padding: 8px 0;
+
+    color: #64748b;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.back-button:hover {
+    color: #2563eb;
+    transform: translateX(-3px);
+}
+
+
+/* ================================
+   SEARCH
+================================ */
+
+.products-search {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+
+    margin-bottom: 36px;
+
+    background: #ffffff;
+
+    border: 1px solid #dbe2ea;
+
+    border-radius: 14px;
+
+    padding: 6px;
+
+    box-shadow:
+        0 4px 15px rgba(15, 23, 42, 0.04);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.products-search:focus-within {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+
+.search-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+
+    color: #64748b;
+
+    font-size: 18px;
+}
+
+
+.products-search input {
+    flex: 1;
+
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    padding: 13px 10px;
+
+    color: #111827;
+
+    font-size: 15px;
+}
+
+
+.products-search input::placeholder {
+    color: #9ca3af;
+}
+
+
+.clear-search {
+    width: 36px;
+    height: 36px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: #94a3b8;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+
+.clear-search:hover {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+
+.search-button {
+    border: none;
+    border-radius: 10px;
+
+    padding: 12px 22px;
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.search-button:hover {
+    background: #1d4ed8;
+}
+
+
+.search-button:active {
+    transform: scale(0.97);
+}

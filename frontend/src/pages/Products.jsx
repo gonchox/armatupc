@@ -1,5 +1,12 @@
-import { useEffect, useState } from "react";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import {
+    useEffect,
+    useState
+} from "react";
+
+import {
+    useSearchParams,
+    useNavigate
+} from "react-router-dom";
 
 import {
     searchProducts,
@@ -8,142 +15,315 @@ import {
 
 import "../styles/Products.css";
 
+
 function Products() {
 
-    const [searchParams] = useSearchParams();
-    const navigate = useNavigate();
+    const [
+        searchParams,
+        setSearchParams
+    ] = useSearchParams();
 
-    const query = searchParams.get("query") || "";
 
-    const [products, setProducts] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+    const navigate =
+        useNavigate();
+
+
+    const query =
+        searchParams.get("query") || "";
+
+
+    const [
+        searchInput,
+        setSearchInput
+    ] = useState(query);
+
+
+    const [
+        products,
+        setProducts
+    ] = useState([]);
+
+
+    const [
+        loading,
+        setLoading
+    ] = useState(true);
+
+
+    const [
+        error,
+        setError
+    ] = useState("");
+
+
+    // =====================================================
+    // SINCRONIZAR INPUT CON URL
+    // =====================================================
 
     useEffect(() => {
 
-        const loadProducts = async () => {
+        setSearchInput(
+            query
+        );
 
-            try {
+    }, [
+        query
+    ]);
 
-                setLoading(true);
-                setError("");
 
-                let response;
+    // =====================================================
+    // CARGAR PRODUCTOS
+    // =====================================================
 
-                // ==========================================
-                // SI HAY QUERY → BUSCAR
-                // ==========================================
+    useEffect(() => {
 
-                if (query.trim()) {
+        const loadProducts =
+            async () => {
 
-                    response = await searchProducts(query);
+                try {
 
-                    console.log(
-                        "Resultados de búsqueda:",
-                        response
+                    setLoading(true);
+
+                    setError("");
+
+
+                    let response;
+
+
+                    // =========================================
+                    // BÚSQUEDA
+                    // =========================================
+
+                    if (
+                        query.trim()
+                    ) {
+
+                        response =
+                            await searchProducts(
+                                query.trim()
+                            );
+
+
+                    }
+
+                    // =========================================
+                    // PRODUCTOS DESTACADOS
+                    // =========================================
+
+                    else {
+
+                        response =
+                            await getFeaturedProducts();
+
+                    }
+
+
+                    setProducts(
+                        response || []
+                    );
+
+
+                } catch (err) {
+
+                    console.error(
+                        "Error obteniendo productos:",
+                        err
+                    );
+
+
+                    setError(
+                        "No se pudieron obtener los productos."
+                    );
+
+
+                    setProducts(
+                        []
+                    );
+
+
+                } finally {
+
+                    setLoading(
+                        false
                     );
 
                 }
 
-                // ==========================================
-                // SI NO HAY QUERY → PRODUCTOS DESTACADOS
-                // ==========================================
+            };
 
-                else {
-
-                    response = await getFeaturedProducts();
-
-                    console.log(
-                        "Productos destacados:",
-                        response
-                    );
-
-                }
-
-                setProducts(response || []);
-
-            } catch (err) {
-
-                console.error(
-                    "Error obteniendo productos:",
-                    err
-                );
-
-                setError(
-                    "No se pudieron obtener los productos."
-                );
-
-                setProducts([]);
-
-            } finally {
-
-                setLoading(false);
-
-            }
-
-        };
 
         loadProducts();
 
-    }, [query]);
+    }, [
+        query
+    ]);
 
 
-    // ==========================================
+    // =====================================================
+    // BUSCAR
+    // =====================================================
+
+    const handleSearch =
+        (event) => {
+
+            event.preventDefault();
+
+
+            const value =
+                searchInput.trim();
+
+
+            if (!value) {
+
+                setSearchParams(
+                    {}
+                );
+
+                return;
+
+            }
+
+
+            setSearchParams({
+                query: value
+            });
+
+        };
+
+
+    // =====================================================
+    // LIMPIAR BÚSQUEDA
+    // =====================================================
+
+    const handleClearSearch =
+        () => {
+
+            setSearchInput("");
+
+            setSearchParams(
+                {}
+            );
+
+        };
+
+
+    // =====================================================
+    // REGRESAR
+    // =====================================================
+
+    const handleBack =
+        () => {
+
+            navigate(
+                -1
+            );
+
+        };
+
+
+    // =====================================================
     // COMPARAR PRODUCTO
-    // ==========================================
+    // =====================================================
 
-    const handleCompare = (slug) => {
+    const handleCompare =
+        (slug) => {
 
-        navigate(`/comparacion/${slug}`);
+            navigate(
+                `/comparacion/${slug}`
+            );
 
-    };
+        };
 
 
-    // ==========================================
+    // =====================================================
     // LOADING
-    // ==========================================
+    // =====================================================
 
     if (loading) {
 
         return (
 
-            <main className="products-page">
+            <main
+                className="products-page"
+            >
 
-                <div className="products-container">
+                <div
+                    className="products-container"
+                >
 
-                    <div className="products-header">
+                    <div
+                        className="products-topbar"
+                    >
 
-                        <span className="section-label">
+                        <button
+                            type="button"
+                            className="back-button"
+                            onClick={
+                                handleBack
+                            }
+                        >
+
+                            ← Regresar
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        className="products-header"
+                    >
+
+                        <span
+                            className="section-label"
+                        >
+
                             PRODUCTOS
+
                         </span>
 
+
                         <h1>
+
                             Cargando productos...
+
                         </h1>
 
                     </div>
 
 
-                    <div className="products-grid">
+                    <div
+                        className="products-grid"
+                    >
 
-                        {[1, 2, 3].map((item) => (
+                        {[1, 2, 3].map(
+                            (item) => (
 
-                            <div
-                                className="product-card skeleton-card"
-                                key={item}
-                            >
+                                <div
+                                    className="product-card skeleton-card"
+                                    key={item}
+                                >
 
-                                <div className="skeleton skeleton-image"></div>
+                                    <div
+                                        className="skeleton skeleton-image"
+                                    ></div>
 
-                                <div className="skeleton skeleton-title"></div>
+                                    <div
+                                        className="skeleton skeleton-title"
+                                    ></div>
 
-                                <div className="skeleton skeleton-line"></div>
+                                    <div
+                                        className="skeleton skeleton-line"
+                                    ></div>
 
-                                <div className="skeleton skeleton-button"></div>
+                                    <div
+                                        className="skeleton skeleton-button"
+                                    ></div>
 
-                            </div>
+                                </div>
 
-                        ))}
+                            )
+                        )}
 
                     </div>
 
@@ -156,27 +336,56 @@ function Products() {
     }
 
 
-    // ==========================================
+    // =====================================================
     // ERROR
-    // ==========================================
+    // =====================================================
 
     if (error) {
 
         return (
 
-            <main className="products-page">
+            <main
+                className="products-page"
+            >
 
-                <div className="products-container">
+                <div
+                    className="products-container"
+                >
 
-                    <div className="products-error">
+                    <div
+                        className="products-topbar"
+                    >
 
-                        <div className="error-icon">
+                        <button
+                            type="button"
+                            className="back-button"
+                            onClick={
+                                handleBack
+                            }
+                        >
+
+                            ← Regresar
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        className="products-error"
+                    >
+
+                        <div
+                            className="error-icon"
+                        >
                             !
                         </div>
+
 
                         <h2>
                             {error}
                         </h2>
+
 
                         <p>
                             Intenta nuevamente en unos segundos.
@@ -193,28 +402,64 @@ function Products() {
     }
 
 
-    // ==========================================
+    // =====================================================
     // PÁGINA
-    // ==========================================
+    // =====================================================
 
     return (
 
-        <main className="products-page">
+        <main
+            className="products-page"
+        >
 
-            <div className="products-container">
+            <div
+                className="products-container"
+            >
 
 
-                {/* =====================================
+                {/* =================================================
+                    BOTÓN REGRESAR
+                ================================================= */}
+
+                <div
+                    className="products-topbar"
+                >
+
+                    <button
+
+                        type="button"
+
+                        className="back-button"
+
+                        onClick={
+                            handleBack
+                        }
+
+                    >
+
+                        ← Regresar
+
+                    </button>
+
+                </div>
+
+
+                {/* =================================================
                     HEADER
-                ====================================== */}
+                ================================================= */}
 
-                <div className="products-header">
+                <div
+                    className="products-header"
+                >
 
-                    <span className="section-label">
+                    <span
+                        className="section-label"
+                    >
 
-                        {query
-                            ? "RESULTADOS DE BÚSQUEDA"
-                            : "PRODUCTOS"
+                        {
+                            query
+                                ? "RESULTADOS DE BÚSQUEDA"
+                                : "PRODUCTOS"
                         }
 
                     </span>
@@ -222,32 +467,43 @@ function Products() {
 
                     <h1>
 
-                        {query ? (
+                        {
+                            query ? (
 
-                            <>
-                                Resultados para{" "}
+                                <>
+                                    Resultados para{" "}
 
-                                <span className="search-query">
-                                    "{query}"
-                                </span>
-                            </>
+                                    <span
+                                        className="search-query"
+                                    >
 
-                        ) : (
+                                        "{query}"
 
-                            "Productos destacados"
+                                    </span>
+                                </>
 
-                        )}
+                            ) : (
+
+                                "Productos destacados"
+
+                            )
+                        }
 
                     </h1>
 
 
-                    <p className="results-count">
+                    <p
+                        className="results-count"
+                    >
 
-                        {products.length}{" "}
+                        {
+                            query
+                                ? `${products.length} ${products.length === 1
+                                    ? "producto encontrado"
+                                    : "productos encontrados"
+                                }`
+                                : "Los últimos productos agregados al catálogo"
 
-                        {products.length === 1
-                            ? "producto encontrado"
-                            : "productos encontrados"
                         }
 
                     </p>
@@ -255,168 +511,325 @@ function Products() {
                 </div>
 
 
-                {/* =====================================
-                    SIN RESULTADOS
-                ====================================== */}
+                {/* =================================================
+                    BUSCADOR
+                ================================================= */}
 
-                {products.length === 0 ? (
+                <form
+                    className="products-search"
+                    onSubmit={
+                        handleSearch
+                    }
+                >
 
-                    <div className="empty-results">
+                    <span
+                        className="search-icon"
+                    >
 
-                        <div className="empty-icon">
-                            🔎
-                        </div>
+                        🔍
 
-
-                        <h2>
-                            No encontramos productos
-                        </h2>
-
-
-                        <p>
-
-                            No encontramos resultados para{" "}
-
-                            <strong>
-                                "{query}"
-                            </strong>.
-
-                        </p>
+                    </span>
 
 
-                        <p>
-                            Intenta buscar por nombre,
-                            marca, categoría o SKU.
-                        </p>
+                    <input
 
-                    </div>
+                        type="text"
 
-                ) : (
+                        value={
+                            searchInput
+                        }
+
+                        onChange={
+                            event =>
+                                setSearchInput(
+                                    event.target.value
+                                )
+                        }
+
+                        placeholder="Buscar por producto, marca, categoría o SKU..."
+
+                        aria-label="Buscar productos"
+
+                    />
 
 
-                    /* =================================
-                       GRID
-                    ================================= */
+                    {
+                        searchInput && (
 
-                    <div className="products-grid">
+                            <button
 
-                        {products.map((product) => (
+                                type="button"
 
-                            <article
-                                className="product-card"
-                                key={product.id}
+                                className="clear-search"
+
+                                onClick={
+                                    handleClearSearch
+                                }
+
+                                aria-label="Limpiar búsqueda"
+
                             >
 
+                                ×
 
-                                {/* IMAGEN */}
+                            </button>
 
-                                <div className="product-image-container">
-
-                                    {product.imageUrl ? (
-
-                                        <img
-                                            src={product.imageUrl}
-                                            alt={product.name}
-                                            className="product-image"
-
-                                            onError={(event) => {
-
-                                                event.currentTarget.style.display =
-                                                    "none";
-
-                                                event.currentTarget.parentElement.classList.add(
-                                                    "image-error"
-                                                );
-
-                                            }}
-
-                                        />
-
-                                    ) : (
-
-                                        <div className="image-placeholder">
-
-                                            <span>
-                                                Sin imagen
-                                            </span>
-
-                                        </div>
-
-                                    )}
-
-                                </div>
+                        )
+                    }
 
 
-                                {/* CONTENIDO */}
+                    <button
 
-                                <div className="product-content">
+                        type="submit"
 
+                        className="search-button"
 
-                                    <div className="product-category">
+                    >
 
-                                        {product.categoryName ||
-                                            "Componente"}
+                        Buscar
 
-                                    </div>
+                    </button>
 
-
-                                    <h2 className="product-name">
-
-                                        {product.name}
-
-                                    </h2>
+                </form>
 
 
-                                    {product.brandName && (
+                {/* =================================================
+                    SIN RESULTADOS
+                ================================================= */}
 
-                                        <p className="product-brand">
+                {
+                    products.length === 0 ? (
 
-                                            {product.brandName}
+                        <div
+                            className="empty-results"
+                        >
 
-                                        </p>
+                            <div
+                                className="empty-icon"
+                            >
 
-                                    )}
+                                🔎
 
-
-                                    {product.sku && (
-
-                                        <p className="product-sku">
-
-                                            SKU: {product.sku}
-
-                                        </p>
-
-                                    )}
+                            </div>
 
 
-                                    {/* BOTÓN */}
+                            <h2>
+                                No encontramos productos
+                            </h2>
 
-                                    <button
-                                        className="compare-button"
-                                        onClick={() =>
-                                            handleCompare(
-                                                product.slug
-                                            )
-                                        }
-                                    >
 
-                                        Comparar precios
+                            {
+                                query && (
 
-                                        <span className="arrow">
-                                            →
-                                        </span>
+                                    <p>
 
-                                    </button>
+                                        No encontramos resultados para{" "}
 
-                                </div>
+                                        <strong>
+                                            "{query}"
+                                        </strong>.
 
-                            </article>
+                                    </p>
 
-                        ))}
+                                )
+                            }
 
-                    </div>
 
-                )}
+                            <p>
+
+                                Intenta buscar por nombre,
+                                marca, categoría o SKU.
+
+                            </p>
+
+                        </div>
+
+                    ) : (
+
+
+                        /* =================================================
+                           GRID
+                        ================================================= */
+
+                        <div
+                            className="products-grid"
+                        >
+
+                            {
+                                products.map(
+                                    product => (
+
+                                        <article
+
+                                            className="product-card"
+
+                                            key={
+                                                product.id
+                                            }
+
+                                        >
+
+
+                                            {/* =================================================
+                                                IMAGEN
+                                            ================================================= */}
+
+                                            <div
+                                                className="product-image-container"
+                                            >
+
+                                                {
+                                                    product.imageUrl ? (
+
+                                                        <img
+
+                                                            src={
+                                                                product.imageUrl
+                                                            }
+
+                                                            alt={
+                                                                product.name
+                                                            }
+
+                                                            className="product-image"
+
+                                                            onError={
+                                                                event => {
+
+                                                                    event.currentTarget.style.display =
+                                                                        "none";
+
+                                                                    event.currentTarget.parentElement.classList.add(
+                                                                        "image-error"
+                                                                    );
+
+                                                                }
+                                                            }
+
+                                                        />
+
+                                                    ) : (
+
+                                                        <div
+                                                            className="image-placeholder"
+                                                        >
+
+                                                            <span>
+                                                                Sin imagen
+                                                            </span>
+
+                                                        </div>
+
+                                                    )
+                                                }
+
+                                            </div>
+
+
+                                            {/* =================================================
+                                                CONTENIDO
+                                            ================================================= */}
+
+                                            <div
+                                                className="product-content"
+                                            >
+
+                                                <div
+                                                    className="product-category"
+                                                >
+
+                                                    {
+                                                        product.categoryName ||
+                                                        "Componente"
+                                                    }
+
+                                                </div>
+
+
+                                                <h2
+                                                    className="product-name"
+                                                >
+
+                                                    {
+                                                        product.name
+                                                    }
+
+                                                </h2>
+
+
+                                                {
+                                                    product.brandName && (
+
+                                                        <p
+                                                            className="product-brand"
+                                                        >
+
+                                                            {
+                                                                product.brandName
+                                                            }
+
+                                                        </p>
+
+                                                    )
+                                                }
+
+
+                                                {
+                                                    product.sku && (
+
+                                                        <p
+                                                            className="product-sku"
+                                                        >
+
+                                                            SKU:{" "}
+                                                            {
+                                                                product.sku
+                                                            }
+
+                                                        </p>
+
+                                                    )
+                                                }
+
+
+                                                <button
+
+                                                    type="button"
+
+                                                    className="compare-button"
+
+                                                    onClick={() =>
+                                                        handleCompare(
+                                                            product.slug
+                                                        )
+                                                    }
+
+                                                >
+
+                                                    Comparar precios
+
+                                                    <span
+                                                        className="arrow"
+                                                    >
+
+                                                        →
+
+                                                    </span>
+
+                                                </button>
+
+                                            </div>
+
+                                        </article>
+
+                                    )
+                                )
+                            }
+
+                        </div>
+
+                    )
+                }
 
             </div>
 
@@ -425,5 +838,6 @@ function Products() {
     );
 
 }
+
 
 export default Products;
