@@ -1,0 +1,2487 @@
+/* =========================================================
+   HOME PROCESS
+   FIND / COMPARE / CHOOSE
+========================================================= */
+
+.home-process {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 850px;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(circle at 50% 45%,
+            rgba(37, 99, 235, 0.13),
+            transparent 35%),
+
+        radial-gradient(circle at 15% 80%,
+            rgba(37, 99, 235, 0.08),
+            transparent 30%),
+
+        linear-gradient(135deg,
+            #020617,
+            #050b18 50%,
+            #020617);
+
+    color: white;
+
+    border-top:
+        1px solid rgba(96, 165, 250, 0.15);
+
+    border-bottom:
+        1px solid rgba(96, 165, 250, 0.12);
+
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.process-grid {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+
+        linear-gradient(rgba(59, 130, 246, 0.045) 1px,
+            transparent 1px),
+
+        linear-gradient(90deg,
+            rgba(59, 130, 246, 0.045) 1px,
+            transparent 1px);
+
+    background-size:
+        42px 42px;
+
+    mask-image:
+        radial-gradient(ellipse at center,
+            black 20%,
+            transparent 82%);
+
+    opacity: 0.8;
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================================
+   GLOWS
+========================================================= */
+
+.process-glow {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter:
+        blur(80px);
+
+    pointer-events: none;
+
+}
+
+
+.process-glow-left {
+
+    width: 420px;
+    height: 420px;
+
+    left: -230px;
+    top: 200px;
+
+    background:
+        rgba(37, 99, 235, 0.10);
+
+}
+
+
+.process-glow-right {
+
+    width: 500px;
+    height: 500px;
+
+    right: -280px;
+    top: 120px;
+
+    background:
+        rgba(59, 130, 246, 0.09);
+
+}
+
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+.process-particles {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+}
+
+
+.process-particles span {
+
+    position: absolute;
+
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+
+    background:
+        #60a5fa;
+
+    box-shadow:
+        0 0 10px rgba(96, 165, 250, 0.9);
+
+    animation:
+        particle-float 5s ease-in-out infinite;
+
+}
+
+
+.process-particles span:nth-child(1) {
+    left: 8%;
+    top: 25%;
+}
+
+.process-particles span:nth-child(2) {
+    left: 21%;
+    top: 70%;
+    animation-delay: 1s;
+}
+
+.process-particles span:nth-child(3) {
+    left: 36%;
+    top: 18%;
+    animation-delay: 2s;
+}
+
+.process-particles span:nth-child(4) {
+    left: 52%;
+    top: 78%;
+    animation-delay: .5s;
+}
+
+.process-particles span:nth-child(5) {
+    left: 68%;
+    top: 15%;
+    animation-delay: 1.7s;
+}
+
+.process-particles span:nth-child(6) {
+    left: 82%;
+    top: 65%;
+    animation-delay: 2.5s;
+}
+
+.process-particles span:nth-child(7) {
+    left: 91%;
+    top: 30%;
+    animation-delay: 1.3s;
+}
+
+.process-particles span:nth-child(8) {
+    left: 48%;
+    top: 35%;
+    animation-delay: 3s;
+}
+
+
+@keyframes particle-float {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+
+        opacity: .35;
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-18px);
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.process-container {
+
+    position: relative;
+
+    z-index: 2;
+
+    width:
+        min(1350px, calc(100% - 80px));
+
+    margin: 0 auto;
+
+    padding:
+        80px 0 55px;
+
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.process-main {
+
+    position: relative;
+
+    min-height: 470px;
+
+    display: grid;
+
+    grid-template-columns:
+        0.85fr 1.5fr 0.65fr;
+
+    align-items: center;
+
+    gap: 30px;
+
+}
+
+
+/* =========================================================
+   LABEL
+========================================================= */
+
+.process-label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color:
+        #60a5fa;
+
+    font-size: 12px;
+
+    font-weight: 850;
+
+    letter-spacing: 2.5px;
+
+}
+
+
+.process-label-line {
+
+    width: 28px;
+
+    height: 2px;
+
+    border-radius: 10px;
+
+    background:
+        #3b82f6;
+
+    box-shadow:
+        0 0 12px rgba(59, 130, 246, .8);
+
+}
+
+
+/* =========================================================
+   LEFT TITLE
+========================================================= */
+
+.process-copy {
+
+    position: relative;
+
+    z-index: 4;
+
+}
+
+
+.process-copy h2 {
+
+    display: flex;
+
+    flex-direction: column;
+
+    margin:
+        18px 0 25px;
+
+    font-size:
+        clamp(44px, 5vw, 67px);
+
+    line-height:
+        .96;
+
+    letter-spacing:
+        -2.8px;
+
+    font-weight:
+        900;
+
+}
+
+
+.process-copy h2 span {
+
+    color:
+        #f8fafc;
+
+}
+
+
+.process-copy h2 strong {
+
+    color:
+        #3b82f6;
+
+    text-shadow:
+        0 0 30px rgba(59, 130, 246, .35);
+
+}
+
+
+.process-copy p {
+
+    max-width:
+        370px;
+
+    margin: 0;
+
+    color:
+        #94a3b8;
+
+    font-size:
+        15px;
+
+    line-height:
+        1.75;
+
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.system-status {
+
+    width:
+        fit-content;
+
+    margin-top:
+        28px;
+
+    padding:
+        9px 13px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        9px;
+
+    border:
+        1px solid rgba(59, 130, 246, .25);
+
+    border-radius:
+        9px;
+
+    background:
+        rgba(7, 20, 40, .65);
+
+    box-shadow:
+        inset 0 0 20px rgba(37, 99, 235, .04);
+
+    color:
+        #34d399;
+
+    font-size:
+        10px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        1px;
+
+    backdrop-filter:
+        blur(10px);
+
+}
+
+
+.system-status strong {
+
+    margin-left:
+        14px;
+
+    color:
+        #94a3b8;
+
+}
+
+
+.status-dot {
+
+    width:
+        7px;
+
+    height:
+        7px;
+
+    border-radius:
+        50%;
+
+    background:
+        #34d399;
+
+    box-shadow:
+        0 0 12px rgba(52, 211, 153, .9);
+
+    animation:
+        status-pulse 1.8s infinite;
+
+}
+
+
+@keyframes status-pulse {
+
+    0%,
+    100% {
+
+        opacity: .5;
+
+        transform:
+            scale(.85);
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+        transform:
+            scale(1.15);
+
+    }
+
+}
+
+
+/* =========================================================
+   3D VISUAL
+========================================================= */
+
+.process-visual {
+
+    --mouse-x: 0px;
+    --mouse-y: 0px;
+
+    position: relative;
+
+    width: 100%;
+
+    height: 500px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    perspective:
+        1000px;
+
+}
+
+
+/* =========================================================
+   ORBITS
+========================================================= */
+
+.orbit {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    border:
+        1px solid rgba(59, 130, 246, .25);
+
+    border-radius:
+        50%;
+
+    transform-style:
+        preserve-3d;
+
+}
+
+
+.orbit span {
+
+    position: absolute;
+
+    width:
+        8px;
+
+    height:
+        8px;
+
+    border-radius:
+        50%;
+
+    background:
+        #60a5fa;
+
+    box-shadow:
+        0 0 18px #3b82f6;
+
+}
+
+
+.orbit-one {
+
+    width:
+        390px;
+
+    height:
+        170px;
+
+    transform:
+        translate(-50%, -50%) rotateX(67deg) rotateZ(-12deg);
+
+    animation:
+        orbit-spin 10s linear infinite;
+
+}
+
+
+.orbit-one span {
+
+    top:
+        -4px;
+
+    left:
+        50%;
+
+}
+
+
+.orbit-two {
+
+    width:
+        320px;
+
+    height:
+        320px;
+
+    transform:
+        translate(-50%, -50%) rotateX(65deg) rotateY(12deg);
+
+    border-color:
+        rgba(139, 92, 246, .25);
+
+    animation:
+        orbit-spin-reverse 14s linear infinite;
+
+}
+
+
+.orbit-two span {
+
+    top:
+        50%;
+
+    right:
+        -4px;
+
+    background:
+        #a78bfa;
+
+    box-shadow:
+        0 0 18px #8b5cf6;
+
+}
+
+
+.orbit-three {
+
+    width:
+        430px;
+
+    height:
+        430px;
+
+    transform:
+        translate(-50%, -50%) rotateX(72deg) rotateZ(52deg);
+
+    border-color:
+        rgba(34, 211, 238, .14);
+
+    animation:
+        orbit-spin 18s linear infinite;
+
+}
+
+
+.orbit-three span {
+
+    bottom:
+        25px;
+
+    left:
+        50%;
+
+    background:
+        #22d3ee;
+
+    box-shadow:
+        0 0 18px #22d3ee;
+
+}
+
+
+@keyframes orbit-spin {
+
+    from {
+        transform:
+            translate(-50%, -50%) rotateX(67deg) rotateZ(0deg);
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%) rotateX(67deg) rotateZ(360deg);
+    }
+
+}
+
+
+@keyframes orbit-spin-reverse {
+
+    from {
+        transform:
+            translate(-50%, -50%) rotateX(65deg) rotateY(12deg) rotateZ(360deg);
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%) rotateX(65deg) rotateY(12deg) rotateZ(0deg);
+    }
+
+}
+
+
+/* =========================================================
+   CORE
+========================================================= */
+
+.core-platform {
+
+    position: relative;
+
+    width:
+        250px;
+
+    height:
+        250px;
+
+    transform:
+        translate3d(var(--mouse-x),
+            var(--mouse-y),
+            0);
+
+    transform-style:
+        preserve-3d;
+
+    transition:
+        transform .25s ease;
+
+    z-index:
+        5;
+
+}
+
+
+.core-shadow {
+
+    position: absolute;
+
+    width:
+        230px;
+
+    height:
+        230px;
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(37, 99, 235, .15);
+
+    filter:
+        blur(45px);
+
+    animation:
+        core-pulse 3s ease-in-out infinite;
+
+}
+
+
+@keyframes core-pulse {
+
+    0%,
+    100% {
+        transform: scale(.9);
+        opacity: .45;
+    }
+
+    50% {
+        transform: scale(1.12);
+        opacity: .8;
+    }
+
+}
+
+
+/* =========================================================
+   CORE RINGS
+========================================================= */
+
+.core-ring {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    border:
+        2px solid rgba(59, 130, 246, .55);
+
+    border-radius:
+        50%;
+
+    transform:
+        translate(-50%, -50%) rotateX(70deg);
+
+    box-shadow:
+        0 0 20px rgba(37, 99, 235, .25);
+
+}
+
+
+.ring-back {
+
+    width:
+        250px;
+
+    height:
+        105px;
+
+    border-color:
+        rgba(139, 92, 246, .5);
+
+    animation:
+        ring-spin 6s linear infinite;
+
+}
+
+
+.ring-middle {
+
+    width:
+        205px;
+
+    height:
+        90px;
+
+    animation:
+        ring-spin-reverse 5s linear infinite;
+
+}
+
+
+.ring-front {
+
+    width:
+        160px;
+
+    height:
+        70px;
+
+    border-color:
+        rgba(34, 211, 238, .7);
+
+}
+
+
+/* =========================================================
+   CORE BODY
+========================================================= */
+
+.core-body {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width:
+        145px;
+
+    height:
+        145px;
+
+    transform:
+        translate(-50%, -50%) rotateX(52deg) rotateZ(45deg);
+
+    border:
+        2px solid #3b82f6;
+
+    border-radius:
+        22px;
+
+    background:
+
+        linear-gradient(145deg,
+            #111d38,
+            #050b18);
+
+    box-shadow:
+
+        0 0 25px rgba(37, 99, 235, .45),
+
+        inset 0 0 35px rgba(37, 99, 235, .15);
+
+    overflow:
+        hidden;
+
+}
+
+
+.core-body::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset:
+        12px;
+
+    border:
+        1px solid rgba(96, 165, 250, .45);
+
+    border-radius:
+        13px;
+
+}
+
+
+.core-inner {
+
+    position: absolute;
+
+    inset:
+        28px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border:
+        1px solid rgba(96, 165, 250, .5);
+
+    background:
+        rgba(37, 99, 235, .12);
+
+    color:
+        #60a5fa;
+
+    font-size:
+        30px;
+
+    font-weight:
+        900;
+
+    box-shadow:
+        inset 0 0 25px rgba(37, 99, 235, .15);
+
+}
+
+
+/* =========================================================
+   BEAMS
+========================================================= */
+
+.beam {
+
+    position: absolute;
+
+    z-index:
+        2;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            #3b82f6,
+            transparent);
+
+    box-shadow:
+        0 0 12px rgba(59, 130, 246, .8);
+
+    opacity:
+        .65;
+
+    animation:
+        beam-pulse 2.2s ease-in-out infinite;
+
+}
+
+
+.beam-top {
+
+    width:
+        2px;
+
+    height:
+        110px;
+
+    top:
+        25px;
+
+    left:
+        50%;
+
+}
+
+
+.beam-bottom {
+
+    width:
+        2px;
+
+    height:
+        80px;
+
+    bottom:
+        45px;
+
+    left:
+        50%;
+
+}
+
+
+.beam-left {
+
+    width:
+        110px;
+
+    height:
+        2px;
+
+    left:
+        12%;
+
+    top:
+        50%;
+
+}
+
+
+.beam-right {
+
+    width:
+        110px;
+
+    height:
+        2px;
+
+    right:
+        12%;
+
+    top:
+        50%;
+
+}
+
+
+@keyframes beam-pulse {
+
+    0%,
+    100% {
+        opacity: .25;
+    }
+
+    50% {
+        opacity: .9;
+    }
+
+}
+
+
+/* =========================================================
+   COMPONENTS
+========================================================= */
+
+.component {
+
+    position:
+        absolute;
+
+    z-index:
+        8;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        center;
+
+    gap:
+        6px;
+
+    color:
+        #60a5fa;
+
+    font-size:
+        10px;
+
+    font-weight:
+        850;
+
+    letter-spacing:
+        1px;
+
+    filter:
+        drop-shadow(0 0 8px rgba(59, 130, 246, .4));
+
+    animation:
+        component-float 4s ease-in-out infinite;
+
+}
+
+
+.component>span {
+
+    padding:
+        4px 8px;
+
+    border:
+        1px solid rgba(59, 130, 246, .25);
+
+    border-radius:
+        5px;
+
+    background:
+        rgba(2, 8, 23, .8);
+
+    backdrop-filter:
+        blur(8px);
+
+}
+
+
+.component-cpu {
+
+    top:
+        90px;
+
+    left:
+        17%;
+
+    animation-delay:
+        .4s;
+
+}
+
+
+.component-gpu {
+
+    top:
+        38px;
+
+    right:
+        16%;
+
+    animation-delay:
+        1.2s;
+
+}
+
+
+.component-ram {
+
+    right:
+        7%;
+
+    bottom:
+        130px;
+
+    animation-delay:
+        2s;
+
+}
+
+
+.component-ssd {
+
+    left:
+        13%;
+
+    bottom:
+        115px;
+
+    animation-delay:
+        1.5s;
+
+}
+
+
+.component-psu {
+
+    right:
+        19%;
+
+    bottom:
+        55px;
+
+    animation-delay:
+        2.5s;
+
+}
+
+
+@keyframes component-float {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-12px);
+    }
+
+}
+
+
+/* =========================================================
+   CPU
+========================================================= */
+
+.component-chip {
+
+    width:
+        48px;
+
+    height:
+        48px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border:
+        2px solid #60a5fa;
+
+    border-radius:
+        8px;
+
+    background:
+        linear-gradient(145deg,
+            #172554,
+            #020617);
+
+    box-shadow:
+        0 0 20px rgba(59, 130, 246, .35);
+
+}
+
+
+/* =========================================================
+   GPU
+========================================================= */
+
+.component-gpu-card {
+
+    width:
+        80px;
+
+    height:
+        30px;
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    gap:
+        6px;
+
+    border:
+        1px solid #3b82f6;
+
+    border-radius:
+        6px;
+
+    background:
+        linear-gradient(90deg,
+            #111827,
+            #1e3a8a);
+
+}
+
+
+.component-gpu-card i {
+
+    width:
+        16px;
+
+    height:
+        16px;
+
+    border:
+        2px solid #60a5fa;
+
+    border-radius:
+        50%;
+
+}
+
+
+/* =========================================================
+   RAM
+========================================================= */
+
+.ram-stick {
+
+    width:
+        76px;
+
+    height:
+        18px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-evenly;
+
+    border:
+        1px solid #22d3ee;
+
+    background:
+        #082f49;
+
+}
+
+
+.ram-stick i {
+
+    width:
+        5px;
+
+    height:
+        10px;
+
+    background:
+        #22d3ee;
+
+    box-shadow:
+        0 0 6px #22d3ee;
+
+}
+
+
+/* =========================================================
+   SSD
+========================================================= */
+
+.ssd-card {
+
+    width:
+        55px;
+
+    height:
+        30px;
+
+    border:
+        1px solid #60a5fa;
+
+    border-radius:
+        5px;
+
+    background:
+        #0f172a;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    gap:
+        8px;
+
+}
+
+
+.ssd-card b {
+
+    width:
+        8px;
+
+    height:
+        8px;
+
+    border-radius:
+        50%;
+
+    background:
+        #3b82f6;
+
+    box-shadow:
+        0 0 7px #3b82f6;
+
+}
+
+
+/* =========================================================
+   PSU
+========================================================= */
+
+.psu-card {
+
+    width:
+        58px;
+
+    height:
+        45px;
+
+    border:
+        1px solid #8b5cf6;
+
+    border-radius:
+        7px;
+
+    background:
+        #111827;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+}
+
+
+.psu-card div {
+
+    width:
+        27px;
+
+    height:
+        27px;
+
+    border:
+        2px solid #8b5cf6;
+
+    border-radius:
+        50%;
+
+    box-shadow:
+        inset 0 0 10px rgba(139, 92, 246, .4);
+
+}
+
+
+/* =========================================================
+   RIGHT HUD
+========================================================= */
+
+.process-hud {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        22px;
+
+}
+
+
+.hud-card {
+
+    border:
+        1px solid rgba(96, 165, 250, .25);
+
+    border-radius:
+        13px;
+
+    background:
+        rgba(5, 15, 30, .68);
+
+    backdrop-filter:
+        blur(14px);
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255, 255, 255, .04),
+
+        0 15px 30px rgba(0, 0, 0, .2);
+
+}
+
+
+.realtime {
+
+    padding:
+        18px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        14px;
+
+}
+
+
+.hud-icon {
+
+    width:
+        42px;
+
+    height:
+        42px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(37, 99, 235, .14);
+
+    color:
+        #60a5fa;
+
+    font-size:
+        20px;
+
+}
+
+
+.realtime strong {
+
+    display:
+        block;
+
+    color:
+        #f8fafc;
+
+    font-size:
+        12px;
+
+    margin-bottom:
+        6px;
+
+}
+
+
+.realtime span {
+
+    color:
+        #64748b;
+
+    font-size:
+        10px;
+
+    line-height:
+        1.4;
+
+}
+
+
+/* =========================================================
+   COMPATIBILITY
+========================================================= */
+
+.compatibility {
+
+    padding:
+        20px;
+
+    text-align:
+        center;
+
+}
+
+
+.hud-title {
+
+    color:
+        #60a5fa;
+
+    font-size:
+        10px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        1.5px;
+
+}
+
+
+.compatibility-ring {
+
+    width:
+        100px;
+
+    height:
+        100px;
+
+    margin:
+        16px auto;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border:
+        7px solid rgba(59, 130, 246, .14);
+
+    border-top-color:
+        #3b82f6;
+
+    border-right-color:
+        #60a5fa;
+
+    border-bottom-color:
+        #22d3ee;
+
+    border-radius:
+        50%;
+
+    box-shadow:
+        0 0 25px rgba(37, 99, 235, .15);
+
+    animation:
+        compatibility-spin 8s linear infinite;
+
+}
+
+
+.compatibility-ring span {
+
+    color:
+        #f8fafc;
+
+    font-size:
+        21px;
+
+    font-weight:
+        850;
+
+}
+
+
+@keyframes compatibility-spin {
+
+    from {
+        transform:
+            rotate(0deg);
+    }
+
+    to {
+        transform:
+            rotate(360deg);
+    }
+
+}
+
+
+.compatibility p {
+
+    color:
+        #94a3b8;
+
+    font-size:
+        10px;
+
+    line-height:
+        1.5;
+
+}
+
+
+/* =========================================================
+   PROCESS STEPS
+========================================================= */
+
+.process-steps {
+
+    position:
+        relative;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        1fr 70px 1fr 70px 1fr;
+
+    align-items:
+        center;
+
+    gap:
+        0;
+
+}
+
+
+/* =========================================================
+   STEP
+========================================================= */
+
+.process-step {
+
+    position:
+        relative;
+
+    min-height:
+        245px;
+
+    padding:
+        27px;
+
+    overflow:
+        hidden;
+
+    border:
+        1px solid rgba(96, 165, 250, .25);
+
+    border-radius:
+        16px;
+
+    background:
+        rgba(5, 15, 30, .58);
+
+    backdrop-filter:
+        blur(16px);
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255, 255, 255, .045),
+
+        0 20px 35px rgba(0, 0, 0, .20);
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+
+}
+
+
+.process-step:hover {
+
+    transform:
+        translateY(-7px);
+
+    border-color:
+        rgba(96, 165, 250, .55);
+
+    box-shadow:
+
+        0 25px 45px rgba(0, 0, 0, .28),
+
+        0 0 30px rgba(37, 99, 235, .08);
+
+}
+
+
+.step-purple {
+
+    border-color:
+        rgba(139, 92, 246, .32);
+
+}
+
+
+.step-green {
+
+    border-color:
+        rgba(45, 212, 191, .32);
+
+}
+
+
+/* =========================================================
+   STEP NUMBER
+========================================================= */
+
+.step-number {
+
+    position:
+        absolute;
+
+    top:
+        20px;
+
+    left:
+        22px;
+
+    color:
+        #2563eb;
+
+    font-size:
+        28px;
+
+    font-weight:
+        850;
+
+}
+
+
+.step-purple .step-number {
+
+    color:
+        #a78bfa;
+
+}
+
+
+.step-green .step-number {
+
+    color:
+        #2dd4bf;
+
+}
+
+
+/* =========================================================
+   STEP ICON
+========================================================= */
+
+.step-icon {
+
+    width:
+        58px;
+
+    height:
+        58px;
+
+    margin:
+        4px auto 20px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border:
+        2px solid #3b82f6;
+
+    border-radius:
+        50%;
+
+    color:
+        #60a5fa;
+
+    font-size:
+        28px;
+
+    background:
+        rgba(37, 99, 235, .08);
+
+    box-shadow:
+        0 0 22px rgba(37, 99, 235, .15);
+
+}
+
+
+.step-purple .step-icon {
+
+    border-color:
+        #8b5cf6;
+
+    color:
+        #a78bfa;
+
+    background:
+        rgba(139, 92, 246, .08);
+
+}
+
+
+.step-green .step-icon {
+
+    border-color:
+        #2dd4bf;
+
+    color:
+        #2dd4bf;
+
+    background:
+        rgba(45, 212, 191, .08);
+
+}
+
+
+/* =========================================================
+   STEP CONTENT
+========================================================= */
+
+.step-content {
+
+    text-align:
+        center;
+
+}
+
+
+.step-content h3 {
+
+    margin:
+        0 0 10px;
+
+    color:
+        #f8fafc;
+
+    font-size:
+        17px;
+
+    font-weight:
+        850;
+
+    letter-spacing:
+        .5px;
+
+}
+
+
+.step-content p {
+
+    max-width:
+        260px;
+
+    min-height:
+        42px;
+
+    margin:
+        0 auto 18px;
+
+    color:
+        #94a3b8;
+
+    font-size:
+        12px;
+
+    line-height:
+        1.5;
+
+}
+
+
+.step-content strong {
+
+    display:
+        block;
+
+    color:
+        #3b82f6;
+
+    font-size:
+        25px;
+
+}
+
+
+.step-purple .step-content strong {
+
+    color:
+        #a78bfa;
+
+}
+
+
+.step-green .step-content strong {
+
+    color:
+        #2dd4bf;
+
+}
+
+
+.step-content span {
+
+    display:
+        block;
+
+    margin-top:
+        2px;
+
+    color:
+        #64748b;
+
+    font-size:
+        9px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        .7px;
+
+}
+
+
+/* =========================================================
+   CONNECTORS
+========================================================= */
+
+.step-connector {
+
+    position:
+        relative;
+
+    height:
+        40px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+}
+
+
+.step-connector span {
+
+    width:
+        5px;
+
+    height:
+        5px;
+
+    margin:
+        0 4px;
+
+    border-radius:
+        50%;
+
+    background:
+        #3b82f6;
+
+    box-shadow:
+        0 0 8px rgba(59, 130, 246, .8);
+
+    animation:
+        connector-dot 1.5s infinite;
+
+}
+
+
+.step-connector span:nth-child(2) {
+
+    animation-delay:
+        .2s;
+
+}
+
+
+.step-connector span:nth-child(3) {
+
+    animation-delay:
+        .4s;
+
+}
+
+
+.step-connector b {
+
+    color:
+        #3b82f6;
+
+    font-size:
+        28px;
+
+    margin-left:
+        2px;
+
+    text-shadow:
+        0 0 15px rgba(59, 130, 246, .8);
+
+}
+
+
+.connector-purple span,
+.connector-purple b {
+
+    color:
+        #a78bfa;
+
+    background:
+        #8b5cf6;
+
+}
+
+
+@keyframes connector-dot {
+
+    0%,
+    100% {
+
+        opacity:
+            .25;
+
+        transform:
+            scale(.7);
+
+    }
+
+    50% {
+
+        opacity:
+            1;
+
+        transform:
+            scale(1.2);
+
+    }
+
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.process-stats {
+
+    min-height:
+        95px;
+
+    margin-top:
+        28px;
+
+    padding:
+        20px 30px;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        1fr 1px 1fr 1px 1fr 1px 1fr;
+
+    align-items:
+        center;
+
+    border:
+        1px solid rgba(96, 165, 250, .22);
+
+    border-radius:
+        15px;
+
+    background:
+        rgba(4, 12, 25, .72);
+
+    backdrop-filter:
+        blur(15px);
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255, 255, 255, .04),
+
+        0 15px 35px rgba(0, 0, 0, .2);
+
+}
+
+
+.process-stat {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    gap:
+        13px;
+
+}
+
+
+.stat-icon {
+
+    color:
+        #3b82f6;
+
+    font-size:
+        31px;
+
+    text-shadow:
+        0 0 15px rgba(59, 130, 246, .7);
+
+}
+
+
+.stat-icon.purple {
+
+    color:
+        #a78bfa;
+
+}
+
+
+.stat-icon.green {
+
+    color:
+        #2dd4bf;
+
+}
+
+
+.process-stat strong {
+
+    display:
+        block;
+
+    color:
+        #f8fafc;
+
+    font-size:
+        19px;
+
+}
+
+
+.process-stat span {
+
+    display:
+        block;
+
+    margin-top:
+        3px;
+
+    color:
+        #64748b;
+
+    font-size:
+        11px;
+
+}
+
+
+.stat-divider {
+
+    width:
+        1px;
+
+    height:
+        45px;
+
+    background:
+        rgba(148, 163, 184, .16);
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .process-main {
+
+        grid-template-columns:
+            1fr 1.5fr;
+
+    }
+
+
+    .process-hud {
+
+        display:
+            none;
+
+    }
+
+}
+
+
+@media (max-width: 850px) {
+
+    .process-container {
+
+        width:
+            min(100% - 40px, 650px);
+
+    }
+
+
+    .process-main {
+
+        display:
+            flex;
+
+        flex-direction:
+            column;
+
+        min-height:
+            auto;
+
+    }
+
+
+    .process-copy {
+
+        width:
+            100%;
+
+        text-align:
+            center;
+
+    }
+
+
+    .process-label {
+
+        justify-content:
+            center;
+
+    }
+
+
+    .process-copy p {
+
+        margin:
+            0 auto;
+
+    }
+
+
+    .system-status {
+
+        margin-left:
+            auto;
+
+        margin-right:
+            auto;
+
+    }
+
+
+    .process-visual {
+
+        height:
+            440px;
+
+    }
+
+
+    .process-steps {
+
+        grid-template-columns:
+            1fr;
+
+        gap:
+            18px;
+
+    }
+
+
+    .step-connector {
+
+        transform:
+            rotate(90deg);
+
+    }
+
+
+    .process-stats {
+
+        grid-template-columns:
+            1fr 1fr;
+
+        gap:
+            20px;
+
+    }
+
+
+    .stat-divider {
+
+        display:
+            none;
+
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .home-process {
+
+        min-height:
+            auto;
+
+    }
+
+
+    .process-container {
+
+        width:
+            calc(100% - 30px);
+
+        padding:
+            65px 0 35px;
+
+    }
+
+
+    .process-copy h2 {
+
+        font-size:
+            45px;
+
+    }
+
+
+    .process-visual {
+
+        height:
+            390px;
+
+        transform:
+            scale(.82);
+
+        transform-origin:
+            center;
+
+        margin:
+            -25px 0;
+
+    }
+
+
+    .process-steps {
+
+        margin-top:
+            10px;
+
+    }
+
+
+    .process-step {
+
+        min-height:
+            230px;
+
+    }
+
+
+    .process-stats {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}

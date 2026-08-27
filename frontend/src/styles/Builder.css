@@ -2032,3 +2032,1387 @@
     cursor: not-allowed;
 
 }
+
+/* ============================================================
+   BUILDER — TECH / GLASSMORPHISM OVERRIDE
+   ============================================================ */
+
+/* ============================================================
+   PAGE BACKGROUND
+   ============================================================ */
+
+.builder-page {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 8% 8%,
+            rgba(37, 99, 235, 0.08),
+            transparent 28%),
+        radial-gradient(circle at 92% 35%,
+            rgba(59, 130, 246, 0.06),
+            transparent 30%),
+        radial-gradient(circle at 50% 100%,
+            rgba(96, 165, 250, 0.05),
+            transparent 35%),
+        #f5f7fb;
+}
+
+
+/* GRID TECNOLÓGICO DE FONDO */
+
+.builder-page::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 0;
+
+    opacity: 0.35;
+
+    background-image:
+        linear-gradient(rgba(37, 99, 235, 0.035) 1px,
+            transparent 1px),
+        linear-gradient(90deg,
+            rgba(37, 99, 235, 0.035) 1px,
+            transparent 1px);
+
+    background-size: 45px 45px;
+
+    mask-image:
+        linear-gradient(to bottom,
+            black,
+            transparent 90%);
+}
+
+
+/* ============================================================
+   CONTAINER
+   ============================================================ */
+
+.builder-container {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.builder-header {
+    position: relative;
+
+    padding: 34px 38px;
+
+    border:
+        1px solid rgba(148, 163, 184, 0.22);
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(255, 255, 255, 0.92),
+            rgba(248, 250, 252, 0.78));
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 20px 50px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+    overflow: hidden;
+}
+
+
+/* glow superior */
+
+.builder-header::before {
+    content: "";
+
+    position: absolute;
+
+    width: 320px;
+    height: 320px;
+
+    right: -180px;
+    top: -220px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(37, 99, 235, 0.14),
+            transparent 70%);
+
+    pointer-events: none;
+}
+
+
+/* línea tecnológica */
+
+.builder-header::after {
+    content: "";
+
+    position: absolute;
+
+    left: 38px;
+    right: 38px;
+    bottom: 0;
+
+    height: 1px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(37, 99, 235, 0.35),
+            transparent);
+}
+
+
+.builder-label {
+    position: relative;
+    z-index: 2;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #2563eb;
+
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+}
+
+
+.builder-label::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #3b82f6;
+
+    box-shadow:
+        0 0 0 4px rgba(59, 130, 246, 0.10),
+        0 0 12px rgba(59, 130, 246, 0.7);
+}
+
+
+.builder-header h1 {
+    position: relative;
+    z-index: 2;
+
+    letter-spacing: -1.5px;
+}
+
+
+.builder-header p {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ============================================================
+   STATUS — COMPONENTES / PRECIO
+   ============================================================ */
+
+.builder-status {
+    position: relative;
+    z-index: 2;
+
+    min-width: 225px;
+
+    padding: 18px 22px;
+
+    border:
+        1px solid rgba(96, 165, 250, 0.25);
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(239, 246, 255, 0.9),
+            rgba(255, 255, 255, 0.72));
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        0 12px 30px rgba(37, 99, 235, 0.07);
+}
+
+
+.builder-status span {
+    color: #64748b;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+.builder-status strong {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #2563eb;
+
+    font-size: 27px;
+    letter-spacing: -0.5px;
+
+    text-shadow:
+        0 0 18px rgba(37, 99, 235, 0.16);
+}
+
+
+/* ============================================================
+   MAIN LAYOUT
+   ============================================================ */
+
+.builder-layout {
+    gap: 24px;
+}
+
+
+/* ============================================================
+   COMPONENTS PANEL
+   ============================================================ */
+
+.builder-components {
+    position: relative;
+
+    background:
+        linear-gradient(145deg,
+            rgba(255, 255, 255, 0.94),
+            rgba(248, 250, 252, 0.82));
+
+    border:
+        1px solid rgba(148, 163, 184, 0.22);
+
+    border-radius: 24px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 20px 55px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   SECTION TITLE
+   ============================================================ */
+
+.builder-section-title {
+    position: relative;
+
+    padding: 30px 32px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(239, 246, 255, 0.72),
+            rgba(255, 255, 255, 0.45));
+
+    border-bottom:
+        1px solid rgba(148, 163, 184, 0.16);
+}
+
+
+.builder-section-title::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 3px;
+
+    background:
+        linear-gradient(to bottom,
+            #60a5fa,
+            #2563eb,
+            transparent);
+
+    box-shadow:
+        0 0 14px rgba(37, 99, 235, 0.35);
+}
+
+
+.builder-section-title span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #2563eb;
+
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+
+.builder-section-title span::before {
+    content: "";
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #60a5fa;
+
+    box-shadow:
+        0 0 8px rgba(59, 130, 246, 0.8);
+}
+
+
+.builder-section-title h2 {
+    letter-spacing: -0.5px;
+}
+
+
+/* ============================================================
+   COMPONENT ROW
+   ============================================================ */
+
+.component-row {
+    position: relative;
+
+    border-bottom:
+        1px solid rgba(226, 232, 240, 0.65);
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+.component-row:not(.component-selected):hover {
+    background:
+        linear-gradient(90deg,
+            rgba(239, 246, 255, 0.75),
+            rgba(255, 255, 255, 0.25));
+}
+
+
+.component-row:not(.component-selected)::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 18px;
+    bottom: 18px;
+
+    width: 2px;
+
+    background: transparent;
+
+    border-radius: 10px;
+
+    transition:
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.component-row:not(.component-selected):hover::before {
+    background: #60a5fa;
+
+    box-shadow:
+        0 0 12px rgba(59, 130, 246, 0.6);
+}
+
+
+/* ============================================================
+   NUMBER
+   ============================================================ */
+
+.component-number {
+    background:
+        linear-gradient(145deg,
+            #eff6ff,
+            #dbeafe);
+
+    border:
+        1px solid rgba(96, 165, 250, 0.20);
+
+    color: #2563eb;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+
+/* ============================================================
+   COMPONENT ICON
+   ============================================================ */
+
+.component-icon {
+    background:
+        linear-gradient(145deg,
+            rgba(239, 246, 255, 0.95),
+            rgba(248, 250, 252, 0.75));
+
+    border:
+        1px solid rgba(96, 165, 250, 0.20);
+
+    box-shadow:
+        0 6px 16px rgba(37, 99, 235, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.component-row:hover .component-icon {
+    transform:
+        translateY(-2px) scale(1.04);
+
+    box-shadow:
+        0 10px 24px rgba(37, 99, 235, 0.12),
+        0 0 18px rgba(96, 165, 250, 0.08);
+}
+
+
+/* ============================================================
+   SELECT BUTTON
+   ============================================================ */
+
+.select-component-button {
+    position: relative;
+
+    border:
+        1px solid rgba(37, 99, 235, 0.28);
+
+    background:
+        rgba(239, 246, 255, 0.45);
+
+    backdrop-filter: blur(8px);
+
+    color: #2563eb;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+    overflow: hidden;
+}
+
+
+.select-component-button::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(110deg,
+            transparent 30%,
+            rgba(255, 255, 255, 0.5),
+            transparent 70%);
+
+    transform: translateX(-120%);
+
+    transition:
+        transform 0.45s ease;
+}
+
+
+.select-component-button:hover::before {
+    transform: translateX(120%);
+}
+
+
+.select-component-button:hover {
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #1d4ed8);
+
+    border-color: #2563eb;
+
+    box-shadow:
+        0 8px 22px rgba(37, 99, 235, 0.22);
+}
+
+
+/* ============================================================
+   SELECTED COMPONENT
+   ============================================================ */
+
+.component-row.component-selected {
+    position: relative;
+
+    background:
+        linear-gradient(90deg,
+            rgba(239, 246, 255, 0.95),
+            rgba(248, 250, 252, 0.55));
+
+    border-bottom-color:
+        rgba(147, 197, 253, 0.25);
+}
+
+
+.component-row.component-selected::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 3px;
+
+    background:
+        linear-gradient(to bottom,
+            #60a5fa,
+            #2563eb,
+            #1d4ed8);
+
+    box-shadow:
+        0 0 16px rgba(37, 99, 235, 0.4);
+}
+
+
+/* ============================================================
+   SELECTED PRODUCT
+   ============================================================ */
+
+.component-row.component-selected .selected-product {
+    padding: 10px 12px;
+
+    border:
+        1px solid rgba(147, 197, 253, 0.18);
+
+    border-radius: 12px;
+
+    background:
+        rgba(255, 255, 255, 0.62);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+
+.component-row.component-selected .selected-product-main {
+    padding-left: 2px;
+}
+
+
+.component-row.component-selected .selected-product-name-row strong {
+    color: #0f172a;
+}
+
+
+.component-row.component-selected .selected-product-brand {
+    color: #2563eb;
+}
+
+
+/* ============================================================
+   COMMERCIAL DATA
+   ============================================================ */
+
+.component-row.component-selected .selected-product-commercial-item {
+    position: relative;
+
+    padding: 6px 4px;
+
+    border-radius: 8px;
+}
+
+
+.component-row.component-selected .selected-product-commercial-item:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    top: 8px;
+    bottom: 8px;
+
+    width: 1px;
+
+    background:
+        rgba(148, 163, 184, 0.18);
+}
+
+
+.component-row.component-selected .selected-product-price {
+    text-shadow:
+        0 0 12px rgba(37, 99, 235, 0.15);
+}
+
+
+/* ============================================================
+   ADD ANOTHER
+   ============================================================ */
+
+.add-another-button {
+    border:
+        1px solid rgba(148, 163, 184, 0.25);
+
+    background:
+        rgba(255, 255, 255, 0.55);
+
+    backdrop-filter: blur(8px);
+}
+
+
+.add-another-button:hover {
+    background:
+        rgba(239, 246, 255, 0.85);
+
+    border-color:
+        rgba(96, 165, 250, 0.35);
+
+    box-shadow:
+        0 6px 16px rgba(37, 99, 235, 0.08);
+}
+
+
+/* ============================================================
+   OPTIONAL SECTION
+   ============================================================ */
+
+.optional-section-title {
+    background:
+        linear-gradient(135deg,
+            rgba(248, 250, 252, 0.92),
+            rgba(239, 246, 255, 0.5));
+}
+
+
+.optional-component-row {
+    background:
+        rgba(255, 255, 255, 0.35);
+}
+
+
+.optional-component-row:hover {
+    background:
+        rgba(239, 246, 255, 0.65);
+}
+
+
+/* ============================================================
+   SUMMARY — MI PC
+   ============================================================ */
+
+.build-summary {
+    position: sticky;
+
+    top: 25px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(255, 255, 255, 0.95),
+            rgba(248, 250, 252, 0.82));
+
+    border:
+        1px solid rgba(96, 165, 250, 0.24);
+
+    border-radius: 24px;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 22px 60px rgba(15, 23, 42, 0.09),
+        0 0 35px rgba(37, 99, 235, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+
+/* glow interno */
+
+.build-summary::before {
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    right: -130px;
+    top: -130px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(59, 130, 246, 0.12),
+            transparent 70%);
+
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   SUMMARY HEADER
+   ============================================================ */
+
+.summary-header {
+    position: relative;
+
+    padding: 28px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(239, 246, 255, 0.7),
+            rgba(255, 255, 255, 0.35));
+
+    border-bottom:
+        1px solid rgba(148, 163, 184, 0.15);
+}
+
+
+.summary-header span {
+    color: #2563eb;
+
+    font-size: 10px;
+    font-weight: 900;
+
+    letter-spacing: 2px;
+}
+
+
+.summary-header h2 {
+    letter-spacing: -0.5px;
+}
+
+
+/* ============================================================
+   COMPATIBILITY STATUS
+   ============================================================ */
+
+.summary-status {
+    position: relative;
+
+    background:
+        linear-gradient(135deg,
+            rgba(240, 253, 244, 0.95),
+            rgba(236, 253, 245, 0.7));
+
+    border:
+        1px solid rgba(74, 222, 128, 0.25);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+
+.status-icon {
+    box-shadow:
+        0 0 14px rgba(34, 197, 94, 0.25);
+}
+
+
+/* ============================================================
+   COMPATIBILITY ERROR
+   ============================================================ */
+
+.summary-status-error {
+    background:
+        linear-gradient(135deg,
+            rgba(255, 247, 247, 0.95),
+            rgba(254, 226, 226, 0.55));
+
+    border-color:
+        rgba(248, 113, 113, 0.28);
+}
+
+
+.compatibility-alert {
+    box-shadow:
+        0 8px 25px rgba(220, 38, 38, 0.05);
+}
+
+
+/* ============================================================
+   SUMMARY ITEMS
+   ============================================================ */
+
+.summary-item {
+    transition:
+        background 0.2s ease,
+        padding-left 0.2s ease;
+}
+
+
+.summary-item:hover {
+    padding-left: 5px;
+
+    background:
+        rgba(239, 246, 255, 0.35);
+}
+
+
+.summary-item strong {
+    color: #0f172a;
+}
+
+
+/* ============================================================
+   PRICE BREAKDOWN
+   ============================================================ */
+
+.summary-price-breakdown {
+    border-color:
+        rgba(148, 163, 184, 0.18);
+}
+
+
+/* ============================================================
+   TOTAL
+   ============================================================ */
+
+.summary-total {
+    position: relative;
+
+    border-top:
+        1px solid rgba(96, 165, 250, 0.20);
+}
+
+
+.summary-total strong {
+    font-size: 28px;
+
+    text-shadow:
+        0 0 18px rgba(37, 99, 235, 0.18);
+}
+
+
+/* ============================================================
+   POWER ESTIMATE
+   ============================================================ */
+
+.power-estimate {
+    position: relative;
+
+    background:
+        linear-gradient(135deg,
+            rgba(239, 246, 255, 0.72),
+            rgba(248, 250, 252, 0.65));
+
+    border:
+        1px solid rgba(147, 197, 253, 0.18);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+
+.power-estimate-header strong {
+    color: #2563eb;
+}
+
+
+/* ============================================================
+   FINISH BUTTON
+   ============================================================ */
+
+.finish-build-button {
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #1d4ed8);
+
+    border:
+        1px solid rgba(96, 165, 250, 0.35);
+
+    box-shadow:
+        0 10px 25px rgba(37, 99, 235, 0.20);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+
+.finish-build-button::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(110deg,
+            transparent 25%,
+            rgba(255, 255, 255, 0.22),
+            transparent 75%);
+
+    transform: translateX(-120%);
+
+    transition:
+        transform 0.5s ease;
+}
+
+
+.finish-build-button:hover::before {
+    transform: translateX(120%);
+}
+
+
+.finish-build-button:hover {
+    transform:
+        translateY(-2px);
+
+    filter: brightness(1.06);
+
+    box-shadow:
+        0 15px 32px rgba(37, 99, 235, 0.28),
+        0 0 20px rgba(59, 130, 246, 0.12);
+}
+
+
+/* ============================================================
+   TIP
+   ============================================================ */
+
+.builder-tip {
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(135deg,
+            rgba(239, 246, 255, 0.82),
+            rgba(255, 255, 255, 0.72));
+
+    border:
+        1px solid rgba(147, 197, 253, 0.25);
+
+    border-radius: 18px;
+
+    backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 12px 30px rgba(37, 99, 235, 0.05);
+}
+
+
+.builder-tip::after {
+    content: "";
+
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    right: -70px;
+    bottom: -90px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(59, 130, 246, 0.12),
+            transparent 70%);
+
+    pointer-events: none;
+}
+
+
+.tip-icon {
+    filter:
+        drop-shadow(0 0 8px rgba(251, 191, 36, 0.25));
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 700px) {
+
+    .builder-header {
+        padding: 26px 22px;
+        border-radius: 20px;
+    }
+
+    .builder-status {
+        min-width: 0;
+    }
+
+    .builder-components,
+    .build-summary {
+        border-radius: 20px;
+    }
+
+}
+
+/* =========================================================
+   BUILDER HEADER — DARK SKEUOMORPHIC TECH
+========================================================= */
+
+.header-builder {
+    position: relative;
+    z-index: 100;
+
+    background:
+        linear-gradient(180deg,
+            #172338 0%,
+            #101a2b 55%,
+            #0c1524 100%) !important;
+
+    color: #f8fafc !important;
+
+    border-bottom:
+        1px solid rgba(96, 165, 250, 0.22) !important;
+
+    box-shadow:
+        0 5px 18px rgba(2, 6, 23, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.45) !important;
+}
+
+
+/* =========================================================
+   REFLEJO SUPERIOR
+========================================================= */
+
+.header-builder::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 8%;
+    right: 8%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(147, 197, 253, 0.35),
+            transparent);
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   GLOW INFERIOR
+========================================================= */
+
+.header-builder::after {
+    content: "";
+
+    position: absolute;
+
+    left: 15%;
+    right: 15%;
+    bottom: -1px;
+
+    height: 2px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(59, 130, 246, 0.65),
+            transparent);
+
+    box-shadow:
+        0 0 12px rgba(37, 99, 235, 0.35);
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.header-builder .logo {
+    color: #f8fafc !important;
+
+    font-size: 26px;
+
+    font-weight: 900;
+
+    letter-spacing: -0.8px;
+
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.45);
+
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease;
+}
+
+
+.header-builder .logo span {
+    color: #60a5fa !important;
+
+    text-shadow:
+        0 0 12px rgba(96, 165, 250, 0.45);
+}
+
+
+.header-builder .logo:hover {
+    transform:
+        translateY(-1px);
+
+    filter:
+        drop-shadow(0 0 10px rgba(96, 165, 250, 0.25));
+}
+
+
+/* =========================================================
+   SEARCH — METAL / INSET
+========================================================= */
+
+.header-builder .search {
+    height: 44px;
+
+    background:
+        linear-gradient(180deg,
+            #0b1424,
+            #111d31) !important;
+
+    border:
+        1px solid rgba(148, 163, 184, 0.20) !important;
+
+    border-radius: 11px;
+
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.025),
+        0 3px 8px rgba(0, 0, 0, 0.20);
+
+    overflow: hidden;
+}
+
+
+.header-builder .search:focus-within {
+    border-color:
+        rgba(96, 165, 250, 0.55) !important;
+
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.45),
+        0 0 0 2px rgba(37, 99, 235, 0.12),
+        0 0 18px rgba(37, 99, 235, 0.12);
+}
+
+
+.header-builder .search input {
+    color: #e2e8f0 !important;
+
+    background: transparent !important;
+}
+
+
+.header-builder .search input::placeholder {
+    color: #7f8ea3 !important;
+}
+
+
+.header-builder .search button {
+    background:
+        linear-gradient(145deg,
+            #3b82f6,
+            #1d4ed8) !important;
+
+    color: #ffffff !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.18);
+
+    transition:
+        filter 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.header-builder .search button:hover {
+    filter:
+        brightness(1.12);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 0 15px rgba(59, 130, 246, 0.35);
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.header-builder nav {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+}
+
+
+/* CADA OPCIÓN */
+
+.header-builder nav a {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding:
+        10px 13px;
+
+    color: #cbd5e1 !important;
+
+    font-size: 14px;
+    font-weight: 750;
+
+    border-radius: 9px;
+
+    border:
+        1px solid transparent;
+
+    text-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.4);
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* HOVER */
+
+.header-builder nav a:hover {
+    color: #ffffff !important;
+
+    background:
+        linear-gradient(145deg,
+            rgba(59, 130, 246, 0.20),
+            rgba(30, 64, 175, 0.28));
+
+    border-color:
+        rgba(96, 165, 250, 0.25);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 4px 12px rgba(0, 0, 0, 0.20),
+        0 0 12px rgba(37, 99, 235, 0.08);
+
+    transform:
+        translateY(-1px);
+}
+
+
+/* =========================================================
+   EFECTO DE BOTÓN PRESIONADO
+========================================================= */
+
+.header-builder nav a:active {
+    transform:
+        translateY(1px);
+
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================================================
+   LÍNEA AZUL AL HOVER
+========================================================= */
+
+.header-builder nav a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 3px;
+
+    width: 0;
+    height: 2px;
+
+    border-radius: 10px;
+
+    background: #60a5fa;
+
+    box-shadow:
+        0 0 8px rgba(96, 165, 250, 0.8);
+
+    transform:
+        translateX(-50%);
+
+    transition:
+        width 0.2s ease;
+}
+
+
+.header-builder nav a:hover::after {
+    width: 22px;
+}
+
+
+/* =========================================================
+   BUILDER COMO OPCIÓN DESTACADA
+========================================================= */
+
+.header-builder nav a[href="/builder"] {
+    color: #ffffff !important;
+
+    background:
+        linear-gradient(145deg,
+            rgba(37, 99, 235, 0.28),
+            rgba(30, 64, 175, 0.20));
+
+    border:
+        1px solid rgba(96, 165, 250, 0.25);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 4px 12px rgba(15, 23, 42, 0.22);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .header-builder {
+        background:
+            linear-gradient(180deg,
+                #172338,
+                #0c1524) !important;
+    }
+
+}

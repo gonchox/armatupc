@@ -1,0 +1,1225 @@
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    position: relative;
+
+    min-height: 100vh;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(500px, 0.88fr) minmax(650px, 1.12fr);
+
+    align-items: center;
+
+    overflow: hidden;
+
+    padding: 95px 5% 55px;
+
+    background:
+        radial-gradient(circle at 73% 48%,
+            rgba(37, 99, 235, 0.30),
+            transparent 31%),
+        radial-gradient(circle at 94% 8%,
+            rgba(59, 130, 246, 0.14),
+            transparent 27%),
+        radial-gradient(circle at 18% 85%,
+            rgba(20, 70, 180, 0.13),
+            transparent 32%),
+        linear-gradient(135deg,
+            #030817 0%,
+            #061126 48%,
+            #071a3b 100%);
+}
+
+
+/* =========================================================
+   HERO BACKGROUND
+========================================================= */
+
+.hero-background-glow {
+    position: absolute;
+
+    width: 680px;
+    height: 680px;
+
+    right: 7%;
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(37, 99, 235, 0.23),
+            rgba(37, 99, 235, 0.07) 42%,
+            transparent 70%);
+
+    filter: blur(25px);
+
+    pointer-events: none;
+}
+
+
+.hero-grid {
+    position: absolute;
+
+    inset: 0;
+
+    opacity: 0.12;
+
+    background-image:
+        linear-gradient(rgba(96, 165, 250, 0.16) 1px,
+            transparent 1px),
+        linear-gradient(90deg,
+            rgba(96, 165, 250, 0.16) 1px,
+            transparent 1px);
+
+    background-size: 75px 75px;
+
+    mask-image:
+        radial-gradient(ellipse at center,
+            black 0%,
+            transparent 73%);
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   HERO GLOWS
+========================================================= */
+
+.hero-glow {
+    position: absolute;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    filter: blur(85px);
+}
+
+
+.hero-glow-one {
+    width: 420px;
+    height: 420px;
+
+    right: 18%;
+    top: 25%;
+
+    background:
+        rgba(37, 99, 235, 0.12);
+}
+
+
+.hero-glow-two {
+    width: 300px;
+    height: 300px;
+
+    left: 17%;
+    bottom: -120px;
+
+    background:
+        rgba(0, 102, 255, 0.10);
+}
+
+
+/* =========================================================
+   HERO CONTENT
+========================================================= */
+
+.hero-content {
+    position: relative;
+
+    z-index: 10;
+
+    max-width: 650px;
+
+    padding-left: 2%;
+}
+
+
+.hero-badge {
+    width: fit-content;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 24px;
+
+    padding: 9px 17px;
+
+    border:
+        1px solid rgba(96, 165, 250, 0.42);
+
+    border-radius: 30px;
+
+    background:
+        rgba(15, 39, 82, 0.42);
+
+    color: #60a5fa;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 0 25px rgba(37, 99, 235, 0.08);
+}
+
+
+.hero-badge-dot {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #3b82f6;
+
+    box-shadow:
+        0 0 12px #3b82f6;
+
+    animation:
+        hero-pulse 2s infinite;
+}
+
+
+@keyframes hero-pulse {
+
+    0%,
+    100% {
+        opacity: 0.55;
+
+        transform:
+            scale(0.85);
+    }
+
+    50% {
+        opacity: 1;
+
+        transform:
+            scale(1.15);
+    }
+}
+
+
+/* =========================================================
+   HERO TITLE
+========================================================= */
+
+.hero h1 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size:
+        clamp(54px, 5.5vw, 80px);
+
+    line-height: 0.99;
+
+    font-weight: 900;
+
+    letter-spacing: -3px;
+}
+
+
+.hero h1 span {
+    color: #3b82f6;
+
+    background:
+        linear-gradient(90deg,
+            #3b82f6,
+            #60a5fa);
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+.hero p {
+    max-width: 590px;
+
+    margin:
+        29px 0 34px;
+
+    color: #cbd5e1;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   HERO BUTTON
+========================================================= */
+
+.hero-button {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding:
+        15px 22px;
+
+    border:
+        1px solid rgba(96, 165, 250, 0.55);
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #1d4ed8);
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+    box-shadow:
+        0 12px 30px rgba(37, 99, 235, 0.30),
+
+        inset 0 1px 0 rgba(255, 255, 255, 0.20);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+
+.hero-button:hover {
+    transform:
+        translateY(-3px);
+
+    filter:
+        brightness(1.08);
+
+    box-shadow:
+        0 18px 45px rgba(37, 99, 235, 0.45),
+
+        0 0 30px rgba(37, 99, 235, 0.22);
+}
+
+
+.hero-button-icon {
+    width: 22px;
+    height: 22px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 19px;
+}
+
+
+.hero-arrow {
+    font-size: 21px;
+
+    margin-left: 4px;
+
+    transition:
+        transform 0.25s ease;
+}
+
+
+.hero-button:hover .hero-arrow {
+    transform:
+        translateX(5px);
+}
+
+
+/* =========================================================
+   HERO BENEFITS
+========================================================= */
+
+.hero-benefits {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-top: 52px;
+}
+
+
+.hero-benefit {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 145px;
+}
+
+
+.benefit-icon {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid rgba(59, 130, 246, 0.28);
+
+    border-radius: 11px;
+
+    background:
+        rgba(30, 64, 175, 0.13);
+
+    color: #60a5fa;
+
+    font-size: 17px;
+
+    box-shadow:
+        inset 0 0 15px rgba(37, 99, 235, 0.05);
+}
+
+
+.hero-benefit strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #e2e8f0;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+
+.hero-benefit span {
+    display: block;
+
+    color: #64748b;
+
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   HERO VISUAL
+========================================================= */
+
+.hero-visual {
+    position: relative;
+
+    width: 100%;
+
+    height: 760px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: visible;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   PC GLOW
+========================================================= */
+
+.pc-glow {
+    position: absolute;
+
+    width: 760px;
+    height: 760px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(37, 99, 235, 0.34),
+            rgba(37, 99, 235, 0.13) 40%,
+            transparent 72%);
+
+    filter: blur(28px);
+
+    animation:
+        pc-glow-animation 5s ease-in-out infinite;
+}
+
+
+@keyframes pc-glow-animation {
+
+    0%,
+    100% {
+
+        transform:
+            translate(-50%, -50%) scale(0.95);
+
+        opacity: 0.72;
+    }
+
+    50% {
+
+        transform:
+            translate(-50%, -50%) scale(1.08);
+
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   PC CONTAINER
+========================================================= */
+
+.pc-container {
+    position: relative;
+
+    z-index: 5;
+
+    width: 125%;
+
+    height: 700px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    user-select: none;
+
+    -webkit-user-select: none;
+
+    pointer-events: none;
+
+    animation:
+        pc-floating 5s ease-in-out infinite;
+}
+
+
+.hero-pc {
+    position: relative;
+
+    width: 1120px;
+
+    max-width: none;
+
+    height: auto;
+
+    max-height: 760px;
+
+    object-fit: contain;
+
+    display: block;
+
+    margin: 0 auto;
+
+    user-select: none;
+
+    -webkit-user-select: none;
+
+    -webkit-user-drag: none;
+
+    pointer-events: none;
+
+    filter:
+        drop-shadow(0 35px 50px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 45px rgba(37, 99, 235, 0.25));
+}
+
+
+@keyframes pc-floating {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-12px);
+    }
+}
+
+
+/* =========================================================
+   ORBITS
+========================================================= */
+
+.orbit {
+    position: absolute;
+
+    z-index: 2;
+
+    border:
+        1px solid rgba(59, 130, 246, 0.35);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+
+.orbit-1 {
+    width: 710px;
+    height: 225px;
+
+    transform:
+        rotate(-16deg);
+
+    animation:
+        orbit-animation-1 12s linear infinite;
+}
+
+
+.orbit-2 {
+    width: 830px;
+    height: 260px;
+
+    transform:
+        rotate(18deg);
+
+    opacity: 0.32;
+
+    animation:
+        orbit-animation-2 16s linear infinite reverse;
+}
+
+
+.orbit-3 {
+    width: 570px;
+    height: 165px;
+
+    transform:
+        rotate(-8deg);
+
+    opacity: 0.20;
+
+    border-style: dashed;
+
+    animation:
+        orbit-animation-1 18s linear infinite reverse;
+}
+
+
+@keyframes orbit-animation-1 {
+
+    from {
+        transform:
+            rotate(-16deg) scale(1);
+    }
+
+    50% {
+        transform:
+            rotate(-10deg) scale(1.04);
+    }
+
+    to {
+        transform:
+            rotate(-16deg) scale(1);
+    }
+}
+
+
+@keyframes orbit-animation-2 {
+
+    from {
+        transform:
+            rotate(18deg) scale(1);
+    }
+
+    50% {
+        transform:
+            rotate(23deg) scale(1.03);
+    }
+
+    to {
+        transform:
+            rotate(18deg) scale(1);
+    }
+}
+
+
+/* =========================================================
+   FLOATING TECH
+========================================================= */
+
+.floating-tech {
+    position: absolute;
+
+    z-index: 8;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding:
+        9px 14px;
+
+    border:
+        1px solid rgba(96, 165, 250, 0.35);
+
+    border-radius: 9px;
+
+    background:
+        rgba(7, 13, 25, 0.72);
+
+    backdrop-filter:
+        blur(10px);
+
+    color: #bfdbfe;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================================
+   STATUS DOT
+========================================================= */
+
+.tech-dot {
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #60a5fa;
+
+    box-shadow:
+        0 0 10px rgba(96, 165, 250, 0.9);
+}
+
+
+/* =========================================================
+   GPU
+========================================================= */
+
+.tech-gpu {
+    top: 15%;
+    right: 1%;
+
+    animation:
+        tech-floating 4s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   CPU
+========================================================= */
+
+.tech-cpu {
+    top: 44%;
+    left: -3%;
+
+    animation:
+        tech-floating 5s ease-in-out infinite 0.5s;
+}
+
+
+/* =========================================================
+   SSD
+========================================================= */
+
+.tech-ssd {
+    bottom: 15%;
+    right: 2%;
+
+    animation:
+        tech-floating 4.5s ease-in-out infinite 1s;
+}
+
+
+/* =========================================================
+   RAM
+========================================================= */
+
+.tech-ram {
+    bottom: 10%;
+    left: 4%;
+
+    animation:
+        tech-floating 4.8s ease-in-out infinite 1.4s;
+}
+
+
+/* =========================================================
+   COOLER
+========================================================= */
+
+.tech-cooler {
+    top: 9%;
+    left: 10%;
+
+    animation:
+        tech-floating 5.2s ease-in-out infinite 1.8s;
+}
+
+
+/* =========================================================
+   PSU
+========================================================= */
+
+.tech-psu {
+    top: 47%;
+    right: -1%;
+
+    animation:
+        tech-floating 4.6s ease-in-out infinite 2.2s;
+}
+
+
+/* =========================================================
+   TECH FLOATING ANIMATION
+========================================================= */
+
+@keyframes tech-floating {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-9px);
+    }
+}
+
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+.particle {
+    position: absolute;
+
+    z-index: 4;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #60a5fa;
+
+    box-shadow:
+        0 0 12px rgba(96, 165, 250, 0.9);
+
+    animation:
+        particle-animation 4s ease-in-out infinite;
+}
+
+
+.particle-1 {
+    top: 19%;
+    left: 16%;
+}
+
+
+.particle-2 {
+    top: 29%;
+    right: 18%;
+
+    animation-delay: 1s;
+}
+
+
+.particle-3 {
+    bottom: 22%;
+    left: 13%;
+
+    animation-delay: 2s;
+}
+
+
+.particle-4 {
+    bottom: 31%;
+    right: 14%;
+
+    animation-delay: 0.5s;
+}
+
+
+.particle-5 {
+    top: 17%;
+    right: 42%;
+
+    animation-delay: 1.7s;
+}
+
+
+@keyframes particle-animation {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0) scale(1);
+
+        opacity: 0.45;
+    }
+
+    50% {
+
+        transform:
+            translateY(-13px) scale(1.3);
+
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET / LAPTOP
+========================================================= */
+
+@media (max-width: 1150px) {
+
+    .hero {
+
+        grid-template-columns:
+            minmax(0, 0.85fr) minmax(520px, 1.15fr);
+
+        padding:
+            40px 3%;
+    }
+
+
+    .hero h1 {
+
+        font-size: 54px;
+    }
+
+
+    .hero-visual {
+
+        height: 590px;
+
+        min-height: 590px;
+    }
+
+
+    .pc-container {
+
+        width: 120%;
+
+        height: 590px;
+    }
+
+
+    .hero-pc {
+
+        width: 820px;
+
+        max-height: 620px;
+    }
+
+
+    .pc-glow {
+
+        width: 600px;
+
+        height: 600px;
+    }
+
+
+    .orbit-1 {
+
+        width: 560px;
+
+        height: 180px;
+    }
+
+
+    .orbit-2 {
+
+        width: 670px;
+
+        height: 215px;
+    }
+
+
+    .hero-benefits {
+
+        gap: 9px;
+    }
+
+
+    .hero-benefit {
+
+        min-width: 125px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .hero {
+
+        min-height: auto;
+
+        grid-template-columns:
+            1fr;
+
+        padding:
+            65px 30px 0;
+    }
+
+
+    .hero-content {
+
+        max-width: 700px;
+
+        margin: 0 auto;
+
+        padding: 0;
+    }
+
+
+    .hero h1 {
+
+        font-size:
+            clamp(48px, 8vw, 68px);
+    }
+
+
+    .hero-visual {
+
+        height: 500px;
+
+        min-height: 500px;
+
+        margin-top: 10px;
+    }
+
+
+    .pc-container {
+
+        width: 115%;
+
+        height: 500px;
+    }
+
+
+    .hero-pc {
+
+        width: 720px;
+
+        max-height: 520px;
+    }
+
+
+    .pc-glow {
+
+        width: 500px;
+
+        height: 500px;
+    }
+
+
+    .hero-background-glow {
+
+        right: 50%;
+
+        transform:
+            translate(50%,
+                -30%);
+    }
+
+
+    .tech-gpu {
+
+        right: 5%;
+    }
+
+
+    .tech-cpu {
+
+        left: 5%;
+    }
+
+
+    .tech-ssd {
+
+        right: 8%;
+    }
+
+
+    .tech-ram {
+
+        left: 7%;
+    }
+
+
+    .tech-cooler {
+
+        left: 12%;
+    }
+
+
+    .tech-psu {
+
+        right: 4%;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .hero {
+
+        padding:
+            55px 22px 0;
+    }
+
+
+    .hero-badge {
+
+        font-size: 10px;
+
+        letter-spacing: 1.4px;
+    }
+
+
+    .hero h1 {
+
+        font-size: 42px;
+
+        letter-spacing: -1.5px;
+    }
+
+
+    .hero p {
+
+        font-size: 17px;
+    }
+
+
+    .hero-benefits {
+
+        display: grid;
+
+        grid-template-columns:
+            1fr;
+
+        gap: 12px;
+
+        margin-top: 40px;
+    }
+
+
+    .hero-benefit {
+
+        min-width: 0;
+    }
+
+
+    .hero-visual {
+
+        height: 390px;
+
+        min-height: 390px;
+
+        margin-top: 10px;
+    }
+
+
+    .pc-container {
+
+        width: 125%;
+
+        height: 390px;
+    }
+
+
+    .hero-pc {
+
+        width: 600px;
+
+        max-height: 410px;
+    }
+
+
+    .pc-glow {
+
+        width: 350px;
+
+        height: 350px;
+    }
+
+
+    .orbit {
+
+        display: none;
+    }
+
+
+    .floating-tech {
+
+        display: none;
+    }
+
+
+    .particle {
+
+        display: none;
+    }
+}

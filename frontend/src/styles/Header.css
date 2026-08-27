@@ -162,16 +162,16 @@
     background: transparent;
 
     padding:
-        9px 15px;
+        10px 16px;
 
     border-radius: 8px;
 
     color:
-        rgba(226, 232, 240, 0.82);
+        rgba(226, 232, 240, 0.88);
 
     font-family: inherit;
 
-    font-size: 13px;
+    font-size: 15px;
 
     font-weight: 600;
 
@@ -179,7 +179,8 @@
 
     transition:
         color 0.25s ease,
-        background 0.25s ease;
+        background 0.25s ease,
+        transform 0.25s ease;
 }
 
 
@@ -760,9 +761,13 @@
 
     .logo-text {
 
-        font-size:
-            18px;
+        color: #f8fafc;
 
+        font-size: 22px;
+
+        font-weight: 800;
+
+        letter-spacing: -0.6px;
     }
 
 
@@ -839,4 +844,9 @@
 
     }
 
+}
+
+.header-comparison {
+    background: red !important;
+    opacity: 1 !important;
 }

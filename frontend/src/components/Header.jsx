@@ -1,11 +1,23 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 import "../styles/Header.css";
 
 function Header() {
 
     const navigate = useNavigate();
+    const location = useLocation();
+
+    // =========================================================
+    // VISTA ACTUAL
+    // =========================================================
+
+    const isBuilder =
+        location.pathname === "/builder";
+
+    const isComparison =
+        location.pathname.startsWith("/comparacion");
+
 
     const [query, setQuery] = useState("");
 
@@ -46,9 +58,22 @@ function Header() {
     };
 
 
+    // =========================================================
+    // HEADER CLASS
+    // =========================================================
+
+    const headerClass = [
+        "header",
+        isBuilder ? "header-builder" : "",
+        isComparison ? "header-comparison" : ""
+    ]
+        .filter(Boolean)
+        .join(" ");
+
+
     return (
 
-        <header className="header">
+        <header className={headerClass}>
 
             <div className="header-content">
 
@@ -88,7 +113,10 @@ function Header() {
 
                     <button
                         type="button"
-                        className="nav-link"
+                        className={`nav-link ${location.pathname.startsWith("/productos")
+                            ? "active"
+                            : ""
+                            }`}
                         onClick={() => goTo("/productos")}
                     >
                         Productos
@@ -97,7 +125,10 @@ function Header() {
 
                     <button
                         type="button"
-                        className="nav-link"
+                        className={`nav-link ${isComparison
+                            ? "active"
+                            : ""
+                            }`}
                         onClick={() => goTo("/comparar")}
                     >
                         Comparar
@@ -106,7 +137,10 @@ function Header() {
 
                     <button
                         type="button"
-                        className="nav-link"
+                        className={`nav-link ${isBuilder
+                            ? "active"
+                            : ""
+                            }`}
                         onClick={() => goTo("/builder")}
                     >
                         Builder
@@ -115,7 +149,10 @@ function Header() {
 
                     <button
                         type="button"
-                        className="nav-link"
+                        className={`nav-link ${location.pathname.startsWith("/tiendas")
+                            ? "active"
+                            : ""
+                            }`}
                         onClick={() => goTo("/tiendas")}
                     >
                         Tiendas
@@ -217,6 +254,11 @@ function Header() {
 
                 <button
                     type="button"
+                    className={
+                        location.pathname.startsWith("/productos")
+                            ? "active"
+                            : ""
+                    }
                     onClick={() => goTo("/productos")}
                 >
                     Productos
@@ -225,6 +267,11 @@ function Header() {
 
                 <button
                     type="button"
+                    className={
+                        isComparison
+                            ? "active"
+                            : ""
+                    }
                     onClick={() => goTo("/comparar")}
                 >
                     Comparar
@@ -233,6 +280,11 @@ function Header() {
 
                 <button
                     type="button"
+                    className={
+                        isBuilder
+                            ? "active"
+                            : ""
+                    }
                     onClick={() => goTo("/builder")}
                 >
                     ⚡ Armar mi PC
@@ -241,6 +293,11 @@ function Header() {
 
                 <button
                     type="button"
+                    className={
+                        location.pathname.startsWith("/tiendas")
+                            ? "active"
+                            : ""
+                    }
                     onClick={() => goTo("/tiendas")}
                 >
                     Tiendas

@@ -1,0 +1,870 @@
+/* =========================================================
+   CATEGORIES
+========================================================= */
+
+.categories {
+
+    position: relative;
+
+    width:
+        min(1400px, calc(100% - 60px));
+
+    margin: 0 auto;
+
+    padding:
+        100px 40px 115px;
+
+    overflow: hidden;
+
+}
+
+
+/* =========================================================
+   BACKGROUND GLOW
+========================================================= */
+
+.categories::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    left: -250px;
+    top: 120px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(37, 99, 235, 0.08),
+            transparent 68%);
+
+    pointer-events: none;
+
+}
+
+
+.categories::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    right: -230px;
+    bottom: -150px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(59, 130, 246, 0.06),
+            transparent 70%);
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.categories-header {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    margin-bottom: 48px;
+
+}
+
+
+.categories-header h2 {
+
+    margin:
+        12px 0 14px;
+
+    color: #0f172a;
+
+    font-size:
+        clamp(36px, 4vw, 50px);
+
+    line-height: 1.05;
+
+    font-weight: 850;
+
+    letter-spacing: -1.8px;
+
+}
+
+
+.categories-header p {
+
+    max-width: 620px;
+
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 17px;
+
+    line-height: 1.65;
+
+}
+
+
+/* =========================================================
+   SECTION LABEL
+========================================================= */
+
+.categories .section-label {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    color: #2563eb;
+
+    font-size: 12px;
+
+    font-weight: 850;
+
+    letter-spacing: 2.8px;
+
+}
+
+
+.categories .section-label::before {
+
+    content: "";
+
+    width: 24px;
+
+    height: 2px;
+
+    border-radius: 10px;
+
+    background: #2563eb;
+
+    box-shadow:
+        0 0 10px rgba(37, 99, 235, 0.35);
+
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.category-grid {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.category-card {
+
+    position: relative;
+
+    min-height: 310px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    padding: 28px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(145deg,
+            rgba(255, 255, 255, 0.94),
+            rgba(248, 250, 252, 0.90));
+
+    border:
+        1px solid rgba(226, 232, 240, 0.95);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.045);
+
+    backdrop-filter:
+        blur(14px);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+
+}
+
+
+/* =========================================================
+   CARD GLOW
+========================================================= */
+
+.category-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 240px;
+    height: 240px;
+
+    top: -125px;
+    right: -115px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(37, 99, 235, 0.14),
+            transparent 68%);
+
+    opacity: 0.7;
+
+    transition:
+        transform 0.5s ease,
+        opacity 0.4s ease;
+
+}
+
+
+.category-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 28px;
+    right: 28px;
+    bottom: 0;
+
+    height: 1px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(37, 99, 235, 0.35),
+            transparent);
+
+    opacity: 0;
+
+    transform:
+        scaleX(0.4);
+
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease;
+
+}
+
+
+.category-card:hover {
+
+    transform:
+        translateY(-9px);
+
+    border-color:
+        rgba(37, 99, 235, 0.28);
+
+    box-shadow:
+        0 22px 50px rgba(15, 23, 42, 0.10),
+        0 0 35px rgba(37, 99, 235, 0.06);
+
+}
+
+
+.category-card:hover::before {
+
+    transform:
+        scale(1.35);
+
+    opacity: 1;
+
+}
+
+
+.category-card:hover::after {
+
+    opacity: 1;
+
+    transform:
+        scaleX(1);
+
+}
+
+
+/* =========================================================
+   CARD TOP
+========================================================= */
+
+.category-card-top {
+
+    position: relative;
+
+    z-index: 3;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+}
+
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.category-icon {
+
+    position: relative;
+
+    width: 66px;
+    height: 66px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border:
+        1px solid rgba(37, 99, 235, 0.18);
+
+    border-radius: 17px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(239, 246, 255, 0.95),
+            rgba(219, 234, 254, 0.72));
+
+    color: #2563eb;
+
+    font-size: 29px;
+
+    box-shadow:
+        inset 0 0 22px rgba(37, 99, 235, 0.05),
+        0 8px 20px rgba(37, 99, 235, 0.06);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+
+}
+
+
+.category-icon::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -5px;
+
+    border:
+        1px solid rgba(37, 99, 235, 0.08);
+
+    border-radius: 20px;
+
+    opacity: 0;
+
+    transform:
+        scale(0.9);
+
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease;
+
+}
+
+
+.category-card:hover .category-icon {
+
+    transform:
+        translateY(-4px) scale(1.08) rotate(-3deg);
+
+    box-shadow:
+        inset 0 0 25px rgba(37, 99, 235, 0.08),
+        0 12px 25px rgba(37, 99, 235, 0.13);
+
+}
+
+
+.category-card:hover .category-icon::before {
+
+    opacity: 1;
+
+    transform:
+        scale(1);
+
+}
+
+
+/* =========================================================
+   NUMBER
+========================================================= */
+
+.category-number {
+
+    position: relative;
+
+    z-index: 2;
+
+    color: #cbd5e1;
+
+    font-size: 11px;
+
+    font-weight: 850;
+
+    letter-spacing: 1.5px;
+
+}
+
+
+.category-card:hover .category-number {
+
+    color: #93c5fd;
+
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.category-content {
+
+    position: relative;
+
+    z-index: 3;
+
+    margin-top: 32px;
+
+}
+
+
+.category-content h3 {
+
+    margin:
+        0 0 11px;
+
+    color: #0f172a;
+
+    font-size: 21px;
+
+    line-height: 1.2;
+
+    font-weight: 800;
+
+    transition:
+        color 0.25s ease;
+
+}
+
+
+.category-card:hover .category-content h3 {
+
+    color: #1d4ed8;
+
+}
+
+
+.category-content p {
+
+    max-width: 230px;
+
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+
+    line-height: 1.65;
+
+}
+
+
+/* =========================================================
+   DECORATIVE TECH LINE
+========================================================= */
+
+.category-tech-line {
+
+    position: absolute;
+
+    z-index: 2;
+
+    left: 28px;
+
+    bottom: 63px;
+
+    width: 38px;
+
+    height: 2px;
+
+    border-radius: 10px;
+
+    background: #2563eb;
+
+    opacity: 0.25;
+
+    transition:
+        width 0.35s ease,
+        opacity 0.35s ease;
+
+}
+
+
+.category-card:hover .category-tech-line {
+
+    width: 70px;
+
+    opacity: 0.65;
+
+}
+
+
+/* =========================================================
+   LINK
+========================================================= */
+
+.category-link {
+
+    position: relative;
+
+    z-index: 3;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: auto;
+
+    padding-top: 25px;
+
+    color: #2563eb;
+
+    font-size: 13px;
+
+    font-weight: 850;
+
+    letter-spacing: 0.3px;
+
+}
+
+
+.category-link span {
+
+    display: inline-flex;
+
+    font-size: 19px;
+
+    transition:
+        transform 0.25s ease;
+
+}
+
+
+.category-card:hover .category-link span {
+
+    transform:
+        translateX(6px);
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1150px) {
+
+    .category-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+@media (max-width: 750px) {
+
+    .categories {
+
+        width:
+            calc(100% - 40px);
+
+        padding:
+            75px 0 85px;
+
+    }
+
+
+    .categories-header {
+
+        display: block;
+
+    }
+
+
+    .category-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .categories {
+
+        width:
+            calc(100% - 28px);
+
+    }
+
+
+    .category-card {
+
+        min-height: 280px;
+
+        padding: 24px;
+
+    }
+
+}
+
+/* =========================================================
+   MORE COMPONENTS
+========================================================= */
+
+.categories-more {
+
+    position: relative;
+
+    z-index: 3;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+
+    margin-top: 58px;
+
+}
+
+
+/* =========================================================
+   LABEL
+========================================================= */
+
+.categories-more-label {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    color: #2563eb;
+
+    font-size: 11px;
+
+    font-weight: 850;
+
+    letter-spacing: 3px;
+
+}
+
+
+.categories-more-label::before,
+.categories-more-label::after {
+
+    content: "";
+
+    width: 30px;
+
+    height: 1px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(37, 99, 235, 0.45));
+
+}
+
+
+.categories-more-label::after {
+
+    background:
+        linear-gradient(90deg,
+            rgba(37, 99, 235, 0.45),
+            transparent);
+
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.categories-more p {
+
+    margin:
+        13px 0 21px;
+
+    color: #64748b;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.categories-more-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding:
+        13px 21px;
+
+    border:
+        1px solid rgba(37, 99, 235, 0.18);
+
+    border-radius: 11px;
+
+    background:
+        rgba(255, 255, 255, 0.78);
+
+    color: #2563eb;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, 0.05);
+
+    backdrop-filter:
+        blur(12px);
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+
+}
+
+
+.categories-more-button>span:last-child {
+
+    font-size: 18px;
+
+    line-height: 1;
+
+    transition:
+        transform 0.25s ease;
+
+}
+
+
+.categories-more-button:hover {
+
+    transform:
+        translateY(-3px);
+
+    background: #ffffff;
+
+    border-color:
+        rgba(37, 99, 235, 0.32);
+
+    box-shadow:
+        0 14px 32px rgba(37, 99, 235, 0.12);
+
+}
+
+
+.categories-more-button:hover>span:last-child {
+
+    transform:
+        translateX(5px);
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .categories-more {
+
+        margin-top: 45px;
+
+    }
+
+    .categories-more p {
+
+        max-width: 300px;
+
+    }
+
+}

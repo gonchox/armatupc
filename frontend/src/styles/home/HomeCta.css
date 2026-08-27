@@ -1,0 +1,139 @@
+/* =========================================================
+   CTA
+========================================================= */
+
+.cta {
+    width: min(1300px, calc(100% - 60px));
+
+    margin: 20px auto 90px;
+
+    padding: 55px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    border-radius: 22px;
+
+    background:
+        radial-gradient(circle at 85% 30%,
+            rgba(96, 165, 250, 0.20),
+            transparent 30%),
+        linear-gradient(135deg,
+            #2563eb,
+            #1e40af);
+
+    color: #ffffff;
+
+    box-shadow:
+        0 20px 45px rgba(30, 64, 175, 0.18);
+}
+
+
+/* =========================================================
+   CTA CONTENT
+========================================================= */
+
+.cta-label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+
+.cta h2 {
+    margin: 10px 0;
+
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+
+.cta p {
+    margin: 0;
+
+    color: #dbeafe;
+
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   CTA BUTTON
+========================================================= */
+
+.cta-button {
+    flex-shrink: 0;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 22px;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #1d4ed8;
+
+    text-decoration: none;
+
+    font-weight: 750;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.cta-button:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .cta {
+
+        width: calc(100% - 40px);
+
+        margin:
+            20px auto 60px;
+
+        padding: 35px;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .cta h2 {
+
+        font-size: 27px;
+    }
+
+    .cta-button {
+
+        width: 100%;
+    }
+}

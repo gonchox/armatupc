@@ -681,3 +681,633 @@
     font-size: 10px;
     font-weight: 500;
 }
+
+/* =========================================================
+   PRODUCT SELECTOR — PREMIUM HARDWARE UI
+========================================================= */
+
+
+/* =========================================================
+   PAGE BACKGROUND
+========================================================= */
+
+.selector-page {
+    position: relative;
+
+    background:
+        radial-gradient(circle at 10% 15%,
+            rgba(37, 99, 235, 0.07),
+            transparent 28%),
+        radial-gradient(circle at 90% 75%,
+            rgba(59, 130, 246, 0.055),
+            transparent 30%),
+        linear-gradient(180deg,
+            #f8fafc 0%,
+            #f1f5f9 100%);
+}
+
+
+/* grid tecnológico */
+
+.selector-page::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: 0.28;
+
+    background-image:
+        linear-gradient(rgba(37, 99, 235, 0.035) 1px,
+            transparent 1px),
+        linear-gradient(90deg,
+            rgba(37, 99, 235, 0.035) 1px,
+            transparent 1px);
+
+    background-size: 42px 42px;
+
+    mask-image:
+        linear-gradient(to bottom,
+            black,
+            transparent 80%);
+}
+
+
+/* =========================================================
+   SELECTOR HEADER
+========================================================= */
+
+.selector-header {
+    position: relative;
+
+    padding: 42px 35px;
+
+    margin-bottom: 28px;
+
+    overflow: hidden;
+
+    border:
+        1px solid rgba(96, 165, 250, 0.22);
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(255, 255, 255, 0.94),
+            rgba(239, 246, 255, 0.82));
+
+    box-shadow:
+        0 20px 50px rgba(15, 23, 42, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+    backdrop-filter: blur(15px);
+}
+
+
+/* glow */
+
+.selector-header::before {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    right: -130px;
+    top: -170px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(59, 130, 246, 0.16),
+            transparent 70%);
+
+    pointer-events: none;
+}
+
+
+/* línea tecnológica */
+
+.selector-header::after {
+    content: "";
+
+    position: absolute;
+
+    left: 35px;
+    right: 35px;
+    bottom: 0;
+
+    height: 2px;
+
+    background:
+        linear-gradient(90deg,
+            #2563eb,
+            #60a5fa,
+            transparent);
+
+    box-shadow:
+        0 0 12px rgba(37, 99, 235, 0.30);
+}
+
+
+/* =========================================================
+   LABEL
+========================================================= */
+
+.selector-label {
+    position: relative;
+    z-index: 2;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #2563eb;
+
+    font-size: 11px;
+    font-weight: 900;
+
+    letter-spacing: 2.5px;
+}
+
+
+.selector-label::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #3b82f6;
+
+    box-shadow:
+        0 0 0 4px rgba(59, 130, 246, 0.10),
+        0 0 12px rgba(59, 130, 246, 0.65);
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.selector-header h1 {
+    position: relative;
+    z-index: 2;
+
+    margin-top: 9px;
+
+    color: #0f172a;
+
+    font-size: clamp(38px, 4vw, 52px);
+
+    font-weight: 900;
+
+    letter-spacing: -2px;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.selector-header p {
+    position: relative;
+    z-index: 2;
+
+    max-width: 680px;
+
+    margin-top: 14px;
+
+    color: #64748b;
+
+    font-size: 16px;
+
+    line-height: 1.65;
+}
+
+
+/* =========================================================
+   TOOLBAR — GLASS
+========================================================= */
+
+.selector-toolbar {
+    position: relative;
+
+    padding: 17px 20px;
+
+    margin-bottom: 16px;
+
+    border:
+        1px solid rgba(148, 163, 184, 0.20);
+
+    border-radius: 16px;
+
+    background:
+        rgba(255, 255, 255, 0.72);
+
+    box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    backdrop-filter: blur(14px);
+}
+
+
+/* =========================================================
+   PRODUCTS COUNT
+========================================================= */
+
+.products-count {
+    color: #0f172a;
+
+    font-size: 14px;
+
+    font-weight: 850;
+}
+
+
+/* =========================================================
+   SEARCH — INSET / SKEUO
+========================================================= */
+
+.selector-search {
+    height: 44px;
+}
+
+
+.selector-search input {
+    border:
+        1px solid #dbe2ea !important;
+
+    border-right: none !important;
+
+    background:
+        linear-gradient(180deg,
+            #ffffff,
+            #f8fafc) !important;
+
+    box-shadow:
+        inset 0 2px 5px rgba(15, 23, 42, 0.04);
+}
+
+
+.selector-search input:focus {
+    border-color:
+        #60a5fa !important;
+
+    box-shadow:
+        inset 0 2px 5px rgba(15, 23, 42, 0.04),
+        0 0 0 3px rgba(37, 99, 235, 0.07);
+}
+
+
+.selector-search button {
+    background:
+        linear-gradient(145deg,
+            #3b82f6,
+            #1d4ed8) !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+
+.selector-search button:hover {
+    background:
+        linear-gradient(145deg,
+            #60a5fa,
+            #2563eb) !important;
+
+    box-shadow:
+        0 0 15px rgba(37, 99, 235, 0.22);
+}
+
+
+/* =========================================================
+   CATEGORY
+========================================================= */
+
+.selected-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    margin:
+        0 0 14px 3px;
+
+    padding:
+        6px 10px;
+
+    border:
+        1px solid rgba(96, 165, 250, 0.18);
+
+    border-radius: 8px;
+
+    background:
+        rgba(239, 246, 255, 0.65);
+
+    color: #64748b;
+}
+
+
+.selected-category strong {
+    color: #2563eb;
+}
+
+
+/* =========================================================
+   TABLE WRAPPER — HARDWARE MODULE
+========================================================= */
+
+.selector-table-wrapper {
+    position: relative;
+
+    overflow: hidden;
+
+    border:
+        1px solid rgba(148, 163, 184, 0.24);
+
+    border-radius: 20px;
+
+    background:
+        rgba(255, 255, 255, 0.82);
+
+    box-shadow:
+        0 20px 50px rgba(15, 23, 42, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+    backdrop-filter: blur(12px);
+}
+
+
+/* =========================================================
+   TABLE HEADER
+========================================================= */
+
+.selector-table thead {
+    background:
+        linear-gradient(180deg,
+            #f8fbff,
+            #eef5ff) !important;
+}
+
+
+.selector-table th {
+    height: 54px;
+
+    color: #64748b;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    border-bottom:
+        1px solid #dbeafe;
+}
+
+
+/* =========================================================
+   ROWS
+========================================================= */
+
+.selector-table-row {
+    position: relative;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.selector-table-row:hover {
+    background:
+        linear-gradient(90deg,
+            rgba(239, 246, 255, 0.82),
+            rgba(255, 255, 255, 0.35)) !important;
+}
+
+
+/* indicador lateral */
+
+.selector-table-row:hover td:first-child {
+    box-shadow:
+        inset 3px 0 0 #60a5fa;
+}
+
+
+/* =========================================================
+   PRODUCT IMAGE
+========================================================= */
+
+.selector-table-image {
+    width: 92px;
+    height: 82px;
+
+    padding: 7px;
+
+    border-radius: 13px;
+
+    background:
+        radial-gradient(circle at center,
+            rgba(59, 130, 246, 0.08),
+            #f8fafc 70%);
+
+    border:
+        1px solid rgba(147, 197, 253, 0.18);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+
+.selector-table-image img {
+    transition:
+        transform 0.3s ease,
+        filter 0.3s ease;
+}
+
+
+.selector-table-row:hover .selector-table-image img {
+    transform:
+        scale(1.08);
+
+    filter:
+        drop-shadow(0 8px 12px rgba(15, 23, 42, 0.12));
+}
+
+
+/* =========================================================
+   PRODUCT NAME
+========================================================= */
+
+.selector-product-name strong {
+    color: #0f172a;
+
+    font-size: 14px;
+
+    font-weight: 850;
+}
+
+
+.selector-product-name span {
+    color: #2563eb;
+
+    letter-spacing: 0.8px;
+}
+
+
+/* =========================================================
+   SPECIFICATIONS
+========================================================= */
+
+.selector-table td:nth-child(n + 3):not(:last-child) {
+    color: #475569;
+
+    font-size: 12px;
+
+    font-weight: 550;
+}
+
+
+/* =========================================================
+   PRICE
+========================================================= */
+
+.selector-table-price strong {
+    color: #2563eb;
+
+    font-size: 16px;
+
+    font-weight: 900;
+
+    text-shadow:
+        0 0 12px rgba(37, 99, 235, 0.08);
+}
+
+
+/* =========================================================
+   SELECT BUTTON — SKEUOMORPHIC
+========================================================= */
+
+.selector-add-button {
+    position: relative;
+
+    min-width: 88px;
+
+    padding:
+        10px 14px;
+
+    border:
+        1px solid rgba(37, 99, 235, 0.30);
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(145deg,
+            #3b82f6,
+            #1d4ed8);
+
+    color: #ffffff;
+
+    font-size: 11px;
+
+    font-weight: 850;
+
+    letter-spacing: 0.3px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 5px 14px rgba(37, 99, 235, 0.18);
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        filter 0.18s ease;
+}
+
+
+.selector-add-button:hover {
+    transform:
+        translateY(-2px);
+
+    filter:
+        brightness(1.08);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 9px 22px rgba(37, 99, 235, 0.28),
+        0 0 15px rgba(59, 130, 246, 0.12);
+}
+
+
+.selector-add-button:active {
+    transform:
+        translateY(1px);
+
+    box-shadow:
+        inset 0 3px 6px rgba(0, 0, 0, 0.20);
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.selector-loading {
+    background:
+        rgba(255, 255, 255, 0.75);
+
+    border:
+        1px solid rgba(147, 197, 253, 0.20);
+
+    box-shadow:
+        0 15px 40px rgba(15, 23, 42, 0.06);
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.selector-error {
+    border:
+        1px solid rgba(248, 113, 113, 0.25);
+
+    background:
+        rgba(254, 242, 242, 0.80);
+
+    box-shadow:
+        0 10px 25px rgba(220, 38, 38, 0.04);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .selector-header {
+        padding: 32px 24px;
+
+        border-radius: 20px;
+    }
+
+    .selector-header h1 {
+        font-size: 36px;
+    }
+
+    .selector-toolbar {
+        border-radius: 14px;
+    }
+
+    .selector-table-wrapper {
+        border-radius: 16px;
+    }
+
+}

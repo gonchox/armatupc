@@ -14,7 +14,13 @@ import {
     getFeaturedProducts
 } from "../services/productService";
 
-import "../styles/Home.css";
+
+import "../styles/home/Home.css";
+import "../styles/home/HomeHero.css";
+import "../styles/home/HomeCategories.css";
+import "../styles/home/HomeFeatured.css";
+import "../styles/home/HomeProcess.css";
+import HomeProcess from "../components/home/HomeProcess";
 
 
 function Home() {
@@ -31,9 +37,9 @@ function Home() {
     ] = useState(true);
 
 
-    // =====================================================
+    // =========================================================
     // PRODUCTOS DESTACADOS
-    // =====================================================
+    // =========================================================
 
     useEffect(() => {
 
@@ -58,9 +64,7 @@ function Home() {
 
                 } finally {
 
-                    setLoading(
-                        false
-                    );
+                    setLoading(false);
 
                 }
 
@@ -76,6 +80,11 @@ function Home() {
 
         <div className="home">
 
+
+            {/* =================================================
+                HEADER
+            ================================================= */}
+
             <Header />
 
 
@@ -85,38 +94,55 @@ function Home() {
 
             <section className="hero">
 
-                {/* =============================================
-                    DECORACIÓN DEL FONDO
-                ============================================= */}
+                {/* BACKGROUND */}
 
                 <div className="hero-background-glow"></div>
 
                 <div className="hero-grid"></div>
 
+                <div className="hero-glow hero-glow-one"></div>
 
-                {/* =============================================
-                    CONTENIDO IZQUIERDO
-                ============================================= */}
+                <div className="hero-glow hero-glow-two"></div>
+
+
+                {/* =================================================
+                    HERO CONTENT
+                ================================================= */}
 
                 <div className="hero-content">
 
-                    <span className="hero-label">
+
+                    {/* BADGE */}
+
+                    <div className="hero-badge">
+
+                        <span className="hero-badge-dot"></span>
 
                         COMPARA. AHORRA. DECIDE.
 
-                    </span>
+                    </div>
 
+
+                    {/* TITLE */}
 
                     <h1>
 
-                        Encuentra el mejor precio
+                        Encuentra
+
+                        <br />
+
+                        el mejor precio
+
+                        <br />
 
                         <span>
-                            {" "}para tu PC
+                            para tu PC
                         </span>
 
                     </h1>
 
+
+                    {/* DESCRIPTION */}
 
                     <p>
 
@@ -127,10 +153,18 @@ function Home() {
                     </p>
 
 
+                    {/* =================================================
+                        ARMAR PC
+                    ================================================= */}
+
                     <Link
                         to="/builder"
                         className="hero-button"
                     >
+
+                        <span className="hero-button-icon">
+                            ◇
+                        </span>
 
                         <span>
                             Armar mi PC
@@ -142,43 +176,132 @@ function Home() {
 
                     </Link>
 
+
+                    {/* =================================================
+                        BENEFICIOS
+                    ================================================= */}
+
+                    <div className="hero-benefits">
+
+
+                        {/* BENEFICIO 1 */}
+
+                        <div className="hero-benefit">
+
+                            <div className="benefit-icon">
+                                ◇
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Mejores precios
+                                </strong>
+
+                                <span>
+                                    Ahorra en cada compra
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        {/* BENEFICIO 2 */}
+
+                        <div className="hero-benefit">
+
+                            <div className="benefit-icon">
+                                ♢
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Tiendas confiables
+                                </strong>
+
+                                <span>
+                                    Información actualizada
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        {/* BENEFICIO 3 */}
+
+                        <div className="hero-benefit">
+
+                            <div className="benefit-icon">
+                                ⚡
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Decisiones rápidas
+                                </strong>
+
+                                <span>
+                                    Todo en un solo lugar
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
                 </div>
 
 
-                {/* =============================================
-                    VISUAL 3D
-                ============================================= */}
+                {/* =================================================
+                    HERO VISUAL 3D
+                ================================================= */}
 
                 <div className="hero-visual">
 
-                    {/* Glow detrás de la PC */}
+
+                    {/* GLOW */}
 
                     <div className="pc-glow"></div>
 
 
-                    {/* Anillos decorativos */}
+                    {/* =================================================
+                        ÓRBITAS
+                    ================================================= */}
 
                     <div className="orbit orbit-1"></div>
 
                     <div className="orbit orbit-2"></div>
 
+                    <div className="orbit orbit-3"></div>
 
-                    {/* PC */}
+
+                    {/* =================================================
+                        PC
+                    ================================================= */}
 
                     <div className="pc-container">
 
                         <img
                             src="/images/hero-pc.png"
-                            alt="PC gaming"
+                            alt=""
                             className="hero-pc"
+                            draggable="false"
                         />
 
                     </div>
 
 
-                    {/* =========================================
+                    {/* =================================================
                         COMPONENTES FLOTANTES
-                    ========================================= */}
+                    ================================================= */}
+
+                    {/* GPU */}
 
                     <div className="floating-tech tech-gpu">
 
@@ -191,6 +314,8 @@ function Home() {
                     </div>
 
 
+                    {/* CPU */}
+
                     <div className="floating-tech tech-cpu">
 
                         <span className="tech-dot"></span>
@@ -201,6 +326,8 @@ function Home() {
 
                     </div>
 
+
+                    {/* SSD */}
 
                     <div className="floating-tech tech-ssd">
 
@@ -213,9 +340,48 @@ function Home() {
                     </div>
 
 
-                    {/* =========================================
-                        PARTÍCULAS
-                    ========================================= */}
+                    {/* RAM */}
+
+                    <div className="floating-tech tech-ram">
+
+                        <span className="tech-dot"></span>
+
+                        <span>
+                            RAM
+                        </span>
+
+                    </div>
+
+
+                    {/* COOLER */}
+
+                    <div className="floating-tech tech-cooler">
+
+                        <span className="tech-dot"></span>
+
+                        <span>
+                            COOLER
+                        </span>
+
+                    </div>
+
+
+                    {/* PSU */}
+
+                    <div className="floating-tech tech-psu">
+
+                        <span className="tech-dot"></span>
+
+                        <span>
+                            PSU
+                        </span>
+
+                    </div>
+
+
+                    {/* =================================================
+                        PARTICLES
+                    ================================================= */}
 
                     <span className="particle particle-1"></span>
 
@@ -224,6 +390,9 @@ function Home() {
                     <span className="particle particle-3"></span>
 
                     <span className="particle particle-4"></span>
+
+                    <span className="particle particle-5"></span>
+
 
                 </div>
 
@@ -236,287 +405,245 @@ function Home() {
 
             <section className="categories">
 
-                <div className="section-heading">
 
-                    <span>
-                        EXPLORA
-                    </span>
+                {/* =================================================
+                    CATEGORIES HEADER
+                ================================================= */}
+
+                <div className="categories-header">
+
+                    <div>
+
+                        <span className="section-label">
+                            EXPLORA
+                        </span>
 
 
-                    <h2>
-                        ¿Qué estás buscando?
-                    </h2>
+                        <h2>
+                            ¿Qué estás buscando?
+                        </h2>
 
 
-                    <p>
-                        Encuentra los componentes que necesitas
-                        para tu próxima configuración.
-                    </p>
+                        <p>
+                            Encuentra componentes para tu PC
+                            y compara sus precios en un solo lugar.
+                        </p>
+
+                    </div>
 
                 </div>
 
+
+                {/* =================================================
+                    CATEGORY GRID
+                ================================================= */}
 
                 <div className="category-grid">
 
 
+                    {/* =================================================
+                        MONITORES
+                    ================================================= */}
+
                     <div className="category-card">
 
-                        <div className="category-icon">
-                            🖥️
+                        <div className="category-card-top">
+
+                            <div className="category-icon">
+                                🖥️
+                            </div>
+
+                            <span className="category-number">
+                                01
+                            </span>
+
                         </div>
 
 
-                        <h3>
-                            Monitores
-                        </h3>
+                        <div className="category-content">
+
+                            <h3>
+                                Monitores
+                            </h3>
+
+                            <p>
+                                Encuentra monitores para gaming,
+                                trabajo y entretenimiento.
+                            </p>
+
+                        </div>
 
 
-                        <p>
-                            Encuentra monitores al mejor precio.
-                        </p>
+                        <div className="category-tech-line"></div>
 
                     </div>
 
 
+                    {/* =================================================
+                        GPU
+                    ================================================= */}
+
                     <div className="category-card">
 
-                        <div className="category-icon">
-                            🎮
+                        <div className="category-card-top">
+
+                            <div className="category-icon">
+                                🎮
+                            </div>
+
+                            <span className="category-number">
+                                02
+                            </span>
+
                         </div>
 
 
-                        <h3>
-                            Tarjetas gráficas
-                        </h3>
+                        <div className="category-content">
+
+                            <h3>
+                                Tarjetas gráficas
+                            </h3>
+
+                            <p>
+                                Compara GPUs y encuentra
+                                la mejor oferta disponible.
+                            </p>
+
+                        </div>
 
 
-                        <p>
-                            Compara GPUs de diferentes tiendas.
-                        </p>
+                        <div className="category-tech-line"></div>
 
                     </div>
 
 
+                    {/* =================================================
+                        PSU
+                    ================================================= */}
+
                     <div className="category-card">
 
-                        <div className="category-icon">
-                            ⚡
+                        <div className="category-card-top">
+
+                            <div className="category-icon">
+                                ⚡
+                            </div>
+
+                            <span className="category-number">
+                                03
+                            </span>
+
                         </div>
 
 
-                        <h3>
-                            Fuentes de poder
-                        </h3>
+                        <div className="category-content">
+
+                            <h3>
+                                Fuentes de poder
+                            </h3>
+
+                            <p>
+                                Encuentra la fuente adecuada
+                                para tu configuración.
+                            </p>
+
+                        </div>
 
 
-                        <p>
-                            Encuentra la fuente ideal para tu PC.
-                        </p>
+                        <div className="category-tech-line"></div>
 
                     </div>
 
 
+                    {/* =================================================
+                        STORAGE
+                    ================================================= */}
+
                     <div className="category-card">
 
-                        <div className="category-icon">
-                            💾
+                        <div className="category-card-top">
+
+                            <div className="category-icon">
+                                💾
+                            </div>
+
+                            <span className="category-number">
+                                04
+                            </span>
+
                         </div>
 
 
-                        <h3>
-                            Almacenamiento
-                        </h3>
+                        <div className="category-content">
+
+                            <h3>
+                                Almacenamiento
+                            </h3>
+
+                            <p>
+                                SSD, NVMe y almacenamiento
+                                para tu PC.
+                            </p>
+
+                        </div>
 
 
-                        <p>
-                            SSD, NVMe y almacenamiento.
-                        </p>
+                        <div className="category-tech-line"></div>
 
                     </div>
+
 
                 </div>
 
-            </section>
+
+                {/* =================================================
+                    Y MUCHO MÁS
+                ================================================= */}
+
+                <div className="categories-more">
 
 
-            {/* =================================================
-                PRODUCTOS DESTACADOS
-            ================================================= */}
-
-            <section className="featured">
-
-                <div className="section-heading">
-
-                    <span>
-                        PRODUCTOS
+                    <span className="categories-more-label">
+                        Y MUCHO MÁS...
                     </span>
 
 
-                    <h2>
-                        Productos destacados
-                    </h2>
-
-
                     <p>
-                        Los últimos productos incorporados
-                        a nuestra plataforma.
+                        Descubre todos los componentes que necesitas
+                        para construir tu PC.
                     </p>
+
+
+                    <Link
+                        to="/productos"
+                        className="categories-more-button"
+                    >
+
+                        <span>
+                            Ver todos los componentes
+                        </span>
+
+                        <span>
+                            →
+                        </span>
+
+                    </Link>
+
 
                 </div>
 
 
-                {
-                    loading ? (
-
-                        <div className="loading">
-                            Cargando productos...
-                        </div>
-
-                    ) : products.length === 0 ? (
-
-                        <div className="loading">
-                            No hay productos disponibles.
-                        </div>
-
-                    ) : (
-
-                        <div className="product-grid">
-
-                            {
-                                products.map(
-                                    (
-                                        product
-                                    ) => (
-
-                                        <article
-                                            className="home-product-card"
-                                            key={product.id}
-                                        >
-
-                                            <div className="product-image">
-
-                                                {
-                                                    product.imageUrl ? (
-
-                                                        <img
-                                                            src={
-                                                                product.imageUrl
-                                                            }
-                                                            alt={
-                                                                product.name
-                                                            }
-                                                        />
-
-                                                    ) : (
-
-                                                        <span>
-                                                            Sin imagen
-                                                        </span>
-
-                                                    )
-                                                }
-
-                                            </div>
-
-
-                                            <div className="product-info">
-
-                                                <span className="product-brand">
-
-                                                    {
-                                                        product.brandName
-                                                    }
-
-                                                </span>
-
-
-                                                <h3>
-                                                    {
-                                                        product.name
-                                                    }
-                                                </h3>
-
-
-                                                <p>
-
-                                                    SKU:{" "}
-
-                                                    {
-                                                        product.sku
-                                                    }
-
-                                                </p>
-
-
-                                                <Link
-                                                    to={
-                                                        `/comparacion/${product.slug}`
-                                                    }
-                                                    className="compare-button"
-                                                >
-
-                                                    <span>
-                                                        Comparar precios
-                                                    </span>
-
-
-                                                    <span>
-                                                        →
-                                                    </span>
-
-                                                </Link>
-
-                                            </div>
-
-                                        </article>
-
-                                    )
-                                )
-                            }
-
-                        </div>
-
-                    )
-                }
-
             </section>
+
+
+
 
 
             {/* =================================================
                 CTA
             ================================================= */}
 
-            <section className="cta">
-
-                <div>
-
-                    <span>
-                        ARMA TU PC
-                    </span>
-
-
-                    <h2>
-                        No pagues de más por tus componentes.
-                    </h2>
-
-
-                    <p>
-                        Compara precios antes de comprar.
-                    </p>
-
-                </div>
-
-
-                <Link
-                    to="/productos"
-                    className="cta-button"
-                >
-
-                    Explorar productos →
-
-                </Link>
-
-            </section>
+            <HomeProcess />
 
 
             {/* =================================================
@@ -535,6 +662,7 @@ function Home() {
                 </span>
 
             </footer>
+
 
         </div>
 
