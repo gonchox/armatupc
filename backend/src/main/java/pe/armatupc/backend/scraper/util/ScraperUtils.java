@@ -31,69 +31,65 @@ public final class ScraperUtils {
     }
 
     /**
-     * Convierte:
+     * Convierte diferentes formatos de precio a BigDecimal.
+     *
+     * Ejemplos soportados:
      *
      * S/. 256.28
      * S/ 1,031.50
+     * S/ 3.053,60
+     * S/ 1790.00
+     * $ 525.00 ó S/ 1,790.00
      * 1031.50
-     *
-     * a BigDecimal.
+     * 1,031.50
      */
     public static BigDecimal parsePrice(String text) {
 
         if (text == null || text.isBlank()) {
-            throw new RuntimeException("Price is empty.");
+
+            throw new RuntimeException(
+                    "Price is empty.");
+
         }
 
         String value = text
                 .replace("\u00A0", " ")
                 .trim();
 
-        /*
-         * =========================================================
-         * CASO 1: Precio en soles explícito
-         *
-         * Ejemplos:
-         *
-         * S/. 328.32
-         * (S/. 328.32)
-         * S/ 1389.00
-         * S/ 3.053,60
-         * $ 880,00 (S/ 3.053,60)
-         *
-         * Si existe S/, tomamos el precio en soles.
-         * =========================================================
-         */
+        // =========================================================
+        // BUSCAR PRECIO EN SOLES
+        // =========================================================
 
         int solesIndex = value.lastIndexOf("S/");
 
         if (solesIndex >= 0) {
 
             String solesValue = value
-                    .substring(solesIndex + 2)
+                    .substring(
+                            solesIndex + 2)
                     .trim();
 
-            /*
-             * Eliminar punto de la moneda:
-             *
-             * S/. 328.32
-             *
-             * Después de S/ puede quedar:
-             *
-             * . 328.32
-             */
+            // -----------------------------------------------------
+            // S/. 328.32
+            // -----------------------------------------------------
 
             if (solesValue.startsWith(".")) {
-                solesValue = solesValue.substring(1).trim();
+
+                solesValue = solesValue
+                        .substring(1)
+                        .trim();
+
             }
 
-            /*
-             * Nos quedamos únicamente con la parte numérica.
-             */
+            // -----------------------------------------------------
+            // Extraer número
+            // -----------------------------------------------------
 
-            java.util.regex.Matcher matcher = java.util.regex.Pattern
-                    .compile("[0-9][0-9.,]*")
-                    .matcher(solesValue);
+            Matcher matcher = Pattern
+                    .compile(
+                            "[0-9][0-9.,]*")
+                    .matcher(
+                            solesValue);
 
             if (!matcher.find()) {
 
@@ -104,57 +100,17 @@ public final class ScraperUtils {
 
             solesValue = matcher.group();
 
-            /*
-             * Formato peruano:
-             *
-             * 3.053,60
-             *
-             * . = miles
-             * , = decimal
-             *
-             * Resultado:
-             *
-             * 3053.60
-             */
+            // -----------------------------------------------------
+            // NORMALIZAR
+            // -----------------------------------------------------
 
-            if (solesValue.contains(".")
-                    && solesValue.contains(",")) {
-
-                solesValue = solesValue
-                        .replace(".", "")
-                        .replace(",", ".");
-
-            }
-
-            /*
-             * Formato:
-             *
-             * 328,32
-             *
-             * Resultado:
-             *
-             * 328.32
-             */
-
-            else if (solesValue.contains(",")) {
-
-                solesValue = solesValue
-                        .replace(",", ".");
-
-            }
-
-            /*
-             * Formato:
-             *
-             * 328.32
-             *
-             * Se deja igual.
-             */
+            solesValue = normalizePrice(
+                    solesValue);
 
             try {
 
                 return new BigDecimal(
-                        solesValue.trim());
+                        solesValue);
 
             } catch (NumberFormatException ex) {
 
@@ -166,21 +122,15 @@ public final class ScraperUtils {
 
         }
 
-        /*
-         * =========================================================
-         * CASO 2: Precio sin S/
-         *
-         * Ejemplos:
-         *
-         * 1389.00
-         * $299.00
-         * 1,031.50
-         * =========================================================
-         */
+        // =========================================================
+        // PRECIO SIN S/
+        // =========================================================
 
-        java.util.regex.Matcher matcher = java.util.regex.Pattern
-                .compile("[0-9][0-9.,]*")
-                .matcher(value);
+        Matcher matcher = Pattern
+                .compile(
+                        "[0-9][0-9.,]*")
+                .matcher(
+                        value);
 
         String lastNumber = null;
 
@@ -197,35 +147,142 @@ public final class ScraperUtils {
 
         }
 
-        /*
-         * Formato con coma como separador de miles:
-         *
-         * 1,031.50
-         *
-         * -> 1031.50
-         */
+        // =========================================================
+        // NORMALIZAR
+        // =========================================================
 
-        if (lastNumber.contains(",")
-                && lastNumber.contains(".")) {
-
-            lastNumber = lastNumber.replace(",", "");
-
-        }
-
-        else if (lastNumber.contains(",")) {
-
-            /*
-             * Si solamente hay coma:
-             *
-             * 328,32 -> 328.32
-             */
-
-            lastNumber = lastNumber.replace(",", ".");
-
-        }
+        lastNumber = normalizePrice(
+                lastNumber);
 
         return new BigDecimal(
                 lastNumber.trim());
+
+    }
+
+    /**
+     * Normaliza diferentes formatos numéricos.
+     *
+     * Formatos soportados:
+     *
+     * 1,790.00 -> 1790.00
+     * 3.053,60 -> 3053.60
+     * 1,031.50 -> 1031.50
+     * 328,32 -> 328.32
+     * 328.32 -> 328.32
+     * 1,790 -> 1790
+     */
+    private static String normalizePrice(
+            String number) {
+
+        if (number == null
+                || number.isBlank()) {
+
+            throw new RuntimeException(
+                    "Invalid numeric price.");
+
+        }
+
+        number = number.trim();
+
+        boolean hasComma = number.contains(",");
+
+        boolean hasDot = number.contains(".");
+
+        // =========================================================
+        // COMA + PUNTO
+        // =========================================================
+        //
+        // 1,790.00
+        // 3.053,60
+        //
+        // El separador que aparece MÁS A LA DERECHA
+        // es el decimal.
+        //
+        // =========================================================
+
+        if (hasComma
+                && hasDot) {
+
+            int lastComma = number.lastIndexOf(",");
+
+            int lastDot = number.lastIndexOf(".");
+
+            // -----------------------------------------------------
+            // 1,790.00
+            //
+            // "." es decimal
+            // "," es miles
+            //
+            // Resultado:
+            // 1790.00
+            // -----------------------------------------------------
+
+            if (lastDot > lastComma) {
+
+                return number
+                        .replace(",", "");
+
+            }
+
+            // -----------------------------------------------------
+            // 3.053,60
+            //
+            // "," es decimal
+            // "." es miles
+            //
+            // Resultado:
+            // 3053.60
+            // -----------------------------------------------------
+
+            return number
+                    .replace(".", "")
+                    .replace(",", ".");
+        }
+
+        // =========================================================
+        // SOLO COMA
+        // =========================================================
+        //
+        // 328,32 -> 328.32
+        // 1,790 -> 1790
+        //
+        // Si hay exactamente 2 dígitos después de la coma,
+        // asumimos decimal.
+        //
+        // Si hay 3 dígitos, asumimos separador de miles.
+        // =========================================================
+
+        if (hasComma) {
+
+            int commaIndex = number.lastIndexOf(",");
+
+            int digitsAfterComma = number.length()
+                    - commaIndex
+                    - 1;
+
+            if (digitsAfterComma == 2) {
+
+                return number
+                        .replace(",", ".");
+
+            }
+
+            return number
+                    .replace(",", "");
+        }
+
+        // =========================================================
+        // SOLO PUNTO
+        // =========================================================
+        //
+        // 328.32
+        // 1790.00
+        //
+        // Se mantiene.
+        //
+        // =========================================================
+
+        return number;
     }
 
     /**

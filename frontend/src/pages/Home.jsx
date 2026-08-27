@@ -177,83 +177,159 @@ function Home() {
                     </Link>
 
 
-                    {/* =================================================
-                        BENEFICIOS
-                    ================================================= */}
+                    {/* =========================================================
+    BENEFITS / VALUE PROPOSITION
+========================================================= */}
 
-                    <div className="hero-benefits">
+                    <section className="home-benefits">
+
+                        <div className="home-benefits-grid">
+
+                            {/* =================================================
+            MEJORES PRECIOS
+        ================================================= */}
+
+                            <div className="home-benefit-card">
+
+                                <div className="home-benefit-icon">
+
+                                    <svg
+                                        viewBox="0 0 64 64"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+
+                                        <path
+                                            d="M10 22V12C10 10.9 10.9 10 12 10H38L54 26L32 48L10 26V22Z"
+                                            stroke="currentColor"
+                                            strokeWidth="4"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        />
+
+                                        <circle
+                                            cx="22"
+                                            cy="20"
+                                            r="4"
+                                            stroke="currentColor"
+                                            strokeWidth="4"
+                                        />
+
+                                    </svg>
+
+                                </div>
 
 
-                        {/* BENEFICIO 1 */}
+                                <div className="home-benefit-content">
 
-                        <div className="hero-benefit">
+                                    <h3>
+                                        Mejores precios
+                                    </h3>
 
-                            <div className="benefit-icon">
-                                ◇
+                                    <p>
+                                        Ahorra en cada compra
+                                    </p>
+
+                                </div>
+
+
                             </div>
 
-                            <div>
 
-                                <strong>
-                                    Mejores precios
-                                </strong>
+                            {/* =================================================
+            TIENDAS CONFIABLES
+        ================================================= */}
 
-                                <span>
-                                    Ahorra en cada compra
-                                </span>
+                            <div className="home-benefit-card">
+
+                                <div className="home-benefit-icon">
+
+                                    <svg
+                                        viewBox="0 0 64 64"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+
+                                        <path
+                                            d="M32 8L52 16V29C52 42 44 51 32 56C20 51 12 42 12 29V16L32 8Z"
+                                            stroke="currentColor"
+                                            strokeWidth="4"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        />
+
+                                        <path
+                                            d="M22 32L28 38L42 24"
+                                            stroke="currentColor"
+                                            strokeWidth="4"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        />
+
+                                    </svg>
+
+                                </div>
+
+
+                                <div className="home-benefit-content">
+
+                                    <h3>
+                                        Tiendas confiables
+                                    </h3>
+
+                                    <p>
+                                        Información actualizada
+                                    </p>
+
+                                </div>
+
+
+                            </div>
+
+
+                            {/* =================================================
+            DECISIONES RÁPIDAS
+        ================================================= */}
+
+                            <div className="home-benefit-card">
+
+                                <div className="home-benefit-icon home-benefit-icon-lightning">
+
+                                    <svg
+                                        viewBox="0 0 64 64"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+
+                                        <path
+                                            d="M36 4L12 36H28L24 60L52 24H35L36 4Z"
+                                            fill="currentColor"
+                                        />
+
+                                    </svg>
+
+                                </div>
+
+
+                                <div className="home-benefit-content">
+
+                                    <h3>
+                                        Decisiones rápidas
+                                    </h3>
+
+                                    <p>
+                                        Todo en un solo lugar
+                                    </p>
+
+                                </div>
+
+
+
 
                             </div>
 
                         </div>
 
-
-                        {/* BENEFICIO 2 */}
-
-                        <div className="hero-benefit">
-
-                            <div className="benefit-icon">
-                                ♢
-                            </div>
-
-                            <div>
-
-                                <strong>
-                                    Tiendas confiables
-                                </strong>
-
-                                <span>
-                                    Información actualizada
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        {/* BENEFICIO 3 */}
-
-                        <div className="hero-benefit">
-
-                            <div className="benefit-icon">
-                                ⚡
-                            </div>
-
-                            <div>
-
-                                <strong>
-                                    Decisiones rápidas
-                                </strong>
-
-                                <span>
-                                    Todo en un solo lugar
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                    </div>
+                    </section>
 
                 </div>
 

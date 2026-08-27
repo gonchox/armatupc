@@ -2090,31 +2090,21 @@
 
 
 .step-connector b {
-
     color:
         #3b82f6;
-
     font-size:
         28px;
-
     margin-left:
         2px;
-
     text-shadow:
         0 0 15px rgba(59, 130, 246, .8);
-
 }
 
 
 .connector-purple span,
 .connector-purple b {
-
     color:
         #a78bfa;
-
-    background:
-        #8b5cf6;
-
 }
 
 

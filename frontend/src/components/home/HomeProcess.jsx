@@ -447,9 +447,9 @@ function HomeProcess() {
                     {/* CONNECTOR */}
 
                     <div className="step-connector connector-purple">
-                        <span />
-                        <span />
-                        <span />
+                        <span style={{ background: "#8b5cf6" }} />
+                        <span style={{ background: "#8b5cf6" }} />
+                        <span style={{ background: "#8b5cf6" }} />
                         <b>→</b>
                     </div>
 

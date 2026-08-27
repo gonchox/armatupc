@@ -1223,3 +1223,511 @@
         display: none;
     }
 }
+
+/* =========================================================
+   HOME BENEFITS
+   DENTRO DEL HERO
+========================================================= */
+
+.home-benefits {
+
+    position: relative;
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 28px 0 0;
+
+    z-index: 5;
+
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.home-benefits-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+
+    width: 100%;
+
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.home-benefit-card {
+
+    position: relative;
+
+    min-width: 0;
+
+    min-height: 118px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px;
+
+    overflow: hidden;
+
+    border:
+        1px solid rgba(37,
+            99,
+            235,
+            0.65);
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(8, 29, 64, 0.97),
+            rgba(4, 17, 39, 0.98));
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+
+        inset 0 -2px 5px rgba(0, 0, 0, 0.35),
+
+        0 10px 25px rgba(0, 0, 0, 0.25),
+
+        0 0 15px rgba(37, 99, 235, 0.08);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+
+}
+
+
+/* =========================================================
+   GLOW
+========================================================= */
+
+.home-benefit-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 120px;
+
+    height: 120px;
+
+    left: -65px;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(37, 99, 235, 0.22),
+            transparent 70%);
+
+    pointer-events: none;
+
+}
+
+
+/* =========================================================
+   TOP REFLECTION
+========================================================= */
+
+.home-benefit-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 12%;
+
+    right: 12%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(96, 165, 250, 0.6),
+            transparent);
+
+}
+
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.home-benefit-card:hover {
+
+    transform:
+        translateY(-5px);
+
+    border-color:
+        rgba(96, 165, 250, 0.9);
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255, 255, 255, 0.09),
+
+        0 15px 35px rgba(0, 0, 0, 0.35),
+
+        0 0 25px rgba(37, 99, 235, 0.20);
+
+}
+
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.home-benefit-icon {
+
+    position: relative;
+
+    flex-shrink: 0;
+
+    width: 52px;
+
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border:
+        1px solid rgba(59, 130, 246, 0.65);
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(10, 36, 78, 0.98),
+            rgba(4, 19, 43, 0.98));
+
+    color: #60a5fa;
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+
+        inset 0 -3px 7px rgba(0, 0, 0, 0.35),
+
+        0 0 15px rgba(37, 99, 235, 0.15);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+}
+
+
+.home-benefit-icon::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 5px;
+
+    border:
+        1px solid rgba(96, 165, 250, 0.12);
+
+    border-radius: 10px;
+
+}
+
+
+.home-benefit-icon svg {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 28px;
+
+    height: 28px;
+
+    filter:
+        drop-shadow(0 0 6px rgba(59, 130, 246, 0.65));
+
+}
+
+
+.home-benefit-card:hover .home-benefit-icon {
+
+    transform:
+        scale(1.08);
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+
+        0 0 22px rgba(37, 99, 235, 0.35);
+
+}
+
+
+/* =========================================================
+   LIGHTNING
+========================================================= */
+
+.home-benefit-icon-lightning {
+
+    color: #fbbf24;
+
+}
+
+
+.home-benefit-icon-lightning svg {
+
+    width: 30px;
+
+    height: 30px;
+
+    filter:
+        drop-shadow(0 0 8px rgba(251, 191, 36, 0.7));
+
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.home-benefit-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    min-width: 0;
+
+    flex: 1;
+
+}
+
+
+.home-benefit-content h3 {
+
+    margin: 0 0 5px;
+
+    color: #f8fafc;
+
+    font-size: 13px;
+
+    line-height: 1.15;
+
+    font-weight: 800;
+
+    letter-spacing: -0.2px;
+
+}
+
+
+.home-benefit-content p {
+
+    margin: 0;
+
+    color: #7f95b5;
+
+    font-size: 9px;
+
+    line-height: 1.35;
+
+}
+
+
+/* =========================================================
+   ARROW
+========================================================= */
+
+.home-benefit-arrow {
+
+    position: relative;
+
+    z-index: 2;
+
+    flex-shrink: 0;
+
+    color: #3b82f6;
+
+    font-size: 25px;
+
+    font-weight: 300;
+
+    line-height: 1;
+
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease;
+
+}
+
+
+.home-benefit-card:hover .home-benefit-arrow {
+
+    transform:
+        translateX(4px);
+
+    color: #60a5fa;
+
+    text-shadow:
+        0 0 10px rgba(96, 165, 250, 0.8);
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1150px) {
+
+    .home-benefits {
+
+        padding-top: 25px;
+
+    }
+
+    .home-benefit-card {
+
+        min-height: 105px;
+
+        padding: 11px;
+
+        gap: 9px;
+
+    }
+
+    .home-benefit-icon {
+
+        width: 46px;
+
+        height: 46px;
+
+    }
+
+    .home-benefit-icon svg {
+
+        width: 25px;
+
+        height: 25px;
+
+    }
+
+    .home-benefit-content h3 {
+
+        font-size: 11px;
+
+    }
+
+    .home-benefit-content p {
+
+        font-size: 8px;
+
+    }
+
+    .home-benefit-arrow {
+
+        font-size: 21px;
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .home-benefits {
+
+        padding-top: 30px;
+
+    }
+
+    .home-benefits-grid {
+
+        grid-template-columns:
+            1fr;
+
+        gap: 12px;
+
+    }
+
+    .home-benefit-card {
+
+        min-height: 90px;
+
+        padding: 14px;
+
+    }
+
+    .home-benefit-icon {
+
+        width: 52px;
+
+        height: 52px;
+
+    }
+
+    .home-benefit-content h3 {
+
+        font-size: 15px;
+
+    }
+
+    .home-benefit-content p {
+
+        font-size: 11px;
+
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .home-benefits {
+
+        padding-top: 25px;
+
+    }
+
+    .home-benefit-card {
+
+        min-height: 82px;
+
+    }
+
+}
