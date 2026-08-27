@@ -18,6 +18,9 @@ function Header() {
     const isComparison =
         location.pathname.startsWith("/comparacion");
 
+    const isSavedBuilds =
+        location.pathname.startsWith("/configuraciones");
+
 
     const [query, setQuery] = useState("");
 
@@ -65,7 +68,8 @@ function Header() {
     const headerClass = [
         "header",
         isBuilder ? "header-builder" : "",
-        isComparison ? "header-comparison" : ""
+        isComparison ? "header-comparison" : "",
+        isSavedBuilds ? "header-saved-builds" : ""
     ]
         .filter(Boolean)
         .join(" ");
@@ -125,18 +129,6 @@ function Header() {
 
                     <button
                         type="button"
-                        className={`nav-link ${isComparison
-                            ? "active"
-                            : ""
-                            }`}
-                        onClick={() => goTo("/comparar")}
-                    >
-                        Comparar
-                    </button>
-
-
-                    <button
-                        type="button"
                         className={`nav-link ${isBuilder
                             ? "active"
                             : ""
@@ -144,6 +136,17 @@ function Header() {
                         onClick={() => goTo("/builder")}
                     >
                         Builder
+                    </button>
+
+                    <button
+                        type="button"
+                        className={`nav-link ${isComparison
+                            ? "active"
+                            : ""
+                            }`}
+                        onClick={() => goTo("/configuraciones")}
+                    >
+                        Mis Configuraciones
                     </button>
 
 

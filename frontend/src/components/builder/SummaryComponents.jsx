@@ -4,6 +4,77 @@ import {
 
 
 // =========================================================
+// OBTENER PRECIO DEL COMPONENTE
+// =========================================================
+
+const getComponentPrice = (
+    selected
+) => {
+
+    // -----------------------------------------------------
+    // No seleccionado
+    // -----------------------------------------------------
+
+    if (!selected) {
+
+        return 0;
+
+    }
+
+
+    // -----------------------------------------------------
+    // Múltiples productos
+    //
+    // RAM:
+    // [RAM 1, RAM 2]
+    //
+    // STORAGE:
+    // [SSD 1, SSD 2]
+    // -----------------------------------------------------
+
+    if (
+        Array.isArray(selected)
+    ) {
+
+        return selected.reduce(
+            (
+                total,
+                product
+            ) => {
+
+                return (
+                    total +
+                    getProductPrice(
+                        product
+                    )
+                );
+
+            },
+            0
+        );
+
+    }
+
+
+    // -----------------------------------------------------
+    // Producto único
+    //
+    // CPU
+    // GPU
+    // Motherboard
+    // Case
+    // PSU
+    // etc.
+    // -----------------------------------------------------
+
+    return getProductPrice(
+        selected
+    );
+
+};
+
+
+// =========================================================
 // SUMMARY COMPONENTS
 // =========================================================
 
@@ -49,7 +120,7 @@ function SummaryComponents({
 
 
                                 const price =
-                                    getProductPrice(
+                                    getComponentPrice(
                                         selected
                                     );
 
@@ -132,7 +203,7 @@ function SummaryComponents({
 
 
                                 const price =
-                                    getProductPrice(
+                                    getComponentPrice(
                                         selected
                                     );
 

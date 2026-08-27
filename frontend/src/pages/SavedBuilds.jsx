@@ -7,6 +7,8 @@ import {
     useNavigate
 } from "react-router-dom";
 
+import Header from "../components/Header";
+
 import {
     getSavedBuilds,
     deleteSavedBuild,
@@ -26,9 +28,9 @@ import {
 import "../styles/SavedBuilds.css";
 
 
-// =========================================================
-// SAVED BUILDS
-// =========================================================
+/* =========================================================
+   SAVED BUILDS
+========================================================= */
 
 function SavedBuilds() {
 
@@ -42,9 +44,9 @@ function SavedBuilds() {
     ] = useState([]);
 
 
-    // =====================================================
-    // CARGAR CONFIGURACIONES
-    // =====================================================
+    /* =========================================================
+       CARGAR CONFIGURACIONES
+    ========================================================= */
 
     useEffect(() => {
 
@@ -55,9 +57,9 @@ function SavedBuilds() {
     }, []);
 
 
-    // =====================================================
-    // ELIMINAR CONFIGURACIÓN
-    // =====================================================
+    /* =========================================================
+       ELIMINAR CONFIGURACIÓN
+    ========================================================= */
 
     const handleDelete =
         (id) => {
@@ -87,9 +89,9 @@ function SavedBuilds() {
         };
 
 
-    // =====================================================
-    // CARGAR CONFIGURACIÓN
-    // =====================================================
+    /* =========================================================
+       CARGAR CONFIGURACIÓN
+    ========================================================= */
 
     const handleLoad =
         (saved) => {
@@ -104,9 +106,9 @@ function SavedBuilds() {
             }
 
 
-            // =============================================
-            // BUILD ACTUAL
-            // =============================================
+            /* =============================================
+               BUILD ACTUAL
+            ============================================= */
 
             const currentBuild =
                 getSavedBuild();
@@ -126,13 +128,11 @@ function SavedBuilds() {
                 );
 
 
-            // =============================================
-            // CONFIRMAR REEMPLAZO
-            // =============================================
+            /* =============================================
+               CONFIRMAR REEMPLAZO
+            ============================================= */
 
-            if (
-                hasCurrentBuild
-            ) {
+            if (hasCurrentBuild) {
 
                 const confirmed =
                     window.confirm(
@@ -144,9 +144,7 @@ function SavedBuilds() {
                     );
 
 
-                if (
-                    !confirmed
-                ) {
+                if (!confirmed) {
 
                     return;
 
@@ -155,18 +153,18 @@ function SavedBuilds() {
             }
 
 
-            // =============================================
-            // GUARDAR COMO BUILD ACTUAL
-            // =============================================
+            /* =============================================
+               GUARDAR COMO BUILD ACTUAL
+            ============================================= */
 
             saveBuild(
                 saved.build
             );
 
 
-            // =============================================
-            // IR AL BUILDER
-            // =============================================
+            /* =============================================
+               IR AL BUILDER
+            ============================================= */
 
             navigate(
                 "/builder"
@@ -175,16 +173,14 @@ function SavedBuilds() {
         };
 
 
-    // =====================================================
-    // CANTIDAD DE COMPONENTES
-    // =====================================================
+    /* =========================================================
+       CANTIDAD DE COMPONENTES
+    ========================================================= */
 
     const getComponentCount =
         (build) => {
 
-            if (
-                !build
-            ) {
+            if (!build) {
 
                 return 0;
 
@@ -194,9 +190,7 @@ function SavedBuilds() {
             return Object.values(
                 build
             ).filter(
-                (
-                    product
-                ) =>
+                (product) =>
                     product !== null &&
                     product !== undefined
             ).length;
@@ -204,303 +198,420 @@ function SavedBuilds() {
         };
 
 
-    // =====================================================
-    // RENDER VACÍO
-    // =====================================================
-
-    if (
-        savedBuilds.length === 0
-    ) {
-
-        return (
-
-            <main className="saved-builds-page">
-
-                <div className="saved-builds-header">
-
-                    <span>
-
-                        ARMA TU PC
-
-                    </span>
-
-
-                    <h1>
-
-                        Mis configuraciones
-
-                    </h1>
-
-
-                    <p>
-
-                        Aquí encontrarás las configuraciones
-                        de PC que hayas guardado.
-
-                    </p>
-
-                </div>
-
-
-                <section className="saved-builds-empty">
-
-                    <div className="saved-builds-empty-icon">
-
-                        💾
-
-                    </div>
-
-
-                    <h2>
-
-                        Todavía no tienes configuraciones guardadas
-
-                    </h2>
-
-
-                    <p>
-
-                        Arma tu PC y guarda una configuración
-                        para verla aquí.
-
-                    </p>
-
-                </section>
-
-            </main>
-
-        );
-
-    }
-
-
-    // =====================================================
-    // RENDER
-    // =====================================================
+    /* =========================================================
+       RENDER
+    ========================================================= */
 
     return (
 
-        <main className="saved-builds-page">
+        <div className="saved-builds-wrapper">
 
             {/* =================================================
                 HEADER
             ================================================= */}
 
-            <div className="saved-builds-header">
-
-                <span>
-
-                    ARMA TU PC
-
-                </span>
-
-
-                <h1>
-
-                    Mis configuraciones
-
-                </h1>
-
-
-                <p>
-
-                    Consulta las configuraciones que
-                    has guardado.
-
-                </p>
-
-            </div>
+            <Header />
 
 
             {/* =================================================
-                LISTA
+                PAGE
             ================================================= */}
 
-            <section className="saved-builds-list">
-
-                {
-                    savedBuilds.map(
-                        (
-                            saved
-                        ) => {
-
-                            const build =
-                                saved.build || {};
+            <main className="saved-builds-page">
 
 
-                            // =============================================
-                            // CANTIDAD DE COMPONENTES
-                            // =============================================
+                {/* =================================================
+                    BACKGROUND DECORATION
+                ================================================= */}
 
-                            const componentCount =
-                                getComponentCount(
-                                    build
-                                );
+                <div className="saved-builds-orb saved-builds-orb-one"></div>
 
-
-                            // =============================================
-                            // CALCULAR PRECIO
-                            // =============================================
-
-                            /*
-                             * Utilizamos exactamente el mismo
-                             * motor de cálculo que utiliza el Builder.
-                             *
-                             * Esto permite manejar correctamente:
-                             *
-                             * - Componentes únicos
-                             * - Múltiples kits de RAM
-                             * - Múltiples unidades de Storage
-                             * - Componentes opcionales
-                             */
-
-                            const summary =
-                                calculateBuildSummary(
-
-                                    build,
-
-                                    mainComponents,
-
-                                    optionalComponents
-
-                                );
+                <div className="saved-builds-orb saved-builds-orb-two"></div>
 
 
-                            const total =
-                                summary.total;
+                <div className="saved-builds-content">
 
 
-                            return (
+                    {/* =================================================
+                        HEADER DE LA PÁGINA
+                    ================================================= */}
 
-                                <article
+                    <header className="saved-builds-header">
 
-                                    key={
-                                        saved.id
-                                    }
+                        <span className="saved-builds-eyebrow">
 
-                                    className="saved-build-card"
+                            CONFIGURACIONES
 
-                                >
-
-                                    {/* =================================
-                                        INFORMACIÓN
-                                    ================================= */}
-
-                                    <div className="saved-build-card-info">
-
-                                        <span className="saved-build-card-label">
-
-                                            CONFIGURACIÓN
-
-                                        </span>
+                        </span>
 
 
-                                        <h2>
+                        <h1>
 
-                                            {
-                                                saved.name
-                                            }
+                            Mis configuraciones
 
-                                        </h2>
+                        </h1>
 
 
-                                        <p>
+                        <p>
 
-                                            {
-                                                componentCount
-                                            }
+                            Tus PCs guardadas, listas para volver
+                            a construir cuando quieras.
 
-                                            /8 componentes
-
-                                        </p>
-
-                                    </div>
+                        </p>
 
 
-                                    {/* =================================
-                                        PRECIO
-                                    ================================= */}
+                        <div className="saved-builds-header-line">
 
-                                    <div className="saved-build-card-price">
+                            <span></span>
+
+                            <small>
+
+                                ARMA · GUARDA · RECUPERA
+
+                            </small>
+
+                        </div>
+
+                    </header>
+
+
+                    {/* =================================================
+                        ESTADO VACÍO
+                    ================================================= */}
+
+                    {
+                        savedBuilds.length === 0 && (
+
+                            <section className="saved-builds-empty">
+
+                                <div className="saved-builds-empty-glow"></div>
+
+
+                                <div className="saved-builds-empty-icon">
+
+                                    <span>
+                                        ◈
+                                    </span>
+
+                                </div>
+
+
+                                <div className="saved-builds-empty-content">
+
+                                    <span className="saved-builds-empty-label">
+
+                                        SIN CONFIGURACIONES
+
+                                    </span>
+
+
+                                    <h2>
+
+                                        Tu espacio está esperando una PC
+
+                                    </h2>
+
+
+                                    <p>
+
+                                        Arma tu primera configuración y
+                                        guárdala para poder recuperarla
+                                        cuando quieras.
+
+                                    </p>
+
+
+                                    <button
+                                        type="button"
+                                        className="saved-builds-create-button"
+                                        onClick={() =>
+                                            navigate("/builder")
+                                        }
+                                    >
 
                                         <span>
-
-                                            Precio estimado
-
+                                            ⚡
                                         </span>
 
+                                        Armar mi PC
 
                                         <strong>
-
-                                            S/{" "}
-
-                                            {
-                                                total.toFixed(
-                                                    2
-                                                )
-                                            }
-
+                                            →
                                         </strong>
 
-                                    </div>
+                                    </button>
+
+                                </div>
+
+                            </section>
+
+                        )
+                    }
 
 
-                                    {/* =================================
-                                        ACCIONES
-                                    ================================= */}
+                    {/* =================================================
+                        LISTA
+                    ================================================= */}
 
-                                    <div className="saved-build-card-actions">
+                    {
+                        savedBuilds.length > 0 && (
 
-                                        <button
+                            <section className="saved-builds-list">
 
-                                            type="button"
+                                {
+                                    savedBuilds.map(
+                                        (
+                                            saved
+                                        ) => {
 
-                                            className="saved-build-load-button"
-
-                                            onClick={() =>
-                                                handleLoad(
-                                                    saved
-                                                )
-                                            }
-
-                                        >
-
-                                            Cargar configuración
-
-                                        </button>
+                                            const build =
+                                                saved.build || {};
 
 
-                                        <button
+                                            /* =============================================
+                                               COMPONENTES
+                                            ============================================= */
 
-                                            type="button"
+                                            const componentCount =
+                                                getComponentCount(
+                                                    build
+                                                );
 
-                                            className="saved-build-delete-button"
 
-                                            onClick={() =>
-                                                handleDelete(
-                                                    saved.id
-                                                )
-                                            }
+                                            /* =============================================
+                                               PRECIO
+                                            ============================================= */
 
-                                        >
+                                            const summary =
+                                                calculateBuildSummary(
 
-                                            Eliminar
+                                                    build,
 
-                                        </button>
+                                                    mainComponents,
 
-                                    </div>
+                                                    optionalComponents
 
-                                </article>
+                                                );
 
-                            );
 
-                        }
-                    )
-                }
+                                            const total =
+                                                summary.total;
 
-            </section>
 
-        </main>
+                                            const completion =
+                                                Math.round(
+                                                    (componentCount / 8) * 100
+                                                );
+
+
+                                            return (
+
+                                                <article
+
+                                                    key={
+                                                        saved.id
+                                                    }
+
+                                                    className="saved-build-card"
+
+                                                >
+
+
+                                                    {/* =================================
+                                                        DECORACIÓN
+                                                    ================================= */}
+
+                                                    <div className="saved-build-card-glow"></div>
+
+
+                                                    <div className="saved-build-card-line"></div>
+
+
+                                                    {/* =================================
+                                                        ICONO
+                                                    ================================= */}
+
+                                                    <div className="saved-build-card-icon">
+
+                                                        <span>
+                                                            PC
+                                                        </span>
+
+                                                    </div>
+
+
+                                                    {/* =================================
+                                                        INFORMACIÓN
+                                                    ================================= */}
+
+                                                    <div className="saved-build-card-info">
+
+                                                        <span className="saved-build-card-label">
+
+                                                            CONFIGURACIÓN
+
+                                                        </span>
+
+
+                                                        <h2>
+
+                                                            {
+                                                                saved.name
+                                                            }
+
+                                                        </h2>
+
+
+                                                        <p>
+
+                                                            Configuración guardada
+                                                            · ID #{saved.id}
+
+                                                        </p>
+
+
+                                                        {/* PROGRESO */}
+
+                                                        <div className="saved-build-progress">
+
+                                                            <div className="saved-build-progress-top">
+
+                                                                <span>
+
+                                                                    Componentes
+
+                                                                </span>
+
+
+                                                                <strong>
+
+                                                                    {componentCount}/8
+
+                                                                </strong>
+
+                                                            </div>
+
+
+                                                            <div className="saved-build-progress-bar">
+
+                                                                <span
+                                                                    style={{
+                                                                        width: `${completion}%`
+                                                                    }}
+                                                                ></span>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div>
+
+
+                                                    {/* =================================
+                                                        PRECIO
+                                                    ================================= */}
+
+                                                    <div className="saved-build-card-price">
+
+                                                        <span>
+
+                                                            PRECIO ESTIMADO
+
+                                                        </span>
+
+
+                                                        <strong>
+
+                                                            S/{" "}
+
+                                                            {
+                                                                total.toFixed(2)
+                                                            }
+
+                                                        </strong>
+
+
+                                                        <small>
+
+                                                            configuración completa
+
+                                                        </small>
+
+                                                    </div>
+
+
+                                                    {/* =================================
+                                                        ACCIONES
+                                                    ================================= */}
+
+                                                    <div className="saved-build-card-actions">
+
+
+                                                        <button
+
+                                                            type="button"
+
+                                                            className="saved-build-load-button"
+
+                                                            onClick={() =>
+                                                                handleLoad(
+                                                                    saved
+                                                                )
+                                                            }
+
+                                                        >
+
+                                                            <span>
+                                                                ⚡
+                                                            </span>
+
+                                                            Cargar
+
+                                                            <strong>
+                                                                →
+                                                            </strong>
+
+                                                        </button>
+
+
+                                                        <button
+
+                                                            type="button"
+
+                                                            className="saved-build-delete-button"
+
+                                                            onClick={() =>
+                                                                handleDelete(
+                                                                    saved.id
+                                                                )
+                                                            }
+
+                                                        >
+
+                                                            ×
+
+                                                        </button>
+
+                                                    </div>
+
+                                                </article>
+
+                                            );
+
+                                        }
+                                    )
+                                }
+
+                            </section>
+
+                        )
+                    }
+
+                </div>
+
+            </main>
+
+        </div>
 
     );
 
