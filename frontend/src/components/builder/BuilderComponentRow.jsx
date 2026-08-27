@@ -19,11 +19,64 @@ function BuilderComponentRow({
 }) {
 
 
+    const isMultiple =
+        component.multiple === true;
+
+
+    // =====================================================
+    // TEXTO PARA AGREGAR OTRO
+    // =====================================================
+
+    const getAddAnotherText = () => {
+
+        switch (component.key) {
+
+            case "memory":
+                return "+ Agregar otra memoria";
+
+            case "storage":
+                return "+ Agregar otro almacenamiento";
+
+            case "gpu":
+                return "+ Agregar otra GPU";
+
+            default:
+                return "+ Agregar otro";
+
+        }
+
+    };
+
+
+    // =====================================================
+    // PRODUCTOS SELECCIONADOS
+    // =====================================================
+
+    const selectedProducts =
+        isMultiple
+
+            ? (
+                Array.isArray(selected)
+                    ? selected
+                    : []
+            )
+
+            : (
+                selected
+                    ? [selected]
+                    : []
+            );
+
+
+    const hasProducts =
+        selectedProducts.length > 0;
+
+
     return (
 
         <article
 
-            className={`component-row ${selected
+            className={`component-row ${hasProducts
                     ? "component-selected"
                     : ""
                 } ${isOptional
@@ -110,23 +163,77 @@ function BuilderComponentRow({
             ================================================= */}
 
             {
-                selected ? (
+                hasProducts ? (
 
-                    <SelectedProduct
+                    <div className="selected-products-container">
 
-                        component={
-                            component
+                        {
+                            selectedProducts.map(
+                                (
+                                    product,
+                                    productIndex
+                                ) => (
+
+                                    <SelectedProduct
+
+                                        key={
+                                            productIndex
+                                        }
+
+                                        component={
+                                            component
+                                        }
+
+                                        selected={
+                                            product
+                                        }
+
+                                        itemIndex={
+                                            productIndex
+                                        }
+
+                                        onRemove={
+                                            onRemove
+                                        }
+
+                                    />
+
+                                )
+                            )
                         }
 
-                        selected={
-                            selected
+
+                        {/* =========================================
+                            AGREGAR OTRO
+                        ========================================= */}
+
+                        {
+                            isMultiple && (
+
+                                <button
+
+                                    type="button"
+
+                                    className="add-another-button"
+
+                                    onClick={() =>
+                                        onSelect(
+                                            component
+                                        )
+                                    }
+
+                                >
+
+                                    {
+                                        getAddAnotherText()
+                                    }
+
+                                </button>
+
+                            )
                         }
 
-                        onRemove={
-                            onRemove
-                        }
-
-                    />
+                    </div>
 
                 ) : (
 

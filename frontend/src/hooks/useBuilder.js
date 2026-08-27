@@ -1,5 +1,6 @@
 import {
     useEffect,
+    useRef,
     useState
 } from "react";
 
@@ -31,21 +32,145 @@ import {
 
 const emptyBuild = {
 
-    // Componentes principales
+    // =====================================================
+    // COMPONENTES ÚNICOS
+    // =====================================================
+
     cpu: null,
     cooler: null,
     motherboard: null,
-    memory: null,
-    storage: null,
     gpu: null,
     case: null,
     psu: null,
 
-    // Componentes opcionales
+
+    // =====================================================
+    // COMPONENTES MÚLTIPLES
+    // =====================================================
+
+    memory: [],
+    storage: [],
+
+
+    // =====================================================
+    // COMPONENTES OPCIONALES
+    // =====================================================
+
     monitor: null,
     keyboard: null,
     mouse: null,
     ups: null
+
+};
+
+
+// =========================================================
+// NORMALIZAR BUILD
+// =========================================================
+
+const normalizeBuild = (
+    savedBuild
+) => {
+
+    if (!savedBuild) {
+
+        return {
+            ...emptyBuild
+        };
+
+    }
+
+
+    const normalized = {
+
+        ...emptyBuild,
+
+        ...savedBuild
+
+    };
+
+
+    // =====================================================
+    // NORMALIZAR COMPONENTES MÚLTIPLES
+    // =====================================================
+
+    [
+        "memory",
+        "storage"
+    ].forEach(
+        key => {
+
+            const value =
+                normalized[key];
+
+
+            // -------------------------------------------------
+            // COMPATIBILIDAD CON BUILDS ANTIGUAS
+            // -------------------------------------------------
+
+            if (
+                value &&
+                !Array.isArray(value)
+            ) {
+
+                normalized[key] = [
+
+                    {
+                        ...value
+                    }
+
+                ];
+
+            }
+
+
+            // -------------------------------------------------
+            // ASEGURAR ARRAY
+            // -------------------------------------------------
+
+            if (
+                !Array.isArray(
+                    normalized[key]
+                )
+            ) {
+
+                normalized[key] = [];
+
+            }
+
+        }
+    );
+
+
+    // =====================================================
+    // GPU
+    // =====================================================
+
+    /*
+     * La GPU ahora es un componente único.
+     *
+     * Si existe una build antigua donde GPU
+     * quedó guardada como array, recuperamos
+     * solamente el primer producto.
+     */
+
+    if (
+        Array.isArray(
+            normalized.gpu
+        )
+    ) {
+
+        normalized.gpu =
+            normalized.gpu.length > 0
+
+                ? normalized.gpu[0]
+
+                : null;
+
+    }
+
+
+    return normalized;
 
 };
 
@@ -65,13 +190,26 @@ export const useBuilder = () => {
 
 
     // =====================================================
+    // EVITAR DOBLE PROCESAMIENTO
+    // =====================================================
+
+    const processedLocationKey =
+        useRef(null);
+
+
+    // =====================================================
     // BUILD
     // =====================================================
 
-    const [build, setBuild] =
-        useState(
-            getSavedBuild
-        );
+    const [
+        build,
+        setBuild
+    ] = useState(
+        () =>
+            normalizeBuild(
+                getSavedBuild()
+            )
+    );
 
 
     // =====================================================
@@ -112,6 +250,10 @@ export const useBuilder = () => {
             location.state?.componentType;
 
 
+        // =================================================
+        // NO HAY PRODUCTO
+        // =================================================
+
         if (
             !selectedProduct ||
             !componentType
@@ -123,12 +265,38 @@ export const useBuilder = () => {
 
 
         // =================================================
+        // EVITAR DOBLE EJECUCIÓN
+        // =================================================
+
+        const currentLocationKey =
+            location.key;
+
+
+        if (
+            processedLocationKey.current ===
+            currentLocationKey
+        ) {
+
+            console.log(
+                "Selección ya procesada. Ignorando duplicado."
+            );
+
+            return;
+
+        }
+
+
+        processedLocationKey.current =
+            currentLocationKey;
+
+
+        // =================================================
         // BUSCAR COMPONENTE
         // =================================================
 
         const component =
             allComponents.find(
-                (item) =>
+                item =>
                     item.selectorType ===
                     componentType
             );
@@ -175,16 +343,81 @@ export const useBuilder = () => {
         // =================================================
 
         setBuild(
-            (current) => ({
+            current => {
 
-                ...emptyBuild,
+                // =================================================
+                // COMPONENTE MÚLTIPLE
+                // =================================================
 
-                ...current,
+                if (
+                    component.multiple === true
+                ) {
 
-                [component.key]:
-                    productToSave
+                    const currentItems =
+                        Array.isArray(
+                            current[
+                            component.key
+                            ]
+                        )
 
-            })
+                            ? current[
+                            component.key
+                            ]
+
+                            : [];
+
+
+                    /*
+                     * RAM y Storage:
+                     *
+                     * Cada selección representa
+                     * un componente independiente.
+                     *
+                     * No utilizamos quantity.
+                     *
+                     * No incrementamos automáticamente
+                     * ningún producto existente.
+                     */
+
+                    return {
+
+                        ...current,
+
+                        [component.key]: [
+
+                            ...currentItems,
+
+                            productToSave
+
+                        ]
+
+                    };
+
+                }
+
+
+                // =================================================
+                // COMPONENTE ÚNICO
+                // =================================================
+
+                /*
+                 * CPU, Cooler, Motherboard,
+                 * GPU, Case, PSU, etc.
+                 *
+                 * Siempre existe solamente
+                 * un producto seleccionado.
+                 */
+
+                return {
+
+                    ...current,
+
+                    [component.key]:
+                        productToSave
+
+                };
+
+            }
         );
 
 
@@ -202,6 +435,7 @@ export const useBuilder = () => {
 
 
     }, [
+        location.key,
         location.state,
         navigate
     ]);
@@ -212,13 +446,20 @@ export const useBuilder = () => {
     // =====================================================
 
     const handleSelect =
-        (component) => {
+        component => {
 
+            // -------------------------------------------------
             // Guardar antes de salir
+            // -------------------------------------------------
+
             saveBuild(
                 build
             );
 
+
+            // -------------------------------------------------
+            // Ir al selector
+            // -------------------------------------------------
 
             navigate(
                 `/builder/seleccionar/${component.selectorType}`,
@@ -247,17 +488,61 @@ export const useBuilder = () => {
     // =====================================================
 
     const handleRemove =
-        (key) => {
+        (
+            key,
+            itemIndex = null
+        ) => {
 
             setBuild(
-                (current) => ({
+                current => {
 
-                    ...current,
+                    // =================================================
+                    // COMPONENTE MÚLTIPLE
+                    // =================================================
 
-                    [key]:
-                        null
+                    if (
+                        itemIndex !== null &&
+                        Array.isArray(
+                            current[key]
+                        )
+                    ) {
 
-                })
+                        const updatedProducts =
+                            current[key].filter(
+                                (
+                                    _product,
+                                    index
+                                ) =>
+                                    index !== itemIndex
+                            );
+
+
+                        return {
+
+                            ...current,
+
+                            [key]:
+                                updatedProducts
+
+                        };
+
+                    }
+
+
+                    // =================================================
+                    // COMPONENTE ÚNICO
+                    // =================================================
+
+                    return {
+
+                        ...current,
+
+                        [key]:
+                            null
+
+                    };
+
+                }
             );
 
         };

@@ -8,6 +8,128 @@ import {
 
 
 // =========================================================
+// OBTENER CANTIDAD DE MÓDULOS DE UN KIT
+// =========================================================
+
+const getKitModules = (
+    memory
+) => {
+
+    if (!memory) {
+        return 0;
+    }
+
+
+    const specs =
+        getSpecs(
+            memory
+        );
+
+
+    const kit =
+        specs.kit;
+
+
+    if (!kit) {
+        return 1;
+    }
+
+
+    const match =
+        String(kit)
+            .trim()
+            .match(
+                /^(\d+)\s*x/i
+            );
+
+
+    if (!match) {
+        return 1;
+    }
+
+
+    return Math.max(
+        1,
+        Number(match[1]) || 1
+    );
+
+};
+
+
+// =========================================================
+// OBTENER CAPACIDAD TOTAL DE UN KIT
+// =========================================================
+
+const getKitCapacity = (
+    memory
+) => {
+
+    if (!memory) {
+        return 0;
+    }
+
+
+    const specs =
+        getSpecs(
+            memory
+        );
+
+
+    const capacity =
+        getNumber(
+            specs.capacity
+        );
+
+
+    if (capacity === null) {
+        return 0;
+    }
+
+
+    const modules =
+        getKitModules(
+            memory
+        );
+
+
+    return (
+        capacity *
+        modules
+    );
+
+};
+
+
+// =========================================================
+// NORMALIZAR MEMORIAS
+// =========================================================
+
+const getMemoryProducts = (
+    memory
+) => {
+
+    if (!memory) {
+        return [];
+    }
+
+
+    if (Array.isArray(memory)) {
+
+        return memory.filter(
+            Boolean
+        );
+
+    }
+
+
+    return [
+        memory
+    ];
+
+};
+
+
+// =========================================================
 // MOTHERBOARD ↔ RAM
 // =========================================================
 
@@ -30,10 +152,64 @@ export const checkMotherboardRam = (
         );
 
 
-    const memorySpecs =
-        getSpecs(
+    const memoryProducts =
+        getMemoryProducts(
             memory
         );
+
+    console.log(
+        "========== RAM COMPATIBILITY =========="
+    );
+
+    console.log(
+        "Motherboard:",
+        motherboard
+    );
+
+    console.log(
+        "Motherboard specs:",
+        motherboardSpecs
+    );
+
+    console.log(
+        "Memory products:",
+        memoryProducts
+    );
+
+    console.log(
+        "Memory slots:",
+        motherboardSpecs.memorySlots
+    );
+
+    memoryProducts.forEach(
+        (
+            memoryProduct,
+            index
+        ) => {
+
+            console.log(
+                `RAM ${index + 1} specs:`,
+                getSpecs(
+                    memoryProduct
+                )
+            );
+
+            console.log(
+                `RAM ${index + 1} modules:`,
+                getKitModules(
+                    memoryProduct
+                )
+            );
+
+        }
+    );
+
+
+    if (
+        memoryProducts.length === 0
+    ) {
+        return null;
+    }
 
 
     // =====================================================
@@ -46,85 +222,45 @@ export const checkMotherboardRam = (
         );
 
 
-    const ramType =
-        normalize(
-            memorySpecs.type
-        );
-
+    /*
+     * Validamos cada kit seleccionado.
+     *
+     * Ejemplo:
+     *
+     * Motherboard → DDR5
+     *
+     * RAM 1 → DDR5
+     * RAM 2 → DDR4
+     *
+     * Resultado:
+     *
+     * ❌ incompatibilidad
+     */
 
     if (
-        motherboardMemoryType &&
-        ramType
+        motherboardMemoryType
     ) {
 
-        if (
-            motherboardMemoryType !==
-            ramType
+        for (
+            const memoryProduct
+            of memoryProducts
         ) {
 
-            return createIssue(
-
-                [
-                    "motherboard",
-                    "memory"
-                ],
-
-                `La motherboard utiliza ${motherboardSpecs.memoryType}, pero la memoria seleccionada es ${memorySpecs.type}.`
-
-            );
-
-        }
-
-    }
-
-
-    // =====================================================
-    // CANTIDAD DE MÓDULOS
-    // =====================================================
-
-    const memorySlots =
-        getNumber(
-            motherboardSpecs.memorySlots
-        );
-
-
-    const kit =
-        memorySpecs.kit;
-
-
-    if (
-        kit &&
-        memorySlots !== null &&
-        memorySlots > 0
-    ) {
-
-        /*
-         * Ejemplos:
-         *
-         * 1x16GB → 1 módulo
-         * 2x16GB → 2 módulos
-         * 4x16GB → 4 módulos
-         */
-
-        const match =
-            String(kit)
-                .trim()
-                .match(
-                    /^(\d+)\s*x/i
+            const memorySpecs =
+                getSpecs(
+                    memoryProduct
                 );
 
 
-        if (match) {
-
-            const modules =
-                Number(
-                    match[1]
+            const ramType =
+                normalize(
+                    memorySpecs.type
                 );
 
 
             if (
-                modules >
-                memorySlots
+                ramType &&
+                motherboardMemoryType !== ramType
             ) {
 
                 return createIssue(
@@ -134,13 +270,76 @@ export const checkMotherboardRam = (
                         "memory"
                     ],
 
-                    `El kit de memoria incluye ${modules} módulos, pero la motherboard solo dispone de ${memorySlots} slots de memoria.`
+                    `La motherboard utiliza ${motherboardSpecs.memoryType}, pero la memoria seleccionada es ${memorySpecs.type}.`
 
                 );
 
             }
 
         }
+
+    }
+
+
+    // =====================================================
+    // CANTIDAD TOTAL DE MÓDULOS
+    // =====================================================
+
+    const memorySlots =
+        getNumber(
+            motherboardSpecs.memorySlots
+        );
+
+
+    /*
+     * Sumamos TODOS los módulos.
+     *
+     * Ejemplo:
+     *
+     * Kit 1 → 2x16GB = 2 módulos
+     * Kit 2 → 2x16GB = 2 módulos
+     *
+     * Total = 4 módulos
+     */
+
+    const totalModules =
+        memoryProducts.reduce(
+
+            (
+                total,
+                memoryProduct
+            ) => {
+
+                return (
+                    total +
+                    getKitModules(
+                        memoryProduct
+                    )
+                );
+
+            },
+
+            0
+
+        );
+
+
+    if (
+        memorySlots !== null &&
+        memorySlots > 0 &&
+        totalModules > memorySlots
+    ) {
+
+        return createIssue(
+
+            [
+                "motherboard",
+                "memory"
+            ],
+
+            `La configuración de memoria requiere ${totalModules} módulos, pero la motherboard solo dispone de ${memorySlots} slots de memoria.`
+
+        );
 
     }
 
@@ -155,74 +354,54 @@ export const checkMotherboardRam = (
         );
 
 
-    const ramCapacity =
-        getNumber(
-            memorySpecs.capacity
+    /*
+     * Sumamos la capacidad de TODOS los kits.
+     *
+     * Ejemplo:
+     *
+     * Kit 1 → 2x16GB = 32GB
+     * Kit 2 → 2x16GB = 32GB
+     *
+     * Total = 64GB
+     */
+
+    const totalMemory =
+        memoryProducts.reduce(
+
+            (
+                total,
+                memoryProduct
+            ) => {
+
+                return (
+                    total +
+                    getKitCapacity(
+                        memoryProduct
+                    )
+                );
+
+            },
+
+            0
+
         );
 
 
     if (
         maxMemory !== null &&
-        ramCapacity !== null
+        totalMemory > maxMemory
     ) {
 
-        /*
-         * Por defecto asumimos 1 módulo.
-         *
-         * Ejemplos:
-         *
-         * 1x16GB → 16GB
-         * 2x16GB → 32GB
-         * 2x32GB → 64GB
-         */
+        return createIssue(
 
-        let modules = 1;
+            [
+                "motherboard",
+                "memory"
+            ],
 
+            `La configuración de memoria tiene una capacidad total de ${totalMemory}GB, pero la motherboard soporta como máximo ${motherboardSpecs.maxMemory}.`
 
-        if (kit) {
-
-            const match =
-                String(kit)
-                    .trim()
-                    .match(
-                        /^(\d+)\s*x/i
-                    );
-
-
-            if (match) {
-
-                modules =
-                    Number(
-                        match[1]
-                    );
-
-            }
-
-        }
-
-
-        const totalMemory =
-            ramCapacity *
-            modules;
-
-
-        if (
-            totalMemory >
-            maxMemory
-        ) {
-
-            return createIssue(
-
-                [
-                    "motherboard",
-                    "memory"
-                ],
-
-                `La memoria seleccionada tiene una capacidad total de ${totalMemory}GB, pero la motherboard soporta como máximo ${motherboardSpecs.maxMemory}.`
-
-            );
-
-        }
+        );
 
     }
 
@@ -286,7 +465,10 @@ export const checkMotherboardCase = (
     const compatible =
         supportedFormFactors.some(
 
-            (formFactor) =>
+            (
+                formFactor
+            ) =>
+
                 normalize(
                     formFactor
                 ) ===
@@ -339,51 +521,31 @@ export const checkMotherboardStorage = (
         );
 
 
-    const storageSpecs =
-        getSpecs(
-            storage
-        );
+    const storageProducts =
+        Array.isArray(storage)
+
+            ? storage.filter(
+                Boolean
+            )
+
+            : [
+                storage
+            ];
 
 
-    // =====================================================
-    // FORMATO M.2
-    // =====================================================
-
-    const storageFormFactor =
-        normalize(
-            storageSpecs.formFactor
-        );
-
-
-    /*
-     * Solo validamos almacenamiento
-     * con formato M.2.
-     *
-     * Ejemplo:
-     *
-     * M.2 2280 → requiere un slot M.2.
-     *
-     * No consideramos PCIe 4.0 vs 5.0
-     * como incompatibilidad porque PCIe
-     * es retrocompatible.
-     */
-
-    const isM2 =
-        storageFormFactor.includes(
-            "m.2"
-        );
-
-
-    if (!isM2) {
-
+    if (
+        storageProducts.length === 0
+    ) {
         return null;
-
     }
 
 
-    // =====================================================
-    // SLOTS M.2
-    // =====================================================
+    /*
+     * Actualmente validamos que exista
+     * al menos un slot M.2 cuando alguno
+     * de los almacenamientos seleccionados
+     * utiliza formato M.2.
+     */
 
     const m2Slots =
         getNumber(
@@ -391,27 +553,58 @@ export const checkMotherboardStorage = (
         );
 
 
-    /*
-     * Si no tenemos información sobre los
-     * slots M.2 de la motherboard, no podemos
-     * determinar una incompatibilidad.
-     */
-
     if (
         m2Slots === null
     ) {
-
         return null;
-
     }
 
 
-    // =====================================================
-    // VALIDAR EXISTENCIA DE SLOT
-    // =====================================================
+    const m2StorageProducts =
+        storageProducts.filter(
+
+            (
+                storageProduct
+            ) => {
+
+                const storageSpecs =
+                    getSpecs(
+                        storageProduct
+                    );
+
+
+                const storageFormFactor =
+                    normalize(
+                        storageSpecs.formFactor
+                    );
+
+
+                return storageFormFactor.includes(
+                    "m.2"
+                );
+
+            }
+
+        );
+
 
     if (
-        m2Slots <= 0
+        m2StorageProducts.length === 0
+    ) {
+        return null;
+    }
+
+
+    /*
+     * Ahora que podemos agregar
+     * múltiples unidades M.2,
+     * debemos comprobar la cantidad
+     * total de slots utilizados.
+     */
+
+    if (
+        m2StorageProducts.length >
+        m2Slots
     ) {
 
         return createIssue(
@@ -421,31 +614,11 @@ export const checkMotherboardStorage = (
                 "storage"
             ],
 
-            `El almacenamiento utiliza formato ${storageSpecs.formFactor}, pero la motherboard no dispone de slots M.2.`
+            `La configuración requiere ${m2StorageProducts.length} slots M.2, pero la motherboard solo dispone de ${m2Slots}.`
 
         );
 
     }
-
-
-    // =====================================================
-    // PCIe
-    // =====================================================
-
-    /*
-     * NO validamos estrictamente:
-     *
-     * SSD → PCIe 5.0 x4
-     * Motherboard → PCIe 4.0
-     *
-     * porque PCIe es retrocompatible.
-     *
-     * El SSD puede funcionar a una velocidad
-     * inferior a la máxima soportada por el SSD.
-     *
-     * Esto corresponde a una posible advertencia
-     * de rendimiento, no a una incompatibilidad.
-     */
 
 
     return null;

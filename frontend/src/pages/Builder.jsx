@@ -194,7 +194,6 @@ function Builder() {
 
                         <div className="component-list">
 
-
                             {
                                 mainComponents.map(
                                     (
@@ -240,7 +239,6 @@ function Builder() {
                                 )
                             }
 
-
                         </div>
 
 
@@ -279,7 +277,6 @@ function Builder() {
 
 
                         <div className="component-list optional-list">
-
 
                             {
                                 optionalComponents.map(
@@ -325,7 +322,6 @@ function Builder() {
                                     )
                                 )
                             }
-
 
                         </div>
 

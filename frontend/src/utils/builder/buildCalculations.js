@@ -15,6 +15,93 @@ import {
 
 
 // =========================================================
+// PRECIO DE UN PRODUCTO
+// =========================================================
+
+const getItemPrice =
+    product => {
+
+        if (!product) {
+
+            return 0;
+
+        }
+
+
+        return getProductPrice(
+            product
+        );
+
+    };
+
+
+// =========================================================
+// TOTAL DE UN COMPONENTE
+// =========================================================
+
+const calculateComponentTotal =
+    (
+        build,
+        component
+    ) => {
+
+        const value =
+            build?.[
+            component.key
+            ];
+
+
+        // =====================================================
+        // NO SELECCIONADO
+        // =====================================================
+
+        if (!value) {
+
+            return 0;
+
+        }
+
+
+        // =====================================================
+        // COMPONENTE MÚLTIPLE
+        // =====================================================
+
+        if (
+            Array.isArray(value)
+        ) {
+
+            return value.reduce(
+                (
+                    total,
+                    product
+                ) => {
+
+                    return (
+                        total +
+                        getItemPrice(
+                            product
+                        )
+                    );
+
+                },
+                0
+            );
+
+        }
+
+
+        // =====================================================
+        // COMPONENTE ÚNICO
+        // =====================================================
+
+        return getItemPrice(
+            value
+        );
+
+    };
+
+
+// =========================================================
 // TOTAL DE COMPONENTES
 // =========================================================
 
@@ -25,55 +112,63 @@ export const calculateBuildTotal = (
 ) => {
 
     if (!build) {
+
         return 0;
+
     }
 
 
+    // =====================================================
+    // COMPONENTES PRINCIPALES
+    // =====================================================
+
     const mainTotal =
         mainComponents.reduce(
-            (total, component) => {
-
-                const product =
-                    build[component.key];
-
-
-                if (!product) {
-                    return total;
-                }
-
+            (
+                total,
+                component
+            ) => {
 
                 return (
                     total +
-                    getProductPrice(product)
+                    calculateComponentTotal(
+                        build,
+                        component
+                    )
                 );
 
             },
             0
         );
 
+
+    // =====================================================
+    // COMPONENTES OPCIONALES
+    // =====================================================
 
     const optionalTotal =
         optionalComponents.reduce(
-            (total, component) => {
-
-                const product =
-                    build[component.key];
-
-
-                if (!product) {
-                    return total;
-                }
-
+            (
+                total,
+                component
+            ) => {
 
                 return (
                     total +
-                    getProductPrice(product)
+                    calculateComponentTotal(
+                        build,
+                        component
+                    )
                 );
 
             },
             0
         );
 
+
+    // =====================================================
+    // TOTAL
+    // =====================================================
 
     return (
         mainTotal +
@@ -93,25 +188,24 @@ export const calculateMainTotal = (
 ) => {
 
     if (!build) {
+
         return 0;
+
     }
 
 
     return mainComponents.reduce(
-        (total, component) => {
-
-            const product =
-                build[component.key];
-
-
-            if (!product) {
-                return total;
-            }
-
+        (
+            total,
+            component
+        ) => {
 
             return (
                 total +
-                getProductPrice(product)
+                calculateComponentTotal(
+                    build,
+                    component
+                )
             );
 
         },
@@ -131,25 +225,24 @@ export const calculateOptionalTotal = (
 ) => {
 
     if (!build) {
+
         return 0;
+
     }
 
 
     return optionalComponents.reduce(
-        (total, component) => {
-
-            const product =
-                build[component.key];
-
-
-            if (!product) {
-                return total;
-            }
-
+        (
+            total,
+            component
+        ) => {
 
             return (
                 total +
-                getProductPrice(product)
+                calculateComponentTotal(
+                    build,
+                    component
+                )
             );
 
         },
@@ -169,16 +262,84 @@ export const getSelectedMainCount = (
 ) => {
 
     if (!build) {
+
         return 0;
+
     }
 
 
-    return mainComponents.filter(
-        (component) =>
-            Boolean(
-                build[component.key]
-            )
-    ).length;
+    /*
+     * IMPORTANTE:
+     *
+     * Aquí NO contamos cada producto.
+     *
+     * RAM 1 + RAM 2 = 1 componente principal.
+     *
+     * Storage 1 + Storage 2 = 1 componente principal.
+     *
+     * GPU 1 + GPU 2 = 1 componente principal.
+     *
+     * Esto mantiene el indicador:
+     *
+     * 6/8 componentes
+     *
+     * en lugar de:
+     *
+     * 9/8 componentes
+     */
+
+    return mainComponents.reduce(
+        (
+            count,
+            component
+        ) => {
+
+            const value =
+                build[
+                component.key
+                ];
+
+
+            // -------------------------------------------------
+            // No seleccionado
+            // -------------------------------------------------
+
+            if (!value) {
+
+                return count;
+
+            }
+
+
+            // -------------------------------------------------
+            // Array
+            // -------------------------------------------------
+
+            if (
+                Array.isArray(value)
+            ) {
+
+                return (
+                    count +
+                    (
+                        value.length > 0
+                            ? 1
+                            : 0
+                    )
+                );
+
+            }
+
+
+            // -------------------------------------------------
+            // Componente único
+            // -------------------------------------------------
+
+            return count + 1;
+
+        },
+        0
+    );
 
 };
 
@@ -208,11 +369,19 @@ export const getBuildPowerData = (
     }
 
 
+    // =====================================================
+    // CONSUMO
+    // =====================================================
+
     const consumption =
         calculatePowerConsumption(
             build
         );
 
+
+    // =====================================================
+    // POTENCIA PSU
+    // =====================================================
 
     const psuWattage =
         getPsuWattage(
@@ -220,11 +389,19 @@ export const getBuildPowerData = (
         );
 
 
+    // =====================================================
+    // MARGEN PSU
+    // =====================================================
+
     const psuMargin =
         getPsuMargin(
             build
         );
 
+
+    // =====================================================
+    // POTENCIA SUFICIENTE
+    // =====================================================
 
     const hasEnoughPower =
         hasEnoughPsuPower(
@@ -248,7 +425,7 @@ export const getBuildPowerData = (
 
 
 // =========================================================
-// RESUMEN COMPLETO DE CÁLCULOS
+// RESUMEN COMPLETO
 // =========================================================
 
 export const calculateBuildSummary = (
@@ -257,12 +434,20 @@ export const calculateBuildSummary = (
     optionalComponents = []
 ) => {
 
+    // =====================================================
+    // TOTAL PRINCIPAL
+    // =====================================================
+
     const mainTotal =
         calculateMainTotal(
             build,
             mainComponents
         );
 
+
+    // =====================================================
+    // TOTAL OPCIONAL
+    // =====================================================
 
     const optionalTotal =
         calculateOptionalTotal(
@@ -271,10 +456,18 @@ export const calculateBuildSummary = (
         );
 
 
+    // =====================================================
+    // TOTAL GENERAL
+    // =====================================================
+
     const total =
         mainTotal +
         optionalTotal;
 
+
+    // =====================================================
+    // COMPONENTES SELECCIONADOS
+    // =====================================================
 
     const selectedMainCount =
         getSelectedMainCount(
@@ -283,11 +476,19 @@ export const calculateBuildSummary = (
         );
 
 
+    // =====================================================
+    // CONSUMO / PSU
+    // =====================================================
+
     const power =
         getBuildPowerData(
             build
         );
 
+
+    // =====================================================
+    // RESULTADO
+    // =====================================================
 
     return {
 

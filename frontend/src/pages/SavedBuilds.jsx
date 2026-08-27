@@ -14,6 +14,15 @@ import {
     saveBuild
 } from "../utils/builder/buildStorage";
 
+import {
+    calculateBuildSummary
+} from "../utils/builder/buildCalculations";
+
+import {
+    mainComponents,
+    optionalComponents
+} from "../config/builderComponents";
+
 import "../styles/SavedBuilds.css";
 
 
@@ -109,7 +118,11 @@ function SavedBuilds() {
                 ).some(
                     (value) =>
                         value !== null &&
-                        value !== undefined
+                        value !== undefined &&
+                        (
+                            !Array.isArray(value) ||
+                            value.length > 0
+                        )
                 );
 
 
@@ -157,69 +170,6 @@ function SavedBuilds() {
 
             navigate(
                 "/builder"
-            );
-
-        };
-
-
-    // =====================================================
-    // PRECIO
-    // =====================================================
-
-    const getBuildTotal =
-        (build) => {
-
-            if (
-                !build
-            ) {
-
-                return 0;
-
-            }
-
-
-            return Object.values(
-                build
-            ).reduce(
-
-                (
-                    total,
-                    product
-                ) => {
-
-                    if (
-                        !product ||
-                        typeof product !== "object"
-                    ) {
-
-                        return total;
-
-                    }
-
-
-                    const price =
-                        Number(
-                            product.price ??
-                            product.bestPrice?.price ??
-                            0
-                        );
-
-
-                    return (
-                        total +
-                        (
-                            Number.isFinite(
-                                price
-                            )
-                                ? price
-                                : 0
-                        )
-                    );
-
-                },
-
-                0
-
             );
 
         };
@@ -378,16 +328,46 @@ function SavedBuilds() {
                                 saved.build || {};
 
 
+                            // =============================================
+                            // CANTIDAD DE COMPONENTES
+                            // =============================================
+
                             const componentCount =
                                 getComponentCount(
                                     build
                                 );
 
 
-                            const total =
-                                getBuildTotal(
-                                    build
+                            // =============================================
+                            // CALCULAR PRECIO
+                            // =============================================
+
+                            /*
+                             * Utilizamos exactamente el mismo
+                             * motor de cálculo que utiliza el Builder.
+                             *
+                             * Esto permite manejar correctamente:
+                             *
+                             * - Componentes únicos
+                             * - Múltiples kits de RAM
+                             * - Múltiples unidades de Storage
+                             * - Componentes opcionales
+                             */
+
+                            const summary =
+                                calculateBuildSummary(
+
+                                    build,
+
+                                    mainComponents,
+
+                                    optionalComponents
+
                                 );
+
+
+                            const total =
+                                summary.total;
 
 
                             return (
@@ -429,6 +409,7 @@ function SavedBuilds() {
                                             {
                                                 componentCount
                                             }
+
                                             /8 componentes
 
                                         </p>

@@ -114,8 +114,8 @@ export const categoryColumns = {
             type: "text"
         },
         {
-            key: "voltage",
-            label: "Voltaje",
+            key: "kit",
+            label: "Kit",
             type: "text"
         },
         {

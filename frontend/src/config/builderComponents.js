@@ -33,7 +33,8 @@ export const mainComponents = [
         name: "Memoria",
         description: "RAM",
         icon: "💾",
-        selectorType: "memoria"
+        selectorType: "memoria",
+        multiple: true
     },
 
     {
@@ -41,7 +42,8 @@ export const mainComponents = [
         name: "Almacenamiento",
         description: "SSD / NVMe",
         icon: "💿",
-        selectorType: "storage"
+        selectorType: "storage",
+        multiple: true
     },
 
     {

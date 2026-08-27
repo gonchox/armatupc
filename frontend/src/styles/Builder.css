@@ -7,6 +7,11 @@
     background: #f5f7fb;
 }
 
+
+/* ============================================================
+   CONTENEDOR
+   ============================================================ */
+
 .builder-container {
     width: min(1400px, calc(100% - 48px));
     margin: 0 auto;
@@ -196,7 +201,6 @@
     justify-content: center;
 
     background: #f8fafc;
-
     border: 1px solid #e2e8f0;
     border-radius: 12px;
 
@@ -280,6 +284,7 @@
 
 .component-row.component-selected .component-name {
     display: block;
+
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -287,6 +292,25 @@
 
 .component-row.component-selected .component-description {
     display: block;
+}
+
+
+/* ============================================================
+   CONTENEDOR DE PRODUCTOS
+   ============================================================ */
+
+.selected-products-container {
+
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 6px;
+
 }
 
 
@@ -320,7 +344,6 @@
 .component-row.component-selected .selected-product-main {
     width: 190px;
     min-width: 0;
-
     overflow: hidden;
 }
 
@@ -335,7 +358,6 @@
 
     font-size: 13px;
     font-weight: 800;
-
     line-height: 1.3;
 
     white-space: nowrap;
@@ -350,7 +372,6 @@
 
     font-size: 10px;
     font-weight: 800;
-
     line-height: 1.2;
 
     white-space: nowrap;
@@ -362,11 +383,9 @@
     color: #94a3b8;
 
     font-size: 9px;
-
     line-height: 1.2;
 
     white-space: nowrap;
-
     overflow: hidden;
     text-overflow: ellipsis;
 }
@@ -374,7 +393,6 @@
 
 /* ============================================================
    INFORMACIÓN COMERCIAL
-   PRECIO | DISPONIBILIDAD | TIENDA
    ============================================================ */
 
 .component-row.component-selected .selected-product-commercial {
@@ -384,15 +402,13 @@
     display: grid;
 
     /*
-        Cada columna representa un bloque completo.
-        Todo queda centrado dentro de su columna.
+        Precio | Disponibilidad | Tienda
     */
 
     grid-template-columns:
         85px 105px 95px;
 
     align-items: center;
-
     justify-items: center;
 
     column-gap: 0;
@@ -406,9 +422,11 @@
 .component-row.component-selected .selected-product-commercial-item {
     width: 100%;
     min-width: 0;
+
     height: 42px;
 
     display: flex;
+
     flex-direction: column;
 
     justify-content: center;
@@ -520,7 +538,9 @@
 }
 
 .component-row.component-selected .availability-unavailable .availability-dot {
+
     background: #dc2626;
+
 }
 
 
@@ -547,7 +567,6 @@
 
 /* ============================================================
    TIENDA
-   LINK DIRECTO AL PRODUCT_URL
    ============================================================ */
 
 .component-row.component-selected .selected-product-store {
@@ -612,7 +631,6 @@
 
 /* ============================================================
    ACCIONES
-   SOLO ELIMINAR
    ============================================================ */
 
 .component-row.component-selected .selected-product-actions {
@@ -620,6 +638,7 @@
     min-width: 45px;
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 }
@@ -643,11 +662,9 @@
     padding: 0;
 
     border: none;
-
     border-radius: 7px;
 
     background: #fee2e2;
-
     color: #dc2626;
 
     font-size: 17px;
@@ -667,6 +684,87 @@
 .component-row.component-selected .remove-button:hover {
     background: #ef4444;
     color: #ffffff;
+}
+
+
+/* ============================================================
+   AGREGAR OTRO
+   ============================================================ */
+
+.add-another-button {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 2px;
+    margin-left: 2px;
+
+    padding: 7px 11px;
+
+    border: 1px solid #dbe2ea;
+
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: #64748b;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease,
+        transform 0.15s ease;
+
+}
+
+
+/* ============================================================
+   AGREGAR OTRO - HOVER
+   ============================================================ */
+
+.add-another-button:hover {
+
+    background: #f8fafc;
+
+    border-color: #bfdbfe;
+
+    color: #2563eb;
+
+}
+
+
+/* ============================================================
+   AGREGAR OTRO - ACTIVE
+   ============================================================ */
+
+.add-another-button:active {
+
+    background: #eff6ff;
+
+    transform: translateY(1px);
+
+}
+
+
+/* ============================================================
+   AGREGAR OTRO - FOCUS
+   ============================================================ */
+
+.add-another-button:focus-visible {
+
+    outline: 2px solid #93c5fd;
+
+    outline-offset: 2px;
+
 }
 
 
@@ -728,11 +826,13 @@
 
 .build-summary {
     position: sticky;
+
     top: 25px;
 
     background: #ffffff;
 
     border: 1px solid #e2e8f0;
+
     border-radius: 20px;
 
     overflow: hidden;
@@ -922,6 +1022,7 @@
 }
 
 @keyframes compatibilityAlertIn {
+
     from {
         opacity: 0;
         transform: translateY(-4px);
@@ -931,6 +1032,7 @@
         opacity: 1;
         transform: translateY(0);
     }
+
 }
 
 
@@ -978,13 +1080,11 @@
 
 .summary-item span {
     color: #64748b;
-
     font-size: 13px;
 }
 
 .summary-item strong {
     color: #111827;
-
     font-size: 13px;
 }
 
@@ -1021,13 +1121,11 @@
 
 .summary-price-breakdown span {
     color: #64748b;
-
     font-size: 13px;
 }
 
 .summary-price-breakdown strong {
     color: #111827;
-
     font-size: 13px;
 }
 
@@ -1051,13 +1149,11 @@
 
 .summary-total span {
     color: #475569;
-
     font-size: 14px;
 }
 
 .summary-total strong {
     color: #2563eb;
-
     font-size: 25px;
 }
 
@@ -1068,6 +1164,7 @@
 
 .power-estimate {
     margin: 20px 24px;
+
     padding: 16px 18px;
 
     background: #f8fafc;
@@ -1075,16 +1172,11 @@
     border-radius: 12px;
 }
 
-
-/* ============================================================
-   ENCABEZADO DEL CONSUMO
-   Consumo estimado | 444W
-   ============================================================ */
-
 .power-estimate-header {
     display: flex;
 
     align-items: center;
+
     justify-content: space-between;
 
     gap: 12px;
@@ -1113,7 +1205,6 @@
 
 /* ============================================================
    INFORMACIÓN DE LA FUENTE
-   Fuente seleccionada | Margen disponible
    ============================================================ */
 
 .power-psu-info {
@@ -1249,7 +1340,7 @@
 
 
 /* ============================================================
-   BOTÓN FINAL - DESHABILITADO POR INCOMPATIBILIDAD
+   BOTÓN FINAL - DESHABILITADO
    ============================================================ */
 
 .finish-build-button:disabled {
@@ -1346,25 +1437,34 @@
     }
 
     .component-row.component-selected .selected-product-commercial-item {
+
         align-items: center;
+
     }
 
     .component-row.component-selected .selected-product-store {
+
         width: 100%;
+
         max-width: 65px;
 
         text-align: center;
+
     }
 
     .component-row.component-selected .selected-product-actions {
+
         width: 32px;
+
         min-width: 32px;
+
     }
 
     .compatibility-alert {
         margin-left: 20px;
         margin-right: 20px;
     }
+
 }
 
 
@@ -1405,25 +1505,34 @@
     }
 
     .component-row.component-selected .selected-product-commercial-item {
+
         align-items: center;
+
     }
 
     .component-row.component-selected .selected-product-store {
+
         width: 100%;
+
         max-width: 60px;
 
         text-align: center;
+
     }
 
     .component-row.component-selected .selected-product-actions {
+
         width: 32px;
+
         min-width: 32px;
+
     }
 
     .compatibility-alert {
         margin-left: 24px;
         margin-right: 24px;
     }
+
 }
 
 
@@ -1487,6 +1596,10 @@
         padding: 15px 0;
     }
 
+    .component-row.component-selected .selected-products-container {
+        grid-column: 3;
+    }
+
     .component-row.component-selected .selected-product {
         grid-column: 3;
 
@@ -1508,36 +1621,66 @@
     }
 
     .component-row.component-selected .selected-product-commercial-item {
+
         width: 100%;
 
         align-items: center;
 
         text-align: center;
+
     }
 
     .component-row.component-selected .selected-product-commercial-item:nth-child(3) {
+
         display: flex;
+
     }
 
     .component-row.component-selected .selected-product-store {
+
         width: 100%;
+
         max-width: 100%;
 
         text-align: center;
+
     }
 
     .component-row.component-selected .selected-product-actions {
+
         width: 100%;
+
         min-width: 0;
 
         justify-content: flex-start;
 
         gap: 8px;
+
     }
 
     .component-row.component-selected .remove-button {
+
         width: 30px;
+
         min-width: 30px;
+
+    }
+
+
+    /* ========================================================
+       AGREGAR OTRO - MOBILE
+       ======================================================== */
+
+    .add-another-button {
+
+        margin-top: 4px;
+
+        margin-left: 0;
+
+        padding: 7px 10px;
+
+        font-size: 12px;
+
     }
 
 
@@ -1546,29 +1689,40 @@
        ======================================================== */
 
     .power-estimate {
+
         margin-left: 16px;
+
         margin-right: 16px;
 
         padding: 15px;
+
     }
 
     .power-psu-info {
+
         grid-template-columns:
             1fr 1fr;
 
         gap: 12px;
+
     }
 
     .power-psu-info>div {
+
         align-items: flex-start;
+
     }
 
     .power-estimate-header strong {
+
         font-size: 17px;
+
     }
 
     .power-psu-info strong {
+
         font-size: 16px;
+
     }
 
 
@@ -1577,46 +1731,66 @@
        ======================================================== */
 
     .summary-status {
+
         margin-left: 16px;
+
         margin-right: 16px;
+
     }
 
     .compatibility-alert {
+
         margin-left: 16px;
+
         margin-right: 16px;
 
         padding: 13px 14px;
+
     }
 
     .compatibility-alert-item {
+
         font-size: 11px;
+
     }
 
     .compatibility-alert-dot {
+
         width: 17px;
+
         height: 17px;
 
         min-width: 17px;
+
     }
+
 }
 
-/* =========================================================
+
+/* ============================================================
    COMPATIBILITY SUMMARY
-========================================================= */
+   ============================================================ */
 
 .build-summary .compatibility-summary {
+
     margin: 0 20px 20px 20px !important;
+
     padding: 0 !important;
+
 }
 
 .build-summary .compatibility-summary-header {
+
     display: flex !important;
+
     align-items: center !important;
 
     margin: 0 0 12px 0 !important;
+
 }
 
 .build-summary .compatibility-summary-header strong {
+
     display: block !important;
 
     margin: 0 !important;
@@ -1624,49 +1798,65 @@
     color: #111827 !important;
 
     font-size: 14px !important;
+
     font-weight: 700 !important;
 
     line-height: 1.4 !important;
+
 }
 
 .build-summary .compatibility-issues {
+
     display: flex !important;
+
     flex-direction: column !important;
 
     gap: 10px !important;
 
     width: 100% !important;
+
 }
 
 .build-summary .compatibility-issue {
+
     display: flex !important;
+
     align-items: flex-start !important;
 
     gap: 10px !important;
 
     width: 100% !important;
+
     box-sizing: border-box !important;
 
     margin: 0 !important;
+
     padding: 12px 14px !important;
 
     border: 1px solid #fecaca !important;
+
     border-radius: 10px !important;
 
     background: #fff7f7 !important;
+
 }
 
 .build-summary .compatibility-issue-icon {
+
     flex: 0 0 22px !important;
 
     display: flex !important;
+
     align-items: center !important;
+
     justify-content: center !important;
 
     width: 22px !important;
+
     height: 22px !important;
 
     margin: 0 !important;
+
     padding: 0 !important;
 
     border-radius: 50% !important;
@@ -1676,17 +1866,21 @@
     color: #ffffff !important;
 
     font-size: 13px !important;
+
     font-weight: 700 !important;
 
     line-height: 22px !important;
 
     text-align: center !important;
+
 }
 
 .build-summary .compatibility-issue p {
+
     flex: 1 !important;
 
     margin: 0 !important;
+
     padding: 0 !important;
 
     color: #374151 !important;
@@ -1694,100 +1888,147 @@
     font-size: 13px !important;
 
     line-height: 1.5 !important;
+
 }
 
-/* =========================================================
+
+/* ============================================================
    SAVE BUILD MODAL
-   ========================================================= */
+   ============================================================ */
 
 .save-build-modal-overlay {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.45);
-    z-index: 1000;
-}
 
+    position: fixed;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    z-index: 1000;
+
+}
 
 .save-build-modal {
-    width: min(420px, calc(100% - 32px));
-    padding: 24px;
-    border-radius: 14px;
-    background: #ffffff;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
-}
 
+    width: min(420px, calc(100% - 32px));
+
+    padding: 24px;
+
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+}
 
 .save-build-modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-}
 
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+
+}
 
 .save-build-modal-header h2 {
-    margin: 0;
-}
 
+    margin: 0;
+
+}
 
 .save-build-modal-close {
-    border: none;
-    background: transparent;
-    font-size: 26px;
-    cursor: pointer;
-}
 
+    border: none;
+
+    background: transparent;
+
+    font-size: 26px;
+
+    cursor: pointer;
+
+}
 
 .save-build-modal label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 600;
-}
 
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: 600;
+
+}
 
 .save-build-modal input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 11px 12px;
-    border: 1px solid #d8d8d8;
-    border-radius: 8px;
-    font-size: 14px;
-}
 
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 11px 12px;
+
+    border: 1px solid #d8d8d8;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+}
 
 .save-build-modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 20px;
-}
 
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+}
 
 .save-build-cancel-button,
 .save-build-confirm-button {
-    padding: 10px 16px;
-    border-radius: 8px;
-    cursor: pointer;
-}
 
+    padding: 10px 16px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+}
 
 .save-build-cancel-button {
-    border: 1px solid #d8d8d8;
-    background: #ffffff;
-}
 
+    border: 1px solid #d8d8d8;
+
+    background: #ffffff;
+
+}
 
 .save-build-confirm-button {
+
     border: none;
+
     background: #111827;
+
     color: #ffffff;
+
 }
 
-
 .save-build-confirm-button:disabled {
+
     opacity: 0.5;
+
     cursor: not-allowed;
+
 }

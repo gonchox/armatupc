@@ -14,8 +14,10 @@ import {
 function SelectedProduct({
     component,
     selected,
+    itemIndex,
     onRemove
 }) {
+
 
     const selectedPrice =
         getProductPrice(
@@ -63,26 +65,30 @@ function SelectedProduct({
                 </div>
 
 
-                {selected.brandName && (
+                {
+                    selected.brandName && (
 
-                    <span className="selected-product-brand">
+                        <span className="selected-product-brand">
 
-                        {selected.brandName}
+                            {selected.brandName}
 
-                    </span>
+                        </span>
 
-                )}
+                    )
+                }
 
 
-                {selected.sku && (
+                {
+                    selected.sku && (
 
-                    <span className="selected-product-sku">
+                        <span className="selected-product-sku">
 
-                        SKU: {selected.sku}
+                            SKU: {selected.sku}
 
-                    </span>
+                        </span>
 
-                )}
+                    )
+                }
 
             </div>
 
@@ -138,8 +144,8 @@ function SelectedProduct({
                     <strong
 
                         className={`availability-value ${selected.available === false
-                                ? "availability-unavailable"
-                                : "availability-available"
+                            ? "availability-unavailable"
+                            : "availability-available"
                             }`}
 
                     >
@@ -246,7 +252,8 @@ function SelectedProduct({
 
                     onClick={() =>
                         onRemove(
-                            component.key
+                            component.key,
+                            itemIndex
                         )
                     }
 

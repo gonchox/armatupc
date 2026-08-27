@@ -1,5 +1,6 @@
 // src/utils/powerConsumption.js
 
+
 /*
  * =========================================================
  * ESTIMACIÓN DE CONSUMO
@@ -14,55 +15,73 @@
  */
 
 
-/* =========================================================
-   UTILIDADES
-========================================================= */
+// =========================================================
+// UTILIDADES
+// =========================================================
 
 /**
  * Obtiene las specifications de un producto.
  */
-const getSpecs = (product) => {
+const getSpecs = (
+    product
+) => {
+
     return product?.specifications || {};
+
 };
 
 
 /**
  * Convierte valores como:
  *
- * "250 W"  → 250
- * "120W"   → 120
- * 250      → 250
+ * "250 W" → 250
+ * "120W"  → 120
+ * 250     → 250
  *
  * Si no encuentra un número devuelve 0.
  */
-const getNumber = (value) => {
+const getNumber = (
+    value
+) => {
 
     if (
         value === null ||
         value === undefined ||
         value === ""
     ) {
+
         return 0;
+
     }
 
-    if (typeof value === "number") {
+
+    if (
+        typeof value === "number"
+    ) {
+
         return value;
+
     }
 
-    const match = String(value)
-        .replace(",", ".")
-        .match(/-?\d+(\.\d+)?/);
+
+    const match =
+        String(value)
+            .replace(",", ".")
+            .match(
+                /-?\d+(\.\d+)?/
+            );
+
 
     return match
         ? Number(match[0])
         : 0;
+
 };
 
 
-/* =========================================================
-   CONSUMO POR COMPONENTE
-========================================================= */
-
+// =========================================================
+// CONSUMO CPU
+// =========================================================
 
 /**
  * CPU
@@ -70,35 +89,124 @@ const getNumber = (value) => {
  * Utilizamos el TDP como aproximación del consumo
  * del procesador.
  */
-const getCpuConsumption = (cpu) => {
+const getCpuConsumption = (
+    cpu
+) => {
 
     if (!cpu) {
+
         return 0;
+
     }
 
-    const specs = getSpecs(cpu);
 
-    return getNumber(specs.tdp);
+    const specs =
+        getSpecs(cpu);
+
+
+    return getNumber(
+        specs.tdp
+    );
+
+};
+
+
+// =========================================================
+// CONSUMO GPU
+// =========================================================
+
+/**
+ * GPU individual
+ *
+ * Utilizamos powerConsumption porque es un dato
+ * específico del producto.
+ */
+const getSingleGpuConsumption = (
+    gpu
+) => {
+
+    if (!gpu) {
+
+        return 0;
+
+    }
+
+
+    const specs =
+        getSpecs(gpu);
+
+
+    return getNumber(
+        specs.powerConsumption
+    );
+
 };
 
 
 /**
  * GPU
  *
- * Utilizamos powerConsumption porque es un dato
- * específico del producto.
+ * Puede recibir:
+ *
+ * - un producto individual
+ * - un array de productos
+ *
+ * Si existen varias GPUs,
+ * suma el consumo de todas.
  */
-const getGpuConsumption = (gpu) => {
+const getGpuConsumption = (
+    gpu
+) => {
 
     if (!gpu) {
+
         return 0;
+
     }
 
-    const specs = getSpecs(gpu);
 
-    return getNumber(specs.powerConsumption);
+    // =====================================================
+    // VARIAS GPU
+    // =====================================================
+
+    if (
+        Array.isArray(gpu)
+    ) {
+
+        return gpu.reduce(
+            (
+                total,
+                product
+            ) => {
+
+                return (
+                    total +
+                    getSingleGpuConsumption(
+                        product
+                    )
+                );
+
+            },
+            0
+        );
+
+    }
+
+
+    // =====================================================
+    // UNA GPU
+    // =====================================================
+
+    return getSingleGpuConsumption(
+        gpu
+    );
+
 };
 
+
+// =========================================================
+// CONSUMO MOTHERBOARD
+// =========================================================
 
 /**
  * Motherboard
@@ -107,106 +215,298 @@ const getGpuConsumption = (gpu) => {
  * de consumo en tus specifications.
  *
  * Utilizamos una estimación fija.
- *
- * Este valor podrá modificarse posteriormente si
- * agregamos "powerConsumption" a las motherboards.
  */
-const getMotherboardConsumption = (motherboard) => {
+const getMotherboardConsumption = (
+    motherboard
+) => {
 
     if (!motherboard) {
+
         return 0;
+
     }
 
-    const specs = getSpecs(motherboard);
+
+    const specs =
+        getSpecs(
+            motherboard
+        );
+
 
     if (
         specs.powerConsumption !== undefined
     ) {
+
         return getNumber(
             specs.powerConsumption
         );
+
     }
 
+
     return 50;
+
+};
+
+
+// =========================================================
+// CONSUMO RAM
+// =========================================================
+
+/**
+ * RAM individual
+ *
+ * Utilizamos powerConsumption si existe.
+ *
+ * Si no existe, estimamos:
+ *
+ * 1 módulo = 5W
+ *
+ * Si el producto es un kit:
+ *
+ * 1x16GB = 1 módulo = 5W
+ * 2x16GB = 2 módulos = 10W
+ * 4x16GB = 4 módulos = 20W
+ */
+const getSingleRamConsumption = (
+    memory
+) => {
+
+    if (!memory) {
+
+        return 0;
+
+    }
+
+
+    const specs =
+        getSpecs(
+            memory
+        );
+
+
+    // =====================================================
+    // CONSUMO ESPECÍFICO
+    // =====================================================
+
+    if (
+        specs.powerConsumption !== undefined
+    ) {
+
+        return getNumber(
+            specs.powerConsumption
+        );
+
+    }
+
+
+    // =====================================================
+    // DETECTAR KIT
+    // =====================================================
+
+    if (
+        specs.kit
+    ) {
+
+        const match =
+            String(
+                specs.kit
+            ).match(
+                /^(\d+)\s*x/i
+            );
+
+
+        if (match) {
+
+            const modules =
+                Number(
+                    match[1]
+                );
+
+
+            return modules * 5;
+
+        }
+
+    }
+
+
+    // =====================================================
+    // MÓDULO INDIVIDUAL
+    // =====================================================
+
+    return 5;
+
 };
 
 
 /**
  * RAM
  *
- * Actualmente tus productos RAM no tienen
- * powerConsumption.
+ * Puede recibir:
  *
- * Usamos una estimación aproximada por módulo.
+ * - un producto
+ * - varios productos
+ *
+ * Cada producto representa un kit o módulo
+ * independiente.
  */
-const getRamConsumption = (memory) => {
+const getRamConsumption = (
+    memory
+) => {
 
     if (!memory) {
+
         return 0;
+
     }
 
-    const specs = getSpecs(memory);
+
+    // =====================================================
+    // VARIOS PRODUCTOS
+    // =====================================================
 
     if (
-        specs.powerConsumption !== undefined
+        Array.isArray(memory)
     ) {
-        return getNumber(
-            specs.powerConsumption
+
+        return memory.reduce(
+            (
+                total,
+                product
+            ) => {
+
+                return (
+                    total +
+                    getSingleRamConsumption(
+                        product
+                    )
+                );
+
+            },
+            0
         );
+
     }
 
-    /*
-     * Si existe "kit":
-     *
-     * "1x16GB" → 1 módulo
-     * "2x16GB" → 2 módulos
-     */
-    if (specs.kit) {
 
-        const match =
-            String(specs.kit)
-                .match(/^(\d+)\s*x/i);
+    // =====================================================
+    // UN PRODUCTO
+    // =====================================================
 
-        if (match) {
+    return getSingleRamConsumption(
+        memory
+    );
 
-            const modules =
-                Number(match[1]);
-
-            return modules * 5;
-        }
-    }
-
-    return 5;
 };
 
 
+// =========================================================
+// CONSUMO STORAGE
+// =========================================================
+
 /**
- * Almacenamiento
+ * Almacenamiento individual.
  *
  * Si posteriormente agregamos powerConsumption
  * al producto, utilizamos ese valor.
  *
  * Por ahora usamos una estimación de 5W.
  */
-const getStorageConsumption = (storage) => {
+const getSingleStorageConsumption = (
+    storage
+) => {
 
     if (!storage) {
+
         return 0;
+
     }
 
-    const specs = getSpecs(storage);
+
+    const specs =
+        getSpecs(
+            storage
+        );
+
 
     if (
         specs.powerConsumption !== undefined
     ) {
+
         return getNumber(
             specs.powerConsumption
         );
+
     }
 
+
     return 5;
+
 };
 
+
+/**
+ * Almacenamiento
+ *
+ * Puede recibir:
+ *
+ * - un producto
+ * - varios productos
+ */
+const getStorageConsumption = (
+    storage
+) => {
+
+    if (!storage) {
+
+        return 0;
+
+    }
+
+
+    // =====================================================
+    // VARIOS STORAGE
+    // =====================================================
+
+    if (
+        Array.isArray(storage)
+    ) {
+
+        return storage.reduce(
+            (
+                total,
+                product
+            ) => {
+
+                return (
+                    total +
+                    getSingleStorageConsumption(
+                        product
+                    )
+                );
+
+            },
+            0
+        );
+
+    }
+
+
+    // =====================================================
+    // UN STORAGE
+    // =====================================================
+
+    return getSingleStorageConsumption(
+        storage
+    );
+
+};
+
+
+// =========================================================
+// CONSUMO CPU COOLER
+// =========================================================
 
 /**
  * CPU Cooler
@@ -215,35 +515,57 @@ const getStorageConsumption = (storage) => {
  *
  * En caso contrario:
  *
- * AIO → estimación de 8W
- * Cooler de aire → estimación de 5W
+ * AIO → 8W
+ * Aire → 5W
  */
-const getCoolerConsumption = (cooler) => {
+const getCoolerConsumption = (
+    cooler
+) => {
 
     if (!cooler) {
+
         return 0;
+
     }
 
-    const specs = getSpecs(cooler);
+
+    const specs =
+        getSpecs(
+            cooler
+        );
+
 
     if (
         specs.powerConsumption !== undefined
     ) {
+
         return getNumber(
             specs.powerConsumption
         );
+
     }
+
 
     if (
-        String(specs.type || "")
+        String(
+            specs.type || ""
+        )
             .toLowerCase() === "aio"
     ) {
+
         return 8;
+
     }
 
+
     return 5;
+
 };
 
+
+// =========================================================
+// CONSUMO CASE
+// =========================================================
 
 /**
  * Case
@@ -256,43 +578,63 @@ const getCoolerConsumption = (cooler) => {
  *
  * De lo contrario estimamos 2W por ventilador.
  */
-const getCaseConsumption = (pcCase) => {
+const getCaseConsumption = (
+    pcCase
+) => {
 
     if (!pcCase) {
+
         return 0;
+
     }
 
-    const specs = getSpecs(pcCase);
+
+    const specs =
+        getSpecs(
+            pcCase
+        );
+
 
     if (
         specs.powerConsumption !== undefined
     ) {
+
         return getNumber(
             specs.powerConsumption
         );
+
     }
+
 
     const fans =
         getNumber(
             specs.includedFans
         );
 
+
     return fans * 2;
+
 };
 
 
-/* =========================================================
-   CONSUMO TOTAL
-========================================================= */
+// =========================================================
+// CONSUMO TOTAL
+// =========================================================
 
 export const calculatePowerConsumption = (
     build
 ) => {
 
     if (!build) {
+
         return 0;
+
     }
 
+
+    // =====================================================
+    // CPU
+    // =====================================================
 
     const cpu =
         getCpuConsumption(
@@ -300,11 +642,19 @@ export const calculatePowerConsumption = (
         );
 
 
+    // =====================================================
+    // GPU
+    // =====================================================
+
     const gpu =
         getGpuConsumption(
             build.gpu
         );
 
+
+    // =====================================================
+    // MOTHERBOARD
+    // =====================================================
 
     const motherboard =
         getMotherboardConsumption(
@@ -312,17 +662,29 @@ export const calculatePowerConsumption = (
         );
 
 
+    // =====================================================
+    // RAM
+    // =====================================================
+
     const memory =
         getRamConsumption(
             build.memory
         );
 
 
+    // =====================================================
+    // STORAGE
+    // =====================================================
+
     const storage =
         getStorageConsumption(
-            build.almacenamiento
+            build.storage
         );
 
+
+    // =====================================================
+    // COOLER
+    // =====================================================
 
     const cooler =
         getCoolerConsumption(
@@ -330,11 +692,19 @@ export const calculatePowerConsumption = (
         );
 
 
+    // =====================================================
+    // CASE
+    // =====================================================
+
     const pcCase =
         getCaseConsumption(
             build.case
         );
 
+
+    // =====================================================
+    // TOTAL
+    // =====================================================
 
     const total =
         cpu +
@@ -346,28 +716,31 @@ export const calculatePowerConsumption = (
         pcCase;
 
 
-    return Math.round(total);
+    return Math.round(
+        total
+    );
+
 };
 
 
-/* =========================================================
-   DETALLE DEL CONSUMO
-========================================================= */
+// =========================================================
+// DETALLE DEL CONSUMO
+// =========================================================
 
 /**
  * Devuelve el consumo separado por componente.
  *
- * Esto nos sirve para mostrar posteriormente:
+ * Ejemplo:
  *
  * CPU             120 W
  * GPU             250 W
  * Motherboard      50 W
- * RAM              5 W
- * SSD              5 W
- * Cooler            8 W
- * Ventiladores      6 W
- * --------------------
- * Total            444 W
+ * RAM              10 W
+ * SSD              10 W
+ * Cooler             8 W
+ * Case               6 W
+ * ---------------------
+ * Total            454 W
  */
 export const getPowerConsumptionDetails = (
     build
@@ -378,12 +751,19 @@ export const getPowerConsumptionDetails = (
         return {
 
             cpu: 0,
+
             gpu: 0,
+
             motherboard: 0,
+
             memory: 0,
+
             storage: 0,
+
             cooler: 0,
+
             case: 0,
+
             total: 0
 
         };
@@ -393,35 +773,69 @@ export const getPowerConsumptionDetails = (
 
     const details = {
 
+        // =================================================
+        // CPU
+        // =================================================
+
         cpu:
             getCpuConsumption(
                 build.cpu
             ),
+
+
+        // =================================================
+        // GPU
+        // =================================================
 
         gpu:
             getGpuConsumption(
                 build.gpu
             ),
 
+
+        // =================================================
+        // MOTHERBOARD
+        // =================================================
+
         motherboard:
             getMotherboardConsumption(
                 build.motherboard
             ),
+
+
+        // =================================================
+        // RAM
+        // =================================================
 
         memory:
             getRamConsumption(
                 build.memory
             ),
 
+
+        // =================================================
+        // STORAGE
+        // =================================================
+
         storage:
             getStorageConsumption(
-                build.almacenamiento
+                build.storage
             ),
+
+
+        // =================================================
+        // COOLER
+        // =================================================
 
         cooler:
             getCoolerConsumption(
                 build.cooler
             ),
+
+
+        // =================================================
+        // CASE
+        // =================================================
 
         case:
             getCaseConsumption(
@@ -431,15 +845,25 @@ export const getPowerConsumptionDetails = (
     };
 
 
+    // =====================================================
+    // TOTAL
+    // =====================================================
+
     details.total =
         Math.round(
 
             details.cpu +
+
             details.gpu +
+
             details.motherboard +
+
             details.memory +
+
             details.storage +
+
             details.cooler +
+
             details.case
 
         );
@@ -450,9 +874,9 @@ export const getPowerConsumptionDetails = (
 };
 
 
-/* =========================================================
-   FUENTE DE PODER
-========================================================= */
+// =========================================================
+// FUENTE DE PODER
+// =========================================================
 
 /**
  * Obtiene la potencia de la fuente seleccionada.
@@ -462,11 +886,17 @@ export const getPsuWattage = (
 ) => {
 
     if (!psu) {
+
         return 0;
+
     }
 
+
     const specs =
-        getSpecs(psu);
+        getSpecs(
+            psu
+        );
+
 
     return getNumber(
         specs.wattage
@@ -474,6 +904,10 @@ export const getPsuWattage = (
 
 };
 
+
+// =========================================================
+// MARGEN PSU
+// =========================================================
 
 /**
  * Calcula el margen disponible de la fuente.
@@ -483,7 +917,9 @@ export const getPsuMargin = (
 ) => {
 
     if (!build?.psu) {
+
         return null;
+
     }
 
 
@@ -500,15 +936,23 @@ export const getPsuMargin = (
 
 
     if (!psuWattage) {
+
         return null;
+
     }
 
 
-    return psuWattage -
-        consumption;
+    return (
+        psuWattage -
+        consumption
+    );
 
 };
 
+
+// =========================================================
+// VALIDAR PSU
+// =========================================================
 
 /**
  * Comprueba si la fuente tiene capacidad suficiente
@@ -519,7 +963,9 @@ export const hasEnoughPsuPower = (
 ) => {
 
     if (!build?.psu) {
+
         return null;
+
     }
 
 
@@ -536,19 +982,23 @@ export const hasEnoughPsuPower = (
 
 
     if (!psuWattage) {
+
         return null;
+
     }
 
 
-    return psuWattage >=
-        consumption;
+    return (
+        psuWattage >=
+        consumption
+    );
 
 };
 
 
-/* =========================================================
-   EXPORT DEFAULT
-========================================================= */
+// =========================================================
+// EXPORT DEFAULT
+// =========================================================
 
 export default {
 

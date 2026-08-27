@@ -13,6 +13,42 @@ import {
 
 
 // =========================================================
+// UTILIDADES
+// =========================================================
+
+/**
+ * Convierte un componente en array.
+ *
+ * Permite trabajar tanto con:
+ *
+ * gpu
+ *
+ * como:
+ *
+ * [gpu1, gpu2]
+ */
+const toArray = (
+    value
+) => {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return [];
+
+    }
+
+
+    return Array.isArray(value)
+        ? value
+        : [value];
+
+};
+
+
+// =========================================================
 // GPU ↔ PSU — POTENCIA RECOMENDADA
 // =========================================================
 
@@ -25,21 +61,30 @@ export const checkGpuPsuPower = (
         !gpu ||
         !psu
     ) {
+
         return null;
+
     }
 
 
-    const gpuSpecs =
-        getSpecs(gpu);
+    const gpus =
+        toArray(
+            gpu
+        );
+
+
+    if (
+        gpus.length === 0
+    ) {
+
+        return null;
+
+    }
 
 
     const psuSpecs =
-        getSpecs(psu);
-
-
-    const recommendedPSU =
-        getNumber(
-            gpuSpecs.recommendedPSU
+        getSpecs(
+            psu
         );
 
 
@@ -50,23 +95,99 @@ export const checkGpuPsuPower = (
 
 
     if (
-        recommendedPSU === null ||
         psuWattage === null
     ) {
+
         return null;
+
     }
 
 
+    // =====================================================
+    // SUMAR POTENCIA RECOMENDADA
+    // =====================================================
+
+    let totalRecommendedPSU = 0;
+
+
+    let gpuWithoutRecommendation =
+        false;
+
+
+    gpus.forEach(
+        (
+            currentGpu
+        ) => {
+
+            const gpuSpecs =
+                getSpecs(
+                    currentGpu
+                );
+
+
+            const recommendedPSU =
+                getNumber(
+                    gpuSpecs.recommendedPSU
+                );
+
+
+            if (
+                recommendedPSU !== null
+            ) {
+
+                totalRecommendedPSU +=
+                    recommendedPSU;
+
+            } else {
+
+                gpuWithoutRecommendation =
+                    true;
+
+            }
+
+        }
+    );
+
+
+    /*
+     * Si alguna GPU no tiene información
+     * de recommendedPSU, no generamos una
+     * incompatibilidad basándonos en datos
+     * incompletos.
+     */
+
+    if (
+        gpuWithoutRecommendation
+    ) {
+
+        return null;
+
+    }
+
+
+    // =====================================================
+    // VALIDAR
+    // =====================================================
+
     if (
         psuWattage <
-        recommendedPSU
+        totalRecommendedPSU
     ) {
+
+        const gpuText =
+            gpus.length === 1
+                ? `La GPU recomienda una fuente de al menos ${totalRecommendedPSU}W`
+                : `Las ${gpus.length} GPUs seleccionadas recomiendan en conjunto una fuente de al menos ${totalRecommendedPSU}W`;
+
 
         return createIssue(
 
-            ["gpu", "psu"],
+            [
+                "gpu",
+                "psu"
+            ],
 
-            `La GPU recomienda una fuente de al menos ${gpuSpecs.recommendedPSU}, pero la fuente seleccionada es de ${psuSpecs.wattage}.`
+            `${gpuText}, pero la fuente seleccionada es de ${psuSpecs.wattage}.`
 
         );
 
@@ -87,12 +208,15 @@ const normalizePowerConnector = (
 ) => {
 
     const text =
-        normalize(value);
+        normalize(
+            value
+        );
 
 
     /*
      * 12V-2x6 y 12VHPWR pertenecen
-     * a la familia de conectores de 16 pines.
+     * a la familia de conectores de
+     * 16 pines.
      */
 
     if (
@@ -118,8 +242,7 @@ const normalizePowerConnector = (
 
     /*
      * 6+2-pin equivale al formato
-     * tradicional de alimentación PCIe
-     * de 8 pines.
+     * tradicional PCIe de 8 pines.
      */
 
     if (
@@ -190,7 +313,9 @@ const getPowerConnectors = (
         );
 
 
-    if (sixteenPin) {
+    if (
+        sixteenPin
+    ) {
 
         result["16-pin"] =
             Number(
@@ -210,7 +335,9 @@ const getPowerConnectors = (
         );
 
 
-    if (eightPin) {
+    if (
+        eightPin
+    ) {
 
         result["8-pin"] =
             Number(
@@ -230,7 +357,9 @@ const getPowerConnectors = (
         );
 
 
-    if (sixPin) {
+    if (
+        sixPin
+    ) {
 
         result["6-pin"] =
             Number(
@@ -246,7 +375,7 @@ const getPowerConnectors = (
 
 
 // =========================================================
-// GPU ↔ PSU — CONECTOR
+// GPU ↔ PSU — CONECTORES
 // =========================================================
 
 export const checkGpuPsuConnector = (
@@ -258,34 +387,31 @@ export const checkGpuPsuConnector = (
         !gpu ||
         !psu
     ) {
+
         return null;
+
     }
 
 
-    const gpuSpecs =
-        getSpecs(gpu);
-
-
-    const psuSpecs =
-        getSpecs(psu);
-
-
-    const gpuConnector =
-        normalizePowerConnector(
-            gpuSpecs.powerConnector
+    const gpus =
+        toArray(
+            gpu
         );
 
 
-    /*
-     * Si la GPU no declara el conector,
-     * no podemos determinar incompatibilidad.
-     */
-
-    if (!gpuConnector) {
+    if (
+        gpus.length === 0
+    ) {
 
         return null;
 
     }
+
+
+    const psuSpecs =
+        getSpecs(
+            psu
+        );
 
 
     const psuConnectors =
@@ -295,82 +421,178 @@ export const checkGpuPsuConnector = (
 
 
     // =====================================================
-    // GPU — 16 PIN
+    // CONTADORES DE CONECTORES NECESARIOS
     // =====================================================
 
-    if (
-        gpuConnector === "16-pin"
-    ) {
+    let required16Pin = 0;
 
-        if (
-            psuConnectors["16-pin"] < 1
-        ) {
+    let required8Pin = 0;
 
-            return createIssue(
+    let required6Pin = 0;
 
-                ["gpu", "psu"],
 
-                `La GPU requiere un conector de alimentación de 16 pines (${gpuSpecs.powerConnector}), pero la fuente no declara un conector compatible.`
+    let hasUnknownConnector =
+        false;
 
-            );
+
+    gpus.forEach(
+        (
+            currentGpu
+        ) => {
+
+            const gpuSpecs =
+                getSpecs(
+                    currentGpu
+                );
+
+
+            const gpuConnector =
+                normalizePowerConnector(
+                    gpuSpecs.powerConnector
+                );
+
+
+            /*
+             * Si la GPU no declara conector,
+             * no podemos validar ese producto.
+             */
+
+            if (
+                !gpuConnector
+            ) {
+
+                hasUnknownConnector =
+                    true;
+
+                return;
+
+            }
+
+
+            if (
+                gpuConnector ===
+                "16-pin"
+            ) {
+
+                required16Pin++;
+
+            }
+
+
+            if (
+                gpuConnector ===
+                "8-pin"
+            ) {
+
+                required8Pin++;
+
+            }
+
+
+            if (
+                gpuConnector ===
+                "6-pin"
+            ) {
+
+                required6Pin++;
+
+            }
 
         }
+    );
+
+
+    /*
+     * Si alguna GPU no declara conector,
+     * no generamos una incompatibilidad
+     * por información incompleta.
+     */
+
+    if (
+        hasUnknownConnector
+    ) {
+
+        return null;
 
     }
 
 
     // =====================================================
-    // GPU — 8 PIN
+    // VALIDAR 16 PIN
     // =====================================================
 
     if (
-        gpuConnector === "8-pin"
+        required16Pin >
+        psuConnectors["16-pin"]
     ) {
 
-        if (
-            psuConnectors["8-pin"] < 1
-        ) {
+        return createIssue(
 
-            return createIssue(
+            [
+                "gpu",
+                "psu"
+            ],
 
-                ["gpu", "psu"],
+            `La configuración requiere ${required16Pin} conector(es) de 16 pines para las GPUs seleccionadas, pero la fuente solo declara ${psuConnectors["16-pin"]}.`
 
-                `La GPU requiere un conector de alimentación de 8 pines, pero la fuente no declara un conector compatible.`
-
-            );
-
-        }
+        );
 
     }
 
 
     // =====================================================
-    // GPU — 6 PIN
+    // VALIDAR 8 PIN
     // =====================================================
 
     if (
-        gpuConnector === "6-pin"
+        required8Pin >
+        psuConnectors["8-pin"]
     ) {
 
-        /*
-         * Un conector 8-pin / 6+2 puede utilizarse
-         * como alimentación de una GPU de 6 pines.
-         */
+        return createIssue(
 
-        if (
-            psuConnectors["6-pin"] < 1 &&
-            psuConnectors["8-pin"] < 1
-        ) {
+            [
+                "gpu",
+                "psu"
+            ],
 
-            return createIssue(
+            `La configuración requiere ${required8Pin} conector(es) de 8 pines para las GPUs seleccionadas, pero la fuente solo declara ${psuConnectors["8-pin"]}.`
 
-                ["gpu", "psu"],
+        );
 
-                `La GPU requiere un conector de alimentación de 6 pines, pero la fuente no declara un conector compatible.`
+    }
 
-            );
 
-        }
+    // =====================================================
+    // VALIDAR 6 PIN
+    // =====================================================
+
+    /*
+     * Un conector 8-pin / 6+2 puede utilizarse
+     * para alimentar una GPU que requiere
+     * un conector de 6 pines.
+     */
+
+    const availableFor6Pin =
+        psuConnectors["6-pin"] +
+        psuConnectors["8-pin"];
+
+
+    if (
+        required6Pin >
+        availableFor6Pin
+    ) {
+
+        return createIssue(
+
+            [
+                "gpu",
+                "psu"
+            ],
+
+            `La configuración requiere ${required6Pin} conector(es) de 6 pines para las GPUs seleccionadas, pero la fuente no declara suficientes conectores compatibles.`
+
+        );
 
     }
 
@@ -430,7 +652,9 @@ export const checkBuildPsuPower = (
 
         return createIssue(
 
-            ["psu"],
+            [
+                "psu"
+            ],
 
             `El consumo estimado del equipo es de ${consumption}W, pero la fuente seleccionada es de ${psuWattage}W.`
 
@@ -526,12 +750,15 @@ export const checkBuildPsuMargin = (
     // =====================================================
 
     if (
-        marginPercentage < 20
+        marginPercentage <
+        20
     ) {
 
         return createIssue(
 
-            ["psu"],
+            [
+                "psu"
+            ],
 
             `La fuente tiene un margen de potencia reducido: ${margin}W disponibles (${Math.round(marginPercentage)}% de margen). Se recomienda contar con mayor margen para el equipo.`,
 

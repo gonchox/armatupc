@@ -150,7 +150,7 @@ export const checkBuildCompatibility = (
     // =====================================================
 
     rules.forEach(
-        (rule) => {
+        rule => {
 
             const issue =
                 rule();
@@ -174,14 +174,14 @@ export const checkBuildCompatibility = (
 
     const errors =
         issues.filter(
-            (issue) =>
+            issue =>
                 issue.severity === "error"
         );
 
 
     const warnings =
         issues.filter(
-            (issue) =>
+            issue =>
                 issue.severity === "warning"
         );
 
@@ -192,35 +192,12 @@ export const checkBuildCompatibility = (
 
     return {
 
-        /*
-         * El Build solamente es incompatible cuando
-         * existe al menos un error.
-         *
-         * Las advertencias no hacen que el Build
-         * sea incompatible.
-         */
-
         compatible:
             errors.length === 0,
 
-
-        /*
-         * Todas las incidencias.
-         */
-
         issues,
 
-
-        /*
-         * Solo incompatibilidades críticas.
-         */
-
         errors,
-
-
-        /*
-         * Solo advertencias.
-         */
 
         warnings
 
@@ -232,17 +209,6 @@ export const checkBuildCompatibility = (
 // =========================================================
 // COMPATIBILIDAD DE PRODUCTO CANDIDATO
 // =========================================================
-
-/*
- * Esta función queda disponible para el futuro.
- *
- * Actualmente ProductSelector no la utiliza porque
- * decidimos que el usuario puede seleccionar cualquier
- * componente.
- *
- * El Builder es quien muestra las incompatibilidades
- * y advertencias.
- */
 
 export const checkCandidateCompatibility = (
     build,
@@ -270,15 +236,90 @@ export const checkCandidateCompatibility = (
     }
 
 
+    // =====================================================
+    // VALOR ACTUAL DEL COMPONENTE
+    // =====================================================
+
+    const currentValue =
+        build?.[componentKey];
+
+
+    let candidateValue;
+
+
+    // =====================================================
+    // COMPONENTES MÚLTIPLES
+    // =====================================================
+
+    /*
+     * Solamente RAM y Storage pueden tener
+     * múltiples productos.
+     *
+     * No utilizamos quantity aquí.
+     *
+     * quantity continúa representando
+     * el stock/disponibilidad del producto.
+     */
+
+    if (
+        componentKey === "memory" ||
+        componentKey === "storage"
+    ) {
+
+        const currentProducts =
+            Array.isArray(
+                currentValue
+            )
+
+                ? currentValue
+
+                : (
+                    currentValue
+                        ? [currentValue]
+                        : []
+                );
+
+
+        candidateValue = [
+
+            ...currentProducts,
+
+            candidateProduct
+
+        ];
+
+    }
+
+
+    // =====================================================
+    // COMPONENTES ÚNICOS
+    // =====================================================
+
+    else {
+
+        candidateValue =
+            candidateProduct;
+
+    }
+
+
+    // =====================================================
+    // CONSTRUIR BUILD DE PRUEBA
+    // =====================================================
+
     const candidateBuild = {
 
         ...(build || {}),
 
         [componentKey]:
-            candidateProduct
+            candidateValue
 
     };
 
+
+    // =====================================================
+    // EJECUTAR COMPATIBILIDAD
+    // =====================================================
 
     const result =
         checkBuildCompatibility(
@@ -286,10 +327,14 @@ export const checkCandidateCompatibility = (
         );
 
 
+    // =====================================================
+    // FILTRAR INCIDENCIAS RELEVANTES
+    // =====================================================
+
     const relevantIssues =
         (result.issues || [])
             .filter(
-                (issue) =>
+                issue =>
 
                     Array.isArray(
                         issue.components
@@ -301,25 +346,37 @@ export const checkCandidateCompatibility = (
             );
 
 
+    // =====================================================
+    // ERRORES
+    // =====================================================
+
     const errors =
         relevantIssues.filter(
-            (issue) =>
+            issue =>
                 issue.severity === "error"
         );
 
 
+    // =====================================================
+    // WARNINGS
+    // =====================================================
+
     const warnings =
         relevantIssues.filter(
-            (issue) =>
+            issue =>
                 issue.severity === "warning"
         );
 
 
+    // =====================================================
+    // RESULTADO
+    // =====================================================
+
     return {
 
         /*
-         * El candidato solamente se considera
-         * incompatible si tiene errores.
+         * El candidato es incompatible solamente
+         * cuando existe un error.
          */
 
         compatible:

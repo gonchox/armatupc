@@ -39,7 +39,8 @@ export const getSavedBuild = () => {
 
         if (
             !parsed ||
-            typeof parsed !== "object"
+            typeof parsed !== "object" ||
+            Array.isArray(parsed)
         ) {
 
             return {};
@@ -198,6 +199,10 @@ export const saveNamedBuild = (
             getSavedBuilds();
 
 
+        const now =
+            new Date().toISOString();
+
+
         const newBuild = {
 
             id:
@@ -215,10 +220,10 @@ export const saveNamedBuild = (
             },
 
             createdAt:
-                new Date().toISOString(),
+                now,
 
             updatedAt:
-                new Date().toISOString()
+                now
 
         };
 
@@ -288,9 +293,7 @@ export const updateSavedBuild = (
 
         const index =
             savedBuilds.findIndex(
-                (
-                    item
-                ) =>
+                item =>
                     item.id === id
             );
 
@@ -381,12 +384,8 @@ export const deleteSavedBuild = (
 
         const updatedBuilds =
             savedBuilds.filter(
-
-                (
-                    item
-                ) =>
+                item =>
                     item.id !== id
-
             );
 
 
@@ -442,12 +441,38 @@ export const getSavedBuildById = (
     return (
 
         savedBuilds.find(
-            (
-                item
-            ) =>
+            item =>
                 item.id === id
         ) || null
 
     );
+
+};
+
+
+// =========================================================
+// LIMPIAR TODAS LAS CONFIGURACIONES GUARDADAS
+// =========================================================
+
+export const clearSavedBuilds = () => {
+
+    try {
+
+        localStorage.removeItem(
+            SAVED_BUILDS_KEY
+        );
+
+        return true;
+
+    } catch (error) {
+
+        console.error(
+            "Error al eliminar configuraciones:",
+            error
+        );
+
+        return false;
+
+    }
 
 };
