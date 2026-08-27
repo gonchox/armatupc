@@ -1,42 +1,49 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+import "../styles/Header.css";
+
 function Header() {
 
-    const navigate =
-        useNavigate();
+    const navigate = useNavigate();
 
+    const [query, setQuery] = useState("");
 
-    const [query, setQuery] =
-        useState("");
+    const [menuOpen, setMenuOpen] = useState(false);
 
 
     // =========================================================
-    // BUSCAR PRODUCTO
+    // BUSCAR
     // =========================================================
 
-    const handleSearch =
-        (event) => {
+    const handleSearch = (event) => {
 
-            event.preventDefault();
+        event.preventDefault();
+
+        const value = query.trim();
+
+        if (!value) {
+            return;
+        }
+
+        navigate(
+            `/productos?query=${encodeURIComponent(value)}`
+        );
+
+        setMenuOpen(false);
+    };
 
 
-            const value =
-                query.trim();
+    // =========================================================
+    // NAVEGAR
+    // =========================================================
 
+    const goTo = (path) => {
 
-            if (!value) {
+        navigate(path);
 
-                return;
-
-            }
-
-
-            navigate(
-                `/productos?query=${encodeURIComponent(value)}`
-            );
-
-        };
+        setMenuOpen(false);
+    };
 
 
     return (
@@ -50,187 +57,200 @@ function Header() {
                     LOGO
                 ================================================= */}
 
-                <div
-
+                <button
+                    type="button"
                     className="logo"
-
-                    onClick={() =>
-                        navigate("/")
-                    }
-
-                    style={{
-                        cursor: "pointer"
-                    }}
-
+                    onClick={() => goTo("/")}
                 >
 
-                    <span>
-                        Arma
+                    <span className="logo-mark">
+                        A
                     </span>
 
-                    TuPC
+                    <span className="logo-text">
 
-                </div>
+                        <span className="logo-blue">
+                            Arma
+                        </span>
 
+                        TuPC
 
-                {/* =================================================
-                    BUSCADOR
-                ================================================= */}
+                    </span>
 
-                <form
-
-                    className="search"
-
-                    onSubmit={
-                        handleSearch
-                    }
-
-                >
-
-                    <input
-
-                        type="text"
-
-                        value={
-                            query
-                        }
-
-                        onChange={
-                            (event) =>
-                                setQuery(
-                                    event.target.value
-                                )
-                        }
-
-                        placeholder="¿Qué componente estás buscando?"
-
-                    />
-
-
-                    <button
-                        type="submit"
-                    >
-
-                        🔍
-
-                    </button>
-
-                </form>
+                </button>
 
 
                 {/* =================================================
                     NAVEGACIÓN
                 ================================================= */}
 
-                <nav>
+                <nav className="header-nav">
 
-
-                    {/* INICIO */}
-
-                    <a
-
-                        href="/"
-
-                        onClick={
-                            (event) => {
-
-                                event.preventDefault();
-
-                                navigate("/");
-
-                            }
-                        }
-
+                    <button
+                        type="button"
+                        className="nav-link"
+                        onClick={() => goTo("/productos")}
                     >
-
-                        Inicio
-
-                    </a>
-
-
-                    {/* PRODUCTOS */}
-
-                    <a
-
-                        href="/productos"
-
-                        onClick={
-                            (event) => {
-
-                                event.preventDefault();
-
-                                navigate(
-                                    "/productos"
-                                );
-
-                            }
-                        }
-
-                    >
-
                         Productos
+                    </button>
 
-                    </a>
 
-
-                    {/* BUILDER */}
-
-                    <a
-
-                        href="/builder"
-
-                        onClick={
-                            (event) => {
-
-                                event.preventDefault();
-
-                                navigate(
-                                    "/builder"
-                                );
-
-                            }
-                        }
-
+                    <button
+                        type="button"
+                        className="nav-link"
+                        onClick={() => goTo("/comparar")}
                     >
+                        Comparar
+                    </button>
 
+
+                    <button
+                        type="button"
+                        className="nav-link"
+                        onClick={() => goTo("/builder")}
+                    >
                         Builder
+                    </button>
 
-                    </a>
 
-
-                    {/* MIS CONFIGURACIONES */}
-
-                    <a
-
-                        href="/configuraciones"
-
-                        onClick={
-                            (event) => {
-
-                                event.preventDefault();
-
-                                navigate(
-                                    "/configuraciones"
-                                );
-
-                            }
-                        }
-
+                    <button
+                        type="button"
+                        className="nav-link"
+                        onClick={() => goTo("/tiendas")}
                     >
-
-                        Mis configuraciones
-
-                    </a>
-
+                        Tiendas
+                    </button>
 
                 </nav>
+
+
+                {/* =================================================
+                    ACCIONES
+                ================================================= */}
+
+                <div className="header-actions">
+
+
+                    {/* BUSCADOR */}
+
+                    <form
+                        className="header-search"
+                        onSubmit={handleSearch}
+                    >
+
+                        <span className="search-icon">
+                            ⌕
+                        </span>
+
+
+                        <input
+                            type="text"
+                            value={query}
+                            onChange={(event) =>
+                                setQuery(event.target.value)
+                            }
+                            placeholder="Buscar productos..."
+                        />
+
+                    </form>
+
+
+                    {/* MODO */}
+
+                    <button
+                        type="button"
+                        className="header-icon-button"
+                        aria-label="Cambiar tema"
+                    >
+                        ☾
+                    </button>
+
+
+                    {/* USUARIO */}
+
+                    <button
+                        type="button"
+                        className="header-user"
+                        aria-label="Perfil"
+                    >
+
+                        <span>
+                            ♙
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+                {/* =================================================
+                    MOBILE
+                ================================================= */}
+
+                <button
+                    type="button"
+                    className={`mobile-menu-button ${menuOpen ? "active" : ""
+                        }`}
+                    onClick={() =>
+                        setMenuOpen(!menuOpen)
+                    }
+                    aria-label="Abrir menú"
+                >
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </button>
+
+            </div>
+
+
+            {/* =================================================
+                MOBILE MENU
+            ================================================= */}
+
+            <div
+                className={`mobile-menu ${menuOpen ? "open" : ""
+                    }`}
+            >
+
+                <button
+                    type="button"
+                    onClick={() => goTo("/productos")}
+                >
+                    Productos
+                </button>
+
+
+                <button
+                    type="button"
+                    onClick={() => goTo("/comparar")}
+                >
+                    Comparar
+                </button>
+
+
+                <button
+                    type="button"
+                    onClick={() => goTo("/builder")}
+                >
+                    ⚡ Armar mi PC
+                </button>
+
+
+                <button
+                    type="button"
+                    onClick={() => goTo("/tiendas")}
+                >
+                    Tiendas
+                </button>
 
             </div>
 
         </header>
 
     );
-
 }
 
 
