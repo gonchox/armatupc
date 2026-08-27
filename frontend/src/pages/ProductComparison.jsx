@@ -308,6 +308,19 @@ function ProductComparison() {
 
                         </h1>
 
+                        {
+                            product.brandName && (
+
+                                <span className="product-brand">
+
+                                    {product.brandName}
+
+                                </span>
+
+                            )
+                        }
+
+
 
                         <p className="product-description">
 

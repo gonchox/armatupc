@@ -23,4 +23,8 @@ public class ProductComparisonResponseDTO {
     private String currency;
 
     private List<ProductPriceComparisonDTO> listings;
+
+    private Long brandId;
+
+    private String brandName;
 }

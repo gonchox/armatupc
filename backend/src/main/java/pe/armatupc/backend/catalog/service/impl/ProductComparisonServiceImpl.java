@@ -233,6 +233,10 @@ public class ProductComparisonServiceImpl
 
                                 .listings(
                                                 comparison)
+                                .brandId(
+                                                product.getBrand().getId())
+                                .brandName(
+                                                product.getBrand().getName())
 
                                 .build();
         }
