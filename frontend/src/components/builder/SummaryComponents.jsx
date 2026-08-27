@@ -149,14 +149,14 @@ function SummaryComponents({
                                         <strong>
 
                                             {
-                                                selected
-
+                                                (
+                                                    Array.isArray(selected)
+                                                        ? selected.length > 0
+                                                        : !!selected
+                                                )
                                                     ? price > 0
-
                                                         ? `S/ ${price.toFixed(2)}`
-
                                                         : "Seleccionado"
-
                                                     : "—"
                                             }
 
@@ -232,14 +232,14 @@ function SummaryComponents({
                                         <strong>
 
                                             {
-                                                selected
-
+                                                (
+                                                    Array.isArray(selected)
+                                                        ? selected.length > 0
+                                                        : !!selected
+                                                )
                                                     ? price > 0
-
                                                         ? `S/ ${price.toFixed(2)}`
-
                                                         : "Seleccionado"
-
                                                     : "—"
                                             }
 
