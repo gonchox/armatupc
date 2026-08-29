@@ -1,3 +1,7 @@
+// =========================================================
+// PRODUCT SELECTOR
+// =========================================================
+
 import {
     useEffect,
     useMemo,
@@ -10,46 +14,77 @@ import {
 } from "react-router-dom";
 
 
+// =========================================================
+// HEADER
+// =========================================================
+
+import Header
+    from "../components/Header";
+
+
+// =========================================================
+// SERVICES
+// =========================================================
+
+import {
+    getProductComparison
+} from "../services/productService";
+
+
+// =========================================================
+// CONFIG
+// =========================================================
+
 import {
     categoryColumns
 } from "../config/productColumns";
-
 
 import {
     componentCategories
 } from "../config/productSelectorConfig";
 
 
-import "../styles/ProductSelector.css";
+// =========================================================
+// STYLES
+// =========================================================
 
+import "../styles/ProductSelector.css";
+import "../styles/ProductOffersModal.css";
+
+
+// =========================================================
+// COMPONENTS
+// =========================================================
 
 import ProductSelectorHeader
     from "../components/productSelector/ProductSelectorHeader";
 
-
 import ProductSelectorToolbar
     from "../components/productSelector/ProductSelectorToolbar";
-
 
 import ProductSelectorTable
     from "../components/productSelector/ProductSelectorTable";
 
-
 import ProductSelectorEmpty
     from "../components/productSelector/ProductSelectorEmpty";
 
+import ProductOffersModal
+    from "../components/productSelector/ProductOffersModal";
+
+
+// =========================================================
+// UTILS
+// =========================================================
 
 import {
     sortProducts,
     getSortIndicator
 } from "../utils/productSelector/productSelectorSort";
 
-
 import {
     loadProductSelectorData,
     searchProductSelectorProducts
 } from "../utils/productSelector/productSelectorData";
-
 
 import {
     navigateToBuilder
@@ -71,9 +106,9 @@ function ProductSelector() {
         useNavigate();
 
 
-    // =====================================================
+    // =========================================================
     // STATE
-    // =====================================================
+    // =========================================================
 
     const [
         products,
@@ -117,9 +152,41 @@ function ProductSelector() {
     });
 
 
-    // =====================================================
+    // =========================================================
+    // PRODUCTO SELECCIONADO
+    // =========================================================
+
+    const [
+        selectedProduct,
+        setSelectedProduct
+    ] = useState(null);
+
+
+    // =========================================================
+    // OFERTAS
+    // =========================================================
+
+    const [
+        selectedProductOffers,
+        setSelectedProductOffers
+    ] = useState([]);
+
+
+    const [
+        offersLoading,
+        setOffersLoading
+    ] = useState(false);
+
+
+    const [
+        offersError,
+        setOffersError
+    ] = useState("");
+
+
+    // =========================================================
     // COMPONENTE ACTUAL
-    // =====================================================
+    // =========================================================
 
     const component =
         componentCategories[type] || {
@@ -135,9 +202,9 @@ function ProductSelector() {
         component.name;
 
 
-    // =====================================================
+    // =========================================================
     // COLUMNAS
-    // =====================================================
+    // =========================================================
 
     const columns =
         categoryColumns[
@@ -145,9 +212,9 @@ function ProductSelector() {
         ] || [];
 
 
-    // =====================================================
+    // =========================================================
     // CARGA INICIAL
-    // =====================================================
+    // =========================================================
 
     useEffect(
         () => {
@@ -278,9 +345,9 @@ function ProductSelector() {
     );
 
 
-    // =====================================================
+    // =========================================================
     // BUSCAR
-    // =====================================================
+    // =========================================================
 
     const handleSearch =
         async (
@@ -366,9 +433,9 @@ function ProductSelector() {
         };
 
 
-    // =====================================================
+    // =========================================================
     // ORDENAMIENTO
-    // =====================================================
+    // =========================================================
 
     const handleSort =
         (
@@ -417,9 +484,9 @@ function ProductSelector() {
         };
 
 
-    // =====================================================
+    // =========================================================
     // PRODUCTOS ORDENADOS
-    // =====================================================
+    // =========================================================
 
     const sortedProducts =
         useMemo(
@@ -437,193 +504,372 @@ function ProductSelector() {
         );
 
 
-    // =====================================================
+    // =========================================================
+    // ABRIR OFERTAS
+    // =========================================================
+
+    const handleOpenOffers =
+        async (
+            product
+        ) => {
+
+            try {
+
+                console.log(
+                    "Abriendo ofertas para:",
+                    product
+                );
+
+
+                setSelectedProduct(
+                    product
+                );
+
+
+                setSelectedProductOffers(
+                    []
+                );
+
+
+                setOffersError(
+                    ""
+                );
+
+
+                setOffersLoading(
+                    true
+                );
+
+
+                const data =
+                    await getProductComparison(
+                        product.slug
+                    );
+
+
+                console.log(
+                    "Comparación del producto:",
+                    data
+                );
+
+
+                setSelectedProductOffers(
+                    data?.listings || []
+                );
+
+
+            } catch (
+            err
+            ) {
+
+                console.error(
+                    "Error obteniendo ofertas:",
+                    err
+                );
+
+
+                setOffersError(
+                    "No se pudieron cargar las ofertas."
+                );
+
+
+            } finally {
+
+                setOffersLoading(
+                    false
+                );
+
+            }
+
+        };
+
+
+    // =========================================================
+    // CERRAR OFERTAS
+    // =========================================================
+
+    const handleCloseOffers =
+        () => {
+
+            setSelectedProduct(
+                null
+            );
+
+
+            setSelectedProductOffers(
+                []
+            );
+
+
+            setOffersError(
+                ""
+            );
+
+
+            setOffersLoading(
+                false
+            );
+
+        };
+
+
+    // =========================================================
+    // SELECCIONAR OFERTA
+    // =========================================================
+
+    const handleSelectOffer =
+        (
+            offer
+        ) => {
+
+            navigateToBuilder(
+
+                navigate,
+
+                selectedProduct,
+
+                type,
+
+                offer
+
+            );
+
+        };
+
+
+    // =========================================================
     // RENDER
-    // =====================================================
+    // =========================================================
 
     return (
 
-        <main
-            className="selector-page"
-        >
+        <>
 
-            <div
-                className="selector-container"
+            {/* =================================================
+                HEADER GLOBAL
+            ================================================= */}
+
+            <Header />
+
+
+            {/* =================================================
+                PRODUCT SELECTOR
+            ================================================= */}
+
+            <main
+                className="selector-page"
             >
 
-
-                {/* =================================================
-                    HEADER
-                ================================================= */}
-
-                <ProductSelectorHeader
-                    componentName={
-                        componentName
-                    }
-                />
+                <div
+                    className="selector-container"
+                >
 
 
-                {/* =================================================
-                    TOOLBAR
-                ================================================= */}
+                    {/* =================================================
+                        HEADER DEL SELECTOR
+                    ================================================= */}
 
-                <ProductSelectorToolbar
-
-                    loading={
-                        loading
-                    }
-
-                    productsCount={
-                        products.length
-                    }
-
-                    componentName={
-                        componentName
-                    }
-
-                    search={
-                        search
-                    }
-
-                    onSearchChange={
-                        (
-                            event
-                        ) =>
-                            setSearch(
-                                event.target.value
-                            )
-                    }
-
-                    onSearch={
-                        handleSearch
-                    }
-
-                />
+                    <ProductSelectorHeader
+                        componentName={
+                            componentName
+                        }
+                    />
 
 
-                {/* =================================================
-                    CATEGORÍA
-                ================================================= */}
+                    {/* =================================================
+                        TOOLBAR
+                    ================================================= */}
 
-                {
-                    category && (
+                    <ProductSelectorToolbar
 
-                        <div
-                            className="selected-category"
-                        >
+                        loading={
+                            loading
+                        }
 
-                            Categoría:
+                        productsCount={
+                            products.length
+                        }
 
-                            {" "}
+                        componentName={
+                            componentName
+                        }
 
-                            <strong>
+                        search={
+                            search
+                        }
 
-                                {
-                                    category.name
-                                }
+                        onSearchChange={
+                            (
+                                event
+                            ) =>
+                                setSearch(
+                                    event.target.value
+                                )
+                        }
 
-                            </strong>
+                        onSearch={
+                            handleSearch
+                        }
 
-                        </div>
-
-                    )
-                }
-
-
-                {/* =================================================
-                    ERROR
-                ================================================= */}
-
-                {
-                    error && (
-
-                        <div
-                            className="selector-error"
-                        >
-
-                            {
-                                error
-                            }
-
-                        </div>
-
-                    )
-                }
+                    />
 
 
-                {/* =================================================
-                    CONTENIDO
-                ================================================= */}
+                    {/* =================================================
+                        CATEGORÍA
+                    ================================================= */}
 
-                {
-                    loading ? (
-
-                        <div
-                            className="selector-loading"
-                        >
+                    {
+                        category && (
 
                             <div
-                                className="selector-spinner"
-                            ></div>
+                                className="selected-category"
+                            >
+
+                                Categoría:
+
+                                {" "}
+
+                                <strong>
+
+                                    {
+                                        category.name
+                                    }
+
+                                </strong>
+
+                            </div>
+
+                        )
+                    }
 
 
-                            <p>
+                    {/* =================================================
+                        ERROR
+                    ================================================= */}
 
-                                Cargando productos...
+                    {
+                        error && (
 
-                            </p>
+                            <div
+                                className="selector-error"
+                            >
 
-                        </div>
+                                {
+                                    error
+                                }
 
-                    ) : products.length === 0 ? (
+                            </div>
 
-                        <ProductSelectorEmpty />
+                        )
+                    }
 
-                    ) : (
 
-                        <ProductSelectorTable
+                    {/* =================================================
+                        CONTENIDO
+                    ================================================= */}
 
-                            products={
-                                sortedProducts
-                            }
+                    {
+                        loading ? (
 
-                            columns={
-                                columns
-                            }
+                            <div
+                                className="selector-loading"
+                            >
 
-                            onSort={
-                                handleSort
-                            }
+                                <div
+                                    className="selector-spinner"
+                                ></div>
 
-                            getSortIndicator={
-                                (
-                                    key
-                                ) =>
-                                    getSortIndicator(
-                                        key,
-                                        sortConfig
-                                    )
-                            }
 
-                            onAdd={
-                                (
-                                    product
-                                ) =>
-                                    navigateToBuilder(
-                                        navigate,
-                                        product,
-                                        type
-                                    )
-                            }
+                                <p>
 
-                        />
+                                    Cargando productos...
 
-                    )
-                }
+                                </p>
 
-            </div>
+                            </div>
 
-        </main>
+                        ) : products.length === 0 ? (
+
+                            <ProductSelectorEmpty />
+
+                        ) : (
+
+                            <ProductSelectorTable
+
+                                products={
+                                    sortedProducts
+                                }
+
+                                columns={
+                                    columns
+                                }
+
+                                onSort={
+                                    handleSort
+                                }
+
+                                getSortIndicator={
+                                    (
+                                        key
+                                    ) =>
+                                        getSortIndicator(
+                                            key,
+                                            sortConfig
+                                        )
+                                }
+
+                                onAdd={
+                                    (
+                                        product
+                                    ) =>
+                                        handleOpenOffers(
+                                            product
+                                        )
+                                }
+
+                            />
+
+                        )
+                    }
+
+
+                    {/* =================================================
+                        MODAL DE OFERTAS
+                    ================================================= */}
+
+                    <ProductOffersModal
+
+                        product={
+                            selectedProduct
+                        }
+
+                        offers={
+                            selectedProductOffers
+                        }
+
+                        loading={
+                            offersLoading
+                        }
+
+                        error={
+                            offersError
+                        }
+
+                        onClose={
+                            handleCloseOffers
+                        }
+
+                        onSelectOffer={
+                            handleSelectOffer
+                        }
+
+                    />
+
+                </div>
+
+            </main>
+
+        </>
 
     );
 

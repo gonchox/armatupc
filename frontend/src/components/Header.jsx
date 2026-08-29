@@ -21,6 +21,12 @@ function Header() {
     const isSavedBuilds =
         location.pathname.startsWith("/configuraciones");
 
+    const isProductSelector =
+        location.pathname.startsWith("/builder/seleccionar");
+
+    const isProducts =
+        location.pathname.startsWith("/productos");
+
 
     const [query, setQuery] = useState("");
 
@@ -67,9 +73,19 @@ function Header() {
 
     const headerClass = [
         "header",
-        isBuilder ? "header-builder" : "",
-        isComparison ? "header-comparison" : "",
-        isSavedBuilds ? "header-saved-builds" : ""
+
+        (isBuilder || isProductSelector || isProducts)
+            ? "header-builder"
+            : "",
+
+        isComparison
+            ? "header-comparison"
+            : "",
+
+        isSavedBuilds
+            ? "header-saved-builds"
+            : ""
+
     ]
         .filter(Boolean)
         .join(" ");

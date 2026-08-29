@@ -3416,3 +3416,484 @@
     }
 
 }
+
+/* ============================================================
+   SELECTED COMPONENT — REDISEÑO
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   FILA DEL COMPONENTE SELECCIONADO
+   ------------------------------------------------------------ */
+
+.component-row.component-selected {
+    min-height: 125px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+
+/* ------------------------------------------------------------
+   CONTENEDOR DE PRODUCTOS
+   ------------------------------------------------------------ */
+
+.component-row.component-selected .selected-products-container {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 10px;
+}
+
+
+/* ------------------------------------------------------------
+   TARJETA DEL PRODUCTO SELECCIONADO
+   ------------------------------------------------------------ */
+
+.component-row.component-selected .selected-product {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+
+    display: grid;
+
+    /*
+        Producto | Datos comerciales | Eliminar
+    */
+
+    grid-template-columns:
+        minmax(200px, 1fr) 310px 42px;
+
+    column-gap: 18px;
+
+    align-items: center;
+
+    padding: 16px 18px;
+
+    border:
+        1px solid rgba(96, 165, 250, 0.28);
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(255, 255, 255, 0.96),
+            rgba(248, 251, 255, 0.92));
+
+    box-shadow:
+        0 6px 18px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.component-row.component-selected .selected-product:hover {
+    transform: translateY(-1px);
+
+    border-color:
+        rgba(96, 165, 250, 0.42);
+
+    box-shadow:
+        0 10px 25px rgba(37, 99, 235, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+
+/* ------------------------------------------------------------
+   INFORMACIÓN DEL PRODUCTO
+   ------------------------------------------------------------ */
+
+.component-row.component-selected .selected-product-main {
+    width: 100%;
+    min-width: 0;
+
+    padding-left: 2px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 5px;
+}
+
+
+/* NOMBRE */
+
+.component-row.component-selected .selected-product-name-row strong {
+
+    display: block;
+
+    width: 100%;
+
+    color: #0f172a;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    line-height: 1.35;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* MARCA */
+
+.component-row.component-selected .selected-product-brand {
+
+    font-size: 11px;
+    font-weight: 800;
+
+    color: #2563eb;
+
+    line-height: 1.2;
+
+    letter-spacing: 0.02em;
+}
+
+
+/* SKU */
+
+.component-row.component-selected .selected-product-sku {
+
+    font-size: 10px;
+
+    color: #94a3b8;
+
+    line-height: 1.3;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* ------------------------------------------------------------
+   INFORMACIÓN COMERCIAL
+   ------------------------------------------------------------ */
+
+.component-row.component-selected .selected-product-commercial {
+
+    width: 100%;
+    min-width: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        100px 105px 105px;
+
+    align-items: center;
+
+    justify-items: center;
+}
+
+
+/* ------------------------------------------------------------
+   CADA DATO COMERCIAL
+   ------------------------------------------------------------ */
+
+.component-row.component-selected .selected-product-commercial-item {
+
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 58px;
+
+    padding: 6px 8px;
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 6px;
+
+    text-align: center;
+}
+
+
+/* SEPARADORES */
+
+.component-row.component-selected .selected-product-commercial-item:not(:last-child)::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+
+    top: 5px;
+    bottom: 5px;
+
+    width: 1px;
+
+    background:
+        rgba(148, 163, 184, 0.22);
+}
+
+
+/* ------------------------------------------------------------
+   LABELS
+   ------------------------------------------------------------ */
+
+.component-row.component-selected .commercial-label {
+
+    width: 100%;
+
+    margin: 0;
+
+    color: #94a3b8;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    line-height: 1;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    text-align: center;
+}
+
+
+/* ------------------------------------------------------------
+   PRECIO
+   ------------------------------------------------------------ */
+
+.component-row.component-selected .selected-product-price {
+
+    display: block;
+
+    width: 100%;
+
+    color: #2563eb;
+
+    font-size: 16px;
+
+    font-weight: 900;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+
+    text-align: center;
+
+    text-shadow:
+        0 0 12px rgba(37, 99, 235, 0.12);
+}
+
+
+/* ------------------------------------------------------------
+   DISPONIBILIDAD
+   ------------------------------------------------------------ */
+
+.component-row.component-selected .availability-value {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    gap: 6px;
+
+    color: #15803d;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+}
+
+
+.component-row.component-selected .availability-dot {
+
+    width: 7px;
+    height: 7px;
+
+    min-width: 7px;
+
+    border-radius: 50%;
+
+    background: #16a34a;
+
+    box-shadow:
+        0 0 0 3px rgba(22, 163, 74, 0.10);
+}
+
+
+.component-row.component-selected .availability-unavailable .availability-dot {
+
+    background: #dc2626;
+
+    box-shadow:
+        0 0 0 3px rgba(220, 38, 38, 0.10);
+}
+
+
+/* ------------------------------------------------------------
+   STOCK
+   ------------------------------------------------------------ */
+
+.component-row.component-selected .stock-value {
+
+    display: block;
+
+    margin-top: 1px;
+
+    color: #94a3b8;
+
+    font-size: 9px;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+
+    text-align: center;
+}
+
+
+/* ------------------------------------------------------------
+   TIENDA
+   ------------------------------------------------------------ */
+
+.component-row.component-selected .selected-product-store {
+
+    display: block;
+
+    width: 100%;
+    max-width: 105px;
+
+    color: #334155;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    line-height: 1.25;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    text-align: center;
+}
+
+
+/* LOGO DE TIENDA */
+
+.component-row.component-selected .selected-product-store img {
+
+    max-width: 78px;
+    max-height: 28px;
+
+    margin: 0 auto;
+
+    object-fit: contain;
+}
+
+
+/* ------------------------------------------------------------
+   BOTÓN ELIMINAR
+   ------------------------------------------------------------ */
+
+.component-row.component-selected .selected-product-actions {
+
+    width: 42px;
+    min-width: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+.component-row.component-selected .remove-button {
+
+    width: 34px;
+    height: 34px;
+
+    min-width: 34px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border:
+        1px solid #fecaca;
+
+    border-radius: 9px;
+
+    background: #fff1f2;
+
+    color: #dc2626;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        background 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s ease;
+}
+
+
+.component-row.component-selected .remove-button:hover {
+
+    background: #dc2626;
+
+    color: #ffffff;
+
+    transform: scale(1.05);
+}
+
+
+/* ------------------------------------------------------------
+   AGREGAR OTRO
+   ------------------------------------------------------------ */
+
+.component-row.component-selected .add-another-button {
+
+    margin-top: 4px;
+
+    margin-left: 0;
+
+    padding: 8px 13px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}

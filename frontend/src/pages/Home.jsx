@@ -36,6 +36,19 @@ function Home() {
         setLoading
     ] = useState(true);
 
+    const [
+        heroImageLoaded,
+        setHeroImageLoaded
+    ] = useState(false);
+
+    useEffect(() => {
+
+        const image = new Image();
+
+        image.src = "/images/hero-pc.png";
+
+    }, []);
+
 
     // =========================================================
     // PRODUCTOS DESTACADOS
@@ -364,10 +377,14 @@ function Home() {
                     <div className="pc-container">
 
                         <img
-                            src="/images/hero-pc.png"
+                            src="/images/hero-pc.webp"
                             alt=""
-                            className="hero-pc"
+                            className={`hero-pc ${heroImageLoaded ? "is-loaded" : ""}`}
                             draggable="false"
+                            loading="eager"
+                            decoding="async"
+                            fetchPriority="high"
+                            onLoad={() => setHeroImageLoaded(true)}
                         />
 
                     </div>

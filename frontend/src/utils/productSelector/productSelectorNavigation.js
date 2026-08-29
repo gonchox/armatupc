@@ -8,7 +8,8 @@
 // =========================================================
 
 export const buildSelectedProduct = (
-    product
+    product,
+    selectedOffer = null
 ) => {
 
     if (
@@ -20,7 +21,25 @@ export const buildSelectedProduct = (
     }
 
 
-    const bestPrice =
+    // =========================================================
+    // OFERTA A UTILIZAR
+    // =========================================================
+    //
+    // Si el usuario eligió una oferta:
+    //
+    //     selectedOffer
+    //
+    // usamos esa.
+    //
+    // Si por alguna razón no existe:
+    //
+    //     product.bestPrice
+    //
+    // se mantiene como fallback.
+    // =========================================================
+
+    const selectedPrice =
+        selectedOffer ||
         product.bestPrice ||
         {};
 
@@ -35,12 +54,12 @@ export const buildSelectedProduct = (
         // =============================================
 
         price:
-            bestPrice.price ??
+            selectedPrice.price ??
             null,
 
 
         currency:
-            bestPrice.currency ??
+            selectedPrice.currency ??
             "PEN",
 
 
@@ -49,12 +68,12 @@ export const buildSelectedProduct = (
         // =============================================
 
         storeId:
-            bestPrice.storeId ??
+            selectedPrice.storeId ??
             null,
 
 
         storeName:
-            bestPrice.storeName ??
+            selectedPrice.storeName ??
             null,
 
 
@@ -63,8 +82,18 @@ export const buildSelectedProduct = (
         // =============================================
 
         availability:
-            bestPrice.availability ??
-            bestPrice.stockStatus ??
+            selectedPrice.availability ??
+            selectedPrice.stockStatus ??
+            selectedPrice.available ??
+            null,
+
+
+        // =============================================
+        // STOCK
+        // =============================================
+
+        stock:
+            selectedPrice.stock ??
             null,
 
 
@@ -73,17 +102,39 @@ export const buildSelectedProduct = (
         // =============================================
 
         productUrl:
-            bestPrice.productUrl ??
-            bestPrice.url ??
+            selectedPrice.productUrl ??
+            selectedPrice.url ??
             null,
 
 
         // =============================================
-        // PRECIO COMPLETO
+        // LISTING SELECCIONADO
+        // =============================================
+
+        selectedListingId:
+            selectedPrice.listingId ??
+            null,
+
+
+        // =============================================
+        // OFERTA SELECCIONADA
+        // =============================================
+
+        selectedOffer:
+            selectedOffer || null,
+
+
+        // =============================================
+        // MEJOR PRECIO ORIGINAL
+        // =============================================
+        //
+        // Conservamos el mejor precio original del
+        // producto para que el Builder todavía pueda
+        // conocer cuál era la mejor oferta encontrada.
         // =============================================
 
         bestPrice:
-            bestPrice
+            product.bestPrice || null
 
     };
 
@@ -97,12 +148,14 @@ export const buildSelectedProduct = (
 export const navigateToBuilder = (
     navigate,
     product,
-    componentType
+    componentType,
+    selectedOffer = null
 ) => {
 
     const selectedProduct =
         buildSelectedProduct(
-            product
+            product,
+            selectedOffer
         );
 
 
@@ -118,6 +171,12 @@ export const navigateToBuilder = (
     console.log(
         "Producto seleccionado:",
         product
+    );
+
+
+    console.log(
+        "Oferta seleccionada:",
+        selectedOffer
     );
 
 

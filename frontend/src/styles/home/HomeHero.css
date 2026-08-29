@@ -535,7 +535,12 @@
 }
 
 
+/* =========================================================
+   HERO 3D IMAGE
+========================================================= */
+
 .hero-pc {
+
     position: relative;
 
     width: 1120px;
@@ -560,8 +565,45 @@
 
     pointer-events: none;
 
+
+    /* -----------------------------------------------------
+       ESTADO INICIAL
+    ----------------------------------------------------- */
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: scale(0.97);
+
+
     filter:
         drop-shadow(0 35px 50px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 45px rgba(37, 99, 235, 0.25));
+
+
+    transition:
+
+        opacity 0.55s ease,
+
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+
+        filter 0.55s ease;
+
+}
+
+
+/* =========================================================
+   3D CARGADO
+========================================================= */
+
+.hero-pc.is-loaded {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: scale(1);
+
 }
 
 

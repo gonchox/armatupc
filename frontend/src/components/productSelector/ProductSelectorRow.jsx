@@ -375,7 +375,7 @@ function ProductSelectorRow({
 
                 >
 
-                    Add
+                    Ver ofertas
 
                 </button>
 
