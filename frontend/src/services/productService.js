@@ -135,3 +135,27 @@ export const getProductsByCategory = async ({
 
     return response.data.data;
 };
+
+export const getProducts = async ({
+    query = "",
+    page = 0,
+    size = 20,
+    sort = "name",
+    direction = "asc"
+}) => {
+
+    const response = await axios.get(
+        `${API_URL}/v1/products`,
+        {
+            params: {
+                query: query || undefined,
+                page,
+                size,
+                sort,
+                direction
+            }
+        }
+    );
+
+    return response.data.data;
+};

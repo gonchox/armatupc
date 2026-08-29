@@ -10,11 +10,6 @@ import {
 import Header
     from "../components/Header";
 
-import {
-    getFeaturedProducts
-} from "../services/productService";
-
-
 import "../styles/home/Home.css";
 import "../styles/home/HomeHero.css";
 import "../styles/home/HomeCategories.css";
@@ -22,69 +17,22 @@ import "../styles/home/HomeFeatured.css";
 import "../styles/home/HomeProcess.css";
 import HomeProcess from "../components/home/HomeProcess";
 
+import Footer from "../components/Footer"
+
 
 function Home() {
-
-    const [
-        products,
-        setProducts
-    ] = useState([]);
-
-
-    const [
-        loading,
-        setLoading
-    ] = useState(true);
 
     const [
         heroImageLoaded,
         setHeroImageLoaded
     ] = useState(false);
 
+
     useEffect(() => {
 
         const image = new Image();
 
         image.src = "/images/hero-pc.png";
-
-    }, []);
-
-
-    // =========================================================
-    // PRODUCTOS DESTACADOS
-    // =========================================================
-
-    useEffect(() => {
-
-        const loadProducts =
-            async () => {
-
-                try {
-
-                    const data =
-                        await getFeaturedProducts();
-
-                    setProducts(
-                        data || []
-                    );
-
-                } catch (error) {
-
-                    console.error(
-                        "Error obteniendo productos destacados:",
-                        error
-                    );
-
-                } finally {
-
-                    setLoading(false);
-
-                }
-
-            };
-
-
-        loadProducts();
 
     }, []);
 
@@ -191,16 +139,17 @@ function Home() {
 
 
                     {/* =========================================================
-    BENEFITS / VALUE PROPOSITION
-========================================================= */}
+                        BENEFITS / VALUE PROPOSITION
+                    ========================================================= */}
 
                     <section className="home-benefits">
 
                         <div className="home-benefits-grid">
 
+
                             {/* =================================================
-            MEJORES PRECIOS
-        ================================================= */}
+                                MEJORES PRECIOS
+                            ================================================= */}
 
                             <div className="home-benefit-card">
 
@@ -245,13 +194,12 @@ function Home() {
 
                                 </div>
 
-
                             </div>
 
 
                             {/* =================================================
-            TIENDAS CONFIABLES
-        ================================================= */}
+                                TIENDAS CONFIABLES
+                            ================================================= */}
 
                             <div className="home-benefit-card">
 
@@ -296,13 +244,12 @@ function Home() {
 
                                 </div>
 
-
                             </div>
 
 
                             {/* =================================================
-            DECISIONES RÁPIDAS
-        ================================================= */}
+                                DECISIONES RÁPIDAS
+                            ================================================= */}
 
                             <div className="home-benefit-card">
 
@@ -335,10 +282,8 @@ function Home() {
 
                                 </div>
 
-
-
-
                             </div>
+
 
                         </div>
 
@@ -728,34 +673,9 @@ function Home() {
 
             </section>
 
-
-
-
-
-            {/* =================================================
-                CTA
-            ================================================= */}
-
             <HomeProcess />
 
-
-            {/* =================================================
-                FOOTER
-            ================================================= */}
-
-            <footer className="footer">
-
-                <strong>
-                    ArmaTuPC
-                </strong>
-
-
-                <span>
-                    Compara precios. Compra mejor.
-                </span>
-
-            </footer>
-
+            <Footer />
 
         </div>
 

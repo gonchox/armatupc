@@ -8,6 +8,7 @@ import {
     useState
 } from "react";
 
+import Footer from "../components/Footer";
 import {
     useNavigate,
     useParams
@@ -869,7 +870,10 @@ function ProductSelector() {
 
             </main>
 
+            <Footer />
+
         </>
+
 
     );
 

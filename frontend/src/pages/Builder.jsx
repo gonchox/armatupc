@@ -25,6 +25,8 @@ import {
     useBuilder
 } from "../hooks/useBuilder";
 
+import Footer from "../components/Footer";
+
 
 // =========================================================
 // BUILDER
@@ -424,7 +426,7 @@ function Builder() {
 
             </main>
 
-
+            <Footer />
         </div>
 
     );
