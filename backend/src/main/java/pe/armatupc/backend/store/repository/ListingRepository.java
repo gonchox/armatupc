@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import java.util.List;
 import java.util.Optional;
 import pe.armatupc.backend.common.enums.ScrapeResult;
+import org.springframework.data.repository.query.Param;
 
 public interface ListingRepository extends JpaRepository<Listing, Long> {
 
@@ -53,5 +54,72 @@ public interface ListingRepository extends JpaRepository<Listing, Long> {
     List<Listing> findBestDeals();
 
     List<Listing> findByProductIdAndActiveTrue(Long productId);
+
+    @Query(value = """
+            SELECT *
+            FROM (
+                SELECT
+                    l.*,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY l.product_id
+                        ORDER BY
+                            l.price ASC,
+                            l.last_scraped_at DESC,
+                            l.id ASC
+                    ) AS rn
+                FROM listings l
+                WHERE l.product_id IN (:productIds)
+                  AND l.active = true
+                  AND l.available = true
+                  AND l.scrape_result = 'SUCCESS'
+            ) ranked
+            WHERE ranked.rn = 1
+            """, nativeQuery = true)
+    List<Listing> findBestPricesByProductIds(
+            @Param("productIds") List<Long> productIds);
+
+    @Query("""
+            SELECT l
+            FROM Listing l
+            JOIN FETCH l.product p
+            JOIN FETCH l.store s
+            WHERE l.product.id IN :productIds
+              AND l.active = true
+              AND l.available = true
+              AND l.scrapeResult = :scrapeResult
+              AND NOT EXISTS (
+                  SELECT l2
+                  FROM Listing l2
+                  WHERE l2.product.id = l.product.id
+                    AND l2.active = true
+                    AND l2.available = true
+                    AND l2.scrapeResult = :scrapeResult
+                    AND (
+                        l2.price < l.price
+                        OR (
+                            l2.price = l.price
+                            AND l2.lastScrapedAt > l.lastScrapedAt
+                        )
+                        OR (
+                            l2.price = l.price
+                            AND l2.lastScrapedAt = l.lastScrapedAt
+                            AND l2.id < l.id
+                        )
+                    )
+              )
+            ORDER BY l.price ASC
+            """)
+    List<Listing> findBestPricesWithProductAndStore(
+            @Param("productIds") List<Long> productIds,
+            @Param("scrapeResult") ScrapeResult scrapeResult);
+
+    @Query("""
+            SELECT l
+            FROM Listing l
+            JOIN FETCH l.store
+            WHERE l.product.id = :productId
+            """)
+    List<Listing> findByProductIdWithStore(
+            @Param("productId") Long productId);
 
 }

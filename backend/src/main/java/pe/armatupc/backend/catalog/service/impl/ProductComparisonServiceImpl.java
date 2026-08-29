@@ -32,7 +32,7 @@ public class ProductComparisonServiceImpl
         public ProductComparisonResponseDTO compareBySlug(
                         String slug) {
 
-                Product product = productRepository.findBySlug(slug)
+                Product product = productRepository.findBySlugWithBrand(slug)
 
                                 .orElseThrow(() -> new RuntimeException(
                                                 "Producto no encontrado: " + slug));
@@ -56,7 +56,7 @@ public class ProductComparisonServiceImpl
                  * cuando el scraper detectó NOT_FOUND o REMOVED.
                  */
 
-                List<Listing> listings = listingRepository.findByProductId(
+                List<Listing> listings = listingRepository.findByProductIdWithStore(
                                 product.getId());
 
                 /*

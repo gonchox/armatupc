@@ -33,4 +33,9 @@ public interface ProductService {
 
     List<ProductResponse> getFeaturedProducts();
 
+    List<ListingResponse> getBestPrices(List<Long> productIds);
+
+    Page<ProductResponse> findProductsWithDetails(
+            ProductFilterRequest filter);
+
 }

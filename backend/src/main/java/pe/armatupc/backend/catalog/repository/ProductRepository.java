@@ -15,7 +15,8 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 public interface ProductRepository
         extends JpaRepository<Product, Long>,
-        JpaSpecificationExecutor<Product> {
+        JpaSpecificationExecutor<Product>,
+        ProductRepositoryCustom {
 
     Optional<Product> findBySlug(String slug);
 
@@ -46,5 +47,14 @@ public interface ProductRepository
     List<Product> search(@Param("query") String query);
 
     List<Product> findTop10ByActiveTrueOrderByCreatedAtDesc();
+
+    @Query("""
+            SELECT p
+            FROM Product p
+            JOIN FETCH p.brand
+            WHERE p.slug = :slug
+            """)
+    Optional<Product> findBySlugWithBrand(
+            @Param("slug") String slug);
 
 }

@@ -4,8 +4,8 @@
 
 import {
     getCategories,
-    getProductsByCategory,
-    getBestPrice
+    getProductsByCategoryWithDetails,
+    getBestPrices
 } from "../../services/productService";
 
 
@@ -21,72 +21,56 @@ export const loadBestPrices = async (
         !Array.isArray(productsList) ||
         productsList.length === 0
     ) {
-
         return [];
-
     }
 
-    const productsWithPrices = await Promise.all(
+    // Obtener los IDs de los productos
+    const productIds = productsList.map(
+        product => product.id
+    );
 
-        productsList.map(
-            async (
-                product
-            ) => {
+    // Una sola petición para todos los mejores precios
+    const bestPrices = await getBestPrices(
+        productIds
+    );
 
-                try {
+    console.log(
+        "Mejores precios obtenidos:",
+        bestPrices
+    );
 
-                    const bestPrice =
-                        await getBestPrice(
-                            product.id
-                        );
-
-                    console.log(
-                        `Mejor precio de ${product.name}:`,
-                        bestPrice
-                    );
-
-                    return {
-
-                        ...product,
-
-                        bestPrice
-
-                    };
-
-                } catch (
-                error
-                ) {
-
-                    console.error(
-                        `Error obteniendo precio de ${product.name}:`,
-                        error
-                    );
-
-                    return {
-
-                        ...product,
-
-                        bestPrice: null
-
-                    };
-
-                }
-
-            }
+    // Crear un mapa: productId -> bestPrice
+    const bestPriceMap = new Map(
+        bestPrices.map(
+            listing => [
+                listing.productId,
+                listing
+            ]
         )
-
     );
 
-    // =========================================================
-    // FILTRAR PRODUCTOS SIN UNA OFERTA VÁLIDA
-    // =========================================================
+    // Combinar productos con sus mejores precios
+    const productsWithPrices = productsList
+        .map(product => {
 
-    return productsWithPrices.filter(
-        product =>
-            product.bestPrice !== null &&
-            product.bestPrice !== undefined
-    );
+            const bestPrice =
+                bestPriceMap.get(product.id);
 
+            if (!bestPrice) {
+                return null;
+            }
+
+            return {
+                ...product,
+                bestPrice
+            };
+
+        })
+        .filter(
+            product => product !== null
+        );
+
+    return productsWithPrices;
 };
 
 
@@ -145,8 +129,10 @@ export const loadCategoryProducts =
 
         }
 
+        // Usar endpoint optimizado
+        // Products + Brand + Category
         const data =
-            await getProductsByCategory({
+            await getProductsByCategoryWithDetails({
 
                 category:
                     categoryId,

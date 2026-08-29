@@ -144,6 +144,17 @@ public class ProductController {
                                                 service.getBestPrice(id)));
         }
 
+        @Operation(summary = "Get best prices for multiple products", description = "Returns the cheapest available listing for each product.")
+        @GetMapping("/best-prices")
+        public ResponseEntity<ApiResponse<List<ListingResponse>>> getBestPrices(
+                        @RequestParam List<Long> productIds) {
+
+                return ResponseEntity.ok(
+                                ApiResponse.success(
+                                                ApiMessages.LISTINGS_FOUND,
+                                                service.getBestPrices(productIds)));
+        }
+
         @Operation(summary = "Search products", description = "Searches products by name.")
         @GetMapping("/search")
         public ResponseEntity<ApiResponse<List<ProductResponse>>> search(
@@ -165,6 +176,17 @@ public class ProductController {
                                 ApiResponse.success(
                                                 ApiMessages.PRODUCTS_FOUND,
                                                 service.findProducts(filter)));
+        }
+
+        @Operation(summary = "Get products with details", description = "Returns products with brand and category loaded in the same query.")
+        @GetMapping("/with-details")
+        public ResponseEntity<ApiResponse<Page<ProductResponse>>> findProductsWithDetails(
+                        @ParameterObject ProductFilterRequest filter) {
+
+                return ResponseEntity.ok(
+                                ApiResponse.success(
+                                                ApiMessages.PRODUCTS_FOUND,
+                                                service.findProductsWithDetails(filter)));
         }
 
 }

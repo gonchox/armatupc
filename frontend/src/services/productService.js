@@ -50,10 +50,60 @@ export const getBestPrice = async (productId) => {
     return response.data.data;
 };
 
+export const getBestPrices = async (productIds) => {
+
+    if (
+        !Array.isArray(productIds) ||
+        productIds.length === 0
+    ) {
+        return [];
+    }
+
+    const response = await axios.get(
+        `${API_URL}/v1/products/best-prices`,
+        {
+            params: {
+                productIds
+            },
+            paramsSerializer: {
+                indexes: null
+            }
+        }
+    );
+
+    return response.data.data;
+};
+
 export const getCategories = async () => {
 
     const response = await axios.get(
         `${API_URL}/v1/categories`
+    );
+
+    return response.data.data;
+};
+
+export const getProductsByCategoryWithDetails = async ({
+    category,
+    query = "",
+    page = 0,
+    size = 20,
+    sort = "name",
+    direction = "asc"
+}) => {
+
+    const response = await axios.get(
+        `${API_URL}/v1/products/with-details`,
+        {
+            params: {
+                category,
+                query: query || undefined,
+                page,
+                size,
+                sort,
+                direction
+            }
+        }
     );
 
     return response.data.data;

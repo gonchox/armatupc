@@ -185,10 +185,18 @@ public class ProductServiceImpl implements ProductService {
                 .and(ProductSpecification.hasBrand(filter.getBrand()))
                 .and(ProductSpecification.hasCategory(filter.getCategory()));
 
-        return repository
-                .findAll(specification, pageable)
-                .map(mapper::toResponse);
+        long start = System.currentTimeMillis();
 
+        Page<Product> products = repository.findAll(specification, pageable);
+
+        long end = System.currentTimeMillis();
+
+        System.out.println(
+                "⏱️ Query products: "
+                        + (end - start)
+                        + " ms");
+
+        return products.map(mapper::toResponse);
     }
 
     @Override
@@ -198,6 +206,66 @@ public class ProductServiceImpl implements ProductService {
         return mapper.toResponse(
                 repository.findTop10ByActiveTrueOrderByCreatedAtDesc());
 
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ListingResponse> getBestPrices(List<Long> productIds) {
+
+        if (productIds == null || productIds.isEmpty()) {
+            return List.of();
+        }
+
+        long start = System.currentTimeMillis();
+
+        List<Listing> listings = listingRepository.findBestPricesWithProductAndStore(
+                productIds,
+                ScrapeResult.SUCCESS);
+
+        long end = System.currentTimeMillis();
+
+        System.out.println(
+                "⏱️ Query best-prices optimizada: "
+                        + (end - start)
+                        + " ms");
+
+        return listingMapper.toResponse(listings);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<ProductResponse> findProductsWithDetails(
+            ProductFilterRequest filter) {
+
+        Sort sort = filter.getDirection().equalsIgnoreCase("desc")
+                ? Sort.by(filter.getSort()).descending()
+                : Sort.by(filter.getSort()).ascending();
+
+        PageRequest pageable = PageRequest.of(
+                filter.getPage(),
+                filter.getSize(),
+                sort);
+
+        Specification<Product> specification = Specification
+                .where(ProductSpecification.isActive())
+                .and(ProductSpecification.hasName(filter.getQuery()))
+                .and(ProductSpecification.hasBrand(filter.getBrand()))
+                .and(ProductSpecification.hasCategory(filter.getCategory()));
+
+        long start = System.currentTimeMillis();
+
+        Page<Product> products = repository.findAllWithDetails(
+                specification,
+                pageable);
+
+        long end = System.currentTimeMillis();
+
+        System.out.println(
+                "⏱️ Query products optimizada: "
+                        + (end - start)
+                        + " ms");
+
+        return products.map(mapper::toResponse);
     }
 
     // =========================================================
