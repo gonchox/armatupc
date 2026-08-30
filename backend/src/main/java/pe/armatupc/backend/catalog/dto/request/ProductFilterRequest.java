@@ -24,6 +24,18 @@ public class ProductFilterRequest {
     @Schema(description = "Category identifier", example = "2")
     private Long category;
 
+    @Min(0)
+    @Schema(description = "Minimum price", example = "100")
+    private Double minPrice;
+
+    @Min(0)
+    @Schema(description = "Maximum price", example = "2000")
+    private Double maxPrice;
+
+    @Builder.Default
+    @Schema(description = "Only products with an available active listing", example = "true")
+    private Boolean available = false;
+
     @Builder.Default
     @Min(0)
     @Schema(description = "Page number", example = "0")
@@ -42,5 +54,4 @@ public class ProductFilterRequest {
     @Builder.Default
     @Schema(description = "Sort direction", example = "asc")
     private String direction = "asc";
-
 }

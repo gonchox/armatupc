@@ -32,7 +32,7 @@ function Home() {
 
         const image = new Image();
 
-        image.src = "/images/hero-pc.png";
+        image.src = "/images/hero-pc.webp";
 
     }, []);
 

@@ -3,7 +3,9 @@
 ========================================================= */
 
 .products-page {
+
     position: relative;
+
     min-height: calc(100vh - 80px);
 
     padding: 55px 0 100px;
@@ -14,9 +16,11 @@
         radial-gradient(circle at 10% 8%,
             rgba(37, 99, 235, 0.08),
             transparent 28%),
+
         radial-gradient(circle at 92% 45%,
             rgba(59, 130, 246, 0.06),
             transparent 25%),
+
         linear-gradient(180deg,
             #f8fafc 0%,
             #f1f5f9 100%);
@@ -28,14 +32,17 @@
 ========================================================= */
 
 .products-page::before {
+
     content: "";
 
     position: absolute;
 
     width: 500px;
+
     height: 500px;
 
     top: -260px;
+
     right: -180px;
 
     border-radius: 50%;
@@ -50,14 +57,17 @@
 
 
 .products-page::after {
+
     content: "";
 
     position: absolute;
 
     width: 420px;
+
     height: 420px;
 
     bottom: -250px;
+
     left: -180px;
 
     border-radius: 50%;
@@ -76,7 +86,9 @@
 ========================================================= */
 
 .products-container {
+
     position: relative;
+
     z-index: 2;
 
     width: min(1240px, calc(100% - 50px));
@@ -90,7 +102,9 @@
 ========================================================= */
 
 .products-topbar {
+
     display: flex;
+
     align-items: center;
 
     margin-bottom: 28px;
@@ -102,8 +116,11 @@
 ========================================================= */
 
 .back-button {
+
     display: inline-flex;
+
     align-items: center;
+
     gap: 8px;
 
     border: 1px solid rgba(148, 163, 184, 0.25);
@@ -118,6 +135,7 @@
     color: #64748b;
 
     font-size: 14px;
+
     font-weight: 750;
 
     cursor: pointer;
@@ -134,6 +152,7 @@
 
 
 .back-button:hover {
+
     transform: translateX(-3px);
 
     color: #2563eb;
@@ -151,6 +170,7 @@
 ========================================================= */
 
 .products-header {
+
     position: relative;
 
     margin-bottom: 32px;
@@ -164,10 +184,13 @@
 ========================================================= */
 
 .products-header .section-label {
+
     position: relative;
 
     display: inline-flex;
+
     align-items: center;
+
     gap: 9px;
 
     margin-bottom: 12px;
@@ -175,6 +198,7 @@
     color: #2563eb;
 
     font-size: 11px;
+
     font-weight: 850;
 
     letter-spacing: 2.8px;
@@ -184,9 +208,11 @@
 
 
 .products-header .section-label::before {
+
     content: "";
 
     width: 24px;
+
     height: 2px;
 
     border-radius: 10px;
@@ -206,6 +232,7 @@
 ========================================================= */
 
 .products-header h1 {
+
     position: relative;
 
     margin: 0;
@@ -223,14 +250,17 @@
 
 
 .products-header h1::after {
+
     content: "";
 
     position: absolute;
 
     left: 2px;
+
     bottom: -12px;
 
     width: 70px;
+
     height: 3px;
 
     border-radius: 10px;
@@ -247,6 +277,7 @@
 ========================================================= */
 
 .search-query {
+
     color: #2563eb;
 
     text-shadow:
@@ -259,11 +290,13 @@
 ========================================================= */
 
 .results-count {
+
     margin: 26px 0 0;
 
     color: #64748b;
 
     font-size: 15px;
+
     line-height: 1.6;
 }
 
@@ -273,9 +306,11 @@
 ========================================================= */
 
 .products-search {
+
     position: relative;
 
     display: flex;
+
     align-items: center;
 
     width: 100%;
@@ -302,7 +337,9 @@
 
     box-shadow:
         0 12px 35px rgba(15, 23, 42, 0.07),
+
         inset 0 1px 0 rgba(255, 255, 255, 0.9),
+
         inset 0 -1px 0 rgba(148, 163, 184, 0.08);
 
     transition:
@@ -313,12 +350,15 @@
 
 
 .products-search::before {
+
     content: "";
 
     position: absolute;
 
     left: 18%;
+
     right: 18%;
+
     top: -1px;
 
     height: 1px;
@@ -334,6 +374,7 @@
 
 
 .products-search:focus-within {
+
     transform: translateY(-1px);
 
     border-color:
@@ -341,8 +382,11 @@
 
     box-shadow:
         0 15px 40px rgba(15, 23, 42, 0.08),
+
         0 0 0 3px rgba(37, 99, 235, 0.08),
+
         0 0 25px rgba(37, 99, 235, 0.08),
+
         inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
@@ -352,8 +396,11 @@
 ========================================================= */
 
 .products-search .search-icon {
+
     display: flex;
+
     align-items: center;
+
     justify-content: center;
 
     width: 50px;
@@ -369,6 +416,7 @@
 
 
 .products-search:focus-within .search-icon {
+
     color: #2563eb;
 
     transform: scale(1.08);
@@ -380,11 +428,13 @@
 ========================================================= */
 
 .products-search input {
+
     flex: 1;
 
     min-width: 0;
 
     border: none;
+
     outline: none;
 
     background: transparent;
@@ -398,6 +448,7 @@
 
 
 .products-search input::placeholder {
+
     color: #94a3b8;
 }
 
@@ -407,7 +458,9 @@
 ========================================================= */
 
 .clear-search {
+
     width: 36px;
+
     height: 36px;
 
     border: none;
@@ -430,6 +483,7 @@
 
 
 .clear-search:hover {
+
     background: #e2e8f0;
 
     color: #475569;
@@ -443,6 +497,7 @@
 ========================================================= */
 
 .search-button {
+
     position: relative;
 
     border: 1px solid rgba(96, 165, 250, 0.30);
@@ -459,12 +514,14 @@
     color: #ffffff;
 
     font-size: 14px;
+
     font-weight: 800;
 
     cursor: pointer;
 
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.20),
+
         0 7px 18px rgba(37, 99, 235, 0.18);
 
     transition:
@@ -475,18 +532,44 @@
 
 
 .search-button:hover {
+
     transform: translateY(-2px);
 
     filter: brightness(1.07);
 
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.22),
+
         0 10px 25px rgba(37, 99, 235, 0.28);
 }
 
 
 .search-button:active {
+
     transform: translateY(0) scale(0.98);
+}
+
+
+/* =========================================================
+   PRODUCT LAYOUT
+========================================================= */
+
+.products-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        250px minmax(0, 1fr);
+
+    gap: 28px;
+
+    align-items: start;
+}
+
+
+.products-results {
+
+    min-width: 0;
 }
 
 
@@ -495,6 +578,7 @@
 ========================================================= */
 
 .products-grid {
+
     display: grid;
 
     grid-template-columns:
@@ -509,11 +593,13 @@
 ========================================================= */
 
 .product-card {
+
     position: relative;
 
     overflow: hidden;
 
     display: flex;
+
     flex-direction: column;
 
     min-width: 0;
@@ -536,6 +622,7 @@
 
     box-shadow:
         0 10px 30px rgba(15, 23, 42, 0.055),
+
         inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
     transition:
@@ -545,17 +632,22 @@
 }
 
 
-/* BLUE HALO */
+/* =========================================================
+   BLUE HALO
+========================================================= */
 
 .product-card::before {
+
     content: "";
 
     position: absolute;
 
     width: 210px;
+
     height: 210px;
 
     top: -115px;
+
     right: -100px;
 
     border-radius: 50%;
@@ -572,14 +664,18 @@
 }
 
 
-/* TOP REFLECTION */
+/* =========================================================
+   TOP REFLECTION
+========================================================= */
 
 .product-card::after {
+
     content: "";
 
     position: absolute;
 
     left: 12%;
+
     right: 12%;
 
     top: 0;
@@ -597,6 +693,7 @@
 
 
 .product-card:hover {
+
     transform: translateY(-9px);
 
     border-color:
@@ -604,12 +701,15 @@
 
     box-shadow:
         0 22px 50px rgba(15, 23, 42, 0.11),
+
         0 0 25px rgba(37, 99, 235, 0.06),
+
         inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 
 .product-card:hover::before {
+
     transform: scale(1.35);
 }
 
@@ -619,12 +719,15 @@
 ========================================================= */
 
 .products-page .product-image-container {
+
     position: relative;
 
     height: 285px;
 
     display: flex;
+
     align-items: center;
+
     justify-content: center;
 
     padding: 28px;
@@ -642,9 +745,12 @@
 }
 
 
-/* GRID-LIKE DECORATION */
+/* =========================================================
+   GRID-LIKE DECORATION
+========================================================= */
 
 .products-page .product-image-container::before {
+
     content: "";
 
     position: absolute;
@@ -654,6 +760,7 @@
     background-image:
         linear-gradient(rgba(37, 99, 235, 0.035) 1px,
             transparent 1px),
+
         linear-gradient(90deg,
             rgba(37, 99, 235, 0.035) 1px,
             transparent 1px);
@@ -670,14 +777,18 @@
 }
 
 
-/* CENTER GLOW */
+/* =========================================================
+   CENTER GLOW
+========================================================= */
 
 .products-page .product-image-container::after {
+
     content: "";
 
     position: absolute;
 
     width: 180px;
+
     height: 180px;
 
     border-radius: 50%;
@@ -696,10 +807,13 @@
 ========================================================= */
 
 .products-page .product-image {
+
     position: relative;
+
     z-index: 2;
 
     width: 100%;
+
     height: 100%;
 
     object-fit: contain;
@@ -714,6 +828,7 @@
 
 
 .product-card:hover .product-image {
+
     transform:
         scale(1.07) translateY(-4px);
 
@@ -727,14 +842,19 @@
 ========================================================= */
 
 .products-page .image-placeholder {
+
     position: relative;
+
     z-index: 2;
 
     width: 78px;
+
     height: 78px;
 
     display: flex;
+
     align-items: center;
+
     justify-content: center;
 
     border:
@@ -753,11 +873,13 @@
 
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.8),
+
         0 12px 25px rgba(37, 99, 235, 0.08);
 }
 
 
 .products-page .image-error {
+
     color: #94a3b8;
 }
 
@@ -767,10 +889,13 @@
 ========================================================= */
 
 .product-content {
+
     position: relative;
+
     z-index: 3;
 
     display: flex;
+
     flex-direction: column;
 
     flex: 1;
@@ -784,7 +909,9 @@
 ========================================================= */
 
 .products-page .product-category {
+
     display: inline-flex;
+
     align-items: center;
 
     width: fit-content;
@@ -804,6 +931,7 @@
     color: #2563eb;
 
     font-size: 10px;
+
     font-weight: 850;
 
     letter-spacing: 1px;
@@ -817,6 +945,7 @@
 ========================================================= */
 
 .products-page .product-name {
+
     min-height: 52px;
 
     margin: 0;
@@ -846,6 +975,7 @@
 ========================================================= */
 
 .products-page .product-brand {
+
     margin: 10px 0 0;
 
     color: #475569;
@@ -861,7 +991,8 @@
 ========================================================= */
 
 .products-page .product-sku {
-    margin: 6px 0 22px;
+
+    margin: 6px 0 14px;
 
     color: #94a3b8;
 
@@ -878,10 +1009,126 @@
 
 
 /* =========================================================
+   PRODUCT PRICE
+========================================================= */
+
+.products-page .product-price {
+
+    display: flex;
+
+    align-items: center;
+
+    width: 100%;
+
+    min-height: 38px;
+
+    margin: 4px 0 16px;
+
+}
+
+
+/* =========================================================
+   PRICE CONTENT
+========================================================= */
+
+.products-page .product-price-content {
+
+    display: flex;
+
+    align-items: baseline;
+
+    gap: 6px;
+
+    width: 100%;
+
+}
+
+
+/* =========================================================
+   PRICE LABEL
+========================================================= */
+
+.products-page .product-price-label {
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    line-height: 1;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   PRICE VALUE
+========================================================= */
+
+.products-page .product-price-value {
+
+    color: #0f172a;
+
+    font-size: 21px;
+
+    font-weight: 900;
+
+    line-height: 1;
+
+    letter-spacing: -0.6px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   PRICE UNAVAILABLE
+========================================================= */
+
+.products-page .product-price-unavailable {
+
+    color: #94a3b8;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   PRICE CURRENCY
+========================================================= */
+
+.products-page .product-price-value::first-letter {
+
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   PRICE HOVER
+========================================================= */
+
+.products-page .product-card:hover .product-price-value {
+
+    color: #1d4ed8;
+
+    transition:
+        color 0.2s ease;
+}
+
+
+/* =========================================================
    COMPARE BUTTON
 ========================================================= */
 
 .products-page .compare-button {
+
     position: relative;
 
     overflow: hidden;
@@ -891,7 +1138,9 @@
     width: 100%;
 
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
 
     border:
@@ -909,12 +1158,14 @@
     color: #ffffff;
 
     font-size: 14px;
+
     font-weight: 800;
 
     cursor: pointer;
 
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.18),
+
         0 8px 20px rgba(37, 99, 235, 0.17);
 
     transition:
@@ -924,17 +1175,22 @@
 }
 
 
-/* BUTTON REFLECTION */
+/* =========================================================
+   BUTTON REFLECTION
+========================================================= */
 
 .products-page .compare-button::before {
+
     content: "";
 
     position: absolute;
 
     top: 0;
+
     left: -80%;
 
     width: 55%;
+
     height: 100%;
 
     background:
@@ -952,22 +1208,26 @@
 
 
 .products-page .compare-button:hover::before {
+
     left: 130%;
 }
 
 
 .products-page .compare-button:hover {
+
     transform: translateY(-2px);
 
     filter: brightness(1.06);
 
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.22),
+
         0 12px 28px rgba(37, 99, 235, 0.27);
 }
 
 
 .products-page .compare-button:active {
+
     transform: scale(0.98);
 }
 
@@ -977,6 +1237,7 @@
 ========================================================= */
 
 .products-page .arrow {
+
     font-size: 19px;
 
     transition:
@@ -985,6 +1246,7 @@
 
 
 .products-page .compare-button:hover .arrow {
+
     transform:
         translateX(5px);
 }
@@ -995,6 +1257,7 @@
 ========================================================= */
 
 .empty-results {
+
     position: relative;
 
     overflow: hidden;
@@ -1020,14 +1283,17 @@
 
 
 .empty-results::before {
+
     content: "";
 
     position: absolute;
 
     width: 220px;
+
     height: 220px;
 
     top: -130px;
+
     left: calc(50% - 110px);
 
     border-radius: 50%;
@@ -1040,6 +1306,7 @@
 
 
 .empty-icon {
+
     position: relative;
 
     font-size: 44px;
@@ -1049,6 +1316,7 @@
 
 
 .empty-results h2 {
+
     position: relative;
 
     margin: 0 0 10px;
@@ -1060,6 +1328,7 @@
 
 
 .empty-results p {
+
     position: relative;
 
     margin: 6px 0;
@@ -1073,6 +1342,7 @@
 ========================================================= */
 
 .products-error {
+
     position: relative;
 
     overflow: hidden;
@@ -1098,14 +1368,17 @@
 
 
 .products-error::before {
+
     content: "";
 
     position: absolute;
 
     width: 220px;
+
     height: 220px;
 
     top: -130px;
+
     left: calc(50% - 110px);
 
     border-radius: 50%;
@@ -1118,9 +1391,11 @@
 
 
 .error-icon {
+
     position: relative;
 
     width: 52px;
+
     height: 52px;
 
     margin: 0 auto 17px;
@@ -1136,10 +1411,13 @@
     color: #dc2626;
 
     display: flex;
+
     align-items: center;
+
     justify-content: center;
 
     font-size: 24px;
+
     font-weight: 850;
 
     box-shadow:
@@ -1148,6 +1426,7 @@
 
 
 .products-error h2 {
+
     position: relative;
 
     margin: 0 0 8px;
@@ -1157,6 +1436,7 @@
 
 
 .products-error p {
+
     position: relative;
 
     color: #6b7280;
@@ -1168,6 +1448,7 @@
 ========================================================= */
 
 .skeleton-card {
+
     overflow: hidden;
 
     padding-bottom: 22px;
@@ -1175,6 +1456,7 @@
 
 
 .skeleton {
+
     background:
         linear-gradient(90deg,
             #eef2f7 20%,
@@ -1189,11 +1471,13 @@
 
 
 .skeleton-image {
+
     height: 285px;
 }
 
 
 .skeleton-title {
+
     height: 24px;
 
     margin: 22px 22px 10px;
@@ -1203,6 +1487,7 @@
 
 
 .skeleton-line {
+
     height: 16px;
 
     width: 55%;
@@ -1214,6 +1499,7 @@
 
 
 .skeleton-button {
+
     height: 45px;
 
     margin: 0 22px;
@@ -1225,106 +1511,16 @@
 @keyframes skeleton-loading {
 
     0% {
+
         background-position: 200% 0;
     }
 
     100% {
+
         background-position: -200% 0;
     }
 }
 
-
-/* =========================================================
-   RESPONSIVE — TABLET
-========================================================= */
-
-@media (max-width: 950px) {
-
-    .products-container {
-        width:
-            min(100% - 40px, 1240px);
-    }
-
-    .products-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-    }
-
-}
-
-
-/* =========================================================
-   RESPONSIVE — MOBILE
-========================================================= */
-
-@media (max-width: 650px) {
-
-    .products-page {
-        padding:
-            30px 0 60px;
-    }
-
-
-    .products-container {
-        width:
-            calc(100% - 24px);
-    }
-
-
-    .products-header h1 {
-        font-size: 34px;
-
-        letter-spacing: -1.2px;
-    }
-
-
-    .products-search {
-        flex-wrap: wrap;
-
-        padding: 6px;
-
-        border-radius: 14px;
-    }
-
-
-    .products-search input {
-        padding:
-            12px 6px;
-    }
-
-
-    .search-button {
-        width: 100%;
-
-        margin-top: 4px;
-    }
-
-
-    .products-grid {
-        grid-template-columns:
-            1fr;
-
-        gap: 20px;
-    }
-
-
-    .products-page .product-image-container {
-        height: 270px;
-    }
-
-
-    .product-content {
-        padding: 21px;
-    }
-
-
-    .empty-results,
-    .products-error {
-        padding:
-            60px 20px;
-    }
-
-}
 
 /* =========================================================
    PAGINATION
@@ -1343,7 +1539,6 @@
     margin-top: 45px;
 
     padding: 10px 0;
-
 }
 
 
@@ -1364,13 +1559,11 @@
     justify-content: center;
 
     border:
-
         1px solid rgba(148, 163, 184, 0.28);
 
     border-radius: 10px;
 
     background:
-
         linear-gradient(145deg,
             rgba(255, 255, 255, 0.92),
             rgba(241, 245, 249, 0.82));
@@ -1384,29 +1577,18 @@
     cursor: pointer;
 
     box-shadow:
-
         0 5px 14px rgba(15, 23, 42, 0.05),
 
         inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
     transition:
-
         transform 0.2s ease,
-
         color 0.2s ease,
-
         background 0.2s ease,
-
         border-color 0.2s ease,
-
         box-shadow 0.2s ease;
-
 }
 
-
-/* =========================================================
-   HOVER
-========================================================= */
 
 .pagination-button:hover:not(:disabled) {
 
@@ -1415,19 +1597,15 @@
     color: #2563eb;
 
     border-color:
-
         rgba(37, 99, 235, 0.30);
 
     background:
-
         linear-gradient(145deg,
             #ffffff,
             #eff6ff);
 
     box-shadow:
-
         0 8px 18px rgba(37, 99, 235, 0.10);
-
 }
 
 
@@ -1438,11 +1616,9 @@
 .pagination-button.active {
 
     border-color:
-
         rgba(37, 99, 235, 0.40);
 
     background:
-
         linear-gradient(145deg,
             #3b82f6,
             #1d4ed8);
@@ -1450,17 +1626,11 @@
     color: #ffffff;
 
     box-shadow:
-
         0 8px 20px rgba(37, 99, 235, 0.20),
 
         inset 0 1px 0 rgba(255, 255, 255, 0.20);
-
 }
 
-
-/* =========================================================
-   ACTIVE HOVER
-========================================================= */
 
 .pagination-button.active:hover {
 
@@ -1469,7 +1639,6 @@
     filter: brightness(1.06);
 
     transform: translateY(-2px);
-
 }
 
 
@@ -1486,9 +1655,7 @@
     transform: none;
 
     box-shadow:
-
         0 3px 8px rgba(15, 23, 42, 0.03);
-
 }
 
 
@@ -1505,7 +1672,6 @@
         margin-top: 35px;
 
         flex-wrap: wrap;
-
     }
 
 
@@ -1516,7 +1682,122 @@
         height: 38px;
 
         font-size: 13px;
+    }
+}
 
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+
+    .products-container {
+
+        width:
+            min(100% - 40px, 1240px);
     }
 
+
+    .products-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .products-page {
+
+        padding:
+            30px 0 60px;
+    }
+
+
+    .products-container {
+
+        width:
+            calc(100% - 24px);
+    }
+
+
+    .products-header h1 {
+
+        font-size: 34px;
+
+        letter-spacing: -1.2px;
+    }
+
+
+    .products-search {
+
+        flex-wrap: wrap;
+
+        padding: 6px;
+
+        border-radius: 14px;
+    }
+
+
+    .products-search input {
+
+        padding:
+            12px 6px;
+    }
+
+
+    .search-button {
+
+        width: 100%;
+
+        margin-top: 4px;
+    }
+
+
+    .products-grid {
+
+        grid-template-columns:
+            1fr;
+
+        gap: 20px;
+    }
+
+
+    .products-page .product-image-container {
+
+        height: 270px;
+    }
+
+
+    .product-content {
+
+        padding: 21px;
+    }
+
+
+    .empty-results,
+    .products-error {
+
+        padding:
+            60px 20px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE PRODUCT LAYOUT
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .products-layout {
+
+        grid-template-columns: 1fr;
+    }
 }

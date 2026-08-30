@@ -12,12 +12,24 @@ import {
 } from "react-router-dom";
 
 import {
-    getProducts
+    getProducts,
+    getCategories,
+    getBrands,
+    getBestPrices
 } from "../services/productService";
 
-import "../styles/Products.css";
-import Footer from "../components/Footer";
+import ProductFilters
+    from "../components/products/ProductFilters";
 
+import "../styles/Products.css";
+
+import Footer
+    from "../components/Footer";
+
+
+// =========================================================
+// PRODUCTS
+// =========================================================
 
 function Products() {
 
@@ -30,10 +42,8 @@ function Products() {
         setSearchParams
     ] = useSearchParams();
 
-
     const navigate =
         useNavigate();
-
 
     const query =
         searchParams.get("query") || "";
@@ -48,44 +58,87 @@ function Products() {
         setSearchInput
     ] = useState(query);
 
-
     const [
         products,
         setProducts
     ] = useState([]);
-
 
     const [
         loading,
         setLoading
     ] = useState(true);
 
-
     const [
         error,
         setError
     ] = useState("");
-
 
     const [
         totalPages,
         setTotalPages
     ] = useState(0);
 
-
     const [
         totalElements,
         setTotalElements
     ] = useState(0);
-
 
     const [
         currentPage,
         setCurrentPage
     ] = useState(0);
 
-
     const pageSize = 20;
+
+
+    // =====================================================
+    // FILTROS
+    // =====================================================
+
+    const [
+        categories,
+        setCategories
+    ] = useState([]);
+
+    const [
+        brands,
+        setBrands
+    ] = useState([]);
+
+    const [
+        selectedCategory,
+        setSelectedCategory
+    ] = useState(null);
+
+    const [
+        selectedBrand,
+        setSelectedBrand
+    ] = useState(null);
+
+    const [
+        minPrice,
+        setMinPrice
+    ] = useState(null);
+
+    const [
+        maxPrice,
+        setMaxPrice
+    ] = useState(null);
+
+    const [
+        available,
+        setAvailable
+    ] = useState(false);
+
+    const [
+        sort,
+        setSort
+    ] = useState("name");
+
+    const [
+        direction,
+        setDirection
+    ] = useState("asc");
 
 
     // =====================================================
@@ -94,9 +147,7 @@ function Products() {
 
     useEffect(() => {
 
-        setSearchInput(
-            query
-        );
+        setSearchInput(query);
 
     }, [
         query
@@ -104,98 +155,314 @@ function Products() {
 
 
     // =====================================================
-    // CARGAR PRODUCTOS
+    // CARGAR CATEGORÍAS
     // =====================================================
 
     useEffect(() => {
 
-        const loadProducts = async () => {
+        const loadCategories =
+            async () => {
 
-            try {
+                try {
 
-                setLoading(true);
+                    const data =
+                        await getCategories();
 
-                setError("");
+                    setCategories(
+                        Array.isArray(data)
+                            ? data
+                            : []
+                    );
 
+                } catch (err) {
 
-                const response =
-                    await getProducts({
+                    console.error(
+                        "Error obteniendo categorías:",
+                        err
+                    );
 
-                        query:
-                            query.trim(),
+                    setCategories([]);
 
-                        page:
-                            currentPage,
+                }
 
-                        size:
-                            pageSize,
-
-                        sort:
-                            "name",
-
-                        direction:
-                            "asc"
-
-                    });
+            };
 
 
-                // =====================================================
-                // PRODUCTOS DE LA PÁGINA ACTUAL
-                // =====================================================
+        loadCategories();
 
-                setProducts(
-                    response?.content || []
-                );
+    }, []);
 
 
-                // =====================================================
-                // INFORMACIÓN DE PAGINACIÓN
-                // =====================================================
+    // =====================================================
+    // CARGAR MARCAS
+    // =====================================================
 
-                setTotalPages(
-                    response?.totalPages || 0
-                );
+    useEffect(() => {
+
+        const loadBrands =
+            async () => {
+
+                try {
+
+                    const data =
+                        await getBrands();
+
+                    setBrands(
+                        Array.isArray(data)
+                            ? data
+                            : []
+                    );
+
+                } catch (err) {
+
+                    console.error(
+                        "Error obteniendo marcas:",
+                        err
+                    );
+
+                    setBrands([]);
+
+                }
+
+            };
 
 
-                setTotalElements(
-                    response?.totalElements || 0
-                );
+        loadBrands();
+
+    }, []);
 
 
-            } catch (err) {
+    // =====================================================
+    // CARGAR PRODUCTOS + MEJORES PRECIOS
+    // =====================================================
 
-                console.error(
-                    "Error obteniendo productos:",
-                    err
-                );
+    useEffect(() => {
 
+        const loadProducts =
+            async () => {
 
-                setError(
-                    "No se pudieron obtener los productos."
-                );
+                try {
 
+                    setLoading(true);
 
-                setProducts([]);
-
-                setTotalPages(0);
-
-                setTotalElements(0);
+                    setError("");
 
 
-            } finally {
+                    // =================================================
+                    // OBTENER PRODUCTOS DE LA PÁGINA ACTUAL
+                    // =================================================
 
-                setLoading(false);
+                    const response =
+                        await getProducts({
 
-            }
+                            query:
+                                query.trim(),
 
-        };
+                            category:
+                                selectedCategory,
+
+                            brand:
+                                selectedBrand,
+
+                            minPrice:
+                                minPrice,
+
+                            maxPrice:
+                                maxPrice,
+
+                            available:
+                                available,
+
+                            page:
+                                currentPage,
+
+                            size:
+                                pageSize,
+
+                            sort:
+                                sort,
+
+                            direction:
+                                direction
+
+                        });
+
+
+                    const pageProducts =
+                        response?.content || [];
+
+
+                    // =================================================
+                    // INFORMACIÓN DE PAGINACIÓN
+                    // =================================================
+
+                    setTotalPages(
+                        response?.totalPages || 0
+                    );
+
+                    setTotalElements(
+                        response?.totalElements || 0
+                    );
+
+
+                    // =================================================
+                    // SI NO HAY PRODUCTOS
+                    // =================================================
+
+                    if (
+                        pageProducts.length === 0
+                    ) {
+
+                        setProducts([]);
+
+                        return;
+
+                    }
+
+
+                    // =================================================
+                    // OBTENER IDS DE LOS PRODUCTOS
+                    // =================================================
+
+                    const productIds =
+                        pageProducts.map(
+                            product =>
+                                product.id
+                        );
+
+
+                    // =================================================
+                    // OBTENER MEJORES PRECIOS EN BATCH
+                    // =================================================
+
+                    let bestPrices = [];
+
+
+                    try {
+
+                        bestPrices =
+                            await getBestPrices(
+                                productIds
+                            );
+
+                        console.log(
+                            "================================="
+                        );
+
+                        console.log(
+                            "IDS DE PRODUCTOS:",
+                            productIds
+                        );
+
+                        console.log(
+                            "BEST PRICES:",
+                            bestPrices
+                        );
+
+                        console.log(
+                            "================================="
+                        );
+
+                    } catch (priceError) {
+
+                        console.error(
+                            "Error obteniendo mejores precios:",
+                            priceError
+                        );
+
+                        bestPrices = [];
+
+                    }
+
+
+                    // =================================================
+                    // CREAR MAPA PRODUCT ID → BEST PRICE
+                    // =================================================
+
+                    const bestPriceMap =
+                        new Map(
+                            bestPrices.map(
+                                listing => [
+                                    listing.productId,
+                                    listing
+                                ]
+                            )
+                        );
+
+                    console.log(
+                        "BEST PRICE MAP:",
+                        [...bestPriceMap.entries()]
+                    );
+
+
+                    // =================================================
+                    // COMBINAR PRODUCTOS + PRECIOS
+                    // =================================================
+
+                    const productsWithPrices =
+                        pageProducts.map(
+                            product => ({
+
+                                ...product,
+
+                                bestPrice:
+                                    bestPriceMap.get(
+                                        product.id
+                                    ) || null
+
+                            })
+                        );
+
+
+                    console.log(
+                        "Productos con mejores precios:",
+                        productsWithPrices
+                    );
+
+
+                    setProducts(
+                        productsWithPrices
+                    );
+
+
+                } catch (err) {
+
+                    console.error(
+                        "Error obteniendo productos:",
+                        err
+                    );
+
+                    setError(
+                        "No se pudieron obtener los productos."
+                    );
+
+                    setProducts([]);
+
+                    setTotalPages(0);
+
+                    setTotalElements(0);
+
+                } finally {
+
+                    setLoading(false);
+
+                }
+
+            };
 
 
         loadProducts();
 
     }, [
         query,
-        currentPage
+        currentPage,
+        selectedCategory,
+        selectedBrand,
+        minPrice,
+        maxPrice,
+        available,
+        sort,
+        direction
     ]);
 
 
@@ -213,16 +480,12 @@ function Products() {
                 searchInput.trim();
 
 
-            // =====================================================
-            // SIEMPRE VOLVER A PÁGINA 1
-            // =====================================================
+            // Volver a página 1
 
             setCurrentPage(0);
 
 
-            // =====================================================
-            // BÚSQUEDA VACÍA
-            // =====================================================
+            // Búsqueda vacía
 
             if (!value) {
 
@@ -233,9 +496,7 @@ function Products() {
             }
 
 
-            // =====================================================
-            // ACTUALIZAR URL
-            // =====================================================
+            // Actualizar URL
 
             setSearchParams({
                 query: value
@@ -256,6 +517,151 @@ function Products() {
             setCurrentPage(0);
 
             setSearchParams({});
+
+        };
+
+
+    // =====================================================
+    // FILTRO CATEGORÍA
+    // =====================================================
+
+    const handleCategoryChange =
+        (categoryId) => {
+
+            setSelectedCategory(
+                categoryId
+            );
+
+            setCurrentPage(0);
+
+        };
+
+
+    // =====================================================
+    // FILTRO MARCA
+    // =====================================================
+
+    const handleBrandChange =
+        (brandId) => {
+
+            setSelectedBrand(
+                brandId
+            );
+
+            setCurrentPage(0);
+
+        };
+
+
+    // =====================================================
+    // FILTRO PRECIO MÍNIMO
+    // =====================================================
+
+    const handleMinPriceChange =
+        (value) => {
+
+            setMinPrice(value);
+
+            setCurrentPage(0);
+
+        };
+
+
+    // =====================================================
+    // FILTRO PRECIO MÁXIMO
+    // =====================================================
+
+    const handleMaxPriceChange =
+        (value) => {
+
+            setMaxPrice(value);
+
+            setCurrentPage(0);
+
+        };
+
+
+    // =====================================================
+    // FILTRO DISPONIBILIDAD
+    // =====================================================
+
+    const handleAvailableChange =
+        (value) => {
+
+            setAvailable(value);
+
+            setCurrentPage(0);
+
+        };
+
+
+    // =====================================================
+    // ORDENAMIENTO
+    // =====================================================
+
+    const handleSortChange =
+        (value) => {
+
+            if (
+                value === "name-asc"
+            ) {
+
+                setSort("name");
+
+                setDirection("asc");
+
+            }
+
+
+            if (
+                value === "name-desc"
+            ) {
+
+                setSort("name");
+
+                setDirection("desc");
+
+            }
+
+
+            if (
+                value === "newest"
+            ) {
+
+                setSort("createdAt");
+
+                setDirection("desc");
+
+            }
+
+
+            setCurrentPage(0);
+
+        };
+
+
+    // =====================================================
+    // LIMPIAR FILTROS
+    // =====================================================
+
+    const handleClearFilters =
+        () => {
+
+            setSelectedCategory(null);
+
+            setSelectedBrand(null);
+
+            setMinPrice(null);
+
+            setMaxPrice(null);
+
+            setAvailable(false);
+
+            setSort("name");
+
+            setDirection("asc");
+
+            setCurrentPage(0);
 
         };
 
@@ -298,9 +704,7 @@ function Products() {
     const handleBack =
         () => {
 
-            navigate(
-                -1
-            );
+            navigate(-1);
 
         };
 
@@ -331,7 +735,6 @@ function Products() {
 
                 <Header />
 
-
                 <main
                     className="products-page"
                 >
@@ -339,11 +742,6 @@ function Products() {
                     <div
                         className="products-container"
                     >
-
-
-                        {/* =================================================
-                            TOPBAR
-                        ================================================= */}
 
                         <div
                             className="products-topbar"
@@ -364,10 +762,6 @@ function Products() {
                         </div>
 
 
-                        {/* =================================================
-                            HEADER
-                        ================================================= */}
-
                         <div
                             className="products-header"
                         >
@@ -382,17 +776,11 @@ function Products() {
 
 
                             <h1>
-
                                 Cargando productos...
-
                             </h1>
 
                         </div>
 
-
-                        {/* =================================================
-                            SKELETON
-                        ================================================= */}
 
                         <div
                             className="products-grid"
@@ -408,22 +796,19 @@ function Products() {
 
                                         <div
                                             className="skeleton skeleton-image"
-                                        ></div>
-
+                                        />
 
                                         <div
                                             className="skeleton skeleton-title"
-                                        ></div>
-
+                                        />
 
                                         <div
                                             className="skeleton skeleton-line"
-                                        ></div>
-
+                                        />
 
                                         <div
                                             className="skeleton skeleton-button"
-                                        ></div>
+                                        />
 
                                     </div>
 
@@ -455,7 +840,6 @@ function Products() {
 
                 <Header />
 
-
                 <main
                     className="products-page"
                 >
@@ -463,11 +847,6 @@ function Products() {
                     <div
                         className="products-container"
                     >
-
-
-                        {/* =================================================
-                            TOPBAR
-                        ================================================= */}
 
                         <div
                             className="products-topbar"
@@ -488,10 +867,6 @@ function Products() {
                         </div>
 
 
-                        {/* =================================================
-                            ERROR
-                        ================================================= */}
-
                         <div
                             className="products-error"
                         >
@@ -499,23 +874,18 @@ function Products() {
                             <div
                                 className="error-icon"
                             >
-
                                 !
-
                             </div>
 
 
                             <h2>
-
                                 {error}
-
                             </h2>
 
 
                             <p>
-
-                                Intenta nuevamente en unos segundos.
-
+                                Intenta nuevamente
+                                en unos segundos.
                             </p>
 
                         </div>
@@ -624,10 +994,6 @@ function Products() {
                         </h1>
 
 
-                        {/* =================================================
-                            CONTADOR
-                        ================================================= */}
-
                         <p
                             className="results-count"
                         >
@@ -665,31 +1031,23 @@ function Products() {
                         <span
                             className="search-icon"
                         >
-
                             🔍
-
                         </span>
 
 
                         <input
-
                             type="text"
-
                             value={
                                 searchInput
                             }
-
                             onChange={
                                 event =>
                                     setSearchInput(
                                         event.target.value
                                     )
                             }
-
                             placeholder="Buscar por producto, marca, categoría o SKU..."
-
                             aria-label="Buscar productos"
-
                         />
 
 
@@ -697,17 +1055,12 @@ function Products() {
                             searchInput && (
 
                                 <button
-
                                     type="button"
-
                                     className="clear-search"
-
                                     onClick={
                                         handleClearSearch
                                     }
-
                                     aria-label="Limpiar búsqueda"
-
                                 >
 
                                     ×
@@ -719,11 +1072,8 @@ function Products() {
 
 
                         <button
-
                             type="submit"
-
                             className="search-button"
-
                         >
 
                             Buscar
@@ -734,385 +1084,501 @@ function Products() {
 
 
                     {/* =================================================
-                        SIN RESULTADOS
+                        LAYOUT FILTROS + PRODUCTOS
                     ================================================= */}
 
-                    {
-                        products.length === 0 ? (
-
-                            <div
-                                className="empty-results"
-                            >
-
-                                <div
-                                    className="empty-icon"
-                                >
-
-                                    🔎
-
-                                </div>
+                    <div
+                        className="products-layout"
+                    >
 
 
-                                <h2>
+                        {/* =================================================
+                            SIDEBAR DE FILTROS
+                        ================================================= */}
 
-                                    No encontramos productos
+                        <ProductFilters
 
-                                </h2>
+                            categories={
+                                categories
+                            }
+
+                            brands={
+                                brands
+                            }
+
+                            selectedCategory={
+                                selectedCategory
+                            }
+
+                            onCategoryChange={
+                                handleCategoryChange
+                            }
+
+                            selectedBrand={
+                                selectedBrand
+                            }
+
+                            onBrandChange={
+                                handleBrandChange
+                            }
+
+                            minPrice={
+                                minPrice
+                            }
+
+                            maxPrice={
+                                maxPrice
+                            }
+
+                            onMinPriceChange={
+                                handleMinPriceChange
+                            }
+
+                            onMaxPriceChange={
+                                handleMaxPriceChange
+                            }
+
+                            available={
+                                available
+                            }
+
+                            onAvailableChange={
+                                handleAvailableChange
+                            }
+
+                            sort={
+                                sort
+                            }
+
+                            direction={
+                                direction
+                            }
+
+                            onSortChange={
+                                handleSortChange
+                            }
+
+                            onClearFilters={
+                                handleClearFilters
+                            }
+
+                        />
 
 
-                                {
-                                    query && (
+                        {/* =================================================
+                            RESULTADOS
+                        ================================================= */}
+
+                        <section
+                            className="products-results"
+                        >
+
+                            {
+                                products.length === 0 ? (
+
+                                    <div
+                                        className="empty-results"
+                                    >
+
+                                        <div
+                                            className="empty-icon"
+                                        >
+                                            🔎
+                                        </div>
+
+
+                                        <h2>
+                                            No encontramos productos
+                                        </h2>
+
+
+                                        {
+                                            query && (
+
+                                                <p>
+
+                                                    No encontramos
+                                                    resultados para{" "}
+
+                                                    <strong>
+                                                        "{query}"
+                                                    </strong>.
+
+                                                </p>
+
+                                            )
+                                        }
+
 
                                         <p>
-
-                                            No encontramos resultados para{" "}
-
-                                            <strong>
-                                                "{query}"
-                                            </strong>.
-
+                                            Intenta buscar por nombre,
+                                            marca, categoría o SKU.
                                         </p>
 
-                                    )
-                                }
+                                    </div>
+
+                                ) : (
+
+                                    <>
 
 
-                                <p>
+                                        {/* =================================================
+                                            GRID
+                                        ================================================= */}
 
-                                    Intenta buscar por nombre,
-                                    marca, categoría o SKU.
+                                        <div
+                                            className="products-grid"
+                                        >
 
-                                </p>
+                                            {
+                                                products.map(
+                                                    product => (
 
-                            </div>
-
-                        ) : (
-
-                            <>
-
-
-                                {/* =================================================
-                                    GRID
-                                ================================================= */}
-
-                                <div
-                                    className="products-grid"
-                                >
-
-                                    {
-                                        products.map(
-                                            product => (
-
-                                                <article
-
-                                                    className="product-card"
-
-                                                    key={
-                                                        product.id
-                                                    }
-
-                                                >
+                                                        <article
+                                                            className="product-card"
+                                                            key={
+                                                                product.id
+                                                            }
+                                                        >
 
 
-                                                    {/* =================================================
-                                                        IMAGEN
-                                                    ================================================= */}
+                                                            {/* =================================================
+                                                                IMAGEN
+                                                            ================================================= */}
 
-                                                    <div
-                                                        className="product-image-container"
-                                                    >
+                                                            <div
+                                                                className="product-image-container"
+                                                            >
 
-                                                        {
-                                                            product.imageUrl ? (
+                                                                {
+                                                                    product.imageUrl ? (
 
-                                                                <img
+                                                                        <img
+                                                                            src={
+                                                                                product.imageUrl
+                                                                            }
+                                                                            alt={
+                                                                                product.name
+                                                                            }
+                                                                            className="product-image"
+                                                                            onError={
+                                                                                event => {
 
-                                                                    src={
-                                                                        product.imageUrl
-                                                                    }
+                                                                                    event.currentTarget.style.display =
+                                                                                        "none";
 
-                                                                    alt={
-                                                                        product.name
-                                                                    }
+                                                                                    event.currentTarget.parentElement.classList.add(
+                                                                                        "image-error"
+                                                                                    );
 
-                                                                    className="product-image"
+                                                                                }
+                                                                            }
+                                                                        />
 
-                                                                    onError={
-                                                                        event => {
+                                                                    ) : (
 
-                                                                            event.currentTarget.style.display =
-                                                                                "none";
+                                                                        <div
+                                                                            className="image-placeholder"
+                                                                        >
+
+                                                                            <span>
+                                                                                Sin imagen
+                                                                            </span>
+
+                                                                        </div>
+
+                                                                    )
+                                                                }
+
+                                                            </div>
 
 
-                                                                            event.currentTarget.parentElement.classList.add(
-                                                                                "image-error"
-                                                                            );
+                                                            {/* =================================================
+                                                                CONTENIDO
+                                                            ================================================= */}
 
-                                                                        }
-                                                                    }
+                                                            <div
+                                                                className="product-content"
+                                                            >
 
-                                                                />
 
-                                                            ) : (
+                                                                {/* =================================================
+                                                                    CATEGORÍA
+                                                                ================================================= */}
 
                                                                 <div
-                                                                    className="image-placeholder"
+                                                                    className="product-category"
                                                                 >
 
-                                                                    <span>
-
-                                                                        Sin imagen
-
-                                                                    </span>
+                                                                    {
+                                                                        product.categoryName ||
+                                                                        "Componente"
+                                                                    }
 
                                                                 </div>
 
-                                                            )
-                                                        }
 
-                                                    </div>
+                                                                {/* =================================================
+                                                                    NOMBRE
+                                                                ================================================= */}
 
-
-                                                    {/* =================================================
-                                                        CONTENIDO
-                                                    ================================================= */}
-
-                                                    <div
-                                                        className="product-content"
-                                                    >
-
-
-                                                        {/* CATEGORÍA */}
-
-                                                        <div
-                                                            className="product-category"
-                                                        >
-
-                                                            {
-                                                                product.categoryName ||
-                                                                "Componente"
-                                                            }
-
-                                                        </div>
-
-
-                                                        {/* NOMBRE */}
-
-                                                        <h2
-                                                            className="product-name"
-                                                        >
-
-                                                            {
-                                                                product.name
-                                                            }
-
-                                                        </h2>
-
-
-                                                        {/* MARCA */}
-
-                                                        {
-                                                            product.brandName && (
-
-                                                                <p
-                                                                    className="product-brand"
+                                                                <h2
+                                                                    className="product-name"
                                                                 >
 
                                                                     {
-                                                                        product.brandName
+                                                                        product.name
                                                                     }
 
-                                                                </p>
-
-                                                            )
-                                                        }
+                                                                </h2>
 
 
-                                                        {/* SKU */}
+                                                                {/* =================================================
+                                                                    MARCA
+                                                                ================================================= */}
 
-                                                        {
-                                                            product.sku && (
+                                                                {
+                                                                    product.brandName && (
 
-                                                                <p
-                                                                    className="product-sku"
+                                                                        <p
+                                                                            className="product-brand"
+                                                                        >
+
+                                                                            {
+                                                                                product.brandName
+                                                                            }
+
+                                                                        </p>
+
+                                                                    )
+                                                                }
+
+
+                                                                {/* =================================================
+                                                                    SKU
+                                                                ================================================= */}
+
+                                                                {
+                                                                    product.sku && (
+
+                                                                        <p
+                                                                            className="product-sku"
+                                                                        >
+
+                                                                            SKU:{" "}
+
+                                                                            {
+                                                                                product.sku
+                                                                            }
+
+                                                                        </p>
+
+                                                                    )
+                                                                }
+
+
+                                                                {/* =================================================
+    PRECIO
+================================================= */}
+
+                                                                <div className="product-price">
+
+                                                                    {product.bestPrice ? (
+
+                                                                        <div className="product-price-content">
+
+                                                                            <span className="product-price-label">
+                                                                                Desde
+                                                                            </span>
+
+                                                                            <span className="product-price-value">
+
+                                                                                S/{" "}
+
+                                                                                {Number(
+                                                                                    product.bestPrice.price
+                                                                                ).toLocaleString(
+                                                                                    "es-PE",
+                                                                                    {
+                                                                                        minimumFractionDigits: 2,
+                                                                                        maximumFractionDigits: 2
+                                                                                    }
+                                                                                )}
+
+                                                                            </span>
+
+                                                                        </div>
+
+                                                                    ) : (
+
+                                                                        <div className="product-price-content">
+
+                                                                            <span className="product-price-label">
+                                                                                Precio
+                                                                            </span>
+
+                                                                            <span className="product-price-unavailable">
+                                                                                No disponible
+                                                                            </span>
+
+                                                                        </div>
+
+                                                                    )}
+
+                                                                </div>
+
+
+                                                                {/* =================================================
+                                                                    COMPARAR PRECIOS
+                                                                ================================================= */}
+
+                                                                <button
+                                                                    type="button"
+                                                                    className="compare-button"
+                                                                    onClick={() =>
+                                                                        handleCompare(
+                                                                            product.slug
+                                                                        )
+                                                                    }
                                                                 >
 
-                                                                    SKU:{" "}
+                                                                    Comparar precios
 
-                                                                    {
-                                                                        product.sku
-                                                                    }
+                                                                    <span
+                                                                        className="arrow"
+                                                                    >
+                                                                        →
+                                                                    </span>
 
-                                                                </p>
+                                                                </button>
 
-                                                            )
-                                                        }
+                                                            </div>
 
-
-                                                        {/* =================================================
-                                                            COMPARAR
-                                                        ================================================= */}
-
-                                                        <button
-
-                                                            type="button"
-
-                                                            className="compare-button"
-
-                                                            onClick={() =>
-                                                                handleCompare(
-                                                                    product.slug
-                                                                )
-                                                            }
-
-                                                        >
-
-                                                            Comparar precios
-
-                                                            <span
-                                                                className="arrow"
-                                                            >
-
-                                                                →
-
-                                                            </span>
-
-                                                        </button>
-
-
-                                                    </div>
-
-                                                </article>
-
-                                            )
-                                        )
-                                    }
-
-                                </div>
-
-
-                                {/* =================================================
-                                    PAGINACIÓN
-                                ================================================= */}
-
-                                {
-                                    totalPages > 1 && (
-
-                                        <div
-                                            className="products-pagination"
-                                        >
-
-
-                                            {/* ANTERIOR */}
-
-                                            <button
-
-                                                type="button"
-
-                                                className="pagination-button"
-
-                                                disabled={
-                                                    currentPage === 0
-                                                }
-
-                                                onClick={() =>
-                                                    handlePageChange(
-                                                        currentPage - 1
-                                                    )
-                                                }
-
-                                            >
-
-                                                ←
-
-                                            </button>
-
-
-                                            {/* NÚMEROS */}
-
-                                            {
-                                                Array.from(
-                                                    {
-                                                        length:
-                                                            totalPages
-                                                    },
-                                                    (_, index) => (
-
-                                                        <button
-
-                                                            key={
-                                                                index
-                                                            }
-
-                                                            type="button"
-
-                                                            className={
-                                                                `pagination-button ${currentPage === index
-                                                                    ? "active"
-                                                                    : ""
-                                                                }`
-                                                            }
-
-                                                            onClick={() =>
-                                                                handlePageChange(
-                                                                    index
-                                                                )
-                                                            }
-
-                                                        >
-
-                                                            {
-                                                                index + 1
-                                                            }
-
-                                                        </button>
+                                                        </article>
 
                                                     )
                                                 )
                                             }
 
-
-                                            {/* SIGUIENTE */}
-
-                                            <button
-
-                                                type="button"
-
-                                                className="pagination-button"
-
-                                                disabled={
-                                                    currentPage ===
-                                                    totalPages - 1
-                                                }
-
-                                                onClick={() =>
-                                                    handlePageChange(
-                                                        currentPage + 1
-                                                    )
-                                                }
-
-                                            >
-
-                                                →
-
-                                            </button>
-
-
                                         </div>
 
-                                    )
-                                }
+
+                                        {/* =================================================
+                                            PAGINACIÓN
+                                        ================================================= */}
+
+                                        {
+                                            totalPages > 1 && (
+
+                                                <div
+                                                    className="products-pagination"
+                                                >
 
 
-                            </>
+                                                    {/* =================================================
+                                                        ANTERIOR
+                                                    ================================================= */}
 
-                        )
-                    }
+                                                    <button
+                                                        type="button"
+                                                        className="pagination-button"
+                                                        disabled={
+                                                            currentPage === 0
+                                                        }
+                                                        onClick={() =>
+                                                            handlePageChange(
+                                                                currentPage - 1
+                                                            )
+                                                        }
+                                                    >
 
+                                                        ←
+
+                                                    </button>
+
+
+                                                    {/* =================================================
+                                                        NÚMEROS
+                                                    ================================================= */}
+
+                                                    {
+                                                        Array.from(
+                                                            {
+                                                                length:
+                                                                    totalPages
+                                                            },
+                                                            (_, index) => (
+
+                                                                <button
+                                                                    key={
+                                                                        index
+                                                                    }
+                                                                    type="button"
+                                                                    className={
+                                                                        `pagination-button ${currentPage === index
+                                                                            ? "active"
+                                                                            : ""
+                                                                        }`
+                                                                    }
+                                                                    onClick={() =>
+                                                                        handlePageChange(
+                                                                            index
+                                                                        )
+                                                                    }
+                                                                >
+
+                                                                    {
+                                                                        index + 1
+                                                                    }
+
+                                                                </button>
+
+                                                            )
+                                                        )
+                                                    }
+
+
+                                                    {/* =================================================
+                                                        SIGUIENTE
+                                                    ================================================= */}
+
+                                                    <button
+                                                        type="button"
+                                                        className="pagination-button"
+                                                        disabled={
+                                                            currentPage ===
+                                                            totalPages - 1
+                                                        }
+                                                        onClick={() =>
+                                                            handlePageChange(
+                                                                currentPage + 1
+                                                            )
+                                                        }
+                                                    >
+
+                                                        →
+
+                                                    </button>
+
+                                                </div>
+
+                                            )
+                                        }
+
+
+                                    </>
+
+                                )
+                            }
+
+                        </section>
+
+                    </div>
 
                 </div>
 
             </main>
+
 
             <Footer />
 

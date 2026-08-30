@@ -45,286 +45,292 @@ import java.util.List;
 @Transactional
 public class ProductServiceImpl implements ProductService {
 
-    private final ProductRepository repository;
+        private final ProductRepository repository;
 
-    private final BrandRepository brandRepository;
+        private final BrandRepository brandRepository;
 
-    private final CategoryRepository categoryRepository;
+        private final CategoryRepository categoryRepository;
 
-    private final ProductMapper mapper;
+        private final ProductMapper mapper;
 
-    private final ListingRepository listingRepository;
+        private final ListingRepository listingRepository;
 
-    private final ListingMapper listingMapper;
+        private final ListingMapper listingMapper;
 
-    private final PriceHistoryRepository priceHistoryRepository;
+        private final PriceHistoryRepository priceHistoryRepository;
 
-    private final PriceHistoryMapper priceHistoryMapper;
+        private final PriceHistoryMapper priceHistoryMapper;
 
-    @Override
-    public ProductResponse create(ProductRequest request) {
+        @Override
+        public ProductResponse create(ProductRequest request) {
 
-        validateCreate(request);
+                validateCreate(request);
 
-        Brand brand = getBrand(request.getBrandId());
+                Brand brand = getBrand(request.getBrandId());
 
-        Category category = getCategory(request.getCategoryId());
+                Category category = getCategory(request.getCategoryId());
 
-        Product product = mapper.toEntity(request);
+                Product product = mapper.toEntity(request);
 
-        product.setBrand(brand);
-        product.setCategory(category);
+                product.setBrand(brand);
+                product.setCategory(category);
 
-        return mapper.toResponse(repository.save(product));
+                return mapper.toResponse(repository.save(product));
 
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public List<ProductResponse> findAll() {
-
-        return mapper.toResponse(repository.findAll());
-
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public ProductResponse findById(Long id) {
-
-        return mapper.toResponse(getProduct(id));
-
-    }
-
-    @Override
-    public ProductResponse update(Long id, ProductRequest request) {
-
-        Product product = getProduct(id);
-
-        validateUpdate(id, request);
-
-        Brand brand = getBrand(request.getBrandId());
-
-        Category category = getCategory(request.getCategoryId());
-
-        product.setBrand(brand);
-        product.setCategory(category);
-
-        product.setName(request.getName());
-        product.setSlug(request.getSlug());
-        product.setSku(request.getSku());
-        product.setImageUrl(request.getImageUrl());
-        product.setThumbnailUrl(request.getThumbnailUrl());
-        product.setDescription(request.getDescription());
-        product.setSpecifications(request.getSpecifications());
-
-        return mapper.toResponse(repository.save(product));
-
-    }
-
-    @Override
-    public void delete(Long id) {
-
-        repository.delete(getProduct(id));
-
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public List<ListingResponse> getListings(Long productId) {
-
-        getProduct(productId);
-
-        return listingMapper.toResponse(
-                listingRepository.findByProductIdOrderByPriceAsc(productId));
-
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public ListingResponse getBestPrice(Long productId) {
-
-        getProduct(productId);
-
-        Listing listing = listingRepository
-                .findFirstByProductIdAndActiveTrueAndAvailableTrueAndScrapeResultOrderByPriceAsc(
-                        productId,
-                        ScrapeResult.SUCCESS)
-                .orElseThrow(() -> new ResourceNotFoundException(
-                        EntityNames.LISTING,
-                        productId));
-
-        return listingMapper.toResponse(listing);
-
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public List<ProductResponse> search(String query) {
-
-        return mapper.toResponse(
-                repository.search(query));
-
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public Page<ProductResponse> findProducts(ProductFilterRequest filter) {
-
-        Sort sort = filter.getDirection().equalsIgnoreCase("desc")
-                ? Sort.by(filter.getSort()).descending()
-                : Sort.by(filter.getSort()).ascending();
-
-        PageRequest pageable = PageRequest.of(
-                filter.getPage(),
-                filter.getSize(),
-                sort);
-
-        Specification<Product> specification = Specification
-                .where(ProductSpecification.isActive())
-                .and(ProductSpecification.hasName(filter.getQuery()))
-                .and(ProductSpecification.hasBrand(filter.getBrand()))
-                .and(ProductSpecification.hasCategory(filter.getCategory()));
-
-        long start = System.currentTimeMillis();
-
-        Page<Product> products = repository.findAll(specification, pageable);
-
-        long end = System.currentTimeMillis();
-
-        System.out.println(
-                "⏱️ Query products: "
-                        + (end - start)
-                        + " ms");
-
-        return products.map(mapper::toResponse);
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public List<ProductResponse> getFeaturedProducts() {
-
-        return mapper.toResponse(
-                repository.findTop10ByActiveTrueOrderByCreatedAtDesc());
-
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public List<ListingResponse> getBestPrices(List<Long> productIds) {
-
-        if (productIds == null || productIds.isEmpty()) {
-            return List.of();
         }
 
-        long start = System.currentTimeMillis();
+        @Override
+        @Transactional(readOnly = true)
+        public List<ProductResponse> findAll() {
 
-        List<Listing> listings = listingRepository.findBestPricesWithProductAndStore(
-                productIds,
-                ScrapeResult.SUCCESS);
+                return mapper.toResponse(repository.findAll());
 
-        long end = System.currentTimeMillis();
-
-        System.out.println(
-                "⏱️ Query best-prices optimizada: "
-                        + (end - start)
-                        + " ms");
-
-        return listingMapper.toResponse(listings);
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public Page<ProductResponse> findProductsWithDetails(
-            ProductFilterRequest filter) {
-
-        Sort sort = filter.getDirection().equalsIgnoreCase("desc")
-                ? Sort.by(filter.getSort()).descending()
-                : Sort.by(filter.getSort()).ascending();
-
-        PageRequest pageable = PageRequest.of(
-                filter.getPage(),
-                filter.getSize(),
-                sort);
-
-        Specification<Product> specification = Specification
-                .where(ProductSpecification.isActive())
-                .and(ProductSpecification.hasName(filter.getQuery()))
-                .and(ProductSpecification.hasBrand(filter.getBrand()))
-                .and(ProductSpecification.hasCategory(filter.getCategory()));
-
-        long start = System.currentTimeMillis();
-
-        Page<Product> products = repository.findAllWithDetails(
-                specification,
-                pageable);
-
-        long end = System.currentTimeMillis();
-
-        System.out.println(
-                "⏱️ Query products optimizada: "
-                        + (end - start)
-                        + " ms");
-
-        return products.map(mapper::toResponse);
-    }
-
-    // =========================================================
-    // Private Methods
-    // =========================================================
-
-    private Product getProduct(Long id) {
-
-        return repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException(
-                        EntityNames.PRODUCT,
-                        id));
-
-    }
-
-    private Brand getBrand(Long id) {
-
-        return brandRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException(
-                        EntityNames.BRAND,
-                        id));
-
-    }
-
-    private Category getCategory(Long id) {
-
-        return categoryRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException(
-                        EntityNames.CATEGORY,
-                        id));
-
-    }
-
-    private void validateCreate(ProductRequest request) {
-
-        if (repository.existsBySlug(request.getSlug())) {
-            throw new DuplicateResourceException(
-                    ErrorMessages.PRODUCT_SLUG_ALREADY_EXISTS);
         }
 
-        if (repository.existsBySku(request.getSku())) {
-            throw new DuplicateResourceException(
-                    ErrorMessages.PRODUCT_SKU_ALREADY_EXISTS);
+        @Override
+        @Transactional(readOnly = true)
+        public ProductResponse findById(Long id) {
+
+                return mapper.toResponse(getProduct(id));
+
         }
 
-    }
+        @Override
+        public ProductResponse update(Long id, ProductRequest request) {
 
-    private void validateUpdate(Long id, ProductRequest request) {
+                Product product = getProduct(id);
 
-        if (repository.existsBySlugAndIdNot(request.getSlug(), id)) {
-            throw new DuplicateResourceException(
-                    ErrorMessages.PRODUCT_SLUG_ALREADY_EXISTS);
+                validateUpdate(id, request);
+
+                Brand brand = getBrand(request.getBrandId());
+
+                Category category = getCategory(request.getCategoryId());
+
+                product.setBrand(brand);
+                product.setCategory(category);
+
+                product.setName(request.getName());
+                product.setSlug(request.getSlug());
+                product.setSku(request.getSku());
+                product.setImageUrl(request.getImageUrl());
+                product.setThumbnailUrl(request.getThumbnailUrl());
+                product.setDescription(request.getDescription());
+                product.setSpecifications(request.getSpecifications());
+
+                return mapper.toResponse(repository.save(product));
+
         }
 
-        if (repository.existsBySkuAndIdNot(request.getSku(), id)) {
-            throw new DuplicateResourceException(
-                    ErrorMessages.PRODUCT_SKU_ALREADY_EXISTS);
+        @Override
+        public void delete(Long id) {
+
+                repository.delete(getProduct(id));
+
         }
 
-    }
+        @Override
+        @Transactional(readOnly = true)
+        public List<ListingResponse> getListings(Long productId) {
+
+                getProduct(productId);
+
+                return listingMapper.toResponse(
+                                listingRepository.findByProductIdOrderByPriceAsc(productId));
+
+        }
+
+        @Override
+        @Transactional(readOnly = true)
+        public ListingResponse getBestPrice(Long productId) {
+
+                getProduct(productId);
+
+                Listing listing = listingRepository
+                                .findFirstByProductIdAndActiveTrueAndAvailableTrueAndScrapeResultOrderByPriceAsc(
+                                                productId,
+                                                ScrapeResult.SUCCESS)
+                                .orElseThrow(() -> new ResourceNotFoundException(
+                                                EntityNames.LISTING,
+                                                productId));
+
+                return listingMapper.toResponse(listing);
+
+        }
+
+        @Override
+        @Transactional(readOnly = true)
+        public List<ProductResponse> search(String query) {
+
+                return mapper.toResponse(
+                                repository.search(query));
+
+        }
+
+        @Override
+        @Transactional(readOnly = true)
+        public Page<ProductResponse> findProducts(ProductFilterRequest filter) {
+
+                Sort sort = filter.getDirection().equalsIgnoreCase("desc")
+                                ? Sort.by(filter.getSort()).descending()
+                                : Sort.by(filter.getSort()).ascending();
+
+                PageRequest pageable = PageRequest.of(
+                                filter.getPage(),
+                                filter.getSize(),
+                                sort);
+
+                Specification<Product> specification = Specification
+                                .where(ProductSpecification.isActive())
+                                .and(ProductSpecification.hasName(filter.getQuery()))
+                                .and(ProductSpecification.hasBrand(filter.getBrand()))
+                                .and(ProductSpecification.hasCategory(filter.getCategory()))
+                                .and(ProductSpecification.hasMinPrice(filter.getMinPrice()))
+                                .and(ProductSpecification.hasMaxPrice(filter.getMaxPrice()))
+                                .and(ProductSpecification.hasAvailableListing(filter.getAvailable()));
+
+                long start = System.currentTimeMillis();
+
+                Page<Product> products = repository.findAll(specification, pageable);
+
+                long end = System.currentTimeMillis();
+
+                System.out.println(
+                                "⏱️ Query products: "
+                                                + (end - start)
+                                                + " ms");
+
+                return products.map(mapper::toResponse);
+        }
+
+        @Override
+        @Transactional(readOnly = true)
+        public List<ProductResponse> getFeaturedProducts() {
+
+                return mapper.toResponse(
+                                repository.findTop10ByActiveTrueOrderByCreatedAtDesc());
+
+        }
+
+        @Override
+        @Transactional(readOnly = true)
+        public List<ListingResponse> getBestPrices(List<Long> productIds) {
+
+                if (productIds == null || productIds.isEmpty()) {
+                        return List.of();
+                }
+
+                long start = System.currentTimeMillis();
+
+                List<Listing> listings = listingRepository.findBestPricesWithProductAndStore(
+                                productIds,
+                                ScrapeResult.SUCCESS);
+
+                long end = System.currentTimeMillis();
+
+                System.out.println(
+                                "⏱️ Query best-prices optimizada: "
+                                                + (end - start)
+                                                + " ms");
+
+                return listingMapper.toResponse(listings);
+        }
+
+        @Override
+        @Transactional(readOnly = true)
+        public Page<ProductResponse> findProductsWithDetails(
+                        ProductFilterRequest filter) {
+
+                Sort sort = filter.getDirection().equalsIgnoreCase("desc")
+                                ? Sort.by(filter.getSort()).descending()
+                                : Sort.by(filter.getSort()).ascending();
+
+                PageRequest pageable = PageRequest.of(
+                                filter.getPage(),
+                                filter.getSize(),
+                                sort);
+
+                Specification<Product> specification = Specification
+                                .where(ProductSpecification.isActive())
+                                .and(ProductSpecification.hasName(filter.getQuery()))
+                                .and(ProductSpecification.hasBrand(filter.getBrand()))
+                                .and(ProductSpecification.hasCategory(filter.getCategory()))
+                                .and(ProductSpecification.hasMinPrice(filter.getMinPrice()))
+                                .and(ProductSpecification.hasMaxPrice(filter.getMaxPrice()))
+                                .and(ProductSpecification.hasAvailableListing(filter.getAvailable()));
+
+                long start = System.currentTimeMillis();
+
+                Page<Product> products = repository.findAllWithDetails(
+                                specification,
+                                pageable);
+
+                long end = System.currentTimeMillis();
+
+                System.out.println(
+                                "⏱️ Query products optimizada: "
+                                                + (end - start)
+                                                + " ms");
+
+                return products.map(mapper::toResponse);
+        }
+
+        // =========================================================
+        // Private Methods
+        // =========================================================
+
+        private Product getProduct(Long id) {
+
+                return repository.findById(id)
+                                .orElseThrow(() -> new ResourceNotFoundException(
+                                                EntityNames.PRODUCT,
+                                                id));
+
+        }
+
+        private Brand getBrand(Long id) {
+
+                return brandRepository.findById(id)
+                                .orElseThrow(() -> new ResourceNotFoundException(
+                                                EntityNames.BRAND,
+                                                id));
+
+        }
+
+        private Category getCategory(Long id) {
+
+                return categoryRepository.findById(id)
+                                .orElseThrow(() -> new ResourceNotFoundException(
+                                                EntityNames.CATEGORY,
+                                                id));
+
+        }
+
+        private void validateCreate(ProductRequest request) {
+
+                if (repository.existsBySlug(request.getSlug())) {
+                        throw new DuplicateResourceException(
+                                        ErrorMessages.PRODUCT_SLUG_ALREADY_EXISTS);
+                }
+
+                if (repository.existsBySku(request.getSku())) {
+                        throw new DuplicateResourceException(
+                                        ErrorMessages.PRODUCT_SKU_ALREADY_EXISTS);
+                }
+
+        }
+
+        private void validateUpdate(Long id, ProductRequest request) {
+
+                if (repository.existsBySlugAndIdNot(request.getSlug(), id)) {
+                        throw new DuplicateResourceException(
+                                        ErrorMessages.PRODUCT_SLUG_ALREADY_EXISTS);
+                }
+
+                if (repository.existsBySkuAndIdNot(request.getSku(), id)) {
+                        throw new DuplicateResourceException(
+                                        ErrorMessages.PRODUCT_SKU_ALREADY_EXISTS);
+                }
+
+        }
 
 }
