@@ -170,33 +170,125 @@ public class CycComputerScraper extends AbstractPlaywrightScraper {
         @Override
         protected Integer extractStock(Page page) {
 
-                Locator stockLocator = ScraperUtils.getRequiredLocator(
-
-                                page,
-
-                                Selectors.CycComputer.STOCK,
-
-                                "Stock");
-
-                String rawStock = stockLocator.getAttribute(
-                                "data-stock");
-
                 System.out.println(
                                 "---------------- STOCK ----------------");
 
-                System.out.println(
-                                "data-stock: " + rawStock);
+                /*
+                 * C&C Computer no siempre muestra un stock numérico.
+                 *
+                 * Cuando el producto está agotado muestra:
+                 *
+                 * "SIN STOCK, Click aquí para poder cotizarlo"
+                 *
+                 * En ese caso no existe el elemento definido en
+                 * Selectors.CycComputer.STOCK, por lo que NO debemos
+                 * utilizar getRequiredLocator().
+                 */
+
+                String bodyText = page
+                                .locator("body")
+                                .innerText();
+
+                if (bodyText != null &&
+                                bodyText.toLowerCase().contains("sin stock")) {
+
+                        System.out.println(
+                                        "Producto SIN STOCK");
+
+                        System.out.println(
+                                        "Stock      : 0");
+
+                        System.out.println(
+                                        "---------------------------------------");
+
+                        return 0;
+                }
+
+                /*
+                 * =====================================================
+                 * STOCK NUMÉRICO
+                 * =====================================================
+                 *
+                 * Si C&C tiene un elemento con data-stock,
+                 * intentamos obtenerlo.
+                 */
+
+                Locator stockLocator = page.locator(
+                                Selectors.CycComputer.STOCK);
+
+                if (stockLocator.count() > 0) {
+
+                        String rawStock = stockLocator
+                                        .first()
+                                        .getAttribute("data-stock");
+
+                        System.out.println(
+                                        "data-stock: " + rawStock);
+
+                        System.out.println(
+                                        "text      : "
+                                                        + stockLocator
+                                                                        .first()
+                                                                        .textContent());
+
+                        if (rawStock != null &&
+                                        !rawStock.trim().isEmpty()) {
+
+                                Integer stock = ScraperUtils.parseStock(
+                                                rawStock);
+
+                                System.out.println(
+                                                "Stock      : " + stock);
+
+                                System.out.println(
+                                                "---------------------------------------");
+
+                                return stock;
+                        }
+                }
+
+                /*
+                 * =====================================================
+                 * DISPONIBILIDAD SIN STOCK NUMÉRICO
+                 * =====================================================
+                 *
+                 * Si no encontramos data-stock pero la página tiene
+                 * una opción de agregar al carrito, asumimos que hay
+                 * disponibilidad.
+                 */
+
+                String lowerBody = bodyText == null
+                                ? ""
+                                : bodyText.toLowerCase();
+
+                if (lowerBody.contains("agregar al carrito") ||
+                                lowerBody.contains("añadir al carrito")) {
+
+                        System.out.println(
+                                        "Producto DISPONIBLE");
+
+                        System.out.println(
+                                        "Stock      : 1");
+
+                        System.out.println(
+                                        "---------------------------------------");
+
+                        return 1;
+                }
+
+                /*
+                 * =====================================================
+                 * NO DETERMINADO
+                 * =====================================================
+                 */
 
                 System.out.println(
-                                "text      : "
-                                                + stockLocator.textContent());
+                                "No se pudo determinar el stock");
 
                 System.out.println(
                                 "---------------------------------------");
 
-                return ScraperUtils.parseStock(
-                                rawStock);
-
+                return null;
         }
 
 }
