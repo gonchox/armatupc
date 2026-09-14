@@ -1311,3 +1311,53 @@
     }
 
 }
+
+.selector-product-image-button {
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.selector-product-image-button:hover .selector-table-image {
+    transform: scale(1.04);
+}
+
+.selector-table-image {
+    transition: transform 0.2s ease;
+}
+
+.selector-product-name-button {
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    cursor: pointer;
+}
+
+.selector-product-name-button strong {
+    transition: color 0.2s ease;
+}
+
+.selector-product-name-button:hover strong {
+    color: #2563eb;
+}
+
+.selected-product-name-button {
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    cursor: pointer;
+}
+
+.selected-product-name-button strong {
+    transition: color 0.2s ease;
+}
+
+.selected-product-name-button:hover strong {
+    color: #2563eb;
+}

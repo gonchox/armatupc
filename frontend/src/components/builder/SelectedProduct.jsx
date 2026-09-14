@@ -1,3 +1,5 @@
+import { useNavigate } from "react-router-dom";
+
 import {
     getProductPrice,
     getProductAvailability,
@@ -17,6 +19,8 @@ function SelectedProduct({
     itemIndex,
     onRemove
 }) {
+
+    const navigate = useNavigate();
 
 
     const selectedPrice =
@@ -43,6 +47,23 @@ function SelectedProduct({
         );
 
 
+    // =====================================================
+    // IR A ESPECIFICACIONES DEL PRODUCTO
+    // =====================================================
+
+    const handleOpenProduct = () => {
+
+        if (!selected?.slug) {
+            return;
+        }
+
+        navigate(
+            `/comparacion/${selected.slug}`
+        );
+
+    };
+
+
     return (
 
         <div className="selected-product">
@@ -56,11 +77,27 @@ function SelectedProduct({
 
                 <div className="selected-product-name-row">
 
-                    <strong>
+                    <button
 
-                        {selected.name}
+                        type="button"
 
-                    </strong>
+                        className="selected-product-name-button"
+
+                        onClick={
+                            handleOpenProduct
+                        }
+
+                        title="Ver especificaciones del producto"
+
+                    >
+
+                        <strong>
+
+                            {selected.name}
+
+                        </strong>
+
+                    </button>
 
                 </div>
 

@@ -1,0 +1,185 @@
+.build-update-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    z-index: 10000;
+
+    animation: buildUpdateOverlayFadeIn 0.2s ease;
+}
+
+
+.build-update-card {
+    width: 100%;
+    max-width: 360px;
+
+    padding: 30px 26px;
+
+    background: #ffffff;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.25);
+
+    animation: buildUpdateCardIn 0.25s ease;
+}
+
+
+/* =========================================================
+   ICONO
+   ========================================================= */
+
+.build-update-icon {
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #fff7ed;
+
+    font-size: 28px;
+
+    animation: buildUpdateIconPulse 1.4s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   SPINNER
+   ========================================================= */
+
+.build-update-spinner {
+    width: 26px;
+    height: 26px;
+
+    margin: 0 auto 18px;
+
+    border: 3px solid #e5e7eb;
+    border-top-color: #111827;
+
+    border-radius: 50%;
+
+    animation: buildUpdateSpinner 0.8s linear infinite;
+}
+
+
+/* =========================================================
+   TEXTO
+   ========================================================= */
+
+.build-update-card h3 {
+    margin: 0 0 8px;
+
+    font-size: 19px;
+    font-weight: 700;
+
+    color: #1f2937;
+}
+
+
+.build-update-card p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    color: #6b7280;
+}
+
+
+/* =========================================================
+   ANIMACIONES
+   ========================================================= */
+
+@keyframes buildUpdateOverlayFadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes buildUpdateCardIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+@keyframes buildUpdateIconPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+}
+
+
+@keyframes buildUpdateSpinner {
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .build-update-card {
+        max-width: 320px;
+
+        padding: 26px 22px;
+    }
+
+
+    .build-update-card h3 {
+        font-size: 18px;
+    }
+
+
+    .build-update-card p {
+        font-size: 13px;
+    }
+
+}

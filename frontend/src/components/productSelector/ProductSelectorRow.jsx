@@ -1,3 +1,5 @@
+import { useNavigate } from "react-router-dom";
+
 import {
     getSpecificationValue,
     formatSpecification
@@ -13,6 +15,9 @@ function ProductSelectorRow({
     columns,
     onAdd
 }) {
+
+    const navigate = useNavigate();
+
 
     // =====================================================
     // COMPATIBILIDAD
@@ -44,6 +49,23 @@ function ProductSelectorRow({
 
 
     // =====================================================
+    // COMPARACIÓN
+    // =====================================================
+
+    const handleOpenComparison = () => {
+
+        if (!product?.slug) {
+            return;
+        }
+
+        navigate(
+            `/comparacion/${product.slug}`
+        );
+
+    };
+
+
+    // =====================================================
     // RENDER
     // =====================================================
 
@@ -66,24 +88,33 @@ function ProductSelectorRow({
 
             <td>
 
-                <div className="selector-table-image">
+                <button
+                    type="button"
+                    className="selector-product-image-button"
+                    onClick={handleOpenComparison}
+                    aria-label={`Ver detalles de ${product.name}`}
+                >
 
-                    {product.imageUrl ? (
+                    <div className="selector-table-image">
 
-                        <img
-                            src={product.imageUrl}
-                            alt={product.name}
-                        />
+                        {product.imageUrl ? (
 
-                    ) : (
+                            <img
+                                src={product.imageUrl}
+                                alt={product.name}
+                            />
 
-                        <span>
-                            —
-                        </span>
+                        ) : (
 
-                    )}
+                            <span>
+                                —
+                            </span>
 
-                </div>
+                        )}
+
+                    </div>
+
+                </button>
 
             </td>
 
@@ -96,11 +127,19 @@ function ProductSelectorRow({
 
                 <div className="selector-product-name">
 
-                    <strong>
+                    <button
+                        type="button"
+                        className="selector-product-name-button"
+                        onClick={handleOpenComparison}
+                    >
 
-                        {product.name}
+                        <strong>
 
-                    </strong>
+                            {product.name}
+
+                        </strong>
+
+                    </button>
 
 
                     {product.brandName && (

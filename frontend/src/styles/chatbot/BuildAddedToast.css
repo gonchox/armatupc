@@ -1,0 +1,162 @@
+.build-added-toast {
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    display: flex;
+    align-items: center;
+
+    width: min(380px, calc(100vw - 32px));
+
+    padding: 14px 14px 14px 16px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.16);
+
+    z-index: 10001;
+
+    cursor: pointer;
+
+    animation: buildAddedToastIn 0.3s ease;
+}
+
+
+/* =========================================================
+   ICONO
+   ========================================================= */
+
+.build-added-toast-icon {
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-right: 12px;
+
+    border-radius: 50%;
+
+    background: #ecfdf5;
+
+    color: #059669;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   CONTENIDO
+   ========================================================= */
+
+.build-added-toast-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+.build-added-toast-content strong {
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #1f2937;
+}
+
+
+.build-added-toast-content span {
+    font-size: 12px;
+    line-height: 1.4;
+
+    color: #6b7280;
+}
+
+
+/* =========================================================
+   BOTÓN CERRAR
+   ========================================================= */
+
+.build-added-toast-close {
+    width: 28px;
+    height: 28px;
+
+    flex-shrink: 0;
+
+    margin-left: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: #9ca3af;
+
+    font-size: 20px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease;
+}
+
+
+.build-added-toast-close:hover {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+
+/* =========================================================
+   ANIMACIÓN
+   ========================================================= */
+
+@keyframes buildAddedToastIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .build-added-toast {
+        right: 16px;
+        bottom: 16px;
+
+        width: calc(100vw - 32px);
+    }
+
+}

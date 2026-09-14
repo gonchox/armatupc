@@ -146,14 +146,6 @@ const normalizeBuild = (
     // GPU
     // =====================================================
 
-    /*
-     * La GPU ahora es un componente único.
-     *
-     * Si existe una build antigua donde GPU
-     * quedó guardada como array, recuperamos
-     * solamente el primer producto.
-     */
-
     if (
         Array.isArray(
             normalized.gpu
@@ -235,6 +227,48 @@ export const useBuilder = () => {
 
     }, [build]);
 
+    useEffect(() => {
+
+        const handleBuildUpdated = () => {
+
+            const savedBuild =
+                getSavedBuild();
+
+            const normalizedBuild =
+                normalizeBuild(savedBuild);
+
+            setBuild(currentBuild => {
+
+                if (
+                    JSON.stringify(currentBuild) ===
+                    JSON.stringify(normalizedBuild)
+                ) {
+                    return currentBuild;
+                }
+
+                return normalizedBuild;
+
+            });
+
+        };
+
+
+        window.addEventListener(
+            "armatupc-build-updated",
+            handleBuildUpdated
+        );
+
+
+        return () => {
+
+            window.removeEventListener(
+                "armatupc-build-updated",
+                handleBuildUpdated
+            );
+
+        };
+
+    }, []);
 
     // =====================================================
     // RECIBIR PRODUCTO DEL SELECTOR
@@ -262,6 +296,21 @@ export const useBuilder = () => {
             return;
 
         }
+
+
+        console.log(
+            "========================================"
+        );
+
+        console.log(
+            "PRODUCTO RECIBIDO DEL SELECTOR:",
+            selectedProduct
+        );
+
+        console.log(
+            "TIPO DE COMPONENTE:",
+            componentType
+        );
 
 
         // =================================================
@@ -314,14 +363,26 @@ export const useBuilder = () => {
         }
 
 
+        console.log(
+            "COMPONENTE ENCONTRADO:",
+            component
+        );
+
+
         // =================================================
-        // NORMALIZAR PRECIO
+        // OBTENER PRECIO
         // =================================================
 
         const normalizedPrice =
             getProductPrice(
                 selectedProduct
             );
+
+
+        console.log(
+            "PRECIO DETECTADO:",
+            normalizedPrice
+        );
 
 
         // =================================================
@@ -338,12 +399,21 @@ export const useBuilder = () => {
         };
 
 
+        console.log(
+            "PRODUCTO FINAL:",
+            productToSave
+        );
+
+
         // =================================================
-        // AGREGAR AL BUILD
+        // ACTUALIZAR BUILD
         // =================================================
 
         setBuild(
             current => {
+
+                let updatedBuild;
+
 
                 // =================================================
                 // COMPONENTE MÚLTIPLE
@@ -367,29 +437,38 @@ export const useBuilder = () => {
                             : [];
 
 
-                    /*
-                     * RAM y Storage:
-                     *
-                     * Cada selección representa
-                     * un componente independiente.
-                     *
-                     * No utilizamos quantity.
-                     *
-                     * No incrementamos automáticamente
-                     * ningún producto existente.
-                     */
-
-                    return {
+                    updatedBuild = {
 
                         ...current,
 
-                        [component.key]: [
+                        [
+                            component.key
+                        ]: [
 
-                            ...currentItems,
+                                ...currentItems,
 
+                                productToSave
+
+                            ]
+
+                    };
+
+                }
+
+                // =================================================
+                // COMPONENTE ÚNICO
+                // =================================================
+
+                else {
+
+                    updatedBuild = {
+
+                        ...current,
+
+                        [
+                            component.key
+                        ]:
                             productToSave
-
-                        ]
 
                     };
 
@@ -397,25 +476,21 @@ export const useBuilder = () => {
 
 
                 // =================================================
-                // COMPONENTE ÚNICO
+                // GUARDAR INMEDIATAMENTE
                 // =================================================
 
-                /*
-                 * CPU, Cooler, Motherboard,
-                 * GPU, Case, PSU, etc.
-                 *
-                 * Siempre existe solamente
-                 * un producto seleccionado.
-                 */
+                console.log(
+                    "BUILD ACTUALIZADO:",
+                    updatedBuild
+                );
 
-                return {
 
-                    ...current,
+                saveBuild(
+                    updatedBuild
+                );
 
-                    [component.key]:
-                        productToSave
 
-                };
+                return updatedBuild;
 
             }
         );
@@ -424,14 +499,23 @@ export const useBuilder = () => {
         // =================================================
         // LIMPIAR LOCATION STATE
         // =================================================
+        //
+        // Lo hacemos después de que React haya tenido
+        // oportunidad de procesar la actualización.
+        //
+        // =================================================
 
-        navigate(
-            "/builder",
-            {
-                replace: true,
-                state: null
-            }
-        );
+        setTimeout(() => {
+
+            navigate(
+                "/builder",
+                {
+                    replace: true,
+                    state: null
+                }
+            );
+
+        }, 0);
 
 
     }, [

@@ -46,6 +46,12 @@ function BuildSummary({
     ] = useState(false);
 
 
+    const [
+        saveStatus,
+        setSaveStatus
+    ] = useState(null);
+
+
     // =====================================================
     // GUARDAR CONFIGURACIÓN
     // =====================================================
@@ -55,34 +61,104 @@ function BuildSummary({
             name
         ) => {
 
-            const savedBuild =
-                saveNamedBuild(
-                    name,
-                    build
+            try {
+
+                const savedBuild =
+                    saveNamedBuild(
+                        name,
+                        build
+                    );
+
+
+                // =============================================
+                // ERROR
+                // =============================================
+
+                if (
+                    !savedBuild
+                ) {
+
+                    console.error(
+                        "No se pudo guardar la configuración."
+                    );
+
+
+                    setShowSaveModal(
+                        false
+                    );
+
+
+                    setSaveStatus({
+                        type: "error",
+                        title: "No se pudo guardar",
+                        message:
+                            "No fue posible guardar tu configuración. Inténtalo nuevamente."
+                    });
+
+
+                    return;
+
+                }
+
+
+                // =============================================
+                // ÉXITO
+                // =============================================
+
+                console.log(
+                    "Configuración guardada:",
+                    savedBuild
                 );
 
 
-            if (
-                !savedBuild
+                setShowSaveModal(
+                    false
+                );
+
+
+                setSaveStatus({
+                    type: "success",
+                    title: "Configuración guardada",
+                    message:
+                        `"${name}" se guardó correctamente.`
+                });
+
+            } catch (
+            error
             ) {
 
                 console.error(
-                    "No se pudo guardar la configuración."
+                    "Error al guardar la configuración:",
+                    error
                 );
 
-                return;
+
+                setShowSaveModal(
+                    false
+                );
+
+
+                setSaveStatus({
+                    type: "error",
+                    title: "No se pudo guardar",
+                    message:
+                        "Ocurrió un error al guardar tu configuración. Inténtalo nuevamente."
+                });
 
             }
 
-
-            setShowSaveModal(
-                false
-            );
+        };
 
 
-            console.log(
-                "Configuración guardada:",
-                savedBuild
+    // =====================================================
+    // CERRAR RESULTADO
+    // =====================================================
+
+    const handleCloseStatus =
+        () => {
+
+            setSaveStatus(
+                null
             );
 
         };
@@ -223,7 +299,7 @@ function BuildSummary({
 
 
             {/* =================================================
-                MODAL
+                MODAL GUARDAR
             ================================================= */}
 
             {
@@ -245,6 +321,114 @@ function BuildSummary({
                     />
 
                 )
+            }
+
+
+            {/* =================================================
+                MODAL RESULTADO
+            ================================================= */}
+
+            {
+                saveStatus && (
+
+                    <div
+                        className="save-build-result-overlay"
+                        onClick={
+                            handleCloseStatus
+                        }
+                    >
+
+                        <div
+                            className={`save-build-result-modal save-build-result-${saveStatus.type}`}
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="save-build-result-title"
+                            onClick={
+                                (event) =>
+                                    event.stopPropagation()
+                            }
+                        >
+
+                            {/* =================================
+                                ICONO
+                            ================================= */}
+
+                            <div className="save-build-result-icon">
+
+                                {
+                                    saveStatus.type === "success"
+                                        ? "✓"
+                                        : "!"
+                                }
+
+                            </div>
+
+
+                            {/* =================================
+                                CONTENIDO
+                            ================================= */}
+
+                            <div className="save-build-result-content">
+
+                                <span className="save-build-result-label">
+
+                                    {
+                                        saveStatus.type === "success"
+                                            ? "CONFIGURACIÓN"
+                                            : "ERROR"
+                                    }
+
+                                </span>
+
+
+                                <h2
+                                    id="save-build-result-title"
+                                >
+
+                                    {
+                                        saveStatus.title
+                                    }
+
+                                </h2>
+
+
+                                <p>
+
+                                    {
+                                        saveStatus.message
+                                    }
+
+                                </p>
+
+                            </div>
+
+
+                            {/* =================================
+                                ACCIÓN
+                            ================================= */}
+
+                            <button
+
+                                type="button"
+
+                                className="save-build-result-button"
+
+                                onClick={
+                                    handleCloseStatus
+                                }
+
+                            >
+
+                                Entendido
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                )
+
             }
 
 

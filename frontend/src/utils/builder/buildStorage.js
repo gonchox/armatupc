@@ -85,6 +85,18 @@ export const saveBuild = (
 
         );
 
+
+        // =====================================================
+        // NOTIFICAR QUE EL BUILD CAMBIÓ
+        // =====================================================
+
+        window.dispatchEvent(
+            new Event(
+                "armatupc-build-updated"
+            )
+        );
+
+
     } catch (error) {
 
         console.error(
@@ -108,6 +120,18 @@ export const clearSavedBuild = () => {
         sessionStorage.removeItem(
             STORAGE_KEY
         );
+
+
+        // =====================================================
+        // NOTIFICAR QUE EL BUILD CAMBIÓ
+        // =====================================================
+
+        window.dispatchEvent(
+            new Event(
+                "armatupc-build-updated"
+            )
+        );
+
 
     } catch (error) {
 

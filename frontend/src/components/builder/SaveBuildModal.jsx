@@ -1,11 +1,11 @@
-// =========================================================
-// SAVE BUILD MODAL
-// =========================================================
-
 import {
     useState
 } from "react";
 
+
+// =========================================================
+// SAVE BUILD MODAL
+// =========================================================
 
 function SaveBuildModal({
     onClose,
@@ -17,6 +17,10 @@ function SaveBuildModal({
         setName
     ] = useState("");
 
+
+    // =====================================================
+    // ENVIAR
+    // =====================================================
 
     const handleSubmit =
         (
@@ -49,10 +53,13 @@ function SaveBuildModal({
     return (
 
         <div
+
             className="save-build-modal-overlay"
+
             onClick={
                 onClose
             }
+
         >
 
             <div
@@ -66,15 +73,49 @@ function SaveBuildModal({
 
             >
 
+                {/* =================================================
+                    ICONO
+                ================================================= */}
+
+                <div className="save-build-modal-icon">
+
+                    💾
+
+                </div>
+
+
+                {/* =================================================
+                    HEADER
+                ================================================= */}
+
                 <div
                     className="save-build-modal-header"
                 >
 
-                    <h2>
+                    <div>
 
-                        Guardar configuración
+                        <span className="save-build-modal-label">
 
-                    </h2>
+                            GUARDAR PC
+
+                        </span>
+
+
+                        <h2>
+
+                            Guardar configuración
+
+                        </h2>
+
+
+                        <p>
+
+                            Guarda esta configuración para
+                            poder recuperarla más adelante.
+
+                        </p>
+
+                    </div>
 
 
                     <button
@@ -87,6 +128,8 @@ function SaveBuildModal({
                             onClose
                         }
 
+                        aria-label="Cerrar"
+
                     >
 
                         ×
@@ -96,48 +139,71 @@ function SaveBuildModal({
                 </div>
 
 
+                {/* =================================================
+                    FORMULARIO
+                ================================================= */}
+
                 <form
+
                     onSubmit={
                         handleSubmit
                     }
+
                 >
 
-                    <label
-                        htmlFor="build-name"
-                    >
+                    <div className="save-build-field">
 
-                        Nombre de tu PC
+                        <label
+                            htmlFor="build-name"
+                        >
 
-                    </label>
+                            Nombre de tu PC
+
+                        </label>
 
 
-                    <input
+                        <input
 
-                        id="build-name"
+                            id="build-name"
 
-                        type="text"
+                            type="text"
 
-                        value={
-                            name
-                        }
+                            value={
+                                name
+                            }
 
-                        onChange={
-                            (
-                                event
-                            ) =>
-                                setName(
-                                    event.target.value
-                                )
-                        }
+                            onChange={
+                                (
+                                    event
+                                ) =>
+                                    setName(
+                                        event.target.value
+                                    )
+                            }
 
-                        placeholder="Ej. Mi PC Gaming"
+                            placeholder="Ej. Mi PC Gaming"
 
-                        autoFocus
+                            autoFocus
 
-                        maxLength={60}
+                            maxLength={
+                                60
+                            }
 
-                    />
+                        />
 
+
+                        <span className="save-build-input-hint">
+
+                            Máximo 60 caracteres
+
+                        </span>
+
+                    </div>
+
+
+                    {/* =================================================
+                        ACCIONES
+                    ================================================= */}
 
                     <div
                         className="save-build-modal-actions"
@@ -172,7 +238,14 @@ function SaveBuildModal({
 
                         >
 
-                            Guardar
+                            <span>
+
+                                💾
+
+                            </span>
+
+
+                            Guardar PC
 
                         </button>
 

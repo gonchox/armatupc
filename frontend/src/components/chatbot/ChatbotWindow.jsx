@@ -3,8 +3,15 @@ import { useNavigate } from "react-router-dom";
 
 import ChatMessage from "./ChatMessage";
 import ChatInput from "./ChatInput";
+import ReplaceBuildModal from "./ReplaceBuildModal";
+import BuildUpdateOverlay from "./BuildUpdateOverlay";
+import BuildAddedToast from "./BuildAddedToast";
 
-import { saveBuild } from "../../utils/builder/buildStorage";
+import {
+    saveBuild,
+    getSavedBuild,
+} from "../../utils/builder/buildStorage";
+
 
 function ChatbotWindow({
     onClose,
@@ -14,109 +21,214 @@ function ChatbotWindow({
     setConversationId,
     onNewConversation,
 }) {
-    const [isTyping, setIsTyping] = useState(false);
 
-    const messagesEndRef = useRef(null);
+    const [isTyping, setIsTyping] =
+        useState(false);
 
-    const navigate = useNavigate();
+
+    const [showReplaceModal, setShowReplaceModal] =
+        useState(false);
+
+
+    const [pendingBuild, setPendingBuild] =
+        useState(null);
+
+
+    const [isUpdatingBuild, setIsUpdatingBuild] =
+        useState(false);
+
+
+    const [showBuildAddedToast, setShowBuildAddedToast] =
+        useState(false);
+
+
+    const messagesEndRef =
+        useRef(null);
+
+
+    const navigate =
+        useNavigate();
+
+
+    // =========================================================
+    // SCROLL AUTOMÁTICO
+    // =========================================================
 
     useEffect(() => {
+
         messagesEndRef.current?.scrollIntoView({
             behavior: "smooth",
         });
+
     }, [messages, isTyping]);
 
-    const handleSendMessage = async (message) => {
+
+    // =========================================================
+    // ENVIAR MENSAJE
+    // =========================================================
+
+    const handleSendMessage = async (
+        message
+    ) => {
+
         const userMessage = {
-            id: Date.now(),
-            sender: "user",
+
+            id:
+                Date.now(),
+
+            sender:
+                "user",
+
             message,
+
         };
 
-        setMessages((prev) => [...prev, userMessage]);
+
+        setMessages((prev) => [
+
+            ...prev,
+
+            userMessage,
+
+        ]);
+
+
         setIsTyping(true);
 
+
         try {
-            const response = await fetch(
-                "http://localhost:8080/api/ai/chat",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({
-                        conversationId: conversationId,
-                        message: message,
-                    }),
-                }
-            );
+
+            const response =
+                await fetch(
+                    "http://localhost:8080/api/ai/chat",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json",
+                        },
+
+                        body: JSON.stringify({
+
+                            conversationId:
+                                conversationId,
+
+                            message:
+                                message,
+
+                        }),
+
+                    }
+                );
+
 
             if (!response.ok) {
+
                 throw new Error(
                     `Error del servidor: ${response.status}`
                 );
+
             }
 
-            const data = await response.json();
+
+            const data =
+                await response.json();
+
 
             console.log(
                 "Respuesta del backend:",
                 data
             );
 
+
             if (data.conversationId) {
+
                 setConversationId(
                     data.conversationId
                 );
+
             }
 
+
             const botResponse = {
-                id: Date.now() + 1,
-                sender: "bot",
+
+                id:
+                    Date.now() + 1,
+
+                sender:
+                    "bot",
+
                 message:
                     data.message ||
                     "No pude obtener una respuesta del asistente.",
 
-                // Guardamos la recomendación estructurada
                 recommendedBuild:
-                    data.recommendedBuild || null,
+                    data.recommendedBuild ||
+                    null,
+
             };
 
+
             setMessages((prev) => [
+
                 ...prev,
+
                 botResponse,
+
             ]);
 
+
         } catch (error) {
+
             console.error(
                 "Error al comunicarse con ArmaTuPC:",
                 error
             );
 
+
             const errorMessage = {
-                id: Date.now() + 1,
-                sender: "bot",
+
+                id:
+                    Date.now() + 1,
+
+                sender:
+                    "bot",
+
                 message:
                     "Lo siento 😔, ocurrió un problema al conectarme con el asistente. Inténtalo nuevamente.",
+
             };
 
+
             setMessages((prev) => [
+
                 ...prev,
+
                 errorMessage,
+
             ]);
 
+
         } finally {
+
             setIsTyping(false);
+
         }
+
     };
+
 
     // =========================================================
     // AGREGAR RECOMENDACIÓN AL BUILDER
     // =========================================================
 
-    const handleAddToBuilder = (recommendedBuild) => {
+    const handleAddToBuilder = (
+        recommendedBuild
+    ) => {
 
         if (!recommendedBuild) {
+
             console.warn(
                 "No existe un build recomendado para agregar."
             );
@@ -124,19 +236,243 @@ function ChatbotWindow({
             return;
         }
 
-        console.log(
-            "Agregando build recomendado al Builder:",
-            recommendedBuild
+
+        // =====================================================
+        // OBTENER BUILD ACTUAL
+        // =====================================================
+
+        const currentBuild =
+            getSavedBuild();
+
+
+        // =====================================================
+        // VERIFICAR SI YA EXISTEN COMPONENTES
+        // =====================================================
+
+        const hasExistingBuild =
+            currentBuild &&
+            typeof currentBuild === "object" &&
+            Object.values(
+                currentBuild
+            ).some((value) => {
+
+                // -------------------------------------------------
+                // Arrays
+                // -------------------------------------------------
+
+                if (Array.isArray(value)) {
+
+                    return value.length > 0;
+
+                }
+
+
+                // -------------------------------------------------
+                // Componentes individuales
+                // -------------------------------------------------
+
+                if (
+                    value &&
+                    typeof value === "object"
+                ) {
+
+                    return true;
+
+                }
+
+
+                // -------------------------------------------------
+                // Valores simples
+                // -------------------------------------------------
+
+                return (
+                    value !== null &&
+                    value !== undefined &&
+                    value !== ""
+                );
+
+            });
+
+
+        // =====================================================
+        // SI EXISTE UN BUILD:
+        // MOSTRAR MODAL PERSONALIZADO
+        // =====================================================
+
+        if (hasExistingBuild) {
+
+            setPendingBuild(
+                recommendedBuild
+            );
+
+            setShowReplaceModal(
+                true
+            );
+
+            return;
+
+        }
+
+
+        // =====================================================
+        // SI NO EXISTE BUILD:
+        // MOSTRAR OVERLAY
+        // =====================================================
+
+        setIsUpdatingBuild(
+            true
         );
 
-        // Guardamos la configuración recomendada
-        saveBuild(recommendedBuild);
 
-        // Cerramos el chatbot
-        onClose();
+        setTimeout(() => {
 
-        // Vamos al Builder
-        navigate("/builder");
+            saveBuild(
+                recommendedBuild
+            );
+
+
+            setIsUpdatingBuild(
+                false
+            );
+
+
+            setShowBuildAddedToast(
+                true
+            );
+
+
+            // =================================================
+            // MENSAJE DEL ASISTENTE
+            // =================================================
+
+            setMessages((prev) => [
+
+                ...prev,
+
+                {
+                    id:
+                        Date.now() + Math.random(),
+
+                    sender:
+                        "bot",
+
+                    message:
+                        "¡Listo! 🎉 He agregado la configuración a tu Builder para que puedas visualizarla."
+                }
+
+            ]);
+
+
+        }, 800);
+
+    };
+
+
+    // =========================================================
+    // CANCELAR REEMPLAZO
+    // =========================================================
+
+    const handleCancelReplace = () => {
+
+        setShowReplaceModal(
+            false
+        );
+
+
+        setPendingBuild(
+            null
+        );
+
+    };
+
+
+    // =========================================================
+    // CONFIRMAR REEMPLAZO
+    // =========================================================
+
+    const handleConfirmReplace = () => {
+
+        if (!pendingBuild) {
+
+            return;
+
+        }
+
+
+        console.log(
+            "Reemplazando build actual:",
+            pendingBuild
+        );
+
+
+        // =====================================================
+        // CERRAR MODAL
+        // =====================================================
+
+        setShowReplaceModal(
+            false
+        );
+
+
+        // =====================================================
+        // MOSTRAR OVERLAY
+        // =====================================================
+
+        setIsUpdatingBuild(
+            true
+        );
+
+
+        // =====================================================
+        // PROCESAR REEMPLAZO
+        // =====================================================
+
+        setTimeout(() => {
+
+            saveBuild(
+                pendingBuild
+            );
+
+
+            setPendingBuild(
+                null
+            );
+
+
+            setIsUpdatingBuild(
+                false
+            );
+
+
+            setShowBuildAddedToast(
+                true
+            );
+
+
+            // =================================================
+            // MENSAJE DEL ASISTENTE
+            // =================================================
+
+            setMessages((prev) => [
+
+                ...prev,
+
+                {
+                    id:
+                        Date.now() + Math.random(),
+
+                    sender:
+                        "bot",
+
+                    message:
+                        "¡Listo! 🔄 He reemplazado tu configuración anterior con la recomendada. Ahora puedes visualizarla en tu Builder."
+                }
+
+            ]);
+
+
+        }, 800);
+
     };
 
 
@@ -144,8 +480,14 @@ function ChatbotWindow({
     // OPCIONES RÁPIDAS
     // =========================================================
 
-    const handleQuickOption = (option) => {
-        handleSendMessage(option);
+    const handleQuickOption = (
+        option
+    ) => {
+
+        handleSendMessage(
+            option
+        );
+
     };
 
 
@@ -156,15 +498,25 @@ function ChatbotWindow({
     const handleNewChat = () => {
 
         if (isTyping) {
+
             return;
+
         }
 
+
         onNewConversation();
+
     };
 
 
+    // =========================================================
+    // RENDER
+    // =========================================================
+
     return (
+
         <div className="chatbot-window">
+
 
             {/* ================================================= */}
             {/* HEADER */}
@@ -178,11 +530,13 @@ function ChatbotWindow({
                         A
                     </div>
 
+
                     <div>
 
                         <h3>
                             Asistente ArmaTuPC
                         </h3>
+
 
                         <span className="chatbot-online">
 
@@ -229,47 +583,54 @@ function ChatbotWindow({
 
             <div className="chatbot-messages">
 
-                {messages.map((message) => (
+                {messages.map(
+                    (message) => (
 
-                    <div
-                        key={message.id}
-                        className="chatbot-message-container"
-                    >
+                        <div
+                            key={message.id}
+                            className="chatbot-message-container"
+                        >
 
-                        <ChatMessage
-                            sender={message.sender}
-                            message={message.message}
-                        />
+                            <ChatMessage
+                                sender={
+                                    message.sender
+                                }
+                                message={
+                                    message.message
+                                }
+                            />
 
 
-                        {/* ================================================= */}
-                        {/* BUILD RECOMENDADO */}
-                        {/* ================================================= */}
+                            {/* ================================= */}
+                            {/* BUILD RECOMENDADO */}
+                            {/* ================================= */}
 
-                        {message.sender === "bot" &&
-                            message.recommendedBuild && (
+                            {message.sender === "bot" &&
+                                message.recommendedBuild && (
 
-                                <div className="chatbot-build-action">
+                                    <div className="chatbot-build-action">
 
-                                    <button
-                                        type="button"
-                                        className="chatbot-add-builder-button"
-                                        onClick={() =>
-                                            handleAddToBuilder(
-                                                message.recommendedBuild
-                                            )
-                                        }
-                                    >
-                                        Agregar al Builder →
-                                    </button>
+                                        <button
+                                            type="button"
+                                            className="chatbot-add-builder-button"
+                                            onClick={() =>
+                                                handleAddToBuilder(
+                                                    message.recommendedBuild
+                                                )
+                                            }
+                                            disabled={isUpdatingBuild}
+                                        >
+                                            Agregar al Builder →
+                                        </button>
 
-                                </div>
+                                    </div>
 
-                            )}
+                                )}
 
-                    </div>
+                        </div>
 
-                ))}
+                    )
+                )}
 
 
                 {/* ================================================= */}
@@ -347,7 +708,9 @@ function ChatbotWindow({
                 )}
 
 
-                <div ref={messagesEndRef} />
+                <div
+                    ref={messagesEndRef}
+                />
 
             </div>
 
@@ -357,11 +720,59 @@ function ChatbotWindow({
             {/* ================================================= */}
 
             <ChatInput
-                onSend={handleSendMessage}
+                onSend={
+                    handleSendMessage
+                }
             />
 
+
+            {/* ================================================= */}
+            {/* MODAL REEMPLAZAR BUILD */}
+            {/* ================================================= */}
+
+            <ReplaceBuildModal
+                isOpen={
+                    showReplaceModal
+                }
+                onCancel={
+                    handleCancelReplace
+                }
+                onConfirm={
+                    handleConfirmReplace
+                }
+            />
+
+
+            {/* ================================================= */}
+            {/* OVERLAY ACTUALIZANDO BUILD */}
+            {/* ================================================= */}
+
+            <BuildUpdateOverlay
+                isVisible={
+                    isUpdatingBuild
+                }
+            />
+
+
+            {/* ================================================= */}
+            {/* TOAST BUILD AGREGADO */}
+            {/* ================================================= */}
+
+            <BuildAddedToast
+                isVisible={
+                    showBuildAddedToast
+                }
+                onClose={() =>
+                    setShowBuildAddedToast(false)
+                }
+            />
+
+
         </div>
+
     );
+
 }
+
 
 export default ChatbotWindow;
