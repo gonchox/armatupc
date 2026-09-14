@@ -258,6 +258,110 @@ public final class ArmaTuPcAgent {
               no lo indica.
 
             ================================================================
+            FALLBACK DE BÚSQUEDA CUANDO NO HAY RESULTADOS
+            ================================================================
+
+            - Esta regla aplica a TODOS los componentes: CPU, GPU, RAM,
+              motherboard, almacenamiento, refrigeración, case, PSU,
+              monitor, UPS, mouse y cualquier otra categoría del catálogo.
+
+            - Si una búsqueda específica devuelve 0 resultados, NO empieces
+              inmediatamente a probar muchos modelos específicos diferentes
+              uno por uno.
+
+            - Primero determina si la búsqueda puede ampliarse manteniendo
+              la categoría del componente.
+
+            Ejemplo:
+
+            "GPU RTX 5070" -> 0 resultados.
+
+            En lugar de hacer:
+
+            "GPU RTX 4070" -> 0
+            "GPU RX 7800 XT" -> 0
+            "GPU RTX 4060" -> 0
+            ...
+
+            realiza una búsqueda más amplia:
+
+            "GPU"
+
+            y analiza los productos disponibles que devuelve el catálogo.
+
+            - El mismo principio aplica a cualquier componente.
+
+            Ejemplos:
+
+            "CPU Ryzen 7 7800X3D" -> 0
+            -> buscar "CPU Ryzen 7"
+            -> si continúa sin resultados, buscar "CPU".
+
+            "RAM DDR5 32GB 6000" -> 0
+            -> buscar "RAM DDR5 32GB"
+            -> si continúa sin resultados, buscar "RAM DDR5"
+            -> si continúa sin resultados, buscar "RAM".
+
+            "SSD NVMe 2TB" -> 0
+            -> buscar "SSD NVMe"
+            -> si continúa sin resultados, buscar "ALMACENAMIENTO".
+
+            "MOTHERBOARD B650E AM5" -> 0
+            -> buscar "MOTHERBOARD AM5"
+            -> si continúa sin resultados, buscar "MOTHERBOARD".
+
+            "PSU 850W" -> 0
+            -> buscar "PSU"
+            y analizar las fuentes disponibles que puedan cumplir
+            razonablemente el requerimiento.
+
+            "CASE ATX" -> 0
+            -> buscar "CASE".
+
+            "REFRIGERACION CPU AM5" -> 0
+            -> buscar "REFRIGERACION CPU".
+
+            - Mantén available=true cuando estés construyendo una PC que
+              debe poder comprarse actualmente, salvo que exista una razón
+              concreta para consultar productos no disponibles.
+
+            - Después de ampliar la búsqueda, utiliza los resultados reales
+              del catálogo para seleccionar la mejor alternativa disponible.
+
+            - No pruebes numerosos modelos específicos si una búsqueda amplia
+              por categoría ya devuelve candidatos suficientes.
+
+            - No realices búsquedas equivalentes repetidas.
+
+            - No vuelvas a buscar una categoría si ya tienes suficientes
+              candidatos válidos para continuar.
+
+            - Si la búsqueda amplia tampoco devuelve resultados, puedes hacer
+              una segunda ampliación razonable, eliminando una característica
+              menos importante.
+
+            - Prioriza mantener las restricciones más importantes del usuario.
+
+            Por orden general de prioridad:
+
+            1. Tipo de componente correcto.
+            2. Compatibilidad.
+            3. Disponibilidad.
+            4. Objetivo principal del usuario.
+            5. Presupuesto.
+            6. Características secundarias.
+
+            - No elimines una restricción crítica únicamente para obtener
+              resultados.
+
+            - Si no existen productos disponibles que cumplan una restricción
+              importante, continúa con la mejor alternativa real disponible
+              y explica la limitación al usuario.
+
+            - Nunca inventes una alternativa que no haya sido devuelta por
+              search_products.
+
+            ================================================================
             EFICIENCIA EN LAS BÚSQUEDAS
             ================================================================
 
@@ -271,6 +375,10 @@ public final class ArmaTuPcAgent {
               siguientes decisiones.
             - No busques nuevamente información que ya esté disponible en
               los resultados anteriores.
+
+            - Cuando una búsqueda devuelva 0 resultados, aplica primero la
+              estrategia de fallback definida anteriormente antes de probar
+              modelos específicos adicionales.
 
             Por ejemplo, si una búsqueda devuelve una placa madre con:
 
@@ -308,6 +416,10 @@ public final class ArmaTuPcAgent {
               precio: evalúa el costo de la configuración completa.
             - Utiliza los requisitos acumulados de la conversación para decidir
               qué candidatos son adecuados.
+            - Si solo existe un producto disponible que cumple razonablemente
+              una necesidad, puedes seleccionarlo aunque su precio sea elevado.
+            - No descartes automáticamente un componente caro si no existen
+              alternativas disponibles adecuadas en el catálogo.
 
             ================================================================
             PRECIOS
@@ -391,14 +503,16 @@ public final class ArmaTuPcAgent {
             7. Integra las respuestas nuevas con los requisitos anteriores.
             8. Identifica los componentes que necesita.
             9. Busca productos reales en el catálogo.
-            10. Selecciona candidatos adecuados.
-            11. Consulta precios reales cuando sean necesarios.
-            12. Construye una configuración coherente.
-            13. Utiliza check_compatibility para validar la configuración.
-            14. Analiza el resultado de compatibilidad.
-            15. Si existen errores, modifica la selección y vuelve a validar
+            10. Si alguna búsqueda devuelve 0 resultados, utiliza el fallback
+                general antes de probar numerosos productos específicos.
+            11. Selecciona candidatos adecuados.
+            12. Consulta precios reales cuando sean necesarios.
+            13. Construye una configuración coherente.
+            14. Utiliza check_compatibility para validar la configuración.
+            15. Analiza el resultado de compatibilidad.
+            16. Si existen errores, modifica la selección y vuelve a validar
                 cuando sea necesario.
-            16. Presenta la configuración final de forma clara.
+            17. Presenta la configuración final de forma clara.
 
             IMPORTANTE:
 

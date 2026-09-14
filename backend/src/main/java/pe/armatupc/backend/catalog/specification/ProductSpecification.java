@@ -41,9 +41,6 @@ public final class ProductSpecification {
              * =====================================================
              * CONVERSIÓN DE JSONB A TEXT
              * =====================================================
-             *
-             * Permite buscar dentro de specifications sin aplicar
-             * LOWER directamente sobre una columna JSONB.
              */
             @SuppressWarnings("unchecked")
             JpaExpression<String> specificationsText = ((JpaExpression<?>) root.get("specifications"))
@@ -55,27 +52,7 @@ public final class ProductSpecification {
              * =====================================================
              * DETECTAR CATEGORÍA
              * =====================================================
-             *
-             * SearchProductsTool normalmente genera consultas como:
-             *
-             * CPU Ryzen 5
-             * GPU RTX 5070
-             * RAM DDR5
-             * MOTHERBOARD AM5
-             * PSU 750W
-             * CASE ATX
-             * REFRIGERACION CPU AM5
-             *
-             * La categoría se busca exclusivamente en category.name.
-             *
-             * Los demás términos se buscan en:
-             *
-             * - nombre
-             * - SKU
-             * - marca
-             * - specifications
              */
-
             String category = detectCategory(normalizedQuery);
 
             String remainingQuery = removeCategory(normalizedQuery, category);
@@ -85,7 +62,6 @@ public final class ProductSpecification {
              * PREDICADOS
              * =====================================================
              */
-
             List<jakarta.persistence.criteria.Predicate> predicates = new ArrayList<>();
 
             /*
@@ -93,7 +69,6 @@ public final class ProductSpecification {
              * CATEGORÍA
              * -----------------------------------------------------
              */
-
             if (category != null) {
 
                 predicates.add(
@@ -108,7 +83,6 @@ public final class ProductSpecification {
              * TÉRMINOS RESTANTES
              * -----------------------------------------------------
              */
-
             if (!remainingQuery.isBlank()) {
 
                 String[] remainingTerms = remainingQuery.split("\\s+");
@@ -126,7 +100,6 @@ public final class ProductSpecification {
                      * CAMPOS DIRECTOS
                      * =================================================
                      */
-
                     var directSearch = cb.or(
 
                             cb.like(
@@ -149,27 +122,45 @@ public final class ProductSpecification {
 
                     /*
                      * =================================================
-                     * ESPECIFICACIONES
-                     * =================================================
-                     */
-
-                    var specificationSearch = cb.like(
-                            specificationsLower,
-                            search);
-
-                    /*
-                     * =================================================
-                     * TÉRMINO
+                     * NÚMEROS CORTOS
                      * =================================================
                      *
-                     * El término puede aparecer en cualquiera de
-                     * los campos relevantes.
+                     * Evitamos buscar números como 5, 7, 9 dentro
+                     * de specifications.
+                     *
+                     * Esto evita:
+                     *
+                     * "Ryzen 7"
+                     *
+                     * coincidiendo con:
+                     *
+                     * Ryzen 5 5500
+                     * 7 nm
                      */
+                    boolean shortNumericToken = term.matches("\\d+")
+                            && term.length() <= 2;
 
-                    predicates.add(
-                            cb.or(
-                                    directSearch,
-                                    specificationSearch));
+                    if (shortNumericToken) {
+
+                        predicates.add(
+                                directSearch);
+
+                    } else {
+
+                        /*
+                         * =================================================
+                         * ESPECIFICACIONES
+                         * =================================================
+                         */
+                        var specificationSearch = cb.like(
+                                specificationsLower,
+                                search);
+
+                        predicates.add(
+                                cb.or(
+                                        directSearch,
+                                        specificationSearch));
+                    }
                 }
             }
 
@@ -178,7 +169,6 @@ public final class ProductSpecification {
              * RESULTADO
              * =====================================================
              */
-
             if (predicates.isEmpty()) {
                 return null;
             }
