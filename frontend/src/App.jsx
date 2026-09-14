@@ -14,6 +14,30 @@ import ChatbotWindow from "./components/chatbot/ChatbotWindow";
 function App() {
   const [chatbotOpen, setChatbotOpen] = useState(false);
 
+  const initialMessages = [
+    {
+      id: 1,
+      sender: "bot",
+      message:
+        "¡Hola! 👋 Soy el asistente de ArmaTuPC. Puedo ayudarte a encontrar los componentes ideales para tu PC según tu presupuesto y necesidades.",
+    },
+    {
+      id: 2,
+      sender: "bot",
+      message: "¿Qué estás buscando?",
+    },
+  ];
+
+  const [chatbotMessages, setChatbotMessages] =
+    useState(initialMessages);
+
+  const [conversationId, setConversationId] = useState(null);
+
+  const handleNewConversation = () => {
+    setChatbotMessages(initialMessages);
+    setConversationId(null);
+  };
+
   return (
     <BrowserRouter>
       <Routes>
@@ -54,6 +78,11 @@ function App() {
       {chatbotOpen && (
         <ChatbotWindow
           onClose={() => setChatbotOpen(false)}
+          messages={chatbotMessages}
+          setMessages={setChatbotMessages}
+          conversationId={conversationId}
+          setConversationId={setConversationId}
+          onNewConversation={handleNewConversation}
         />
       )}
 

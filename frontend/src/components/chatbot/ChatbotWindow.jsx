@@ -2,21 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import ChatMessage from "./ChatMessage";
 import ChatInput from "./ChatInput";
 
-function ChatbotWindow({ onClose }) {
-    const [messages, setMessages] = useState([
-        {
-            id: 1,
-            sender: "bot",
-            message:
-                "¡Hola! 👋 Soy el asistente de ArmaTuPC. Puedo ayudarte a encontrar los componentes ideales para tu PC según tu presupuesto y necesidades.",
-        },
-        {
-            id: 2,
-            sender: "bot",
-            message: "¿Qué estás buscando?",
-        },
-    ]);
-
+function ChatbotWindow({
+    onClose,
+    messages,
+    setMessages,
+    conversationId,
+    setConversationId,
+    onNewConversation,
+}) {
     const [isTyping, setIsTyping] = useState(false);
 
     const messagesEndRef = useRef(null);
@@ -27,7 +20,7 @@ function ChatbotWindow({ onClose }) {
         });
     }, [messages, isTyping]);
 
-    const handleSendMessage = (message) => {
+    const handleSendMessage = async (message) => {
         const userMessage = {
             id: Date.now(),
             sender: "user",
@@ -37,67 +30,75 @@ function ChatbotWindow({ onClose }) {
         setMessages((prev) => [...prev, userMessage]);
         setIsTyping(true);
 
-        setTimeout(() => {
+        try {
+            const response = await fetch(
+                "http://localhost:8080/api/ai/chat",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        conversationId: conversationId,
+                        message: message,
+                    }),
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error(
+                    `Error del servidor: ${response.status}`
+                );
+            }
+
+            const data = await response.json();
+
+            console.log("Respuesta del backend:", data);
+
+            if (data.conversationId) {
+                setConversationId(data.conversationId);
+            }
+
             const botResponse = {
                 id: Date.now() + 1,
                 sender: "bot",
-                message: getBotResponse(message),
+                message:
+                    data.message ||
+                    "No pude obtener una respuesta del asistente.",
             };
 
             setMessages((prev) => [...prev, botResponse]);
+
+        } catch (error) {
+            console.error(
+                "Error al comunicarse con ArmaTuPC:",
+                error
+            );
+
+            const errorMessage = {
+                id: Date.now() + 1,
+                sender: "bot",
+                message:
+                    "Lo siento 😔, ocurrió un problema al conectarme con el asistente. Inténtalo nuevamente.",
+            };
+
+            setMessages((prev) => [...prev, errorMessage]);
+
+        } finally {
             setIsTyping(false);
-        }, 800);
-    };
-
-    const getBotResponse = (message) => {
-        const text = message.toLowerCase();
-
-        if (
-            text.includes("gaming") ||
-            text.includes("jugar") ||
-            text.includes("juegos")
-        ) {
-            return "¡Genial! 🎮 Puedo ayudarte a armar una PC para gaming. ¿Cuál es tu presupuesto aproximado?";
         }
-
-        if (
-            text.includes("trabajo") ||
-            text.includes("oficina") ||
-            text.includes("trabajar")
-        ) {
-            return "Perfecto 💼. ¿Qué tipo de trabajo realizarás? Por ejemplo, oficina, programación, diseño, edición o arquitectura.";
-        }
-
-        if (
-            text.includes("programación") ||
-            text.includes("programar") ||
-            text.includes("desarrollo")
-        ) {
-            return "¡Perfecto! 💻 Para programación podemos buscar una configuración equilibrada. ¿Cuál es tu presupuesto aproximado?";
-        }
-
-        if (
-            text.includes("diseño") ||
-            text.includes("edición") ||
-            text.includes("render")
-        ) {
-            return "¡Excelente! 🎨 Para diseño y edición necesitaremos considerar especialmente el procesador, memoria RAM y tarjeta gráfica. ¿Cuál es tu presupuesto?";
-        }
-
-        if (
-            text.includes("pc") ||
-            text.includes("computadora") ||
-            text.includes("armar") ||
-            text.includes("configuración")
-        ) {
-            return "¡Perfecto! 🖥️ Te ayudaré a encontrar una configuración adecuada. ¿Para qué utilizarás principalmente tu PC?";
-        }
-
-        return "Entiendo 👍. Cuéntame un poco más sobre lo que necesitas y te ayudaré a encontrar la configuración adecuada.";
     };
 
     const handleQuickOption = (option) => {
         handleSendMessage(option);
+    };
+
+    const handleNewChat = () => {
+        if (isTyping) {
+            return;
+        }
+
+        onNewConversation();
     };
 
     return (
@@ -123,13 +124,27 @@ function ChatbotWindow({ onClose }) {
 
                 </div>
 
-                <button
-                    className="chatbot-close"
-                    onClick={onClose}
-                    aria-label="Cerrar chatbot"
-                >
-                    ×
-                </button>
+                <div className="chatbot-header-actions">
+
+                    <button
+                        className="chatbot-new-chat"
+                        onClick={handleNewChat}
+                        disabled={isTyping}
+                        aria-label="Nueva conversación"
+                        title="Nueva conversación"
+                    >
+                        ↻
+                    </button>
+
+                    <button
+                        className="chatbot-close"
+                        onClick={onClose}
+                        aria-label="Cerrar chatbot"
+                    >
+                        ×
+                    </button>
+
+                </div>
 
             </div>
 
@@ -147,33 +162,36 @@ function ChatbotWindow({ onClose }) {
 
 
                 {/* OPCIONES RÁPIDAS */}
-                {messages.length === 2 && !isTyping && (
+                {!isTyping && messages.length <= 2 && (
                     <div className="chatbot-quick-options">
-
                         <button
-                            onClick={() => handleQuickOption("Quiero armar una PC gaming")}
+                            type="button"
+                            onClick={() =>
+                                handleQuickOption("Quiero armar una PC")
+                            }
                         >
-                            🎮 PC Gaming
+                            💻 Armar una PC
                         </button>
 
                         <button
-                            onClick={() => handleQuickOption("Quiero una PC para trabajo")}
+                            type="button"
+                            onClick={() =>
+                                handleQuickOption("Quiero buscar un componente")
+                            }
                         >
-                            💼 Trabajo
+                            🔎 Buscar un componente
                         </button>
 
                         <button
-                            onClick={() => handleQuickOption("Quiero una PC para programación")}
+                            type="button"
+                            onClick={() =>
+                                handleQuickOption(
+                                    "Quiero consultar la compatibilidad de unos componentes"
+                                )
+                            }
                         >
-                            💻 Programación
+                            🔧 Consultar compatibilidad
                         </button>
-
-                        <button
-                            onClick={() => handleQuickOption("Quiero una PC para diseño y edición")}
-                        >
-                            🎨 Diseño / Edición
-                        </button>
-
                     </div>
                 )}
 

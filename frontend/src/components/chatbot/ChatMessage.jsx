@@ -1,3 +1,6 @@
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+
 function ChatMessage({ message, sender }) {
     const isBot = sender === "bot";
 
@@ -11,10 +14,15 @@ function ChatMessage({ message, sender }) {
             )}
 
             <div
-                className={`chat-message ${isBot ? "bot-message" : "user-message"
-                    }`}
+                className={`chat-message ${isBot ? "bot-message" : "user-message"}`}
             >
-                {message}
+                {isBot ? (
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                        {message}
+                    </ReactMarkdown>
+                ) : (
+                    message
+                )}
             </div>
 
         </div>
