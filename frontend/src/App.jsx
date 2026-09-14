@@ -11,32 +11,18 @@ import SavedBuilds from "./pages/SavedBuilds";
 import ChatbotButton from "./components/chatbot/ChatbotButton";
 import ChatbotWindow from "./components/chatbot/ChatbotWindow";
 
+import useChatbotPersistence from "./hooks/useChatbotPersistence";
+
 function App() {
   const [chatbotOpen, setChatbotOpen] = useState(false);
 
-  const initialMessages = [
-    {
-      id: 1,
-      sender: "bot",
-      message:
-        "¡Hola! 👋 Soy el asistente de ArmaTuPC. Puedo ayudarte a encontrar los componentes ideales para tu PC según tu presupuesto y necesidades.",
-    },
-    {
-      id: 2,
-      sender: "bot",
-      message: "¿Qué estás buscando?",
-    },
-  ];
-
-  const [chatbotMessages, setChatbotMessages] =
-    useState(initialMessages);
-
-  const [conversationId, setConversationId] = useState(null);
-
-  const handleNewConversation = () => {
-    setChatbotMessages(initialMessages);
-    setConversationId(null);
-  };
+  const {
+    chatbotMessages,
+    setChatbotMessages,
+    conversationId,
+    setConversationId,
+    handleNewConversation,
+  } = useChatbotPersistence();
 
   return (
     <BrowserRouter>
@@ -88,9 +74,10 @@ function App() {
 
       <ChatbotButton
         isOpen={chatbotOpen}
-        onClick={() => setChatbotOpen((prev) => !prev)}
+        onClick={() =>
+          setChatbotOpen((previous) => !previous)
+        }
       />
-
     </BrowserRouter>
   );
 }

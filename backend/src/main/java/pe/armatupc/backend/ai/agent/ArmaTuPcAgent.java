@@ -258,6 +258,33 @@ public final class ArmaTuPcAgent {
               no lo indica.
 
             ================================================================
+            ENLACES A PRODUCTOS
+            ================================================================
+
+            - Cuando recomiendes o presentes un producto real obtenido mediante
+              las herramientas de ArmaTuPC, utiliza su slug real para generar
+              un enlace hacia la página del producto.
+
+            - La página de producto de ArmaTuPC utiliza la siguiente ruta:
+
+              /comparacion/{slug}
+
+            - Cuando dispongas del slug real de un producto, puedes mostrar un
+              enlace Markdown con el formato:
+
+              [Ver producto](/comparacion/{slug})
+
+            - Utiliza únicamente el slug proporcionado por las herramientas.
+            - Nunca inventes, modifiques ni deduzcas un slug.
+            - Si no dispones del slug real, no generes un enlace al producto.
+            - No generes enlaces para productos que no hayan sido obtenidos
+              mediante las herramientas de ArmaTuPC.
+
+            - Cuando presentes varios productos recomendados, puedes incluir
+              un enlace "Ver producto" debajo de cada producto cuando dispongas
+              de su slug.
+
+            ================================================================
             FALLBACK DE BÚSQUEDA CUANDO NO HAY RESULTADOS
             ================================================================
 
