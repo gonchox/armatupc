@@ -8,9 +8,111 @@ import pe.armatupc.backend.store.entity.Listing;
 import jakarta.persistence.criteria.JoinType;
 import jakarta.persistence.criteria.Subquery;
 
+import org.hibernate.query.criteria.JpaExpression;
+
 public final class ProductSpecification {
 
     private ProductSpecification() {
+    }
+
+    // =========================================================
+    // BÚSQUEDA GENERAL
+    // =========================================================
+
+    public static Specification<Product> hasSearchQuery(String query) {
+
+        return (root, queryBuilder, cb) -> {
+
+            if (query == null || query.isBlank()) {
+                return null;
+            }
+
+            String[] terms = query
+                    .trim()
+                    .toLowerCase()
+                    .split("\\s+");
+
+            var predicates = new java.util.ArrayList<jakarta.persistence.criteria.Predicate>();
+
+            /*
+             * Convertimos el JSONB a TEXT usando la API de Hibernate.
+             *
+             * Esto genera conceptualmente:
+             *
+             * CAST(p.specifications AS varchar)
+             *
+             * y permite hacer:
+             *
+             * LOWER(CAST(p.specifications AS varchar))
+             *
+             * sin intentar hacer LOWER directamente sobre JSONB.
+             */
+
+            @SuppressWarnings("unchecked")
+            JpaExpression<String> specificationsText = ((JpaExpression<?>) root.get("specifications"))
+                    .cast(String.class);
+
+            var specificationsLower = cb.lower(specificationsText);
+
+            for (String term : terms) {
+
+                if (term.isBlank()) {
+                    continue;
+                }
+
+                String search = "%" + term + "%";
+
+                // =====================================================
+                // CAMPOS GENERALES
+                // =====================================================
+
+                var generalSearch = cb.or(
+                        cb.like(
+                                cb.lower(root.get("name")),
+                                search),
+
+                        cb.like(
+                                cb.lower(root.get("sku")),
+                                search),
+
+                        cb.like(
+                                cb.lower(root.get("brand").get("name")),
+                                search),
+
+                        cb.like(
+                                cb.lower(root.get("category").get("name")),
+                                search));
+
+                // =====================================================
+                // ESPECIFICACIONES JSONB
+                // =====================================================
+
+                var specificationsSearch = cb.like(
+                        specificationsLower,
+                        search);
+
+                // =====================================================
+                // TÉRMINO ACTUAL
+                // =====================================================
+
+                predicates.add(
+                        cb.or(
+                                generalSearch,
+                                specificationsSearch));
+            }
+
+            if (predicates.isEmpty()) {
+                return null;
+            }
+
+            // =========================================================
+            // TODOS LOS TÉRMINOS DEBEN CUMPLIRSE
+            // =========================================================
+
+            return cb.and(
+                    predicates.toArray(
+                            new jakarta.persistence.criteria.Predicate[0]));
+        };
     }
 
     // =========================================================
@@ -80,9 +182,11 @@ public final class ProductSpecification {
                     cb.equal(
                             listing.get("product").get("id"),
                             root.get("id")),
+
                     cb.greaterThanOrEqualTo(
                             listing.get("price"),
                             minPrice),
+
                     cb.isTrue(
                             listing.get("active")));
 
@@ -112,9 +216,11 @@ public final class ProductSpecification {
                     cb.equal(
                             listing.get("product").get("id"),
                             root.get("id")),
+
                     cb.lessThanOrEqualTo(
                             listing.get("price"),
                             maxPrice),
+
                     cb.isTrue(
                             listing.get("active")));
 
@@ -145,8 +251,10 @@ public final class ProductSpecification {
                     cb.equal(
                             listing.get("product").get("id"),
                             root.get("id")),
+
                     cb.isTrue(
                             listing.get("active")),
+
                     cb.isTrue(
                             listing.get("available")));
 

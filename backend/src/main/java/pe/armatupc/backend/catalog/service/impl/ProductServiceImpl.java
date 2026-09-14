@@ -181,7 +181,7 @@ public class ProductServiceImpl implements ProductService {
 
                 Specification<Product> specification = Specification
                                 .where(ProductSpecification.isActive())
-                                .and(ProductSpecification.hasName(filter.getQuery()))
+                                .and(ProductSpecification.hasSearchQuery(filter.getQuery()))
                                 .and(ProductSpecification.hasBrand(filter.getBrand()))
                                 .and(ProductSpecification.hasCategory(filter.getCategory()))
                                 .and(ProductSpecification.hasMinPrice(filter.getMinPrice()))
@@ -251,7 +251,7 @@ public class ProductServiceImpl implements ProductService {
 
                 Specification<Product> specification = Specification
                                 .where(ProductSpecification.isActive())
-                                .and(ProductSpecification.hasName(filter.getQuery()))
+                                .and(ProductSpecification.hasSearchQuery(filter.getQuery()))
                                 .and(ProductSpecification.hasBrand(filter.getBrand()))
                                 .and(ProductSpecification.hasCategory(filter.getCategory()))
                                 .and(ProductSpecification.hasMinPrice(filter.getMinPrice()))
