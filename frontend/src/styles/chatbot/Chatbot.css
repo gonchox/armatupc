@@ -728,3 +728,34 @@
         padding: 6px 7px;
     }
 }
+
+/* =========================================================
+   BOTÓN AGREGAR AL BUILDER
+   ========================================================= */
+
+.chatbot-build-action {
+    display: flex;
+    justify-content: flex-start;
+    margin-left: 42px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.chatbot-add-builder-button {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.chatbot-add-builder-button:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+}
+
+.chatbot-add-builder-button:active {
+    transform: translateY(0);
+}

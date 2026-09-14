@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import ChatMessage from "./ChatMessage";
 import ChatInput from "./ChatInput";
+
+import { saveBuild } from "../../utils/builder/buildStorage";
 
 function ChatbotWindow({
     onClose,
@@ -13,6 +17,8 @@ function ChatbotWindow({
     const [isTyping, setIsTyping] = useState(false);
 
     const messagesEndRef = useRef(null);
+
+    const navigate = useNavigate();
 
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({
@@ -53,10 +59,15 @@ function ChatbotWindow({
 
             const data = await response.json();
 
-            console.log("Respuesta del backend:", data);
+            console.log(
+                "Respuesta del backend:",
+                data
+            );
 
             if (data.conversationId) {
-                setConversationId(data.conversationId);
+                setConversationId(
+                    data.conversationId
+                );
             }
 
             const botResponse = {
@@ -65,9 +76,16 @@ function ChatbotWindow({
                 message:
                     data.message ||
                     "No pude obtener una respuesta del asistente.",
+
+                // Guardamos la recomendación estructurada
+                recommendedBuild:
+                    data.recommendedBuild || null,
             };
 
-            setMessages((prev) => [...prev, botResponse]);
+            setMessages((prev) => [
+                ...prev,
+                botResponse,
+            ]);
 
         } catch (error) {
             console.error(
@@ -82,18 +100,61 @@ function ChatbotWindow({
                     "Lo siento 😔, ocurrió un problema al conectarme con el asistente. Inténtalo nuevamente.",
             };
 
-            setMessages((prev) => [...prev, errorMessage]);
+            setMessages((prev) => [
+                ...prev,
+                errorMessage,
+            ]);
 
         } finally {
             setIsTyping(false);
         }
     };
 
+    // =========================================================
+    // AGREGAR RECOMENDACIÓN AL BUILDER
+    // =========================================================
+
+    const handleAddToBuilder = (recommendedBuild) => {
+
+        if (!recommendedBuild) {
+            console.warn(
+                "No existe un build recomendado para agregar."
+            );
+
+            return;
+        }
+
+        console.log(
+            "Agregando build recomendado al Builder:",
+            recommendedBuild
+        );
+
+        // Guardamos la configuración recomendada
+        saveBuild(recommendedBuild);
+
+        // Cerramos el chatbot
+        onClose();
+
+        // Vamos al Builder
+        navigate("/builder");
+    };
+
+
+    // =========================================================
+    // OPCIONES RÁPIDAS
+    // =========================================================
+
     const handleQuickOption = (option) => {
         handleSendMessage(option);
     };
 
+
+    // =========================================================
+    // NUEVA CONVERSACIÓN
+    // =========================================================
+
     const handleNewChat = () => {
+
         if (isTyping) {
             return;
         }
@@ -101,10 +162,14 @@ function ChatbotWindow({
         onNewConversation();
     };
 
+
     return (
         <div className="chatbot-window">
 
+            {/* ================================================= */}
             {/* HEADER */}
+            {/* ================================================= */}
+
             <div className="chatbot-header">
 
                 <div className="chatbot-header-info">
@@ -114,15 +179,23 @@ function ChatbotWindow({
                     </div>
 
                     <div>
-                        <h3>Asistente ArmaTuPC</h3>
+
+                        <h3>
+                            Asistente ArmaTuPC
+                        </h3>
 
                         <span className="chatbot-online">
+
                             <span className="chatbot-status-dot"></span>
+
                             En línea
+
                         </span>
+
                     </div>
 
                 </div>
+
 
                 <div className="chatbot-header-actions">
 
@@ -135,6 +208,7 @@ function ChatbotWindow({
                     >
                         ↻
                     </button>
+
 
                     <button
                         className="chatbot-close"
@@ -149,77 +223,142 @@ function ChatbotWindow({
             </div>
 
 
+            {/* ================================================= */}
             {/* MENSAJES */}
+            {/* ================================================= */}
+
             <div className="chatbot-messages">
 
                 {messages.map((message) => (
-                    <ChatMessage
+
+                    <div
                         key={message.id}
-                        sender={message.sender}
-                        message={message.message}
-                    />
+                        className="chatbot-message-container"
+                    >
+
+                        <ChatMessage
+                            sender={message.sender}
+                            message={message.message}
+                        />
+
+
+                        {/* ================================================= */}
+                        {/* BUILD RECOMENDADO */}
+                        {/* ================================================= */}
+
+                        {message.sender === "bot" &&
+                            message.recommendedBuild && (
+
+                                <div className="chatbot-build-action">
+
+                                    <button
+                                        type="button"
+                                        className="chatbot-add-builder-button"
+                                        onClick={() =>
+                                            handleAddToBuilder(
+                                                message.recommendedBuild
+                                            )
+                                        }
+                                    >
+                                        Agregar al Builder →
+                                    </button>
+
+                                </div>
+
+                            )}
+
+                    </div>
+
                 ))}
 
 
+                {/* ================================================= */}
                 {/* OPCIONES RÁPIDAS */}
-                {!isTyping && messages.length <= 2 && (
-                    <div className="chatbot-quick-options">
-                        <button
-                            type="button"
-                            onClick={() =>
-                                handleQuickOption("Quiero armar una PC")
-                            }
-                        >
-                            💻 Armar una PC
-                        </button>
+                {/* ================================================= */}
 
-                        <button
-                            type="button"
-                            onClick={() =>
-                                handleQuickOption("Quiero buscar un componente")
-                            }
-                        >
-                            🔎 Buscar un componente
-                        </button>
+                {!isTyping &&
+                    messages.length <= 2 && (
 
-                        <button
-                            type="button"
-                            onClick={() =>
-                                handleQuickOption(
-                                    "Quiero consultar la compatibilidad de unos componentes"
-                                )
-                            }
-                        >
-                            🔧 Consultar compatibilidad
-                        </button>
-                    </div>
-                )}
+                        <div className="chatbot-quick-options">
+
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    handleQuickOption(
+                                        "Quiero armar una PC"
+                                    )
+                                }
+                            >
+                                💻 Armar una PC
+                            </button>
 
 
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    handleQuickOption(
+                                        "Quiero buscar un componente"
+                                    )
+                                }
+                            >
+                                🔎 Buscar un componente
+                            </button>
+
+
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    handleQuickOption(
+                                        "Quiero consultar la compatibilidad de unos componentes"
+                                    )
+                                }
+                            >
+                                🔧 Consultar compatibilidad
+                            </button>
+
+                        </div>
+
+                    )}
+
+
+                {/* ================================================= */}
                 {/* TYPING */}
+                {/* ================================================= */}
+
                 {isTyping && (
+
                     <div className="chat-message-row bot">
 
                         <div className="chatbot-avatar">
                             A
                         </div>
 
+
                         <div className="chat-typing">
+
                             <span></span>
                             <span></span>
                             <span></span>
+
                         </div>
 
                     </div>
+
                 )}
+
 
                 <div ref={messagesEndRef} />
 
             </div>
 
 
+            {/* ================================================= */}
             {/* INPUT */}
-            <ChatInput onSend={handleSendMessage} />
+            {/* ================================================= */}
+
+            <ChatInput
+                onSend={handleSendMessage}
+            />
 
         </div>
     );
