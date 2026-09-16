@@ -53,82 +53,34 @@
 ========================================================= */
 
 .logo {
-
     display: flex;
-
     align-items: center;
+    justify-content: flex-start;
 
-    gap: 11px;
+    width: 210px;
+    height: 78px;
 
     flex-shrink: 0;
 
     border: none;
-
     padding: 0;
+    margin: 0;
 
     background: transparent;
-
-    color: white;
-
-    font-family: inherit;
 
     cursor: pointer;
 }
 
+.logo-image {
+    display: block;
 
-/* =========================================================
-   LOGO MARK
-========================================================= */
+    width: 210px;
+    height: 78px;
 
-.logo-mark {
+    object-fit: contain;
+    object-position: center;
 
-    width: 36px;
-
-    height: 36px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    color: #2563eb;
-
-    font-size: 34px;
-
-    font-weight: 950;
-
-    line-height: 1;
-
-    font-style: italic;
-
-    filter:
-        drop-shadow(0 0 12px rgba(37, 99, 235, 0.55));
-
-}
-
-
-/* =========================================================
-   LOGO TEXT
-========================================================= */
-
-.logo-text {
-
-    color: #f8fafc;
-
-    font-size: 20px;
-
-    font-weight: 800;
-
-    letter-spacing: -0.6px;
-
-}
-
-
-.logo-blue {
-
-    color: #f8fafc;
-
+    pointer-events: none;
 }
 
 

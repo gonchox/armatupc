@@ -77,7 +77,7 @@ function Home() {
 
                     <div className="hero-badge">
 
-                        <span className="hero-badge-dot"></span>
+
 
                         COMPARA. AHORRA. DECIDE.
 
@@ -124,7 +124,8 @@ function Home() {
                     >
 
                         <span className="hero-button-icon">
-                            ◇
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor-pc"><path d="M10 15H4a2 2 0 01-2-2V7a2 2 0 012-2h6" /><path d="M10 19H5" /><path d="M14 11h8" /><path d="M14 7h8" /><path d="M18 17h.01" /><path d="M9 19v-4" /><rect x="14" y="3" width="8" height="18" rx="1" /></svg>
+
                         </span>
 
                         <span>
@@ -132,7 +133,20 @@ function Home() {
                         </span>
 
                         <span className="hero-arrow">
-                            →
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                strokeWidth={1.5}
+                                stroke="currentColor"
+                                className="size-6"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3"
+                                />
+                            </svg>
                         </span>
 
                     </Link>
@@ -255,17 +269,7 @@ function Home() {
 
                                 <div className="home-benefit-icon home-benefit-icon-lightning">
 
-                                    <svg
-                                        viewBox="0 0 64 64"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                    >
-
-                                        <path
-                                            d="M36 4L12 36H28L24 60L52 24H35L36 4Z"
-                                            fill="currentColor"
-                                        />
-
-                                    </svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-fast-forward"><path d="M12 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 12 18z" /><path d="M2 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 2 18z" /></svg>
 
                                 </div>
 

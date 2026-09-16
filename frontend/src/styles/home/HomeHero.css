@@ -341,18 +341,20 @@
 
 
 .hero-arrow {
-    font-size: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-    margin-left: 4px;
-
-    transition:
-        transform 0.25s ease;
+.hero-arrow svg {
+    width: 24px;
+    height: 24px;
 }
 
 
 .hero-button:hover .hero-arrow {
     transform:
-        translateX(5px);
+        translateX(2px);
 }
 
 

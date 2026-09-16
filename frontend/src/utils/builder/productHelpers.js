@@ -101,14 +101,21 @@ export const getProductAvailability = (
         return null;
     }
 
-
     return (
         product.availability ??
         product.stockStatus ??
+        product.available ??
         product.stock ??
+        product.selectedOffer?.availability ??
+        product.selectedOffer?.stockStatus ??
+        product.selectedOffer?.available ??
+        product.selectedOffer?.stock ??
+        product.bestPrice?.availability ??
+        product.bestPrice?.stockStatus ??
+        product.bestPrice?.available ??
+        product.bestPrice?.stock ??
         null
     );
-
 };
 
 
@@ -146,14 +153,18 @@ export const getProductStock = (
         return null;
     }
 
-
     return (
         product.stock ??
         product.stockQuantity ??
         product.quantity ??
+        product.selectedOffer?.stock ??
+        product.selectedOffer?.stockQuantity ??
+        product.selectedOffer?.quantity ??
+        product.bestPrice?.stock ??
+        product.bestPrice?.stockQuantity ??
+        product.bestPrice?.quantity ??
         null
     );
-
 };
 
 

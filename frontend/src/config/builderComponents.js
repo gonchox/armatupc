@@ -8,7 +8,7 @@ export const mainComponents = [
         key: "cpu",
         name: "CPU",
         description: "Procesador",
-        icon: "🧠",
+        icon: "/images/cpu-icon.png",
         selectorType: "cpu"
     },
 
@@ -16,7 +16,7 @@ export const mainComponents = [
         key: "cooler",
         name: "CPU Cooler",
         description: "Refrigeración",
-        icon: "❄️",
+        icon: "/images/cooler-icon.png",
         selectorType: "cpu-cooler"
     },
 
@@ -24,7 +24,7 @@ export const mainComponents = [
         key: "motherboard",
         name: "Motherboard",
         description: "Placa madre",
-        icon: "🖥️",
+        icon: "/images/mb-icon.png",
         selectorType: "motherboard"
     },
 
@@ -32,7 +32,7 @@ export const mainComponents = [
         key: "memory",
         name: "Memoria",
         description: "RAM",
-        icon: "💾",
+        icon: "/images/ram-icon.png",
         selectorType: "memoria",
         multiple: true
     },
@@ -41,7 +41,7 @@ export const mainComponents = [
         key: "storage",
         name: "Almacenamiento",
         description: "SSD / NVMe",
-        icon: "💿",
+        icon: "/images/ssd-icon.png",
         selectorType: "storage",
         multiple: true
     },
@@ -50,7 +50,7 @@ export const mainComponents = [
         key: "gpu",
         name: "Video Card",
         description: "Tarjeta gráfica",
-        icon: "🎮",
+        icon: "/images/gpu-icon.png",
         selectorType: "video-card"
     },
 
@@ -58,7 +58,7 @@ export const mainComponents = [
         key: "case",
         name: "Case",
         description: "Gabinete",
-        icon: "🖥️",
+        icon: "/images/case-icon.png",
         selectorType: "case"
     },
 
@@ -66,7 +66,7 @@ export const mainComponents = [
         key: "psu",
         name: "Power Supply",
         description: "Fuente de poder",
-        icon: "⚡",
+        icon: "/images/psu-icon.png",
         selectorType: "power-supply"
     }
 

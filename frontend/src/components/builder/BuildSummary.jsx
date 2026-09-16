@@ -293,7 +293,7 @@ function BuildSummary({
 
             >
 
-                💾 Guardar configuración
+                Guardar configuración
 
             </button>
 

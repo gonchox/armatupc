@@ -527,14 +527,17 @@ function ChatbotWindow({
                 <div className="chatbot-header-info">
 
                     <div className="chatbot-header-avatar">
-                        A
+                        <img
+                            src="/images/avatar.webp"
+                            alt="ARMI"
+                        />
                     </div>
 
 
                     <div>
 
                         <h3>
-                            Asistente ArmaTuPC
+                            Xira
                         </h3>
 
 

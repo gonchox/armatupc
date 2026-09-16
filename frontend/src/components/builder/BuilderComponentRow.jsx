@@ -77,8 +77,8 @@ function BuilderComponentRow({
         <article
 
             className={`component-row ${hasProducts
-                    ? "component-selected"
-                    : ""
+                ? "component-selected"
+                : ""
                 } ${isOptional
                     ? "optional-component-row"
                     : ""
@@ -117,9 +117,15 @@ function BuilderComponentRow({
             ================================================= */}
 
             <div className="component-icon">
-
-                {component.icon}
-
+                {typeof component.icon === "string" &&
+                    component.icon.startsWith("/images/") ? (
+                    <img
+                        src={component.icon}
+                        alt={component.name}
+                    />
+                ) : (
+                    component.icon
+                )}
             </div>
 
 

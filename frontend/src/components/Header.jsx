@@ -4,6 +4,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import "../styles/Header.css";
 import "../styles/ProductsDropdown.css";
 
+
 function Header() {
 
     const navigate = useNavigate();
@@ -120,22 +121,13 @@ function Header() {
                     type="button"
                     className="logo"
                     onClick={() => goTo("/")}
+                    aria-label="ArmaTuPC"
                 >
-
-                    <span className="logo-mark">
-                        A
-                    </span>
-
-                    <span className="logo-text">
-
-                        <span className="logo-blue">
-                            Arma
-                        </span>
-
-                        TuPC
-
-                    </span>
-
+                    <img
+                        src="/images/logo-final.webp"
+                        alt="ArmaTuPC"
+                        className="logo-image"
+                    />
                 </button>
 
 
@@ -225,7 +217,10 @@ function Header() {
                                         >
 
                                             <span className="product-menu-icon">
-                                                ◈
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 0 0 2.25-2.25V6.75a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25Zm.75-12h9v9h-9v-9Z" />
+                                                </svg>
+
                                             </span>
 
                                             <span>
@@ -247,7 +242,7 @@ function Header() {
                                         >
 
                                             <span className="product-menu-icon">
-                                                ◇
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-fan"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z" /><path d="M12 12v.01" /></svg>
                                             </span>
 
                                             <span>
@@ -269,7 +264,7 @@ function Header() {
                                         >
 
                                             <span className="product-menu-icon">
-                                                ▣
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-kanban"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M8 7v7" /><path d="M12 7v4" /><path d="M16 7v9" /></svg>
                                             </span>
 
                                             <span>
@@ -291,7 +286,7 @@ function Header() {
                                         >
 
                                             <span className="product-menu-icon">
-                                                ▤
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-memory-stick"><path d="M12 12v-2" /><path d="M12 18v-2" /><path d="M16 12v-2" /><path d="M16 18v-2" /><path d="M2 11h1.5" /><path d="M20 18v-2" /><path d="M20.5 11H22" /><path d="M4 18v-2" /><path d="M8 12v-2" /><path d="M8 18v-2" /><rect x="2" y="6" width="20" height="10" rx="2" /></svg>
                                             </span>
 
                                             <span>
@@ -313,7 +308,7 @@ function Header() {
                                         >
 
                                             <span className="product-menu-icon">
-                                                ▰
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gpu"><path d="M2 17h18a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H2" /><path d="M2 21V3" /><path d="M7 17v3a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-3" /><circle cx="16" cy="11" r="2" /><circle cx="8" cy="11" r="2" /></svg>
                                             </span>
 
                                             <span>
@@ -335,7 +330,7 @@ function Header() {
                                         >
 
                                             <span className="product-menu-icon">
-                                                ▱
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hard-drive"><path d="M10 16h.01" /><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /><path d="M21.946 12.013H2.054" /><path d="M6 16h.01" /></svg>
                                             </span>
 
                                             <span>
@@ -357,7 +352,10 @@ function Header() {
                                         >
 
                                             <span className="product-menu-icon">
-                                                ⚡
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" />
+                                                </svg>
+
                                             </span>
 
                                             <span>
@@ -379,7 +377,7 @@ function Header() {
                                         >
 
                                             <span className="product-menu-icon">
-                                                ▥
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pc-case"><rect width="14" height="20" x="5" y="2" rx="2" /><path d="M15 14h.01" /><path d="M9 6h6" /><path d="M9 10h6" /></svg>
                                             </span>
 
                                             <span>
@@ -424,8 +422,21 @@ function Header() {
                                             }
                                         >
 
-                                            <span>
-                                                ◉
+                                            <span className="product-menu-icon">
+                                                <svg
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    fill="none"
+                                                    viewBox="0 0 24 24"
+                                                    strokeWidth={1.5}
+                                                    stroke="currentColor"
+                                                    aria-hidden="true"
+                                                >
+                                                    <path
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                        d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25"
+                                                    />
+                                                </svg>
                                             </span>
 
                                             Monitor
@@ -442,8 +453,26 @@ function Header() {
                                             }
                                         >
 
-                                            <span>
-                                                ⌨
+                                            <span className="product-menu-icon">
+                                                <svg
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    fill="none"
+                                                    viewBox="0 0 24 24"
+                                                    strokeWidth={1.5}
+                                                    stroke="currentColor"
+                                                    aria-hidden="true"
+                                                >
+                                                    <path
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                        d="M3.75 6.75A2.25 2.25 0 0 1 6 4.5h12a2.25 2.25 0 0 1 2.25 2.25v10.5A2.25 2.25 0 0 1 18 19.5H6a2.25 2.25 0 0 1-2.25-2.25V6.75Z"
+                                                    />
+                                                    <path
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                        d="M7.5 8.25h.01M10.5 8.25h.01M13.5 8.25h.01M16.5 8.25h.01M7.5 11.25h.01M10.5 11.25h.01M13.5 11.25h.01M16.5 11.25h.01M7.5 14.25h9"
+                                                    />
+                                                </svg>
                                             </span>
 
                                             Teclado
@@ -460,8 +489,9 @@ function Header() {
                                             }
                                         >
 
-                                            <span>
-                                                ◌
+                                            <span className="product-menu-icon">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mouse"><rect x="5" y="2" width="14" height="20" rx="7" /><path d="M12 6v4" /></svg>
+
                                             </span>
 
                                             Mouse
@@ -478,8 +508,11 @@ function Header() {
                                             }
                                         >
 
-                                            <span>
-                                                ⚡
+                                            <span className="product-menu-icon">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" d="M11.412 15.655 9.75 21.75l3.745-4.012M9.257 13.5H3.75l2.659-2.849m2.048-2.194L14.25 2.25 12 10.5h8.25l-4.707 5.043M8.457 8.457 3 3m5.457 5.457 7.086 7.086m0 0L21 21" />
+                                                </svg>
+
                                             </span>
 
                                             UPS
