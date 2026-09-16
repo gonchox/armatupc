@@ -7,8 +7,17 @@ import {
     useNavigate
 } from "react-router-dom";
 
-import Header from "../components/Header";
-import Footer from "../components/Footer";
+import Header
+    from "../components/Header";
+
+import Footer
+    from "../components/Footer";
+
+import LoadBuildModal
+    from "../components/builds/LoadBuildModal";
+
+import DeleteBuildModal
+    from "../components/builds/DeleteBuildModal";
 
 import {
     getSavedBuilds,
@@ -28,6 +37,10 @@ import {
 
 import "../styles/SavedBuilds.css";
 
+import "../styles/builds/LoadBuildModal.css";
+
+import "../styles/builds/DeleteBuildModal.css";
+
 
 /* =========================================================
    SAVED BUILDS
@@ -39,15 +52,51 @@ function SavedBuilds() {
         useNavigate();
 
 
+    /* =====================================================
+       ESTADOS
+    ===================================================== */
+
     const [
         savedBuilds,
         setSavedBuilds
     ] = useState([]);
 
 
-    /* =========================================================
+    /* =====================================================
+       MODAL CARGAR
+    ===================================================== */
+
+    const [
+        showLoadModal,
+        setShowLoadModal
+    ] = useState(false);
+
+
+    const [
+        pendingBuild,
+        setPendingBuild
+    ] = useState(null);
+
+
+    /* =====================================================
+       MODAL ELIMINAR
+    ===================================================== */
+
+    const [
+        showDeleteModal,
+        setShowDeleteModal
+    ] = useState(false);
+
+
+    const [
+        pendingDelete,
+        setPendingDelete
+    ] = useState(null);
+
+
+    /* =====================================================
        CARGAR CONFIGURACIONES
-    ========================================================= */
+    ===================================================== */
 
     useEffect(() => {
 
@@ -58,28 +107,60 @@ function SavedBuilds() {
     }, []);
 
 
-    /* =========================================================
+    /* =====================================================
        ELIMINAR CONFIGURACIÓN
-    ========================================================= */
+    ===================================================== */
 
     const handleDelete =
-        (id) => {
+        (saved) => {
 
-            const confirmed =
-                window.confirm(
-                    "¿Quieres eliminar esta configuración?"
-                );
-
-
-            if (!confirmed) {
-
+            if (!saved) {
                 return;
+            }
 
+            setPendingDelete(
+                saved
+            );
+
+            setShowDeleteModal(
+                true
+            );
+
+        };
+
+
+    /* =====================================================
+       CANCELAR ELIMINACIÓN
+    ===================================================== */
+
+    const handleCancelDelete =
+        () => {
+
+            setShowDeleteModal(
+                false
+            );
+
+            setPendingDelete(
+                null
+            );
+
+        };
+
+
+    /* =====================================================
+       CONFIRMAR ELIMINACIÓN
+    ===================================================== */
+
+    const handleConfirmDelete =
+        () => {
+
+            if (!pendingDelete) {
+                return;
             }
 
 
             deleteSavedBuild(
-                id
+                pendingDelete.id
             );
 
 
@@ -87,12 +168,22 @@ function SavedBuilds() {
                 getSavedBuilds()
             );
 
+
+            setShowDeleteModal(
+                false
+            );
+
+
+            setPendingDelete(
+                null
+            );
+
         };
 
 
-    /* =========================================================
+    /* =====================================================
        CARGAR CONFIGURACIÓN
-    ========================================================= */
+    ===================================================== */
 
     const handleLoad =
         (saved) => {
@@ -130,28 +221,77 @@ function SavedBuilds() {
 
 
             /* =============================================
-               CONFIRMAR REEMPLAZO
+               SI YA EXISTE UNA CONFIGURACIÓN
             ============================================= */
 
             if (hasCurrentBuild) {
 
-                const confirmed =
-                    window.confirm(
+                setPendingBuild(
+                    saved
+                );
 
-                        "Ya tienes una configuración en construcción. " +
-                        "Si cargas esta configuración, la configuración actual será reemplazada. " +
-                        "¿Quieres continuar?"
+                setShowLoadModal(
+                    true
+                );
 
-                    );
-
-
-                if (!confirmed) {
-
-                    return;
-
-                }
+                return;
 
             }
+
+
+            /* =============================================
+               SI NO EXISTE BUILD:
+               CARGAR DIRECTAMENTE
+            ============================================= */
+
+            saveBuild(
+                saved.build
+            );
+
+
+            navigate(
+                "/builder"
+            );
+
+        };
+
+
+    /* =====================================================
+       CANCELAR CARGA
+    ===================================================== */
+
+    const handleCancelLoad =
+        () => {
+
+            setShowLoadModal(
+                false
+            );
+
+            setPendingBuild(
+                null
+            );
+
+        };
+
+
+    /* =====================================================
+       CONFIRMAR CARGA
+    ===================================================== */
+
+    const handleConfirmLoad =
+        () => {
+
+            if (!pendingBuild) {
+
+                return;
+
+            }
+
+
+            console.log(
+                "Cargando configuración guardada:",
+                pendingBuild
+            );
 
 
             /* =============================================
@@ -159,7 +299,21 @@ function SavedBuilds() {
             ============================================= */
 
             saveBuild(
-                saved.build
+                pendingBuild.build
+            );
+
+
+            /* =============================================
+               CERRAR MODAL
+            ============================================= */
+
+            setShowLoadModal(
+                false
+            );
+
+
+            setPendingBuild(
+                null
             );
 
 
@@ -174,9 +328,9 @@ function SavedBuilds() {
         };
 
 
-    /* =========================================================
+    /* =====================================================
        CANTIDAD DE COMPONENTES
-    ========================================================= */
+    ===================================================== */
 
     const getComponentCount =
         (build) => {
@@ -199,13 +353,14 @@ function SavedBuilds() {
         };
 
 
-    /* =========================================================
+    /* =====================================================
        RENDER
-    ========================================================= */
+    ===================================================== */
 
     return (
 
         <div className="saved-builds-wrapper">
+
 
             {/* =================================================
                 HEADER
@@ -225,9 +380,20 @@ function SavedBuilds() {
                     BACKGROUND DECORATION
                 ================================================= */}
 
-                <div className="saved-builds-orb saved-builds-orb-one"></div>
+                <div
+                    className="
+                        saved-builds-orb
+                        saved-builds-orb-one
+                    "
+                ></div>
 
-                <div className="saved-builds-orb saved-builds-orb-two"></div>
+
+                <div
+                    className="
+                        saved-builds-orb
+                        saved-builds-orb-two
+                    "
+                ></div>
 
 
                 <div className="saved-builds-content">
@@ -284,6 +450,7 @@ function SavedBuilds() {
                         savedBuilds.length === 0 && (
 
                             <section className="saved-builds-empty">
+
 
                                 <div className="saved-builds-empty-glow"></div>
 
@@ -496,9 +663,12 @@ function SavedBuilds() {
                                                             <div className="saved-build-progress-bar">
 
                                                                 <span
+
                                                                     style={{
-                                                                        width: `${completion}%`
+                                                                        width:
+                                                                            `${completion}%`
                                                                     }}
+
                                                                 ></span>
 
                                                             </div>
@@ -548,6 +718,10 @@ function SavedBuilds() {
                                                     <div className="saved-build-card-actions">
 
 
+                                                        {/* ================================
+                                                            CARGAR
+                                                        ================================= */}
+
                                                         <button
 
                                                             type="button"
@@ -563,7 +737,23 @@ function SavedBuilds() {
                                                         >
 
                                                             <span>
-                                                                ⚡
+
+                                                                <svg
+                                                                    xmlns="http://www.w3.org/2000/svg"
+                                                                    width="24"
+                                                                    height="24"
+                                                                    viewBox="0 0 24 24"
+                                                                    fill="none"
+                                                                    stroke="currentColor"
+                                                                    strokeWidth="2"
+                                                                    strokeLinecap="round"
+                                                                    strokeLinejoin="round"
+                                                                >
+                                                                    <path d="M12 3v12" />
+                                                                    <path d="m17 8-5-5-5 5" />
+                                                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                                                </svg>
+
                                                             </span>
 
                                                             Cargar
@@ -575,6 +765,10 @@ function SavedBuilds() {
                                                         </button>
 
 
+                                                        {/* ================================
+                                                            ELIMINAR
+                                                        ================================= */}
+
                                                         <button
 
                                                             type="button"
@@ -583,13 +777,26 @@ function SavedBuilds() {
 
                                                             onClick={() =>
                                                                 handleDelete(
-                                                                    saved.id
+                                                                    saved
                                                                 )
                                                             }
 
                                                         >
 
-                                                            ×
+                                                            <svg
+                                                                xmlns="http://www.w3.org/2000/svg"
+                                                                width="24"
+                                                                height="24"
+                                                                viewBox="0 0 24 24"
+                                                                fill="none"
+                                                                stroke="currentColor"
+                                                                strokeWidth="2"
+                                                                strokeLinecap="round"
+                                                                strokeLinejoin="round"
+                                                            >
+                                                                <path d="M18 6 6 18" />
+                                                                <path d="m6 6 12 12" />
+                                                            </svg>
 
                                                         </button>
 
@@ -612,7 +819,62 @@ function SavedBuilds() {
 
             </main>
 
+
             <Footer />
+
+
+            {/* =========================================================
+                MODAL CARGAR CONFIGURACIÓN
+            ========================================================= */}
+
+            {
+                showLoadModal && (
+
+                    <LoadBuildModal
+
+                        savedBuild={
+                            pendingBuild
+                        }
+
+                        onCancel={
+                            handleCancelLoad
+                        }
+
+                        onConfirm={
+                            handleConfirmLoad
+                        }
+
+                    />
+
+                )
+            }
+
+
+            {/* =========================================================
+                MODAL ELIMINAR CONFIGURACIÓN
+            ========================================================= */}
+
+            {
+                showDeleteModal && (
+
+                    <DeleteBuildModal
+
+                        savedBuild={
+                            pendingDelete
+                        }
+
+                        onCancel={
+                            handleCancelDelete
+                        }
+
+                        onConfirm={
+                            handleConfirmDelete
+                        }
+
+                    />
+
+                )
+            }
 
         </div>
 

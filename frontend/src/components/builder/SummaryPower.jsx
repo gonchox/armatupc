@@ -45,8 +45,8 @@ function SummaryPower({
         <div
 
             className={`power-estimate ${psuStatus === "insufficient"
-                    ? "power-estimate-error"
-                    : ""
+                ? "power-estimate-error"
+                : ""
                 }`}
 
         >
@@ -59,7 +59,7 @@ function SummaryPower({
 
                 <span>
 
-                    ⚡ Consumo estimado
+                    Consumo estimado
 
                 </span>
 

@@ -1,0 +1,250 @@
+/* =========================================================
+   LOAD BUILD MODAL
+   ========================================================= */
+
+.replace-build-modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.55);
+
+    backdrop-filter: blur(3px);
+
+    z-index: 9999;
+
+    padding: 20px;
+
+    animation: replaceBuildFadeIn 0.2s ease;
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.replace-build-modal {
+    width: 100%;
+    max-width: 400px;
+
+    background: #ffffff;
+
+    border-radius: 18px;
+
+    padding: 28px;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.25);
+
+    animation: replaceBuildModalIn 0.25s ease;
+}
+
+
+/* =========================================================
+   ICONO
+   ========================================================= */
+
+.replace-build-modal-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 16px;
+
+    border-radius: 50%;
+
+    background: #fff7ed;
+
+    font-size: 25px;
+}
+
+
+/* =========================================================
+   CONTENIDO
+   ========================================================= */
+
+.replace-build-modal-content {
+    text-align: center;
+}
+
+
+.replace-build-modal-content h3 {
+    margin: 0 0 12px;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    color: #1f2937;
+}
+
+
+.replace-build-modal-content p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    color: #4b5563;
+}
+
+
+.replace-build-modal-description {
+    margin-top: 8px !important;
+
+    font-size: 13px !important;
+
+    color: #6b7280 !important;
+}
+
+
+.replace-build-modal-description strong {
+    color: #374151;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   ACCIONES
+   ========================================================= */
+
+.replace-build-modal-actions {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 24px;
+}
+
+
+.replace-build-modal-actions button {
+    flex: 1;
+
+    height: 42px;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        opacity 0.15s ease,
+        background 0.15s ease;
+}
+
+
+.replace-build-modal-actions button:hover {
+    transform: translateY(-1px);
+}
+
+
+.replace-build-modal-actions button:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   CANCELAR
+   ========================================================= */
+
+.replace-build-modal-cancel {
+    border: 1px solid #e5e7eb;
+
+    background: #ffffff;
+
+    color: #374151;
+}
+
+
+.replace-build-modal-cancel:hover {
+    background: #f9fafb;
+}
+
+
+/* =========================================================
+   CONFIRMAR
+   ========================================================= */
+
+.replace-build-modal-confirm {
+    border: none;
+
+    background: #111827;
+
+    color: #ffffff;
+}
+
+
+.replace-build-modal-confirm:hover {
+    opacity: 0.9;
+}
+
+
+/* =========================================================
+   ANIMACIONES
+   ========================================================= */
+
+@keyframes replaceBuildFadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes replaceBuildModalIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(10px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0) scale(1);
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .replace-build-modal {
+        padding: 22px;
+
+        border-radius: 16px;
+    }
+
+
+    .replace-build-modal-content h3 {
+        font-size: 18px;
+    }
+
+
+    .replace-build-modal-actions button {
+        height: 40px;
+
+        font-size: 13px;
+    }
+
+}

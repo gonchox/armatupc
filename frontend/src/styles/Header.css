@@ -69,6 +69,9 @@
     background: transparent;
 
     cursor: pointer;
+
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .logo-image {
@@ -81,6 +84,9 @@
     object-position: center;
 
     pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
 }
 
 
