@@ -2000,3 +2000,679 @@
     }
 
 }
+
+/* =========================================================
+   BUILDER — RESPONSIVE FINAL OVERRIDE
+   Este bloque debe quedar AL FINAL del archivo
+========================================================= */
+
+/* =========================================================
+   TABLET — hasta 1000px
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .builder-page {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .builder-container {
+        width: calc(100% - 32px);
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 32px 0 60px;
+    }
+
+    /* Header */
+
+    .builder-header {
+        width: 100%;
+        box-sizing: border-box;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        padding: 28px 26px;
+    }
+
+    .builder-header p {
+        max-width: 100%;
+    }
+
+    .builder-status {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        text-align: left;
+    }
+
+    /* IMPORTANTE:
+       Una sola columna */
+    .builder-layout {
+        width: 100%;
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 24px;
+    }
+
+    .builder-components,
+    .build-summary {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .build-summary {
+        position: static !important;
+        top: auto;
+    }
+
+    /* Componentes */
+
+    .component-list {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 0 24px;
+    }
+
+    .component-row {
+        width: 100%;
+        min-width: 0;
+        grid-template-columns: 34px 50px minmax(0, 145px) minmax(0, 1fr) !important;
+        column-gap: 12px;
+        box-sizing: border-box;
+    }
+
+    .component-info {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .component-name,
+    .component-description {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Producto seleccionado */
+
+    .component-row.component-selected {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .component-row.component-selected .selected-products-container {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .component-row.component-selected .selected-product {
+        width: 100%;
+        min-width: 0;
+        grid-template-columns: minmax(120px, 1fr) 205px 34px !important;
+        column-gap: 8px;
+        box-sizing: border-box;
+    }
+
+    .component-row.component-selected .selected-product-commercial {
+        width: 205px;
+        min-width: 205px;
+        grid-template-columns: 65px 80px 60px;
+    }
+
+    .component-row.component-selected .selected-product-actions {
+        width: 34px;
+        min-width: 34px;
+    }
+
+    /* Alertas */
+
+    .compatibility-alert {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE — hasta 700px
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .builder-page {
+        width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+    }
+
+    .builder-container {
+        width: calc(100% - 24px);
+        max-width: 100%;
+        min-width: 0;
+        margin: 0 auto;
+        padding: 24px 0 50px;
+        box-sizing: border-box;
+    }
+
+    /* -----------------------------------------------------
+       HEADER
+    ----------------------------------------------------- */
+
+    .builder-header {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+
+        padding: 24px 20px;
+        margin-bottom: 24px;
+
+        border-radius: 18px;
+    }
+
+    .builder-header h1 {
+        font-size: clamp(30px, 8vw, 40px);
+        line-height: 1.1;
+    }
+
+    .builder-header p {
+        width: 100%;
+        max-width: 100%;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .builder-status {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+
+        padding: 15px 18px;
+
+        text-align: left;
+    }
+
+    .builder-status strong {
+        font-size: 24px;
+    }
+
+    /* -----------------------------------------------------
+       LAYOUT
+    ----------------------------------------------------- */
+
+    .builder-layout {
+        width: 100%;
+        min-width: 0;
+
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+
+        gap: 20px;
+    }
+
+    .builder-components,
+    .build-summary {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+
+        border-radius: 18px;
+    }
+
+    .build-summary {
+        position: static !important;
+        top: auto !important;
+    }
+
+    /* -----------------------------------------------------
+       TITULO COMPONENTES
+    ----------------------------------------------------- */
+
+    .builder-section-title {
+        padding: 24px 20px;
+    }
+
+    .builder-section-title h2 {
+        font-size: 22px;
+    }
+
+    /* -----------------------------------------------------
+       LISTA
+    ----------------------------------------------------- */
+
+    .component-list {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+
+        padding: 0 18px;
+    }
+
+    /* -----------------------------------------------------
+       FILA NORMAL
+    ----------------------------------------------------- */
+
+    .component-row {
+        width: 100%;
+        min-width: 0;
+
+        display: grid !important;
+
+        grid-template-columns:
+            34px 45px minmax(0, 1fr) !important;
+
+        column-gap: 10px;
+        row-gap: 10px;
+
+        padding: 15px 0;
+
+        box-sizing: border-box;
+    }
+
+    .component-number {
+        margin-left: 0;
+    }
+
+    .component-icon {
+        width: 45px;
+        height: 45px;
+        flex-shrink: 0;
+    }
+
+    .component-info {
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .component-name {
+        display: block;
+        width: 100%;
+        min-width: 0;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .component-description {
+        display: block;
+        width: 100%;
+        min-width: 0;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Botón seleccionar */
+
+    .select-component-button {
+        grid-column: 3 !important;
+
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+
+        box-sizing: border-box;
+
+        white-space: normal;
+    }
+
+    /* -----------------------------------------------------
+       FILA CON PRODUCTO SELECCIONADO
+    ----------------------------------------------------- */
+
+    .component-row.component-selected {
+        width: 100%;
+        min-width: 0;
+
+        grid-template-columns:
+            34px 45px minmax(0, 1fr) !important;
+
+        column-gap: 10px;
+        row-gap: 10px;
+    }
+
+    .component-row.component-selected .selected-products-container {
+        grid-column: 3 !important;
+
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
+        box-sizing: border-box;
+    }
+
+    /* -----------------------------------------------------
+       TARJETA DEL PRODUCTO
+    ----------------------------------------------------- */
+
+    .component-row.component-selected .selected-product {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
+        display: grid !important;
+
+        grid-template-columns: minmax(0, 1fr) !important;
+
+        gap: 10px;
+
+        padding: 12px;
+
+        box-sizing: border-box;
+    }
+
+    .component-row.component-selected .selected-product-main {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
+        padding-left: 0;
+    }
+
+    .component-row.component-selected .selected-product-name-row {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .component-row.component-selected .selected-product-name-row strong {
+        width: 100%;
+        min-width: 0;
+
+        font-size: 14px;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* -----------------------------------------------------
+       PRECIO / DISPONIBILIDAD / TIENDA
+    ----------------------------------------------------- */
+
+    .component-row.component-selected .selected-product-commercial {
+        width: 100%;
+        min-width: 0;
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+
+        gap: 6px;
+
+        box-sizing: border-box;
+    }
+
+    .component-row.component-selected .selected-product-commercial-item {
+        width: 100%;
+        min-width: 0;
+
+        padding: 6px 4px;
+
+        text-align: center;
+    }
+
+    .component-row.component-selected .selected-product-price {
+        font-size: 14px;
+    }
+
+    .component-row.component-selected .availability-value {
+        font-size: 11px;
+    }
+
+    .component-row.component-selected .selected-product-store {
+        width: 100%;
+        max-width: 100%;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Botón eliminar */
+
+    .component-row.component-selected .selected-product-actions {
+        width: 100%;
+        min-width: 0;
+
+        justify-content: flex-start;
+    }
+
+    /* -----------------------------------------------------
+       RESUMEN
+    ----------------------------------------------------- */
+
+    .summary-header {
+        padding: 22px 20px;
+    }
+
+    .summary-header h2 {
+        font-size: 22px;
+    }
+
+    .summary-status {
+        margin: 16px;
+    }
+
+    .summary-components {
+        padding: 0 18px;
+    }
+
+    .summary-group-title {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .summary-price-breakdown {
+        margin-left: 18px;
+        margin-right: 18px;
+    }
+
+    .summary-total {
+        margin-left: 18px;
+        margin-right: 18px;
+    }
+
+    .summary-total strong {
+        font-size: 24px;
+    }
+
+    .power-estimate {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .finish-build-button {
+        width: calc(100% - 36px);
+        margin-left: 18px;
+        margin-right: 18px;
+    }
+
+    /* -----------------------------------------------------
+       COMPATIBILIDAD
+    ----------------------------------------------------- */
+
+    .compatibility-alert {
+        margin-left: 16px;
+        margin-right: 16px;
+        padding: 13px 14px;
+    }
+
+    .build-summary .compatibility-summary {
+        margin-left: 16px !important;
+        margin-right: 16px !important;
+    }
+}
+
+
+/* =========================================================
+   MOBILE PEQUEÑO — hasta 480px
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .builder-container {
+        width: calc(100% - 16px);
+        padding-top: 18px;
+    }
+
+    .builder-header {
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+
+    .builder-header h1 {
+        font-size: 30px;
+    }
+
+    .builder-header p {
+        font-size: 14px;
+    }
+
+    .builder-status {
+        padding: 13px 15px;
+    }
+
+    .builder-status span {
+        font-size: 10px;
+    }
+
+    .builder-status strong {
+        font-size: 22px;
+    }
+
+    .builder-section-title {
+        padding: 20px 16px;
+    }
+
+    .builder-section-title h2 {
+        font-size: 20px;
+    }
+
+    .component-list {
+        padding: 0 14px;
+    }
+
+    .component-row {
+        grid-template-columns:
+            30px 42px minmax(0, 1fr) !important;
+
+        column-gap: 8px;
+    }
+
+    .component-number {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+    }
+
+    .component-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    /* Comercial en 2 columnas */
+    .component-row.component-selected .selected-product-commercial {
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr);
+
+        gap: 6px;
+    }
+
+    /* Tienda ocupa toda la fila */
+    .component-row.component-selected .selected-product-commercial-item:nth-child(3) {
+        grid-column: 1 / -1;
+    }
+
+    .component-row.component-selected .selected-product {
+        padding: 10px;
+    }
+
+    .summary-header {
+        padding: 20px 16px;
+    }
+
+    .summary-status {
+        margin: 14px;
+    }
+
+    .summary-components {
+        padding: 0 14px;
+    }
+
+    .summary-total {
+        margin-left: 14px;
+        margin-right: 14px;
+    }
+
+    .power-estimate {
+        margin-left: 14px;
+        margin-right: 14px;
+        padding: 14px;
+    }
+
+    .finish-build-button {
+        width: calc(100% - 28px);
+        margin-left: 14px;
+        margin-right: 14px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE MUY PEQUEÑO — hasta 360px
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .builder-container {
+        width: calc(100% - 12px);
+    }
+
+    .builder-header {
+        padding: 18px 14px;
+    }
+
+    .builder-header h1 {
+        font-size: 27px;
+    }
+
+    .component-list {
+        padding: 0 10px;
+    }
+
+    .component-row {
+        grid-template-columns:
+            28px 40px minmax(0, 1fr) !important;
+
+        column-gap: 7px;
+    }
+
+    .component-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .component-name {
+        font-size: 14px;
+    }
+
+    .component-description {
+        font-size: 11px;
+    }
+
+    .selected-product-commercial-item {
+        padding-left: 2px !important;
+        padding-right: 2px !important;
+    }
+}

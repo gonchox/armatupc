@@ -1,13 +1,14 @@
 /* =========================================================
-   HEADER — ARMA TUPC
-========================================================= */
+   HEADER — ARMA TUPC
+\========================================================= \*/
 
 .header {
-
     position: absolute;
 
     top: 0;
+
     left: 0;
+
     right: 0;
 
     z-index: 100;
@@ -19,17 +20,23 @@
     border: none;
 
     pointer-events: none;
+
 }
 
 
+
 /* =========================================================
-   HEADER CONTENT
-========================================================= */
+
+   HEADER CONTENT
+
+\========================================================= \*/
 
 .header-content {
 
     width:
+
         min(1360px,
+
             calc(100% - 80px));
 
     height: 88px;
@@ -45,25 +52,35 @@
     gap: 35px;
 
     pointer-events: auto;
+
 }
 
 
+
 /* =========================================================
-   LOGO
-========================================================= */
+
+   LOGO
+
+\========================================================= \*/
 
 .logo {
+
     display: flex;
+
     align-items: center;
+
     justify-content: flex-start;
 
     width: 210px;
+
     height: 78px;
 
     flex-shrink: 0;
 
     border: none;
+
     padding: 0;
+
     margin: 0;
 
     background: transparent;
@@ -71,28 +88,40 @@
     cursor: pointer;
 
     user-select: none;
+
     -webkit-user-select: none;
+
 }
 
 .logo-image {
+
     display: block;
 
     width: 210px;
+
     height: 78px;
 
     object-fit: contain;
+
     object-position: center;
 
     pointer-events: none;
+
     user-select: none;
+
     -webkit-user-select: none;
+
     -webkit-user-drag: none;
+
 }
 
 
+
 /* =========================================================
-   NAVIGATION
-========================================================= */
+
+   NAVIGATION
+
+\========================================================= \*/
 
 .header-nav {
 
@@ -101,6 +130,7 @@
     left: 50%;
 
     transform:
+
         translateX(-50%);
 
     display: flex;
@@ -108,7 +138,9 @@
     align-items: center;
 
     gap: 8px;
+
 }
+
 
 
 .nav-link {
@@ -120,11 +152,13 @@
     background: transparent;
 
     padding:
+
         10px 16px;
 
     border-radius: 8px;
 
     color:
+
         rgba(226, 232, 240, 0.88);
 
     font-family: inherit;
@@ -136,19 +170,27 @@
     cursor: pointer;
 
     transition:
+
         color 0.25s ease,
+
         background 0.25s ease,
+
         transform 0.25s ease;
+
 }
 
 
-.nav-link:hover {
+
+.nav-link\:hover {
 
     color: white;
 
     background:
+
         rgba(59, 130, 246, 0.08);
+
 }
+
 
 
 .nav-link::after {
@@ -168,29 +210,36 @@
     border-radius: 10px;
 
     background:
+
         #3b82f6;
 
     box-shadow:
+
         0 0 10px rgba(59, 130, 246, 0.75);
 
     transform:
+
         scaleX(0);
 
     transition:
+
         transform 0.25s ease;
+
 }
 
 
-.nav-link:hover::after {
+
+.nav-link\:hover::after {
 
     transform:
+
         scaleX(1);
+
 }
 
 
-/* =========================================================
-   ACTIONS
-========================================================= */
+
+/*=========================================================ACTIONS \=========================================================\*/
 
 .header-actions {
 
@@ -201,12 +250,12 @@
     gap: 12px;
 
     margin-left: auto;
+
 }
 
 
-/* =========================================================
-   SEARCH
-========================================================= */
+
+/*=========================================================SEARCH \=========================================================\*/
 
 .header-search {
 
@@ -221,66 +270,89 @@
     gap: 9px;
 
     padding:
+
         0 10px 0 14px;
 
     border:
+
         1px solid rgba(96, 165, 250, 0.28);
 
     border-radius: 24px;
 
     background:
+
         rgba(15, 23, 42, 0.38);
 
     backdrop-filter:
+
         blur(14px);
 
     -webkit-backdrop-filter:
+
         blur(14px);
 
     box-shadow:
+
         inset 0 1px 0 rgba(255, 255, 255, 0.04),
 
         0 0 25px rgba(37, 99, 235, 0.04);
 
     transition:
+
         border-color 0.25s ease,
+
         background 0.25s ease,
+
         box-shadow 0.25s ease;
+
 }
 
 
-.header-search:focus-within {
+
+.header-search\:focus-within {
 
     border-color:
+
         rgba(59, 130, 246, 0.65);
 
     background:
+
         rgba(15, 23, 42, 0.58);
 
     box-shadow:
+
         0 0 0 3px rgba(37, 99, 235, 0.08),
 
         0 0 30px rgba(37, 99, 235, 0.12);
+
 }
+
 
 
 .search-icon {
 
     color:
+
         #cbd5e1;
 
     font-size:
+
         22px;
 
     line-height:
+
         1;
 
     transform:
+
         rotate(-20deg);
 
     opacity:
+
         0.9;
+
 }
+
 
 
 .header-search input {
@@ -302,19 +374,22 @@
     font-family: inherit;
 
     font-size: 12px;
+
 }
+
 
 
 .header-search input::placeholder {
 
     color:
+
         rgba(148, 163, 184, 0.8);
+
 }
 
 
-/* =========================================================
-   HEADER ICON
-========================================================= */
+
+/*=========================================================HEADER ICON \=========================================================\*/
 
 .header-icon-button {
 
@@ -329,14 +404,17 @@
     justify-content: center;
 
     border:
+
         1px solid rgba(96, 165, 250, 0.16);
 
     border-radius: 50%;
 
     background:
+
         rgba(15, 23, 42, 0.25);
 
     color:
+
         #cbd5e1;
 
     font-size: 20px;
@@ -344,31 +422,38 @@
     cursor: pointer;
 
     backdrop-filter:
+
         blur(10px);
 
     transition:
+
         0.25s ease;
+
 }
 
 
-.header-icon-button:hover {
+
+.header-icon-button\:hover {
 
     color: white;
 
     border-color:
+
         rgba(96, 165, 250, 0.45);
 
     background:
+
         rgba(37, 99, 235, 0.14);
 
     box-shadow:
+
         0 0 20px rgba(37, 99, 235, 0.12);
+
 }
 
 
-/* =========================================================
-   USER
-========================================================= */
+
+/*=========================================================USER \=========================================================\*/
 
 .header-user {
 
@@ -383,48 +468,62 @@
     justify-content: center;
 
     border:
+
         1px solid rgba(96, 165, 250, 0.5);
 
     border-radius: 50%;
 
     background:
+
         radial-gradient(circle at 40% 30%,
+
             rgba(59, 130, 246, 0.35),
+
             rgba(37, 99, 235, 0.12));
 
     color:
+
         #bfdbfe;
 
     font-size:
+
         23px;
 
     cursor:
+
         pointer;
 
     box-shadow:
+
         0 0 22px rgba(37, 99, 235, 0.18);
 
     transition:
+
         0.25s ease;
+
 }
 
 
-.header-user:hover {
+
+.header-user\:hover {
 
     transform:
+
         translateY(-1px) scale(1.04);
 
     border-color:
+
         rgba(96, 165, 250, 0.8);
 
     box-shadow:
+
         0 0 30px rgba(37, 99, 235, 0.35);
+
 }
 
 
-/* =========================================================
-   MOBILE
-========================================================= */
+
+/*=========================================================MOBILE \=========================================================\*/
 
 .mobile-menu-button {
 
@@ -437,14 +536,17 @@
     margin-left: auto;
 
     border:
+
         1px solid rgba(96, 165, 250, 0.25);
 
     border-radius: 10px;
 
     background:
+
         rgba(7, 13, 25, 0.35);
 
     backdrop-filter:
+
         blur(10px);
 
     flex-direction: column;
@@ -456,7 +558,9 @@
     gap: 5px;
 
     cursor: pointer;
+
 }
+
 
 
 .mobile-menu-button span {
@@ -468,55 +572,53 @@
     border-radius: 10px;
 
     background:
+
         #cbd5e1;
 
     transition:
+
         0.25s ease;
+
 }
+
 
 
 .mobile-menu-button.active span:nth-child(1) {
-
-    transform:
-        translateY(7px) rotate(45deg);
+    transform: translateY(7px) rotate(45deg);
 }
 
-
 .mobile-menu-button.active span:nth-child(2) {
-
     opacity: 0;
 }
 
-
 .mobile-menu-button.active span:nth-child(3) {
-
-    transform:
-        translateY(-7px) rotate(-45deg);
+    transform: translateY(-7px) rotate(-45deg);
 }
 
 
-/* =========================================================
-   MOBILE MENU
-========================================================= */
+
+/*=========================================================MOBILE MENU \=========================================================\*/
 
 .mobile-menu {
 
     display: none;
+
 }
 
 
-/* =========================================================
-   RESPONSIVE
-========================================================= */
+
+/*=========================================================RESPONSIVE \=========================================================\*/
 
 @media (max-width: 1100px) {
 
     .header-content {
 
         width:
+
             calc(100% - 50px);
 
     }
+
 
 
     .header-nav {
@@ -526,17 +628,21 @@
     }
 
 
+
     .nav-link {
 
         padding:
+
             9px 10px;
 
     }
 
 
+
     .header-search {
 
         width:
+
             210px;
 
     }
@@ -544,156 +650,89 @@
 }
 
 
+
 @media (max-width: 900px) {
 
     .header-content {
-
-        height:
-            76px;
-
+        height: 76px;
     }
-
 
     .header-nav {
-
-        display:
-            none;
-
+        display: none;
     }
-
 
     .mobile-menu-button {
-
-        display:
-            flex;
-
+        display: flex;
     }
-
 
     .header-actions {
-
-        margin-left:
-            auto;
-
+        margin-left: auto;
     }
-
 
     .mobile-menu {
+        position: absolute;
+        top: 76px;
+        left: 20px;
+        right: 20px;
 
-        position:
-            absolute;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
 
-        top:
-            76px;
+        padding: 10px;
 
-        left:
-            20px;
+        border: 1px solid rgba(96, 165, 250, 0.18);
+        border-radius: 14px;
 
-        right:
-            20px;
+        background: rgba(5, 10, 22, 0.92);
+        backdrop-filter: blur(20px);
 
-        display:
-            flex;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 
-        flex-direction:
-            column;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: 0.25s ease;
 
-        gap:
-            5px;
-
-        padding:
-            10px;
-
-        border:
-            1px solid rgba(96, 165, 250, 0.18);
-
-        border-radius:
-            14px;
-
-        background:
-            rgba(5, 10, 22, 0.92);
-
-        backdrop-filter:
-            blur(20px);
-
-        box-shadow:
-            0 20px 50px rgba(0, 0, 0, 0.45);
-
-        opacity:
-            0;
-
-        visibility:
-            hidden;
-
-        transform:
-            translateY(-10px);
-
-        transition:
-            0.25s ease;
-
+        /* IMPORTANTE */
+        pointer-events: auto;
+        z-index: 1000;
     }
-
 
     .mobile-menu.open {
-
-        opacity:
-            1;
-
-        visibility:
-            visible;
-
-        transform:
-            translateY(0);
-
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
     }
-
 
     .mobile-menu button {
+        border: none;
+        border-radius: 9px;
+        padding: 14px;
 
-        border:
-            none;
+        background: transparent;
+        color: #cbd5e1;
 
-        border-radius:
-            9px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: left;
 
-        padding:
-            14px;
+        cursor: pointer;
 
-        background:
-            transparent;
-
-        color:
-            #cbd5e1;
-
-        font-family:
-            inherit;
-
-        font-size:
-            14px;
-
-        font-weight:
-            600;
-
-        text-align:
-            left;
-
-        cursor:
-            pointer;
-
+        /* IMPORTANTE */
+        pointer-events: auto;
+        position: relative;
+        z-index: 1001;
     }
-
 
     .mobile-menu button:hover {
-
-        background:
-            rgba(37, 99, 235, 0.12);
-
-        color:
-            white;
-
+        background: rgba(37, 99, 235, 0.12);
+        color: white;
     }
-
 }
+
 
 
 @media (max-width: 650px) {
@@ -701,20 +740,25 @@
     .header-content {
 
         width:
+
             calc(100% - 30px);
 
         height:
+
             70px;
 
     }
 
 
+
     .logo-mark {
 
         font-size:
+
             30px;
 
     }
+
 
 
     .logo-text {
@@ -726,42 +770,53 @@
         font-weight: 800;
 
         letter-spacing: -0.6px;
+
     }
+
 
 
     .header-search {
 
         width:
+
             180px;
 
         height:
+
             40px;
 
     }
 
 
+
     .header-icon-button {
 
         display:
+
             none;
 
     }
 
 
+
     .header-user {
 
         width:
+
             39px;
 
         height:
+
             39px;
 
     }
 
 
+
     .mobile-menu {
 
         top:
+
             70px;
 
     }
@@ -769,35 +824,43 @@
 }
 
 
+
 @media (max-width: 480px) {
 
     .header-search {
 
         width:
+
             145px;
 
     }
 
 
+
     .header-search input {
 
         font-size:
+
             11px;
 
     }
 
 
+
     .search-icon {
 
         display:
+
             none;
 
     }
 
 
+
     .logo-text {
 
         font-size:
+
             17px;
 
     }
@@ -805,6 +868,182 @@
 }
 
 .header-comparison {
+
     background: red !important;
+
     opacity: 1 !important;
+
+}
+
+/* =========================================================
+   RESPONSIVE FINAL — HEADER
+========================================================= */
+
+.header {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.header-content {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.logo,
+.logo-image,
+.header-actions,
+.header-nav,
+.header-search {
+    min-width: 0;
+}
+
+@media (max-width: 900px) {
+    .header-content {
+        width: calc(100% - 40px);
+        max-width: 100%;
+        height: 76px;
+        gap: 16px;
+    }
+
+    .logo {
+        width: 175px;
+        height: 64px;
+    }
+
+    .logo-image {
+        width: 175px;
+        height: 64px;
+    }
+
+    .header-actions {
+        gap: 10px;
+    }
+
+    .header-search {
+        width: 210px;
+        max-width: 32vw;
+    }
+
+    .mobile-menu-button {
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 650px) {
+    .header-content {
+        width: calc(100% - 28px);
+        max-width: 100%;
+        height: 70px;
+        gap: 10px;
+    }
+
+    .logo {
+        width: 155px;
+        height: 58px;
+        flex-shrink: 1;
+    }
+
+    .logo-image {
+        width: 155px;
+        height: 58px;
+        max-width: 100%;
+    }
+
+    .header-search {
+        display: none;
+    }
+
+    .header-icon-button {
+        display: none;
+    }
+
+    .header-actions {
+        margin-left: auto;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    .header-user {
+        width: 39px;
+        height: 39px;
+        flex-shrink: 0;
+    }
+
+    .mobile-menu-button {
+        display: flex;
+        width: 40px;
+        height: 40px;
+        margin-left: 0;
+        flex-shrink: 0;
+    }
+
+    .mobile-menu {
+        left: 14px;
+        right: 14px;
+        width: auto;
+        max-width: none;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-content {
+        width: calc(100% - 20px);
+        height: 64px;
+        gap: 8px;
+    }
+
+    .logo {
+        width: 145px;
+        height: 54px;
+    }
+
+    .logo-image {
+        width: 145px;
+        height: 54px;
+    }
+
+    .header-user {
+        width: 37px;
+        height: 37px;
+    }
+
+    .mobile-menu-button {
+        width: 38px;
+        height: 38px;
+    }
+
+    .mobile-menu {
+        top: 64px;
+        left: 10px;
+        right: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    .header-content {
+        width: calc(100% - 16px);
+        gap: 6px;
+    }
+
+    .logo {
+        width: 132px;
+        height: 50px;
+    }
+
+    .logo-image {
+        width: 132px;
+        height: 50px;
+    }
+
+    .header-user {
+        width: 35px;
+        height: 35px;
+    }
+
+    .mobile-menu-button {
+        width: 36px;
+        height: 36px;
+    }
 }

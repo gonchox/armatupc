@@ -752,7 +752,7 @@ function Header() {
                     }
                 >
 
-                    ⚡ Armar mi PC
+                    Builder
 
                 </button>
 
