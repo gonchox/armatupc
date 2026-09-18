@@ -240,10 +240,7 @@
 .hero h1 span {
     color: #3b82f6;
 
-    background:
-        linear-gradient(90deg,
-            #3b82f6,
-            #60a5fa);
+    background: linear-gradient(90deg, #fff, #60a5fa);
 
     -webkit-background-clip: text;
 
@@ -2371,4 +2368,38 @@
         width: 28px;
         height: 28px;
     }
+}
+
+/* =========================================================
+   HERO — SCROLL ANIMATIONS
+========================================================= */
+
+.hero-title-animated {
+    overflow: visible;
+}
+
+.hero-title-line {
+    display: inline-block;
+    will-change: transform;
+}
+
+
+.pc-container {
+    will-change: transform;
+}
+
+.pc-glow {
+    will-change: transform, opacity;
+}
+
+.orbit {
+    will-change: transform;
+}
+
+.floating-tech {
+    will-change: transform;
+}
+
+.hero-title-white {
+    background: #ffffff;
 }

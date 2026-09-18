@@ -16,7 +16,7 @@ public class ScraperController {
 
     private final ScraperService scraperService;
 
-    @GetMapping("/test/{listingId}")
+    @PostMapping("/listing/{listingId}")
     public ResponseEntity<Void> scrape(
 
             @PathVariable Long listingId) {
@@ -25,6 +25,14 @@ public class ScraperController {
 
         return ResponseEntity.ok().build();
 
+    }
+
+    @PostMapping("/all")
+    public ResponseEntity<Void> scrapeAll() {
+
+        scraperService.scrapeAll();
+
+        return ResponseEntity.ok().build();
     }
 
 }

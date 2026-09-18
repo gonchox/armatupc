@@ -1,11 +1,18 @@
 import {
     useEffect,
+    useRef,
     useState
 } from "react";
 
 import {
     Link
 } from "react-router-dom";
+
+import {
+    motion,
+    useScroll,
+    useTransform
+} from "framer-motion";
 
 import Header
     from "../components/Header";
@@ -15,12 +22,136 @@ import "../styles/home/HomeHero.css";
 import "../styles/home/HomeCategories.css";
 import "../styles/home/HomeFeatured.css";
 import "../styles/home/HomeProcess.css";
-import HomeProcess from "../components/home/HomeProcess";
 
-import Footer from "../components/Footer"
+import HomeProcess
+    from "../components/home/HomeProcess";
 
+import Footer
+    from "../components/Footer";
+
+
+// =========================================================
+// COMPONENTE — ELEMENTO REVELADO CON SCROLL
+// =========================================================
+
+function ScrollReveal({
+    children,
+    className = "",
+    direction = "up",
+    delay = 0
+}) {
+
+    const elementRef = useRef(null);
+
+    const {
+        scrollYProgress
+    } = useScroll({
+        target: elementRef,
+        offset: [
+            "start 92%",
+            "center 65%"
+        ]
+    });
+
+
+    let initialX = 0;
+    let initialY = 0;
+
+    if (direction === "left") {
+        initialX = -80;
+    }
+
+    if (direction === "right") {
+        initialX = 80;
+    }
+
+    if (direction === "up") {
+        initialY = 70;
+    }
+
+    if (direction === "down") {
+        initialY = -70;
+    }
+
+
+    const x = useTransform(
+        scrollYProgress,
+        [0, 0.7, 1],
+        [
+            initialX,
+            initialX * 0.12,
+            0
+        ]
+    );
+
+
+    const y = useTransform(
+        scrollYProgress,
+        [0, 0.7, 1],
+        [
+            initialY,
+            initialY * 0.12,
+            0
+        ]
+    );
+
+
+    const opacity = useTransform(
+        scrollYProgress,
+        [0, 0.35, 0.75, 1],
+        [
+            0,
+            0.45,
+            0.85,
+            1
+        ]
+    );
+
+
+    const scale = useTransform(
+        scrollYProgress,
+        [0, 0.7, 1],
+        [
+            0.92,
+            0.98,
+            1
+        ]
+    );
+
+
+    return (
+        <motion.div
+            ref={elementRef}
+            className={className}
+            style={{
+                x,
+                y,
+                opacity,
+                scale
+            }}
+        >
+            {children}
+        </motion.div>
+    );
+}
+
+
+// =========================================================
+// HOME
+// =========================================================
 
 function Home() {
+
+    // =====================================================
+    // HERO
+    // =====================================================
+
+    const heroRef = useRef(null);
+
+
+    // =====================================================
+    // IMAGEN DEL HERO
+    // =====================================================
 
     const [
         heroImageLoaded,
@@ -28,14 +159,240 @@ function Home() {
     ] = useState(false);
 
 
+    // =====================================================
+    // PROGRESO DEL SCROLL DEL HERO
+    // =====================================================
+
+    const {
+        scrollYProgress
+    } = useScroll({
+        target: heroRef,
+        offset: [
+            "start start",
+            "end start"
+        ]
+    });
+
+
+    // =====================================================
+    // HERO — CONTENIDO
+    // =====================================================
+
+    const heroContentY = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, -110]
+    );
+
+
+    const heroContentOpacity = useTransform(
+        scrollYProgress,
+        [0, 0.65, 1],
+        [1, 0.85, 0]
+    );
+
+
+    // =====================================================
+    // HERO — TÍTULO
+    // =====================================================
+
+    const titleLeftX = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, -190]
+    );
+
+
+    const titleRightX = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, 190]
+    );
+
+
+    const titleBottomY = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, 100]
+    );
+
+
+    const titleScale = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [1, 0.94]
+    );
+
+
+    // =====================================================
+    // HERO — PC
+    // =====================================================
+
+    const pcY = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, -170]
+    );
+
+
+    const pcScale = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [1, 0.82]
+    );
+
+
+    const pcRotate = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, -5]
+    );
+
+
+    // =====================================================
+    // HERO — GLOW
+    // =====================================================
+
+    const glowScale = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [1, 1.35]
+    );
+
+
+    const glowOpacity = useTransform(
+        scrollYProgress,
+        [0, 0.7, 1],
+        [1, 0.7, 0]
+    );
+
+
+    // =====================================================
+    // HERO — ÓRBITAS
+    // =====================================================
+
+    const orbitRotate = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, 100]
+    );
+
+
+    const orbitScale = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [1, 1.18]
+    );
+
+
+    // =====================================================
+    // HERO — COMPONENTES FLOTANTES
+    // =====================================================
+
+    const gpuY = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, -105]
+    );
+
+
+    const gpuX = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, -35]
+    );
+
+
+    const cpuY = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, -60]
+    );
+
+
+    const cpuX = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, 35]
+    );
+
+
+    const ssdY = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, 80]
+    );
+
+
+    const ssdX = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, -45]
+    );
+
+
+    const ramY = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, 120]
+    );
+
+
+    const ramX = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, 45]
+    );
+
+
+    const coolerY = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, -130]
+    );
+
+
+    const coolerX = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, 55]
+    );
+
+
+    const psuY = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, 90]
+    );
+
+
+    const psuX = useTransform(
+        scrollYProgress,
+        [0, 1],
+        [0, -55]
+    );
+
+
+    // =====================================================
+    // PRECARGA DE IMAGEN
+    // =====================================================
+
     useEffect(() => {
 
         const image = new Image();
 
         image.src = "/images/hero-pc.webp";
 
+        image.onload = () => {
+            setHeroImageLoaded(true);
+        };
+
     }, []);
 
+
+    // =====================================================
+    // RENDER
+    // =====================================================
 
     return (
 
@@ -53,108 +410,252 @@ function Home() {
                 HERO
             ================================================= */}
 
-            <section className="hero">
+            <section
+                ref={heroRef}
+                className="hero"
+            >
 
-                {/* BACKGROUND */}
+
+                {/* =================================================
+                    BACKGROUND
+                ================================================= */}
 
                 <div className="hero-background-glow"></div>
 
                 <div className="hero-grid"></div>
 
-                <div className="hero-glow hero-glow-one"></div>
 
-                <div className="hero-glow hero-glow-two"></div>
+                <motion.div
+                    className="hero-glow hero-glow-one"
+                    style={{
+                        scale: glowScale,
+                        opacity: glowOpacity
+                    }}
+                />
+
+
+                <motion.div
+                    className="hero-glow hero-glow-two"
+                    style={{
+                        scale: glowScale,
+                        opacity: glowOpacity
+                    }}
+                />
 
 
                 {/* =================================================
                     HERO CONTENT
                 ================================================= */}
 
-                <div className="hero-content">
+                <motion.div
+                    className="hero-content"
+                    style={{
+                        y: heroContentY,
+                        opacity: heroContentOpacity
+                    }}
+                >
 
 
-                    {/* BADGE */}
+                    {/* =================================================
+                        BADGE
+                    ================================================= */}
 
-                    <div className="hero-badge">
-
-
+                    <motion.div
+                        className="hero-badge"
+                        initial={{
+                            opacity: 0,
+                            y: 25,
+                            scale: 0.9
+                        }}
+                        animate={{
+                            opacity: 1,
+                            y: 0,
+                            scale: 1
+                        }}
+                        transition={{
+                            duration: 0.7,
+                            ease: [0.16, 1, 0.3, 1]
+                        }}
+                    >
 
                         COMPARA. AHORRA. DECIDE.
 
-                    </div>
+                    </motion.div>
 
 
-                    {/* TITLE */}
+                    {/* =================================================
+                        TITLE
+                    ================================================= */}
 
-                    <h1>
+                    <motion.h1
+                        className="hero-title-animated"
+                        style={{
+                            scale: titleScale
+                        }}
+                    >
 
-                        Encuentra
+                        <motion.span
+                            className="hero-title-line hero-title-white"
+                            style={{
+                                x: titleLeftX
+                            }}
+                        >
+                            Encuentra
+                        </motion.span>
 
                         <br />
 
-                        el mejor precio
+                        <motion.span
+                            className="hero-title-line hero-title-white"
+                            style={{
+                                x: titleRightX
+                            }}
+                        >
+                            el mejor precio
+                        </motion.span>
+
 
                         <br />
 
-                        <span>
+
+                        <motion.span
+                            className="hero-title-line"
+                            style={{
+                                y: titleBottomY
+                            }}
+                        >
                             para tu PC
-                        </span>
+                        </motion.span>
 
-                    </h1>
+                    </motion.h1>
 
 
-                    {/* DESCRIPTION */}
+                    {/* =================================================
+                        DESCRIPTION
+                    ================================================= */}
 
-                    <p>
+                    <motion.p
+                        initial={{
+                            opacity: 0,
+                            y: 25
+                        }}
+                        animate={{
+                            opacity: 1,
+                            y: 0
+                        }}
+                        transition={{
+                            duration: 0.7,
+                            delay: 0.25,
+                            ease: "easeOut"
+                        }}
+                    >
 
                         Comparamos precios y disponibilidad
                         de las principales tiendas de tecnología
                         para que encuentres la mejor oferta.
 
-                    </p>
+                    </motion.p>
 
 
                     {/* =================================================
                         ARMAR PC
                     ================================================= */}
 
-                    <Link
-                        to="/builder"
-                        className="hero-button"
+                    <motion.div
+                        initial={{
+                            opacity: 0,
+                            y: 25
+                        }}
+                        animate={{
+                            opacity: 1,
+                            y: 0
+                        }}
+                        transition={{
+                            duration: 0.7,
+                            delay: 0.35,
+                            ease: "easeOut"
+                        }}
                     >
 
-                        <span className="hero-button-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor-pc"><path d="M10 15H4a2 2 0 01-2-2V7a2 2 0 012-2h6" /><path d="M10 19H5" /><path d="M14 11h8" /><path d="M14 7h8" /><path d="M18 17h.01" /><path d="M9 19v-4" /><rect x="14" y="3" width="8" height="18" rx="1" /></svg>
+                        <Link
+                            to="/builder"
+                            className="hero-button"
+                        >
 
-                        </span>
+                            <span className="hero-button-icon">
 
-                        <span>
-                            Armar mi PC
-                        </span>
-
-                        <span className="hero-arrow">
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                strokeWidth={1.5}
-                                stroke="currentColor"
-                                className="size-6"
-                            >
-                                <path
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="24"
+                                    height="24"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
-                                    d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3"
-                                />
-                            </svg>
-                        </span>
+                                    className="lucide lucide-monitor-pc"
+                                >
 
-                    </Link>
+                                    <path d="M10 15H4a2 2 0 01-2-2V7a2 2 0 012-2h6" />
+
+                                    <path d="M10 19H5" />
+
+                                    <path d="M14 11h8" />
+
+                                    <path d="M14 7h8" />
+
+                                    <path d="M18 17h.01" />
+
+                                    <path d="M9 19v-4" />
+
+                                    <rect
+                                        x="14"
+                                        y="3"
+                                        width="8"
+                                        height="18"
+                                        rx="1"
+                                    />
+
+                                </svg>
+
+                            </span>
 
 
-                    {/* =========================================================
-                        BENEFITS / VALUE PROPOSITION
-                    ========================================================= */}
+                            <span>
+                                Armar mi PC
+                            </span>
+
+
+                            <span className="hero-arrow">
+
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    strokeWidth={1.5}
+                                    stroke="currentColor"
+                                    className="size-6"
+                                >
+
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3"
+                                    />
+
+                                </svg>
+
+                            </span>
+
+                        </Link>
+
+                    </motion.div>
+
+
+                    {/* =================================================
+                        BENEFITS
+                    ================================================= */}
 
                     <section className="home-benefits">
 
@@ -165,7 +666,21 @@ function Home() {
                                 MEJORES PRECIOS
                             ================================================= */}
 
-                            <div className="home-benefit-card">
+                            <motion.div
+                                className="home-benefit-card"
+                                initial={{
+                                    opacity: 0,
+                                    y: 35
+                                }}
+                                animate={{
+                                    opacity: 1,
+                                    y: 0
+                                }}
+                                transition={{
+                                    duration: 0.6,
+                                    delay: 0.45
+                                }}
+                            >
 
                                 <div className="home-benefit-icon">
 
@@ -208,14 +723,28 @@ function Home() {
 
                                 </div>
 
-                            </div>
+                            </motion.div>
 
 
                             {/* =================================================
                                 TIENDAS CONFIABLES
                             ================================================= */}
 
-                            <div className="home-benefit-card">
+                            <motion.div
+                                className="home-benefit-card"
+                                initial={{
+                                    opacity: 0,
+                                    y: 35
+                                }}
+                                animate={{
+                                    opacity: 1,
+                                    y: 0
+                                }}
+                                transition={{
+                                    duration: 0.6,
+                                    delay: 0.55
+                                }}
+                            >
 
                                 <div className="home-benefit-icon">
 
@@ -258,18 +787,49 @@ function Home() {
 
                                 </div>
 
-                            </div>
+                            </motion.div>
 
 
                             {/* =================================================
                                 DECISIONES RÁPIDAS
                             ================================================= */}
 
-                            <div className="home-benefit-card">
+                            <motion.div
+                                className="home-benefit-card"
+                                initial={{
+                                    opacity: 0,
+                                    y: 35
+                                }}
+                                animate={{
+                                    opacity: 1,
+                                    y: 0
+                                }}
+                                transition={{
+                                    duration: 0.6,
+                                    delay: 0.65
+                                }}
+                            >
 
                                 <div className="home-benefit-icon home-benefit-icon-lightning">
 
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-fast-forward"><path d="M12 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 12 18z" /><path d="M2 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 2 18z" /></svg>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="24"
+                                        height="24"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        className="lucide lucide-fast-forward"
+                                    >
+
+                                        <path d="M12 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 12 18z" />
+
+                                        <path d="M2 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 2 18z" />
+
+                                    </svg>
 
                                 </div>
 
@@ -286,44 +846,80 @@ function Home() {
 
                                 </div>
 
-                            </div>
+                            </motion.div>
 
 
                         </div>
 
                     </section>
 
-                </div>
+
+                </motion.div>
 
 
                 {/* =================================================
-                    HERO VISUAL 3D
+                    HERO VISUAL
                 ================================================= */}
 
                 <div className="hero-visual">
 
 
-                    {/* GLOW */}
+                    {/* =================================================
+                        GLOW
+                    ================================================= */}
 
-                    <div className="pc-glow"></div>
+                    <motion.div
+                        className="pc-glow"
+                        style={{
+                            scale: glowScale,
+                            opacity: glowOpacity
+                        }}
+                    />
 
 
                     {/* =================================================
                         ÓRBITAS
                     ================================================= */}
 
-                    <div className="orbit orbit-1"></div>
+                    <motion.div
+                        className="orbit orbit-1"
+                        style={{
+                            rotate: orbitRotate,
+                            scale: orbitScale
+                        }}
+                    />
 
-                    <div className="orbit orbit-2"></div>
 
-                    <div className="orbit orbit-3"></div>
+                    <motion.div
+                        className="orbit orbit-2"
+                        style={{
+                            rotate: orbitRotate,
+                            scale: orbitScale
+                        }}
+                    />
+
+
+                    <motion.div
+                        className="orbit orbit-3"
+                        style={{
+                            rotate: orbitRotate,
+                            scale: orbitScale
+                        }}
+                    />
 
 
                     {/* =================================================
                         PC
                     ================================================= */}
 
-                    <div className="pc-container">
+                    <motion.div
+                        className="pc-container"
+                        style={{
+                            y: pcY,
+                            scale: pcScale,
+                            rotate: pcRotate
+                        }}
+                    >
 
                         <img
                             src="/images/hero-pc.webp"
@@ -333,19 +929,25 @@ function Home() {
                             loading="eager"
                             decoding="async"
                             fetchPriority="high"
-                            onLoad={() => setHeroImageLoaded(true)}
                         />
 
-                    </div>
+                    </motion.div>
 
 
                     {/* =================================================
                         COMPONENTES FLOTANTES
                     ================================================= */}
 
+
                     {/* GPU */}
 
-                    <div className="floating-tech tech-gpu">
+                    <motion.div
+                        className="floating-tech tech-gpu"
+                        style={{
+                            y: gpuY,
+                            x: gpuX
+                        }}
+                    >
 
                         <span className="tech-dot"></span>
 
@@ -353,12 +955,18 @@ function Home() {
                             GPU
                         </span>
 
-                    </div>
+                    </motion.div>
 
 
                     {/* CPU */}
 
-                    <div className="floating-tech tech-cpu">
+                    <motion.div
+                        className="floating-tech tech-cpu"
+                        style={{
+                            y: cpuY,
+                            x: cpuX
+                        }}
+                    >
 
                         <span className="tech-dot"></span>
 
@@ -366,12 +974,18 @@ function Home() {
                             CPU
                         </span>
 
-                    </div>
+                    </motion.div>
 
 
                     {/* SSD */}
 
-                    <div className="floating-tech tech-ssd">
+                    <motion.div
+                        className="floating-tech tech-ssd"
+                        style={{
+                            y: ssdY,
+                            x: ssdX
+                        }}
+                    >
 
                         <span className="tech-dot"></span>
 
@@ -379,12 +993,18 @@ function Home() {
                             SSD
                         </span>
 
-                    </div>
+                    </motion.div>
 
 
                     {/* RAM */}
 
-                    <div className="floating-tech tech-ram">
+                    <motion.div
+                        className="floating-tech tech-ram"
+                        style={{
+                            y: ramY,
+                            x: ramX
+                        }}
+                    >
 
                         <span className="tech-dot"></span>
 
@@ -392,12 +1012,18 @@ function Home() {
                             RAM
                         </span>
 
-                    </div>
+                    </motion.div>
 
 
                     {/* COOLER */}
 
-                    <div className="floating-tech tech-cooler">
+                    <motion.div
+                        className="floating-tech tech-cooler"
+                        style={{
+                            y: coolerY,
+                            x: coolerX
+                        }}
+                    >
 
                         <span className="tech-dot"></span>
 
@@ -405,12 +1031,18 @@ function Home() {
                             COOLER
                         </span>
 
-                    </div>
+                    </motion.div>
 
 
                     {/* PSU */}
 
-                    <div className="floating-tech tech-psu">
+                    <motion.div
+                        className="floating-tech tech-psu"
+                        style={{
+                            y: psuY,
+                            x: psuX
+                        }}
+                    >
 
                         <span className="tech-dot"></span>
 
@@ -418,7 +1050,7 @@ function Home() {
                             PSU
                         </span>
 
-                    </div>
+                    </motion.div>
 
 
                     {/* =================================================
@@ -438,6 +1070,7 @@ function Home() {
 
                 </div>
 
+
             </section>
 
 
@@ -452,28 +1085,34 @@ function Home() {
                     CATEGORIES HEADER
                 ================================================= */}
 
-                <div className="categories-header">
+                <ScrollReveal
+                    direction="left"
+                >
 
-                    <div>
+                    <div className="categories-header">
 
-                        <span className="section-label">
-                            EXPLORA
-                        </span>
+                        <div>
 
-
-                        <h2>
-                            ¿Qué estás buscando?
-                        </h2>
+                            <span className="section-label">
+                                EXPLORA
+                            </span>
 
 
-                        <p>
-                            Encuentra componentes para tu PC
-                            y compara sus precios en un solo lugar.
-                        </p>
+                            <h2>
+                                ¿Qué estás buscando?
+                            </h2>
+
+
+                            <p>
+                                Encuentra componentes para tu PC
+                                y compara sus precios en un solo lugar.
+                            </p>
+
+                        </div>
 
                     </div>
 
-                </div>
+                </ScrollReveal>
 
 
                 {/* =================================================
@@ -487,152 +1126,180 @@ function Home() {
                         MONITORES
                     ================================================= */}
 
-                    <div className="category-card">
+                    <ScrollReveal
+                        direction="up"
+                        delay={0}
+                    >
 
-                        <div className="category-card-top">
+                        <div className="category-card">
 
-                            <div className="category-icon">
-                                🖥️
+                            <div className="category-card-top">
+
+                                <div className="category-icon">
+                                    🖥️
+                                </div>
+
+                                <span className="category-number">
+                                    01
+                                </span>
+
                             </div>
 
-                            <span className="category-number">
-                                01
-                            </span>
+
+                            <div className="category-content">
+
+                                <h3>
+                                    Monitores
+                                </h3>
+
+                                <p>
+                                    Encuentra monitores para gaming,
+                                    trabajo y entretenimiento.
+                                </p>
+
+                            </div>
+
+
+                            <div className="category-tech-line"></div>
 
                         </div>
 
-
-                        <div className="category-content">
-
-                            <h3>
-                                Monitores
-                            </h3>
-
-                            <p>
-                                Encuentra monitores para gaming,
-                                trabajo y entretenimiento.
-                            </p>
-
-                        </div>
-
-
-                        <div className="category-tech-line"></div>
-
-                    </div>
+                    </ScrollReveal>
 
 
                     {/* =================================================
                         GPU
                     ================================================= */}
 
-                    <div className="category-card">
+                    <ScrollReveal
+                        direction="up"
+                        delay={0.1}
+                    >
 
-                        <div className="category-card-top">
+                        <div className="category-card">
 
-                            <div className="category-icon">
-                                🎮
+                            <div className="category-card-top">
+
+                                <div className="category-icon">
+                                    🎮
+                                </div>
+
+                                <span className="category-number">
+                                    02
+                                </span>
+
                             </div>
 
-                            <span className="category-number">
-                                02
-                            </span>
+
+                            <div className="category-content">
+
+                                <h3>
+                                    Tarjetas gráficas
+                                </h3>
+
+                                <p>
+                                    Compara GPUs y encuentra
+                                    la mejor oferta disponible.
+                                </p>
+
+                            </div>
+
+
+                            <div className="category-tech-line"></div>
 
                         </div>
 
-
-                        <div className="category-content">
-
-                            <h3>
-                                Tarjetas gráficas
-                            </h3>
-
-                            <p>
-                                Compara GPUs y encuentra
-                                la mejor oferta disponible.
-                            </p>
-
-                        </div>
-
-
-                        <div className="category-tech-line"></div>
-
-                    </div>
+                    </ScrollReveal>
 
 
                     {/* =================================================
                         PSU
                     ================================================= */}
 
-                    <div className="category-card">
+                    <ScrollReveal
+                        direction="up"
+                        delay={0.2}
+                    >
 
-                        <div className="category-card-top">
+                        <div className="category-card">
 
-                            <div className="category-icon">
-                                ⚡
+                            <div className="category-card-top">
+
+                                <div className="category-icon">
+                                    ⚡
+                                </div>
+
+                                <span className="category-number">
+                                    03
+                                </span>
+
                             </div>
 
-                            <span className="category-number">
-                                03
-                            </span>
+
+                            <div className="category-content">
+
+                                <h3>
+                                    Fuentes de poder
+                                </h3>
+
+                                <p>
+                                    Encuentra la fuente adecuada
+                                    para tu configuración.
+                                </p>
+
+                            </div>
+
+
+                            <div className="category-tech-line"></div>
 
                         </div>
 
-
-                        <div className="category-content">
-
-                            <h3>
-                                Fuentes de poder
-                            </h3>
-
-                            <p>
-                                Encuentra la fuente adecuada
-                                para tu configuración.
-                            </p>
-
-                        </div>
-
-
-                        <div className="category-tech-line"></div>
-
-                    </div>
+                    </ScrollReveal>
 
 
                     {/* =================================================
                         STORAGE
                     ================================================= */}
 
-                    <div className="category-card">
+                    <ScrollReveal
+                        direction="up"
+                        delay={0.3}
+                    >
 
-                        <div className="category-card-top">
+                        <div className="category-card">
 
-                            <div className="category-icon">
-                                💾
+                            <div className="category-card-top">
+
+                                <div className="category-icon">
+                                    💾
+                                </div>
+
+                                <span className="category-number">
+                                    04
+                                </span>
+
                             </div>
 
-                            <span className="category-number">
-                                04
-                            </span>
+
+                            <div className="category-content">
+
+                                <h3>
+                                    Almacenamiento
+                                </h3>
+
+                                <p>
+                                    SSD, NVMe y almacenamiento
+                                    para tu PC.
+                                </p>
+
+                            </div>
+
+
+                            <div className="category-tech-line"></div>
 
                         </div>
 
-
-                        <div className="category-content">
-
-                            <h3>
-                                Almacenamiento
-                            </h3>
-
-                            <p>
-                                SSD, NVMe y almacenamiento
-                                para tu PC.
-                            </p>
-
-                        </div>
-
-
-                        <div className="category-tech-line"></div>
-
-                    </div>
+                    </ScrollReveal>
 
 
                 </div>
@@ -642,49 +1309,62 @@ function Home() {
                     Y MUCHO MÁS
                 ================================================= */}
 
-                <div className="categories-more">
+                <ScrollReveal
+                    direction="right"
+                >
 
+                    <div className="categories-more">
 
-                    <span className="categories-more-label">
-                        Y MUCHO MÁS...
-                    </span>
-
-
-                    <p>
-                        Descubre todos los componentes que necesitas
-                        para construir tu PC.
-                    </p>
-
-
-                    <Link
-                        to="/productos"
-                        className="categories-more-button"
-                    >
-
-                        <span>
-                            Ver todos los componentes
+                        <span className="categories-more-label">
+                            Y MUCHO MÁS...
                         </span>
 
-                        <span>
-                            →
-                        </span>
 
-                    </Link>
+                        <p>
+                            Descubre todos los componentes que necesitas
+                            para construir tu PC.
+                        </p>
 
 
-                </div>
+                        <Link
+                            to="/productos"
+                            className="categories-more-button"
+                        >
+
+                            <span>
+                                Ver todos los componentes
+                            </span>
+
+                            <span>
+                                →
+                            </span>
+
+                        </Link>
+
+                    </div>
+
+                </ScrollReveal>
 
 
             </section>
 
+
+            {/* =================================================
+                PROCESO
+            ================================================= */}
+
             <HomeProcess />
+
+
+            {/* =================================================
+                FOOTER
+            ================================================= */}
 
             <Footer />
 
+
         </div>
-
     );
-
 }
 
 

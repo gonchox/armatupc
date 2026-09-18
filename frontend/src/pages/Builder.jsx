@@ -3,6 +3,16 @@ import Header from "../components/Header";
 import "../styles/Builder.css";
 
 import {
+    motion,
+    useScroll,
+    useTransform
+} from "framer-motion";
+
+import {
+    useRef
+} from "react";
+
+import {
     useBuildCompatibility
 } from "../hooks/useBuildCompatibility";
 
@@ -29,10 +39,139 @@ import Footer from "../components/Footer";
 
 
 // =========================================================
+// ANIMATION CONFIG
+// =========================================================
+
+const sectionViewport = {
+    once: true,
+    amount: 0.15
+};
+
+const rowViewport = {
+    once: true,
+    amount: 0.12
+};
+
+
+// =========================================================
+// SCROLL REVEAL
+// =========================================================
+
+function ScrollReveal({
+    children,
+    className = "",
+    delay = 0,
+    direction = "up"
+}) {
+
+    const directions = {
+        up: {
+            initial: {
+                opacity: 0,
+                y: 45,
+                scale: 0.98
+            },
+            animate: {
+                opacity: 1,
+                y: 0,
+                scale: 1
+            }
+        },
+
+        left: {
+            initial: {
+                opacity: 0,
+                x: -45,
+                scale: 0.98
+            },
+            animate: {
+                opacity: 1,
+                x: 0,
+                scale: 1
+            }
+        },
+
+        right: {
+            initial: {
+                opacity: 0,
+                x: 45,
+                scale: 0.98
+            },
+            animate: {
+                opacity: 1,
+                x: 0,
+                scale: 1
+            }
+        }
+    };
+
+    const animation =
+        directions[direction] || directions.up;
+
+    return (
+        <motion.div
+            className={className}
+            initial={animation.initial}
+            whileInView={animation.animate}
+            viewport={sectionViewport}
+            transition={{
+                duration: 0.7,
+                delay,
+                ease: [0.22, 1, 0.36, 1]
+            }}
+        >
+            {children}
+        </motion.div>
+    );
+}
+
+
+// =========================================================
 // BUILDER
 // =========================================================
 
 function Builder() {
+
+    // =====================================================
+    // SCROLL
+    // =====================================================
+
+    const builderRef = useRef(null);
+
+    const {
+        scrollYProgress
+    } = useScroll({
+        target: builderRef,
+        offset: [
+            "start start",
+            "end end"
+        ]
+    });
+
+    /*
+     * Inspirado en el efecto del código que pasaste:
+     *
+     * al comenzar el scroll el título tiene una pequeña
+     * separación y rotación, y luego vuelve a su posición.
+     */
+
+    const titleY = useTransform(
+        scrollYProgress,
+        [0, 0.18],
+        [0, -18]
+    );
+
+    const titleScale = useTransform(
+        scrollYProgress,
+        [0, 0.18],
+        [1, 0.97]
+    );
+
+    const titleOpacity = useTransform(
+        scrollYProgress,
+        [0, 0.15],
+        [1, 0.92]
+    );
 
 
     // =====================================================
@@ -52,9 +191,7 @@ function Builder() {
 
     const {
         compatibility
-    } = useBuildCompatibility(
-        build
-    );
+    } = useBuildCompatibility(build);
 
 
     // =====================================================
@@ -67,7 +204,6 @@ function Builder() {
             mainComponents,
             optionalComponents
         );
-
 
     const {
         mainTotal,
@@ -84,8 +220,10 @@ function Builder() {
 
     return (
 
-        <div className="builder-page">
-
+        <div
+            ref={builderRef}
+            className="builder-page"
+        >
 
             {/* =================================================
                 HEADER
@@ -101,57 +239,141 @@ function Builder() {
                     CABECERA DEL BUILDER
                 ================================================= */}
 
-                <section className="builder-header">
+                <motion.section
+                    className="builder-header"
+                    style={{
+                        y: titleY,
+                        scale: titleScale,
+                        opacity: titleOpacity
+                    }}
+                >
 
-                    <div>
+                    <motion.div
+                        initial={{
+                            opacity: 0,
+                            x: -35
+                        }}
+                        animate={{
+                            opacity: 1,
+                            x: 0
+                        }}
+                        transition={{
+                            duration: 0.8,
+                            ease: [0.22, 1, 0.36, 1]
+                        }}
+                    >
 
-                        <span className="builder-label">
-
+                        <motion.span
+                            className="builder-label"
+                            initial={{
+                                opacity: 0,
+                                y: 10
+                            }}
+                            animate={{
+                                opacity: 1,
+                                y: 0
+                            }}
+                            transition={{
+                                duration: 0.5,
+                                delay: 0.1
+                            }}
+                        >
                             CONSTRUCTOR DE PC
+                        </motion.span>
 
-                        </span>
 
-
-                        <h1>
-
+                        <motion.h1
+                            initial={{
+                                opacity: 0,
+                                y: 25,
+                                letterSpacing: "0.04em"
+                            }}
+                            animate={{
+                                opacity: 1,
+                                y: 0,
+                                letterSpacing: "-0.02em"
+                            }}
+                            transition={{
+                                duration: 0.8,
+                                delay: 0.15,
+                                ease: [0.22, 1, 0.36, 1]
+                            }}
+                        >
                             Construye tu PC
+                        </motion.h1>
 
-                        </h1>
 
-
-                        <p>
-
+                        <motion.p
+                            initial={{
+                                opacity: 0,
+                                y: 18
+                            }}
+                            animate={{
+                                opacity: 1,
+                                y: 0
+                            }}
+                            transition={{
+                                duration: 0.7,
+                                delay: 0.28,
+                                ease: [0.22, 1, 0.36, 1]
+                            }}
+                        >
                             Selecciona tus componentes y
                             encuentra la mejor combinación
                             de precio y rendimiento.
+                        </motion.p>
 
-                        </p>
-
-                    </div>
+                    </motion.div>
 
 
                     {/* =================================================
                         ESTADO / PRECIO
                     ================================================= */}
 
-                    <div className="builder-status">
+                    <motion.div
+                        className="builder-status"
+                        initial={{
+                            opacity: 0,
+                            x: 40,
+                            scale: 0.96
+                        }}
+                        animate={{
+                            opacity: 1,
+                            x: 0,
+                            scale: 1
+                        }}
+                        transition={{
+                            duration: 0.75,
+                            delay: 0.2,
+                            ease: [0.22, 1, 0.36, 1]
+                        }}
+                    >
 
                         <span>
-
                             {selectedMainCount}/8 componentes
-
                         </span>
 
 
-                        <strong>
-
+                        <motion.strong
+                            key={total}
+                            initial={{
+                                opacity: 0,
+                                scale: 0.9
+                            }}
+                            animate={{
+                                opacity: 1,
+                                scale: 1
+                            }}
+                            transition={{
+                                duration: 0.25
+                            }}
+                        >
                             S/ {total.toFixed(2)}
+                        </motion.strong>
 
-                        </strong>
+                    </motion.div>
 
-                    </div>
-
-                </section>
+                </motion.section>
 
 
                 {/* =================================================
@@ -165,223 +387,300 @@ function Builder() {
                         COMPONENTES
                     ================================================= */}
 
-                    <div className="builder-components">
+                    <ScrollReveal
+                        direction="left"
+                        delay={0.05}
+                    >
+
+                        <div className="builder-components">
 
 
-                        {/* =================================================
-                            COMPONENTES PRINCIPALES
-                        ================================================= */}
+                            {/* =================================================
+                                COMPONENTES PRINCIPALES
+                            ================================================= */}
 
-                        <div className="builder-section-title">
+                            <motion.div
+                                className="builder-section-title"
+                                initial={{
+                                    opacity: 0,
+                                    y: 25
+                                }}
+                                whileInView={{
+                                    opacity: 1,
+                                    y: 0
+                                }}
+                                viewport={sectionViewport}
+                                transition={{
+                                    duration: 0.6,
+                                    ease: [0.22, 1, 0.36, 1]
+                                }}
+                            >
 
-                            <div>
+                                <div>
 
-                                <span>
+                                    <span>
+                                        COMPONENTES PRINCIPALES
+                                    </span>
 
-                                    COMPONENTES PRINCIPALES
+                                    <h2>
+                                        Elige las piezas de tu SETUP
+                                    </h2>
 
-                                </span>
+                                </div>
+
+                            </motion.div>
 
 
-                                <h2>
+                            <div className="component-list">
 
-                                    Elige las piezas de tu SETUP
+                                {
+                                    mainComponents.map(
+                                        (
+                                            component,
+                                            index
+                                        ) => (
 
-                                </h2>
+                                            <motion.div
+                                                key={component.key}
+                                                initial={{
+                                                    opacity: 0,
+                                                    x: -35,
+                                                    y: 15
+                                                }}
+                                                whileInView={{
+                                                    opacity: 1,
+                                                    x: 0,
+                                                    y: 0
+                                                }}
+                                                viewport={rowViewport}
+                                                transition={{
+                                                    duration: 0.6,
+                                                    delay: index * 0.06,
+                                                    ease: [
+                                                        0.22,
+                                                        1,
+                                                        0.36,
+                                                        1
+                                                    ]
+                                                }}
+                                            >
+
+                                                <BuilderComponentRow
+
+                                                    component={
+                                                        component
+                                                    }
+
+                                                    index={
+                                                        index
+                                                    }
+
+                                                    selected={
+                                                        build[
+                                                        component.key
+                                                        ]
+                                                    }
+
+                                                    isOptional={
+                                                        false
+                                                    }
+
+                                                    onSelect={
+                                                        handleSelect
+                                                    }
+
+                                                    onRemove={
+                                                        handleRemove
+                                                    }
+
+                                                />
+
+                                            </motion.div>
+
+                                        )
+                                    )
+                                }
 
                             </div>
 
-                        </div>
+
+                            {/* =================================================
+                                COMPONENTES OPCIONALES
+                            ================================================= */}
+
+                            <motion.div
+                                className="builder-section-title optional-section-title"
+                                initial={{
+                                    opacity: 0,
+                                    y: 35
+                                }}
+                                whileInView={{
+                                    opacity: 1,
+                                    y: 0
+                                }}
+                                viewport={sectionViewport}
+                                transition={{
+                                    duration: 0.7,
+                                    ease: [0.22, 1, 0.36, 1]
+                                }}
+                            >
+
+                                <div>
+
+                                    <span>
+                                        OPCIONALES
+                                    </span>
+
+                                    <h2>
+                                        Completa tu setup
+                                    </h2>
+
+                                    <p>
+                                        Agrega estos elementos
+                                        solo si los necesitas.
+                                    </p>
+
+                                </div>
+
+                            </motion.div>
 
 
-                        <div className="component-list">
+                            <div className="component-list optional-list">
 
-                            {
-                                mainComponents.map(
-                                    (
-                                        component,
-                                        index
-                                    ) => (
+                                {
+                                    optionalComponents.map(
+                                        (
+                                            component,
+                                            index
+                                        ) => (
 
-                                        <BuilderComponentRow
+                                            <motion.div
+                                                key={component.key}
+                                                initial={{
+                                                    opacity: 0,
+                                                    x: -30,
+                                                    y: 15
+                                                }}
+                                                whileInView={{
+                                                    opacity: 1,
+                                                    x: 0,
+                                                    y: 0
+                                                }}
+                                                viewport={rowViewport}
+                                                transition={{
+                                                    duration: 0.6,
+                                                    delay: index * 0.07,
+                                                    ease: [
+                                                        0.22,
+                                                        1,
+                                                        0.36,
+                                                        1
+                                                    ]
+                                                }}
+                                            >
 
-                                            key={
-                                                component.key
-                                            }
+                                                <BuilderComponentRow
 
-                                            component={
-                                                component
-                                            }
+                                                    component={
+                                                        component
+                                                    }
 
-                                            index={
-                                                index
-                                            }
+                                                    index={
+                                                        index
+                                                    }
 
-                                            selected={
-                                                build[
-                                                component.key
-                                                ]
-                                            }
+                                                    selected={
+                                                        build[
+                                                        component.key
+                                                        ]
+                                                    }
 
-                                            isOptional={
-                                                false
-                                            }
+                                                    isOptional={
+                                                        true
+                                                    }
 
-                                            onSelect={
-                                                handleSelect
-                                            }
+                                                    onSelect={
+                                                        handleSelect
+                                                    }
 
-                                            onRemove={
-                                                handleRemove
-                                            }
+                                                    onRemove={
+                                                        handleRemove
+                                                    }
 
-                                        />
+                                                />
 
+                                            </motion.div>
+
+                                        )
                                     )
-                                )
-                            }
-
-                        </div>
-
-
-                        {/* =================================================
-                            COMPONENTES OPCIONALES
-                        ================================================= */}
-
-                        <div className="builder-section-title optional-section-title">
-
-                            <div>
-
-                                <span>
-
-                                    OPCIONALES
-
-                                </span>
-
-
-                                <h2>
-
-                                    Completa tu setup
-
-                                </h2>
-
-
-                                <p>
-
-                                    Agrega estos elementos
-                                    solo si los necesitas.
-
-                                </p>
+                                }
 
                             </div>
 
-                        </div>
-
-
-                        <div className="component-list optional-list">
-
-                            {
-                                optionalComponents.map(
-                                    (
-                                        component,
-                                        index
-                                    ) => (
-
-                                        <BuilderComponentRow
-
-                                            key={
-                                                component.key
-                                            }
-
-                                            component={
-                                                component
-                                            }
-
-                                            index={
-                                                index
-                                            }
-
-                                            selected={
-                                                build[
-                                                component.key
-                                                ]
-                                            }
-
-                                            isOptional={
-                                                true
-                                            }
-
-                                            onSelect={
-                                                handleSelect
-                                            }
-
-                                            onRemove={
-                                                handleRemove
-                                            }
-
-                                        />
-
-                                    )
-                                )
-                            }
 
                         </div>
 
-
-                    </div>
+                    </ScrollReveal>
 
 
                     {/* =================================================
                         RESUMEN
                     ================================================= */}
 
-                    <BuildSummary
+                    <ScrollReveal
+                        direction="right"
+                        delay={0.1}
+                    >
 
-                        build={
-                            build
-                        }
+                        <BuildSummary
 
-                        compatibility={
-                            compatibility
-                        }
+                            build={
+                                build
+                            }
 
-                        mainComponents={
-                            mainComponents
-                        }
+                            compatibility={
+                                compatibility
+                            }
 
-                        optionalComponents={
-                            optionalComponents
-                        }
+                            mainComponents={
+                                mainComponents
+                            }
 
-                        selectedMainCount={
-                            selectedMainCount
-                        }
+                            optionalComponents={
+                                optionalComponents
+                            }
 
-                        mainTotal={
-                            mainTotal
-                        }
+                            selectedMainCount={
+                                selectedMainCount
+                            }
 
-                        optionalTotal={
-                            optionalTotal
-                        }
+                            mainTotal={
+                                mainTotal
+                            }
 
-                        total={
-                            total
-                        }
+                            optionalTotal={
+                                optionalTotal
+                            }
 
-                        power={
-                            power
-                        }
+                            total={
+                                total
+                            }
 
-                        onFinish={() => {
+                            power={
+                                power
+                            }
 
-                            console.log(
-                                "Revisar configuración"
-                            );
+                            onFinish={() => {
 
-                        }}
+                                console.log(
+                                    "Revisar configuración"
+                                );
 
-                    />
+                            }}
+
+                        />
+
+                    </ScrollReveal>
 
 
                 </section>
@@ -391,46 +690,97 @@ function Builder() {
                     CONSEJO
                 ================================================= */}
 
-                <section className="builder-tip">
+                <ScrollReveal
+                    direction="up"
+                    delay={0.05}
+                >
+
+                    <section className="builder-tip">
+
+                        <motion.div
+                            className="tip-icon"
+                            initial={{
+                                scale: 0.7,
+                                rotate: -8,
+                                opacity: 0
+                            }}
+                            whileInView={{
+                                scale: 1,
+                                rotate: 0,
+                                opacity: 1
+                            }}
+                            viewport={sectionViewport}
+                            transition={{
+                                duration: 0.6,
+                                ease: [0.22, 1, 0.36, 1]
+                            }}
+                        >
+
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="lucide lucide-brick-wall-shield"
+                            >
+                                <path d="M12 9v1.258" />
+                                <path d="M16 3v5.46" />
+                                <path d="M21 9.118V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5.75" />
+                                <path d="M22 17.5c0 2.499-1.75 3.749-3.83 4.474a.5.5 0 0 1-.335-.005c-2.085-.72-3.835-1.97-3.835-4.47V14a.5.5 0 0 1 .5-.499c1 0 2.25-.6 3.12-1.36a.6.6 0 0 1 .76-.001c.875.765 2.12 1.36 3.12 1.36a.5.5 0 0 1 .5.5z" />
+                                <path d="M3 15h7" />
+                                <path d="M3 9h12.142" />
+                                <path d="M8 15v6" />
+                                <path d="M8 3v6" />
+                            </svg>
+
+                        </motion.div>
 
 
-                    <div className="tip-icon">
+                        <motion.div
+                            initial={{
+                                opacity: 0,
+                                x: 20
+                            }}
+                            whileInView={{
+                                opacity: 1,
+                                x: 0
+                            }}
+                            viewport={sectionViewport}
+                            transition={{
+                                duration: 0.6,
+                                delay: 0.12
+                            }}
+                        >
 
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-brick-wall-shield"><path d="M12 9v1.258" /><path d="M16 3v5.46" /><path d="M21 9.118V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5.75" /><path d="M22 17.5c0 2.499-1.75 3.749-3.83 4.474a.5.5 0 0 1-.335-.005c-2.085-.72-3.835-1.97-3.835-4.47V14a.5.5 0 0 1 .5-.499c1 0 2.25-.6 3.12-1.36a.6.6 0 0 1 .76-.001c.875.765 2.12 1.36 3.12 1.36a.5.5 0 0 1 .5.5z" /><path d="M3 15h7" /><path d="M3 9h12.142" /><path d="M8 15v6" /><path d="M8 3v6" /></svg>
+                            <strong>
+                                Construye con confianza
+                            </strong>
 
-                    </div>
+                            <p>
+                                ArmaTuPC verificará la compatibilidad
+                                entre tus componentes antes de finalizar
+                                tu configuración.
+                            </p>
 
+                        </motion.div>
 
-                    <div>
+                    </section>
 
-                        <strong>
-
-                            Construye con confianza
-
-                        </strong>
-
-
-                        <p>
-
-                            ArmaTuPC verificará la compatibilidad
-                            entre tus componentes antes de finalizar
-                            tu configuración.
-
-                        </p>
-
-                    </div>
-
-
-                </section>
+                </ScrollReveal>
 
 
             </main>
 
+
             <Footer />
+
         </div>
-
     );
-
 }
 
 
