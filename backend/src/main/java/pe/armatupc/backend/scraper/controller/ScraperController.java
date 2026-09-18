@@ -6,7 +6,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import pe.armatupc.backend.scraper.dto.ScrapedListingData;
-import pe.armatupc.backend.scraper.provider.memorykings.MemoryKingsScraper;
 import pe.armatupc.backend.scraper.service.ScraperService;
 
 @RestController
@@ -17,14 +16,12 @@ public class ScraperController {
     private final ScraperService scraperService;
 
     @PostMapping("/listing/{listingId}")
-    public ResponseEntity<Void> scrape(
-
+    public ResponseEntity<ScrapedListingData> scrape(
             @PathVariable Long listingId) {
 
-        scraperService.scrapeListing(listingId);
+        ScrapedListingData data = scraperService.scrapeListing(listingId);
 
-        return ResponseEntity.ok().build();
-
+        return ResponseEntity.ok(data);
     }
 
     @PostMapping("/all")
@@ -34,5 +31,4 @@ public class ScraperController {
 
         return ResponseEntity.ok().build();
     }
-
 }

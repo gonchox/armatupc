@@ -29,7 +29,7 @@ public class ScraperServiceImpl implements ScraperService {
     private final List<ScraperProvider> providers;
 
     @Override
-    public void scrapeListing(Long listingId) {
+    public ScrapedListingData scrapeListing(Long listingId) {
 
         try {
 
@@ -48,11 +48,8 @@ public class ScraperServiceImpl implements ScraperService {
             log.info("URL     : {}", listing.getProductUrl());
 
             ScraperProvider provider = providers.stream()
-
                     .filter(p -> p.supports(listing.getStore()))
-
                     .findFirst()
-
                     .orElseThrow(() -> new RuntimeException(
                             "No scraper found for store: "
                                     + listing.getStore().getName()));
@@ -79,6 +76,8 @@ public class ScraperServiceImpl implements ScraperService {
             log.info("Finished scraping Listing {}", listingId);
             log.info("=================================================");
 
+            return data;
+
         } catch (Exception ex) {
 
             log.error("");
@@ -87,8 +86,8 @@ public class ScraperServiceImpl implements ScraperService {
             log.error("Message: {}", ex.getMessage(), ex);
             log.error("=================================================");
 
+            throw ex;
         }
-
     }
 
     @Override
@@ -113,7 +112,5 @@ public class ScraperServiceImpl implements ScraperService {
         log.info("Processed {} listings.", listings.size());
         log.info("Execution time: {} ms", elapsed);
         log.info("########################################################");
-
     }
-
 }
