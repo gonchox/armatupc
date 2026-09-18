@@ -8,8 +8,8 @@ const CylinderCarousel = React.forwardRef(
             items = [],
             className = "",
             containerClassName = "",
-            animationDuration = 32,
-            cardWidth = 250,
+            animationDuration = 36,
+            cardWidth = 280,
             renderItem,
             ...props
         },
@@ -66,6 +66,11 @@ const CylinderCarousel = React.forwardRef(
                             style={{
                                 width: "var(--w)",
                                 "--i": i,
+
+                                /*
+                                 * Fórmula original de VengeanceUI.
+                                 * No modificar.
+                                 */
                                 transform:
                                     "rotateY(calc(var(--i) * var(--ba))) translateZ(calc(-1 * (0.5 * var(--w) + 0.5em) / tan(0.5 * var(--ba))))",
                             }}

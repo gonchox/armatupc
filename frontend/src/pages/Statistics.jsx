@@ -173,7 +173,13 @@ function Statistics() {
                         </p>
 
                     </section>
+                    {/* =================================================
+                        PRODUCTOS RECIENTES
+                    ================================================= */}
 
+                    <LatestProductsSection
+                        products={latestProducts}
+                    />
 
                     {/* =================================================
                         MEJORES OFERTAS
@@ -193,13 +199,7 @@ function Statistics() {
                     />
 
 
-                    {/* =================================================
-                        PRODUCTOS RECIENTES
-                    ================================================= */}
 
-                    <LatestProductsSection
-                        products={latestProducts}
-                    />
 
                 </div>
 

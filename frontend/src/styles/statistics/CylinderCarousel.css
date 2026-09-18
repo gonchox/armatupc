@@ -1,6 +1,12 @@
+/* =========================================================
+   CYLINDER CAROUSEL
+========================================================= */
+
 .cylinder-carousel {
+    position: relative;
+
     width: 100%;
-    height: 500px;
+    height: 570px;
 
     display: grid;
     place-items: center;
@@ -9,26 +15,59 @@
 
     perspective: 35em;
 
+    /*
+     * Fade lateral.
+     * Las tarjetas del extremo desaparecen
+     * progresivamente.
+     */
     mask-image: linear-gradient(90deg,
-            transparent,
-            #000 20% 80%,
-            transparent);
+            transparent 0%,
+            #000 14%,
+            #000 86%,
+            transparent 100%);
 
     -webkit-mask-image: linear-gradient(90deg,
-            transparent,
-            #000 20% 80%,
-            transparent);
+            transparent 0%,
+            #000 14%,
+            #000 86%,
+            transparent 100%);
 }
 
+
+/* =========================================================
+   CYLINDER CONTAINER
+========================================================= */
 
 .cylinder-carousel-container {
     position: relative;
 
+    width: var(--w);
+    height: 430px;
+
+    display: grid;
+    place-items: center;
+
     transform-style: preserve-3d;
+
+    will-change: transform;
 }
 
 
+/* =========================================================
+   CYLINDER ITEM
+========================================================= */
+
 .cylinder-carousel-item {
+    position: absolute;
+
+    grid-area: 1 / 1;
+
+    height: 430px;
+
+    overflow: hidden;
+
+    border-radius: 22px;
+
     transform-style: preserve-3d;
 
     backface-visibility: hidden;
@@ -36,13 +75,76 @@
 }
 
 
-@keyframes ry {
+/* =========================================================
+   ROTATION
+========================================================= */
 
+@keyframes ry {
     to {
         transform: rotateY(1turn);
     }
 }
 
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .cylinder-carousel {
+        height: 500px;
+
+        perspective: 30em;
+    }
+
+    .cylinder-carousel-container {
+        height: 380px;
+    }
+
+    .cylinder-carousel-item {
+        height: 380px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .cylinder-carousel {
+        height: 450px;
+
+        perspective: 25em;
+
+        mask-image: linear-gradient(90deg,
+                transparent 0%,
+                #000 5%,
+                #000 95%,
+                transparent 100%);
+
+        -webkit-mask-image: linear-gradient(90deg,
+                transparent 0%,
+                #000 5%,
+                #000 95%,
+                transparent 100%);
+    }
+
+    .cylinder-carousel-container {
+        height: 330px;
+    }
+
+    .cylinder-carousel-item {
+        height: 330px;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
