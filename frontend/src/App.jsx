@@ -7,6 +7,7 @@ import ProductComparison from "./pages/ProductComparison";
 import Builder from "./pages/Builder";
 import ProductSelector from "./pages/ProductSelector";
 import SavedBuilds from "./pages/SavedBuilds";
+import Statistics from "./pages/Statistics";
 
 import ChatbotButton from "./components/chatbot/ChatbotButton";
 import ChatbotWindow from "./components/chatbot/ChatbotWindow";
@@ -31,6 +32,11 @@ function App() {
         <Route
           path="/"
           element={<Home />}
+        />
+
+        <Route
+          path="/estadisticas"
+          element={<Statistics />}
         />
 
         <Route

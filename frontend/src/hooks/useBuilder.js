@@ -1,3 +1,7 @@
+// =========================================================
+// USE BUILDER
+// =========================================================
+
 import {
     useEffect,
     useRef,
@@ -9,17 +13,14 @@ import {
     useNavigate
 } from "react-router-dom";
 
-
 import {
     getProductPrice
 } from "../utils/builder/productHelpers";
-
 
 import {
     getSavedBuild,
     saveBuild
 } from "../utils/builder/buildStorage";
-
 
 import {
     allComponents
@@ -37,10 +38,15 @@ const emptyBuild = {
     // =====================================================
 
     cpu: null,
+
     cooler: null,
+
     motherboard: null,
+
     gpu: null,
+
     case: null,
+
     psu: null,
 
 
@@ -49,6 +55,7 @@ const emptyBuild = {
     // =====================================================
 
     memory: [],
+
     storage: [],
 
 
@@ -57,8 +64,11 @@ const emptyBuild = {
     // =====================================================
 
     monitor: null,
+
     keyboard: null,
+
     mouse: null,
+
     ups: null
 
 };
@@ -91,12 +101,13 @@ const normalizeBuild = (
 
 
     // =====================================================
-    // NORMALIZAR COMPONENTES MÚLTIPLES
+    // COMPONENTES MÚLTIPLES
     // =====================================================
 
     [
         "memory",
         "storage"
+
     ].forEach(
         key => {
 
@@ -153,6 +164,7 @@ const normalizeBuild = (
     ) {
 
         normalized.gpu =
+
             normalized.gpu.length > 0
 
                 ? normalized.gpu[0]
@@ -182,7 +194,7 @@ export const useBuilder = () => {
 
 
     // =====================================================
-    // EVITAR DOBLE PROCESAMIENTO
+    // EVITAR PROCESAR LA MISMA NAVEGACIÓN
     // =====================================================
 
     const processedLocationKey =
@@ -208,260 +220,313 @@ export const useBuilder = () => {
     // GUARDAR AUTOMÁTICAMENTE
     // =====================================================
 
-    useEffect(() => {
+    useEffect(
+        () => {
 
-        try {
+            try {
 
-            saveBuild(
-                build
-            );
+                saveBuild(
+                    build
+                );
 
-        } catch (error) {
+            } catch (error) {
 
-            console.error(
-                "Error guardando build:",
-                error
-            );
+                console.error(
+                    "Error guardando build:",
+                    error
+                );
 
-        }
+            }
 
-    }, [build]);
-
-    useEffect(() => {
-
-        const handleBuildUpdated = () => {
-
-            const savedBuild =
-                getSavedBuild();
-
-            const normalizedBuild =
-                normalizeBuild(savedBuild);
-
-            setBuild(currentBuild => {
-
-                if (
-                    JSON.stringify(currentBuild) ===
-                    JSON.stringify(normalizedBuild)
-                ) {
-                    return currentBuild;
-                }
-
-                return normalizedBuild;
-
-            });
-
-        };
+        },
+        [
+            build
+        ]
+    );
 
 
-        window.addEventListener(
-            "armatupc-build-updated",
-            handleBuildUpdated
-        );
+    // =====================================================
+    // SINCRONIZAR CAMBIOS DEL STORAGE
+    // =====================================================
+
+    useEffect(
+        () => {
+
+            const handleBuildUpdated =
+                () => {
+
+                    const savedBuild =
+                        getSavedBuild();
 
 
-        return () => {
+                    const normalizedBuild =
+                        normalizeBuild(
+                            savedBuild
+                        );
 
-            window.removeEventListener(
+
+                    setBuild(
+                        currentBuild => {
+
+                            if (
+                                JSON.stringify(
+                                    currentBuild
+                                ) ===
+                                JSON.stringify(
+                                    normalizedBuild
+                                )
+                            ) {
+
+                                return currentBuild;
+
+                            }
+
+
+                            return normalizedBuild;
+
+                        }
+                    );
+
+                };
+
+
+            window.addEventListener(
                 "armatupc-build-updated",
                 handleBuildUpdated
             );
 
-        };
 
-    }, []);
+            return () => {
+
+                window.removeEventListener(
+                    "armatupc-build-updated",
+                    handleBuildUpdated
+                );
+
+            };
+
+        },
+        []
+    );
+
 
     // =====================================================
     // RECIBIR PRODUCTO DEL SELECTOR
     // =====================================================
 
-    useEffect(() => {
+    useEffect(
+        () => {
 
-        const selectedProduct =
-            location.state?.selectedProduct;
-
-
-        const componentType =
-            location.state?.componentType;
+            const selectedProduct =
+                location.state?.selectedProduct;
 
 
-        // =================================================
-        // NO HAY PRODUCTO
-        // =================================================
-
-        if (
-            !selectedProduct ||
-            !componentType
-        ) {
-
-            return;
-
-        }
+            const componentType =
+                location.state?.componentType;
 
 
-        console.log(
-            "========================================"
-        );
+            // =================================================
+            // NO HAY PRODUCTO
+            // =================================================
 
-        console.log(
-            "PRODUCTO RECIBIDO DEL SELECTOR:",
-            selectedProduct
-        );
+            if (
+                !selectedProduct ||
+                !componentType
+            ) {
 
-        console.log(
-            "TIPO DE COMPONENTE:",
-            componentType
-        );
+                return;
 
+            }
 
-        // =================================================
-        // EVITAR DOBLE EJECUCIÓN
-        // =================================================
-
-        const currentLocationKey =
-            location.key;
-
-
-        if (
-            processedLocationKey.current ===
-            currentLocationKey
-        ) {
 
             console.log(
-                "Selección ya procesada. Ignorando duplicado."
-            );
-
-            return;
-
-        }
-
-
-        processedLocationKey.current =
-            currentLocationKey;
-
-
-        // =================================================
-        // BUSCAR COMPONENTE
-        // =================================================
-
-        const component =
-            allComponents.find(
-                item =>
-                    item.selectorType ===
-                    componentType
+                "========================================"
             );
 
 
-        if (!component) {
-
-            console.error(
-                "No se encontró componente para:",
-                componentType
-            );
-
-            return;
-
-        }
-
-
-        console.log(
-            "COMPONENTE ENCONTRADO:",
-            component
-        );
-
-
-        // =================================================
-        // OBTENER PRECIO
-        // =================================================
-
-        const normalizedPrice =
-            getProductPrice(
+            console.log(
+                "PRODUCTO RECIBIDO DEL SELECTOR:",
                 selectedProduct
             );
 
 
-        console.log(
-            "PRECIO DETECTADO:",
-            normalizedPrice
-        );
+            console.log(
+                "TIPO DE COMPONENTE:",
+                componentType
+            );
 
 
-        // =================================================
-        // PRODUCTO FINAL
-        // =================================================
+            // =================================================
+            // EVITAR PROCESAR LA MISMA LOCATION
+            // =================================================
 
-        const productToSave = {
+            const currentLocationKey =
+                location.key;
 
-            ...selectedProduct,
 
-            price:
+            if (
+                processedLocationKey.current ===
+                currentLocationKey
+            ) {
+
+                console.log(
+                    "Selección ya procesada por location.key."
+                );
+
+                return;
+
+            }
+
+
+            processedLocationKey.current =
+                currentLocationKey;
+
+
+            // =================================================
+            // BUSCAR COMPONENTE
+            // =================================================
+
+            const component =
+                allComponents.find(
+                    item =>
+                        item.selectorType ===
+                        componentType
+                );
+
+
+            if (!component) {
+
+                console.error(
+                    "No se encontró componente para:",
+                    componentType
+                );
+
+                return;
+
+            }
+
+
+            console.log(
+                "COMPONENTE ENCONTRADO:",
+                component
+            );
+
+
+            // =================================================
+            // PRECIO
+            // =================================================
+
+            const normalizedPrice =
+                getProductPrice(
+                    selectedProduct
+                );
+
+
+            console.log(
+                "PRECIO DETECTADO:",
                 normalizedPrice
-
-        };
-
-
-        console.log(
-            "PRODUCTO FINAL:",
-            productToSave
-        );
+            );
 
 
-        // =================================================
-        // ACTUALIZAR BUILD
-        // =================================================
+            // =================================================
+            // PRODUCTO FINAL
+            // =================================================
 
-        setBuild(
-            current => {
+            const productToSave = {
 
-                let updatedBuild;
+                ...selectedProduct,
 
+                price:
+                    normalizedPrice
 
-                // =================================================
-                // COMPONENTE MÚLTIPLE
-                // =================================================
-
-                if (
-                    component.multiple === true
-                ) {
-
-                    const currentItems =
-                        Array.isArray(
-                            current[
-                            component.key
-                            ]
-                        )
-
-                            ? current[
-                            component.key
-                            ]
-
-                            : [];
+            };
 
 
-                    updatedBuild = {
+            console.log(
+                "PRODUCTO FINAL:",
+                productToSave
+            );
 
-                        ...current,
 
-                        [
-                            component.key
-                        ]: [
+            // =================================================
+            // ACTUALIZAR BUILD
+            // =================================================
 
-                                ...currentItems,
+            setBuild(
+                current => {
 
-                                productToSave
+                    // =================================================
+                    // COMPONENTE MÚLTIPLE
+                    // =================================================
 
-                            ]
+                    if (
+                        component.multiple === true
+                    ) {
 
-                    };
+                        const currentItems =
+                            Array.isArray(
+                                current[
+                                component.key
+                                ]
+                            )
 
-                }
+                                ? current[
+                                component.key
+                                ]
 
-                // =================================================
-                // COMPONENTE ÚNICO
-                // =================================================
+                                : [];
 
-                else {
 
-                    updatedBuild = {
+                        // =================================================
+                        // AGREGAR SIEMPRE UN NUEVO ELEMENTO
+                        // =================================================
+                        //
+                        // IMPORTANTE:
+                        //
+                        // No comprobamos si el producto ya existe.
+                        //
+                        // Esto permite:
+                        //
+                        // RAM 2x16
+                        // RAM 2x16
+                        // RAM 2x16
+                        //
+                        // como 3 kits independientes.
+                        // =================================================
+
+                        const updatedBuild = {
+
+                            ...current,
+
+                            [
+                                component.key
+                            ]: [
+
+                                    ...currentItems,
+
+                                    productToSave
+
+                                ]
+
+                        };
+
+
+                        console.log(
+                            "BUILD ACTUALIZADO:",
+                            updatedBuild
+                        );
+
+
+                        return updatedBuild;
+
+                    }
+
+
+                    // =================================================
+                    // COMPONENTE ÚNICO
+                    // =================================================
+
+                    const updatedBuild = {
 
                         ...current,
 
@@ -472,40 +537,22 @@ export const useBuilder = () => {
 
                     };
 
+
+                    console.log(
+                        "BUILD ACTUALIZADO:",
+                        updatedBuild
+                    );
+
+
+                    return updatedBuild;
+
                 }
+            );
 
 
-                // =================================================
-                // GUARDAR INMEDIATAMENTE
-                // =================================================
-
-                console.log(
-                    "BUILD ACTUALIZADO:",
-                    updatedBuild
-                );
-
-
-                saveBuild(
-                    updatedBuild
-                );
-
-
-                return updatedBuild;
-
-            }
-        );
-
-
-        // =================================================
-        // LIMPIAR LOCATION STATE
-        // =================================================
-        //
-        // Lo hacemos después de que React haya tenido
-        // oportunidad de procesar la actualización.
-        //
-        // =================================================
-
-        setTimeout(() => {
+            // =================================================
+            // LIMPIAR LOCATION STATE
+            // =================================================
 
             navigate(
                 "/builder",
@@ -515,14 +562,13 @@ export const useBuilder = () => {
                 }
             );
 
-        }, 0);
-
-
-    }, [
-        location.key,
-        location.state,
-        navigate
-    ]);
+        },
+        [
+            location.key,
+            location.state,
+            navigate
+        ]
+    );
 
 
     // =====================================================
@@ -597,7 +643,8 @@ export const useBuilder = () => {
                                     _product,
                                     index
                                 ) =>
-                                    index !== itemIndex
+                                    index !==
+                                    itemIndex
                             );
 
 

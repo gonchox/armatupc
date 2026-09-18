@@ -5,10 +5,12 @@
 import {
     useEffect,
     useMemo,
+    useRef,
     useState
 } from "react";
 
 import Footer from "../components/Footer";
+
 import {
     useNavigate,
     useParams
@@ -183,6 +185,21 @@ function ProductSelector() {
         offersError,
         setOffersError
     ] = useState("");
+
+
+    // =========================================================
+    // EVITAR DOBLE SELECCIÓN DE OFERTA
+    // =========================================================
+    //
+    // Este ref bloquea inmediatamente una segunda ejecución
+    // de handleSelectOffer antes de navegar al Builder.
+    //
+    // Es especialmente útil si el evento "Elegir" termina
+    // ejecutándose dos veces por cualquier motivo.
+    // =========================================================
+
+    const selectingOfferRef =
+        useRef(false);
 
 
     // =========================================================
@@ -522,6 +539,18 @@ function ProductSelector() {
                 );
 
 
+                // =================================================
+                // NUEVA SELECCIÓN
+                // =================================================
+                //
+                // Al abrir las ofertas de un nuevo producto
+                // liberamos cualquier bloqueo anterior.
+                // =================================================
+
+                selectingOfferRef.current =
+                    false;
+
+
                 setSelectedProduct(
                     product
                 );
@@ -592,6 +621,14 @@ function ProductSelector() {
     const handleCloseOffers =
         () => {
 
+            // =================================================
+            // LIBERAR BLOQUEO
+            // =================================================
+
+            selectingOfferRef.current =
+                false;
+
+
             setSelectedProduct(
                 null
             );
@@ -622,6 +659,47 @@ function ProductSelector() {
         (
             offer
         ) => {
+
+            // =================================================
+            // EVITAR DOBLE EJECUCIÓN
+            // =================================================
+
+            if (
+                selectingOfferRef.current
+            ) {
+
+                console.log(
+                    "Selección de oferta ya procesada. Ignorando duplicado."
+                );
+
+                return;
+
+            }
+
+
+            // =================================================
+            // BLOQUEAR INMEDIATAMENTE
+            // =================================================
+
+            selectingOfferRef.current =
+                true;
+
+
+            console.log(
+                "Seleccionando oferta:",
+                offer
+            );
+
+
+            console.log(
+                "Producto seleccionado:",
+                selectedProduct
+            );
+
+
+            // =================================================
+            // NAVEGAR AL BUILDER
+            // =================================================
 
             navigateToBuilder(
 
@@ -873,7 +951,6 @@ function ProductSelector() {
             <Footer />
 
         </>
-
 
     );
 

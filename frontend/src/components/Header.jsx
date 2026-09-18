@@ -29,6 +29,9 @@ function Header() {
     const isProducts =
         location.pathname.startsWith("/productos");
 
+    const isStatistics =
+        location.pathname.startsWith("/estadisticas");
+
 
     // =========================================================
     // ESTADOS
@@ -85,7 +88,8 @@ function Header() {
 
         (isBuilder ||
             isProductSelector ||
-            isProducts)
+            isProducts ||
+            isStatistics)
             ? "header-builder"
             : "",
 
@@ -595,21 +599,21 @@ function Header() {
 
 
                     {/* =================================================
-                        TIENDAS
+                        ESTADISTICAS
                     ================================================= */}
 
                     <button
                         type="button"
-                        className={`nav-link ${location.pathname.startsWith("/tiendas")
+                        className={`nav-link ${location.pathname.startsWith("/estadisticas")
                             ? "active"
                             : ""
                             }`}
                         onClick={() =>
-                            goTo("/tiendas")
+                            goTo("/estadisticas")
                         }
                     >
 
-                        Tiendas
+                        Estadisticas
 
                     </button>
 
@@ -777,16 +781,16 @@ function Header() {
                 <button
                     type="button"
                     className={
-                        location.pathname.startsWith("/tiendas")
+                        location.pathname.startsWith("/estadisticas")
                             ? "active"
                             : ""
                     }
                     onClick={() =>
-                        goTo("/tiendas")
+                        goTo("/estadisticas")
                     }
                 >
 
-                    Tiendas
+                    Estadisticas
 
                 </button>
 

@@ -1,0 +1,262 @@
+/* =========================================================
+   ESTADISTICAS
+========================================================= */
+
+.estadisticas-page {
+    width: 100%;
+    min-height: calc(100vh - 80px);
+
+    background:
+        radial-gradient(circle at 0% 18%,
+            rgba(59, 130, 246, 0.07),
+            transparent 28%),
+        radial-gradient(circle at 100% 45%,
+            rgba(59, 130, 246, 0.05),
+            transparent 25%),
+        #f5f8fd;
+
+    padding: 78px 24px 100px;
+}
+
+
+.estadisticas-container {
+    width: 100%;
+    max-width: 1230px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   HEADER DE LA PÁGINA
+========================================================= */
+
+.estadisticas-header {
+    margin-bottom: 58px;
+}
+
+
+.estadisticas-eyebrow {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 17px;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 0.18em;
+
+    color: #2563eb;
+}
+
+
+.estadisticas-eyebrow::before {
+    content: "";
+
+    width: 26px;
+    height: 2px;
+
+    background: #3b82f6;
+
+    border-radius: 999px;
+}
+
+
+.estadisticas-header h1 {
+    margin: 0;
+
+    font-size: clamp(42px, 5vw, 60px);
+    line-height: 1.02;
+
+    font-weight: 800;
+    letter-spacing: -0.045em;
+
+    color: #101828;
+}
+
+
+.estadisticas-header p {
+    max-width: 680px;
+
+    margin: 18px 0 0;
+
+    font-size: 16px;
+    line-height: 1.65;
+
+    color: #64748b;
+}
+
+
+/* =========================================================
+   SEPARADOR DECORATIVO
+========================================================= */
+
+.estadisticas-header::after {
+    content: "PRECIOS · OFERTAS · TENDENCIAS";
+
+    display: block;
+
+    width: fit-content;
+
+    margin-top: 25px;
+    padding-top: 15px;
+
+    border-top: 1px solid #dbe5f1;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 0.2em;
+
+    color: #94a3b8;
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.estadisticas-loading {
+    min-height: 500px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+
+    color: #64748b;
+}
+
+
+.estadisticas-spinner {
+    width: 36px;
+    height: 36px;
+
+    border: 3px solid #dbe5f1;
+    border-top-color: #2563eb;
+
+    border-radius: 50%;
+
+    animation:
+        estadisticas-spin 0.8s linear infinite;
+}
+
+
+@keyframes estadisticas-spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.estadisticas-error {
+    max-width: 600px;
+
+    margin: 100px auto;
+
+    padding: 38px;
+
+    text-align: center;
+
+    background: #ffffff;
+
+    border: 1px solid #dce5f0;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 12px 35px rgba(15, 23, 42, 0.06);
+}
+
+
+.estadisticas-error h2 {
+    margin: 0 0 9px;
+
+    font-size: 21px;
+
+    font-weight: 750;
+
+    color: #101828;
+}
+
+
+.estadisticas-error p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    color: #64748b;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .estadisticas-page {
+        padding: 50px 18px 70px;
+    }
+
+
+    .estadisticas-header {
+        margin-bottom: 42px;
+    }
+
+
+    .estadisticas-header h1 {
+        font-size: 42px;
+    }
+
+
+    .estadisticas-header p {
+        margin-top: 14px;
+
+        font-size: 14px;
+    }
+
+
+    .estadisticas-header::after {
+        margin-top: 20px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .estadisticas-page {
+        padding: 38px 15px 60px;
+    }
+
+
+    .estadisticas-header h1 {
+        font-size: 36px;
+    }
+
+
+    .estadisticas-eyebrow {
+        font-size: 10px;
+    }
+
+}

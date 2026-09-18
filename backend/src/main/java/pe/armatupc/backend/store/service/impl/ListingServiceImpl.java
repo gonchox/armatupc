@@ -33,469 +33,469 @@ import java.util.Objects;
 @Transactional
 public class ListingServiceImpl implements ListingService {
 
-    private final ListingRepository repository;
+        private final ListingRepository repository;
 
-    private final ProductRepository productRepository;
+        private final ProductRepository productRepository;
 
-    private final StoreRepository storeRepository;
+        private final StoreRepository storeRepository;
 
-    private final ListingMapper mapper;
+        private final ListingMapper mapper;
 
-    private final PriceHistoryRepository priceHistoryRepository;
+        private final PriceHistoryRepository priceHistoryRepository;
 
-    // =========================================================
-    // CREATE
-    // =========================================================
+        // =========================================================
+        // CREATE
+        // =========================================================
 
-    @Override
-    public ListingResponse create(
-            ListingRequest request) {
+        @Override
+        public ListingResponse create(
+                        ListingRequest request) {
 
-        validateCreate(request);
+                validateCreate(request);
 
-        Product product = getProduct(
-                request.getProductId());
+                Product product = getProduct(
+                                request.getProductId());
 
-        Store store = getStore(
-                request.getStoreId());
+                Store store = getStore(
+                                request.getStoreId());
 
-        Listing listing = mapper.toEntity(
-                request);
+                Listing listing = mapper.toEntity(
+                                request);
 
-        updateListing(
-                listing,
-                request,
-                product,
-                store);
+                updateListing(
+                                listing,
+                                request,
+                                product,
+                                store);
 
-        listing = persistListing(
-                listing,
-                true);
+                listing = persistListing(
+                                listing,
+                                true);
 
-        return mapper.toResponse(
-                listing);
-    }
+                return mapper.toResponse(
+                                listing);
+        }
 
-    // =========================================================
-    // FIND ALL
-    // =========================================================
+        // =========================================================
+        // FIND ALL
+        // =========================================================
 
-    @Override
-    @Transactional(readOnly = true)
-    public List<ListingResponse> findAll() {
+        @Override
+        @Transactional(readOnly = true)
+        public List<ListingResponse> findAll() {
 
-        return mapper.toResponse(
-                repository.findAll());
-
-    }
-
-    // =========================================================
-    // FIND BY ID
-    // =========================================================
-
-    @Override
-    @Transactional(readOnly = true)
-    public ListingResponse findById(
-            Long id) {
-
-        return mapper.toResponse(
-                getListing(id));
-
-    }
-
-    // =========================================================
-    // UPDATE
-    // =========================================================
-
-    @Override
-    public ListingResponse update(
-            Long id,
-            ListingRequest request) {
-
-        Listing listing = getListing(id);
-
-        validateUpdate(
-                id,
-                request);
-
-        Product product = getProduct(
-                request.getProductId());
-
-        Store store = getStore(
-                request.getStoreId());
-
-        boolean createHistory = shouldCreateHistory(
-                listing,
-                request);
-
-        updateListing(
-                listing,
-                request,
-                product,
-                store);
-
-        listing = persistListing(
-                listing,
-                createHistory);
-
-        return mapper.toResponse(
-                listing);
-
-    }
-
-    // =========================================================
-    // DELETE
-    // =========================================================
-
-    @Override
-    public void delete(
-            Long id) {
-
-        repository.delete(
-                getListing(id));
-
-    }
-
-    // =========================================================
-    // UPDATE FROM SCRAPER
-    // =========================================================
-
-    @Override
-    public Listing updateFromScraper(
-            Long listingId,
-            ScrapedListingData data) {
-
-        Listing listing = getListing(
-                listingId);
-
-        // =====================================================
-        // ACTUALIZAR RESULTADO DEL SCRAPING
-        // =====================================================
-
-        listing.setScrapeResult(
-                data.result());
-
-        listing.setLastScrapedAt(
-                data.scrapedAt() != null
-                        ? data.scrapedAt()
-                        : LocalDateTime.now());
-
-        // =====================================================
-        // PRODUCTO NO ENCONTRADO
-        // =====================================================
-
-        /*
-         * Si la tienda devuelve 404/410,
-         * consideramos que el Listing ya no está activo.
-         *
-         * NO eliminamos el Listing de la BD.
-         *
-         * Tampoco modificamos precio, stock o disponibilidad,
-         * ya que esos eran los últimos datos conocidos.
-         */
-
-        if (data.result() == ScrapeResult.NOT_FOUND) {
-
-            listing.setActive(
-                    false);
-
-            return persistListing(
-                    listing,
-                    false);
+                return mapper.toResponse(
+                                repository.findAllWithProductAndStore());
 
         }
 
-        // =====================================================
-        // OTROS ERRORES DE SCRAPING
-        // =====================================================
+        // =========================================================
+        // FIND BY ID
+        // =========================================================
 
-        /*
-         * Un timeout, Cloudflare u otro error
-         * NO significa que el producto haya sido eliminado.
-         *
-         * Por eso mantenemos active como estaba.
-         */
+        @Override
+        @Transactional(readOnly = true)
+        public ListingResponse findById(
+                        Long id) {
 
-        if (data.result() != ScrapeResult.SUCCESS) {
-
-            return persistListing(
-                    listing,
-                    false);
+                return mapper.toResponse(
+                                getListing(id));
 
         }
 
-        // =====================================================
-        // SCRAPING EXITOSO
-        // =====================================================
+        // =========================================================
+        // UPDATE
+        // =========================================================
 
-        /*
-         * Si el producto estaba marcado como inactivo
-         * y vuelve a aparecer, lo reactivamos.
-         */
+        @Override
+        public ListingResponse update(
+                        Long id,
+                        ListingRequest request) {
 
-        listing.setActive(
-                true);
+                Listing listing = getListing(id);
 
-        // =====================================================
-        // COMPROBAR CAMBIOS
-        // =====================================================
+                validateUpdate(
+                                id,
+                                request);
 
-        boolean createHistory = listing.getPrice().compareTo(
-                data.price()) != 0
+                Product product = getProduct(
+                                request.getProductId());
 
-                ||
+                Store store = getStore(
+                                request.getStoreId());
 
-                listing.getCurrency() != data.currency()
+                boolean createHistory = shouldCreateHistory(
+                                listing,
+                                request);
 
-                ||
+                updateListing(
+                                listing,
+                                request,
+                                product,
+                                store);
 
-                !Objects.equals(
-                        listing.getStock(),
-                        data.stock())
+                listing = persistListing(
+                                listing,
+                                createHistory);
 
-                ||
-
-                !Objects.equals(
-                        listing.getAvailable(),
-                        data.available());
-
-        // =====================================================
-        // ACTUALIZAR DATOS
-        // =====================================================
-
-        listing.setPrice(
-                data.price());
-
-        listing.setCurrency(
-                data.currency());
-
-        listing.setStock(
-                data.stock());
-
-        listing.setAvailable(
-                data.available());
-
-        listing.setLastScrapedAt(
-                data.scrapedAt() != null
-                        ? data.scrapedAt()
-                        : LocalDateTime.now());
-
-        // =====================================================
-        // PERSISTIR
-        // =====================================================
-
-        return persistListing(
-                listing,
-                createHistory);
-
-    }
-
-    // =========================================================
-    // PRIVATE METHODS
-    // =========================================================
-
-    private Listing getListing(
-            Long id) {
-
-        return repository.findById(
-                id).orElseThrow(
-                        () -> new ResourceNotFoundException(
-                                EntityNames.LISTING,
-                                id));
-
-    }
-
-    private Product getProduct(
-            Long id) {
-
-        return productRepository.findById(
-                id).orElseThrow(
-                        () -> new ResourceNotFoundException(
-                                EntityNames.PRODUCT,
-                                id));
-
-    }
-
-    private Store getStore(
-            Long id) {
-
-        return storeRepository.findById(
-                id).orElseThrow(
-                        () -> new ResourceNotFoundException(
-                                EntityNames.STORE,
-                                id));
-
-    }
-
-    // =========================================================
-    // VALIDATE CREATE
-    // =========================================================
-
-    private void validateCreate(
-            ListingRequest request) {
-
-        if (repository.existsByProductIdAndStoreId(
-                request.getProductId(),
-                request.getStoreId())) {
-
-            throw new DuplicateResourceException(
-                    ErrorMessages.LISTING_ALREADY_EXISTS);
+                return mapper.toResponse(
+                                listing);
 
         }
 
-    }
+        // =========================================================
+        // DELETE
+        // =========================================================
 
-    // =========================================================
-    // VALIDATE UPDATE
-    // =========================================================
+        @Override
+        public void delete(
+                        Long id) {
 
-    private void validateUpdate(
-            Long id,
-            ListingRequest request) {
-
-        if (repository.existsByProductIdAndStoreIdAndIdNot(
-                request.getProductId(),
-                request.getStoreId(),
-                id)) {
-
-            throw new DuplicateResourceException(
-                    ErrorMessages.LISTING_ALREADY_EXISTS);
+                repository.delete(
+                                getListing(id));
 
         }
 
-    }
+        // =========================================================
+        // UPDATE FROM SCRAPER
+        // =========================================================
 
-    // =========================================================
-    // UPDATE LISTING
-    // =========================================================
+        @Override
+        public Listing updateFromScraper(
+                        Long listingId,
+                        ScrapedListingData data) {
 
-    private void updateListing(
-            Listing listing,
-            ListingRequest request,
-            Product product,
-            Store store) {
+                Listing listing = getListing(
+                                listingId);
 
-        listing.setProduct(
-                product);
+                // =====================================================
+                // ACTUALIZAR RESULTADO DEL SCRAPING
+                // =====================================================
 
-        listing.setStore(
-                store);
+                listing.setScrapeResult(
+                                data.result());
 
-        listing.setProductUrl(
-                request.getProductUrl());
+                listing.setLastScrapedAt(
+                                data.scrapedAt() != null
+                                                ? data.scrapedAt()
+                                                : LocalDateTime.now());
 
-        listing.setAffiliateUrl(
-                request.getAffiliateUrl());
+                // =====================================================
+                // PRODUCTO NO ENCONTRADO
+                // =====================================================
 
-        listing.setStoreSku(
-                request.getStoreSku());
+                /*
+                 * Si la tienda devuelve 404/410,
+                 * consideramos que el Listing ya no está activo.
+                 *
+                 * NO eliminamos el Listing de la BD.
+                 *
+                 * Tampoco modificamos precio, stock o disponibilidad,
+                 * ya que esos eran los últimos datos conocidos.
+                 */
 
-        listing.setPrice(
-                request.getPrice());
+                if (data.result() == ScrapeResult.NOT_FOUND) {
 
-        listing.setCurrency(
-                request.getCurrency());
+                        listing.setActive(
+                                        false);
 
-        listing.setStock(
-                request.getStock());
+                        return persistListing(
+                                        listing,
+                                        false);
 
-        listing.setAvailable(
-                request.getAvailable());
+                }
 
-        listing.setLastScrapedAt(
-                LocalDateTime.now());
+                // =====================================================
+                // OTROS ERRORES DE SCRAPING
+                // =====================================================
 
-        listing.setScrapeResult(
-                ScrapeResult.SUCCESS);
+                /*
+                 * Un timeout, Cloudflare u otro error
+                 * NO significa que el producto haya sido eliminado.
+                 *
+                 * Por eso mantenemos active como estaba.
+                 */
 
-        listing.setActive(
-                true);
+                if (data.result() != ScrapeResult.SUCCESS) {
 
-    }
+                        return persistListing(
+                                        listing,
+                                        false);
 
-    // =========================================================
-    // SAVE PRICE HISTORY
-    // =========================================================
+                }
 
-    private void savePriceHistory(
-            Listing listing) {
+                // =====================================================
+                // SCRAPING EXITOSO
+                // =====================================================
 
-        PriceHistory history = PriceHistory.builder()
+                /*
+                 * Si el producto estaba marcado como inactivo
+                 * y vuelve a aparecer, lo reactivamos.
+                 */
 
-                .listing(
-                        listing)
+                listing.setActive(
+                                true);
 
-                .price(
-                        listing.getPrice())
+                // =====================================================
+                // COMPROBAR CAMBIOS
+                // =====================================================
 
-                .currency(
-                        listing.getCurrency())
+                boolean createHistory = listing.getPrice().compareTo(
+                                data.price()) != 0
 
-                .stock(
-                        listing.getStock())
+                                ||
 
-                .available(
-                        listing.getAvailable())
+                                listing.getCurrency() != data.currency()
 
-                .scrapedAt(
-                        listing.getLastScrapedAt())
+                                ||
 
-                .build();
+                                !Objects.equals(
+                                                listing.getStock(),
+                                                data.stock())
 
-        priceHistoryRepository.save(
-                history);
+                                ||
 
-    }
+                                !Objects.equals(
+                                                listing.getAvailable(),
+                                                data.available());
 
-    // =========================================================
-    // PERSIST LISTING
-    // =========================================================
+                // =====================================================
+                // ACTUALIZAR DATOS
+                // =====================================================
 
-    private Listing persistListing(
-            Listing listing,
-            boolean createHistory) {
+                listing.setPrice(
+                                data.price());
 
-        listing = repository.save(
-                listing);
+                listing.setCurrency(
+                                data.currency());
 
-        if (createHistory) {
+                listing.setStock(
+                                data.stock());
 
-            savePriceHistory(
-                    listing);
+                listing.setAvailable(
+                                data.available());
+
+                listing.setLastScrapedAt(
+                                data.scrapedAt() != null
+                                                ? data.scrapedAt()
+                                                : LocalDateTime.now());
+
+                // =====================================================
+                // PERSISTIR
+                // =====================================================
+
+                return persistListing(
+                                listing,
+                                createHistory);
 
         }
 
-        return listing;
+        // =========================================================
+        // PRIVATE METHODS
+        // =========================================================
 
-    }
+        private Listing getListing(
+                        Long id) {
 
-    // =========================================================
-    // SHOULD CREATE HISTORY
-    // =========================================================
+                return repository.findById(
+                                id).orElseThrow(
+                                                () -> new ResourceNotFoundException(
+                                                                EntityNames.LISTING,
+                                                                id));
 
-    private boolean shouldCreateHistory(
-            Listing listing,
-            ListingRequest request) {
+        }
 
-        return listing.getPrice().compareTo(
-                request.getPrice()) != 0
+        private Product getProduct(
+                        Long id) {
 
-                ||
+                return productRepository.findById(
+                                id).orElseThrow(
+                                                () -> new ResourceNotFoundException(
+                                                                EntityNames.PRODUCT,
+                                                                id));
 
-                listing.getCurrency() != request.getCurrency()
+        }
 
-                ||
+        private Store getStore(
+                        Long id) {
 
-                !Objects.equals(
-                        listing.getStock(),
-                        request.getStock())
+                return storeRepository.findById(
+                                id).orElseThrow(
+                                                () -> new ResourceNotFoundException(
+                                                                EntityNames.STORE,
+                                                                id));
 
-                ||
+        }
 
-                !Objects.equals(
-                        listing.getAvailable(),
-                        request.getAvailable());
+        // =========================================================
+        // VALIDATE CREATE
+        // =========================================================
 
-    }
+        private void validateCreate(
+                        ListingRequest request) {
+
+                if (repository.existsByProductIdAndStoreId(
+                                request.getProductId(),
+                                request.getStoreId())) {
+
+                        throw new DuplicateResourceException(
+                                        ErrorMessages.LISTING_ALREADY_EXISTS);
+
+                }
+
+        }
+
+        // =========================================================
+        // VALIDATE UPDATE
+        // =========================================================
+
+        private void validateUpdate(
+                        Long id,
+                        ListingRequest request) {
+
+                if (repository.existsByProductIdAndStoreIdAndIdNot(
+                                request.getProductId(),
+                                request.getStoreId(),
+                                id)) {
+
+                        throw new DuplicateResourceException(
+                                        ErrorMessages.LISTING_ALREADY_EXISTS);
+
+                }
+
+        }
+
+        // =========================================================
+        // UPDATE LISTING
+        // =========================================================
+
+        private void updateListing(
+                        Listing listing,
+                        ListingRequest request,
+                        Product product,
+                        Store store) {
+
+                listing.setProduct(
+                                product);
+
+                listing.setStore(
+                                store);
+
+                listing.setProductUrl(
+                                request.getProductUrl());
+
+                listing.setAffiliateUrl(
+                                request.getAffiliateUrl());
+
+                listing.setStoreSku(
+                                request.getStoreSku());
+
+                listing.setPrice(
+                                request.getPrice());
+
+                listing.setCurrency(
+                                request.getCurrency());
+
+                listing.setStock(
+                                request.getStock());
+
+                listing.setAvailable(
+                                request.getAvailable());
+
+                listing.setLastScrapedAt(
+                                LocalDateTime.now());
+
+                listing.setScrapeResult(
+                                ScrapeResult.SUCCESS);
+
+                listing.setActive(
+                                true);
+
+        }
+
+        // =========================================================
+        // SAVE PRICE HISTORY
+        // =========================================================
+
+        private void savePriceHistory(
+                        Listing listing) {
+
+                PriceHistory history = PriceHistory.builder()
+
+                                .listing(
+                                                listing)
+
+                                .price(
+                                                listing.getPrice())
+
+                                .currency(
+                                                listing.getCurrency())
+
+                                .stock(
+                                                listing.getStock())
+
+                                .available(
+                                                listing.getAvailable())
+
+                                .scrapedAt(
+                                                listing.getLastScrapedAt())
+
+                                .build();
+
+                priceHistoryRepository.save(
+                                history);
+
+        }
+
+        // =========================================================
+        // PERSIST LISTING
+        // =========================================================
+
+        private Listing persistListing(
+                        Listing listing,
+                        boolean createHistory) {
+
+                listing = repository.save(
+                                listing);
+
+                if (createHistory) {
+
+                        savePriceHistory(
+                                        listing);
+
+                }
+
+                return listing;
+
+        }
+
+        // =========================================================
+        // SHOULD CREATE HISTORY
+        // =========================================================
+
+        private boolean shouldCreateHistory(
+                        Listing listing,
+                        ListingRequest request) {
+
+                return listing.getPrice().compareTo(
+                                request.getPrice()) != 0
+
+                                ||
+
+                                listing.getCurrency() != request.getCurrency()
+
+                                ||
+
+                                !Objects.equals(
+                                                listing.getStock(),
+                                                request.getStock())
+
+                                ||
+
+                                !Objects.equals(
+                                                listing.getAvailable(),
+                                                request.getAvailable());
+
+        }
 
 }
