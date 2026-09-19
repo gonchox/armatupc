@@ -70,6 +70,32 @@ function SelectedProduct({
 
 
             {/* =================================================
+                IMAGEN DEL PRODUCTO
+            ================================================= */}
+
+            <div className="selected-product-image">
+
+                {
+                    selected?.imageUrl ? (
+
+                        <img
+                            src={selected.imageUrl}
+                            alt={selected.name}
+                        />
+
+                    ) : (
+
+                        <div className="selected-product-image-placeholder">
+                            —
+                        </div>
+
+                    )
+                }
+
+            </div>
+
+
+            {/* =================================================
                 INFORMACION DEL PRODUCTO
             ================================================= */}
 
@@ -78,23 +104,14 @@ function SelectedProduct({
                 <div className="selected-product-name-row">
 
                     <button
-
                         type="button"
-
                         className="selected-product-name-button"
-
-                        onClick={
-                            handleOpenProduct
-                        }
-
+                        onClick={handleOpenProduct}
                         title="Ver especificaciones del producto"
-
                     >
 
                         <strong>
-
                             {selected.name}
-
                         </strong>
 
                     </button>
@@ -205,7 +222,6 @@ function SelectedProduct({
                             <small className="stock-value">
 
                                 {productStock}
-
                                 {" "}unidad(es)
 
                             </small>
@@ -233,26 +249,14 @@ function SelectedProduct({
                         productUrl ? (
 
                             <a
-
-                                href={
-                                    productUrl
-                                }
-
+                                href={productUrl}
                                 target="_blank"
-
                                 rel="noopener noreferrer"
-
                                 className="selected-product-store"
-
-                                title={
-                                    `Ver producto en ${productStore}`
-                                }
-
+                                title={`Ver producto en ${productStore}`}
                             >
 
-                                {
-                                    productStore
-                                }
+                                {productStore}
 
                             </a>
 
@@ -260,9 +264,7 @@ function SelectedProduct({
 
                             <span className="selected-product-store">
 
-                                {
-                                    productStore
-                                }
+                                {productStore}
 
                             </span>
 
@@ -282,24 +284,18 @@ function SelectedProduct({
             <div className="selected-product-actions">
 
                 <button
-
                     type="button"
-
                     className="remove-button"
-
                     onClick={() =>
                         onRemove(
                             component.key,
                             itemIndex
                         )
                     }
-
                     aria-label={
                         `Eliminar ${component.name}`
                     }
-
                     title="Eliminar"
-
                 >
 
                     ×

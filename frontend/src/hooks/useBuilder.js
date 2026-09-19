@@ -678,6 +678,18 @@ export const useBuilder = () => {
 
         };
 
+    // =====================================================
+    // LIMPIAR BUILD
+    // =====================================================
+
+    const handleClear = () => {
+
+        setBuild({
+            ...emptyBuild
+        });
+
+    };
+
 
     // =====================================================
     // RETURN
@@ -691,7 +703,9 @@ export const useBuilder = () => {
 
         handleSelect,
 
-        handleRemove
+        handleRemove,
+
+        handleClear
 
     };
 

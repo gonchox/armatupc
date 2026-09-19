@@ -1,0 +1,1396 @@
+/* ============================================================
+
+   ARMA TU PC — BUILDER
+
+   HEADER / HERO
+
+   ============================================================ */
+
+
+/* ============================================================
+
+   BUILDER HEADER
+
+   ============================================================ */
+
+.builder-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+    min-height: 218px;
+
+    margin-bottom: 24px;
+
+    padding: 28px 34px;
+
+    box-sizing: border-box;
+
+    border: 1px solid rgba(148, 163, 184, 0.20);
+    border-radius: 22px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(255, 255, 255, 0.97),
+            rgba(248, 250, 252, 0.88));
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 18px 45px rgba(15, 23, 42, 0.055),
+        inset 0 1px 0 rgba(255, 255, 255, 0.90);
+
+    overflow: hidden;
+}
+
+
+/* ============================================================
+
+   HEADER GLOW
+
+   ============================================================ */
+
+.builder-header::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 360px;
+
+    height: 360px;
+
+    right: -210px;
+
+    top: -250px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(37, 99, 235, 0.13),
+            transparent 70%);
+
+    pointer-events: none;
+
+}
+
+
+/* ============================================================
+
+   HEADER BOTTOM LINE
+
+   ============================================================ */
+
+.builder-header::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 32px;
+
+    right: 32px;
+
+    bottom: 0;
+
+    height: 1px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(37, 99, 235, 0.32),
+            transparent);
+
+}
+
+
+/* ============================================================
+
+   MAIN HERO CONTENT
+
+   ============================================================ */
+
+.builder-header-main {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+
+    /*
+     * Dejamos que el contenido principal
+     * ocupe todo el espacio disponible.
+     */
+    grid-template-columns: minmax(0, 1fr) 400px;
+
+    align-items: center;
+
+    gap: 20px;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+/* ============================================================
+
+   HERO COPY
+
+   ============================================================ */
+
+.builder-header-copy {
+    position: relative;
+    z-index: 3;
+
+    min-width: 0;
+
+    /* Le damos más espacio horizontal a los beneficios */
+    width: 100%;
+    max-width: 760px;
+}
+
+
+/* ============================================================
+
+   LABEL
+
+   ============================================================ */
+
+.builder-label {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 8px;
+
+    color: var(--builder-blue);
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    letter-spacing: 2.2px;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.builder-label::before {
+
+    content: "";
+
+    width: 6px;
+
+    height: 6px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--builder-blue-light);
+
+    box-shadow:
+        0 0 0 4px rgba(59, 130, 246, 0.08),
+        0 0 12px rgba(59, 130, 246, 0.65);
+
+}
+
+
+/* ============================================================
+
+   HERO TITLE
+
+   ============================================================ */
+
+.builder-header h1 {
+
+    margin: 0;
+
+    color: #111827;
+
+    font-size: clamp(34px, 3.7vw, 46px);
+
+    line-height: 1.08;
+
+    font-weight: 850;
+
+    letter-spacing: -1.7px;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.builder-header h1 span {
+
+    color: var(--builder-blue);
+
+    text-shadow:
+        0 0 20px rgba(37, 99, 235, 0.12);
+
+}
+
+
+/* ============================================================
+
+   HERO DESCRIPTION
+
+   ============================================================ */
+
+.builder-header p {
+
+    max-width: 650px;
+
+    margin: 11px 0 0;
+
+    color: #64748b;
+
+    font-size: 15px;
+
+    line-height: 1.55;
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+/* ============================================================
+
+   BENEFITS
+
+   ============================================================ */
+
+.builder-benefits {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 38px;
+
+    width: 100%;
+    max-width: 720px;
+
+    margin: 28px auto 0;
+
+    position: relative;
+    z-index: 3;
+}
+
+
+/* ============================================================
+
+   BENEFIT
+
+   ============================================================ */
+
+.builder-benefit {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    min-width: 0;
+    flex: 0 1 auto;
+}
+
+
+/* ============================================================
+
+   BENEFIT ICON
+
+   ============================================================ */
+
+.builder-benefit-icon {
+
+    width: 42px;
+
+    height: 42px;
+
+    min-width: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid rgba(96, 165, 250, 0.18);
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(145deg,
+            #eff6ff,
+            #dbeafe);
+
+    color: var(--builder-blue);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.90),
+        0 5px 14px rgba(37, 99, 235, 0.06);
+
+}
+
+
+.builder-benefit-icon svg {
+
+    width: 21px;
+
+    height: 21px;
+
+    display: block;
+
+}
+
+
+/* ============================================================
+
+   BENEFIT TEXT
+
+   ============================================================ */
+
+.builder-benefit>div\:last-child {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 2px;
+
+    min-width: 0;
+
+}
+
+
+.builder-benefit strong {
+
+    display: block;
+
+    color: #1e293b;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    line-height: 1.25;
+
+    white-space: nowrap;
+
+}
+
+
+.builder-benefit span {
+
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 10.5px;
+
+    line-height: 1.35;
+
+    white-space: nowrap;
+
+}
+
+
+/* ============================================================
+
+   DECORATIVE VISUAL
+
+   ============================================================ */
+
+.builder-header-visual {
+
+    position: relative;
+
+    width: 400px;
+
+    height: 205px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    pointer-events: none;
+
+}
+
+
+/* ============================================================
+
+   VISUAL GLOW
+
+   ============================================================ */
+
+.builder-visual-glow {
+
+    position: absolute;
+
+    width: 230px;
+
+    height: 150px;
+
+    right: 20px;
+
+    top: 20px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(ellipse,
+            rgba(59, 130, 246, 0.14),
+            transparent 70%);
+
+    filter: blur(8px);
+
+}
+
+
+/* ============================================================
+
+   VISUAL TEXT
+
+   ============================================================ */
+
+.builder-visual-text {
+
+    position: absolute;
+
+    right: 12px;
+
+    top: 23px;
+
+    z-index: 4;
+
+    color: #2563eb;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    line-height: 1.35;
+
+    font-style: italic;
+
+    transform: rotate(-5deg);
+
+    text-align: left;
+
+    white-space: nowrap;
+
+}
+
+
+.builder-visual-text span {
+
+    display: block;
+
+    margin-top: 3px;
+
+    margin-left: 30px;
+
+    font-size: 21px;
+
+    line-height: 1;
+
+}
+
+
+/* ============================================================
+
+   PC ILLUSTRATION
+
+   ============================================================ */
+
+.builder-pc-illustration {
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: 0;
+
+    width: 360px;
+
+    height: 205px;
+
+    opacity: 0.48;
+
+    transform: scale(1);
+
+    transform-origin: center bottom;
+
+}
+
+
+/* ============================================================
+
+   PC CASE
+
+   ============================================================ */
+
+.builder-pc-case {
+
+    position: absolute;
+
+    left: 105px;
+
+    bottom: 8px;
+
+    width: 125px;
+
+    height: 170px;
+
+    border-radius: 13px 13px 9px 9px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(148, 163, 184, 0.72),
+            rgba(226, 232, 240, 0.58));
+
+    border: 1px solid rgba(148, 163, 184, 0.45);
+
+    box-shadow:
+        12px 14px 30px rgba(15, 23, 42, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.70);
+
+}
+
+
+/* ============================================================
+
+   CASE GLASS
+
+   ============================================================ */
+
+.builder-pc-glass {
+
+    position: absolute;
+
+    inset: 7px;
+
+    border-radius: 8px;
+
+    border: 1px solid rgba(96, 165, 250, 0.28);
+
+    background:
+        linear-gradient(145deg,
+            rgba(255, 255, 255, 0.42),
+            rgba(191, 219, 254, 0.20));
+
+    overflow: hidden;
+
+}
+
+
+/* ============================================================
+
+   CASE FANS
+
+   ============================================================ */
+
+.builder-pc-fan {
+
+    position: absolute;
+
+    left: 19px;
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 50%;
+
+    border: 2px solid rgba(96, 165, 250, 0.65);
+
+    background:
+        radial-gradient(circle,
+            rgba(59, 130, 246, 0.28) 0 17%,
+            transparent 19% 100%);
+
+    box-shadow:
+        0 0 14px rgba(59, 130, 246, 0.25);
+
+    z-index: 2;
+
+}
+
+
+.builder-pc-fan::before,
+.builder-pc-fan::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    width: 25px;
+
+    height: 4px;
+
+    border-radius: 999px;
+
+    background: rgba(59, 130, 246, 0.55);
+
+    transform-origin: center;
+
+}
+
+
+.builder-pc-fan::before {
+
+    transform: translate(-50%, -50%) rotate(45deg);
+
+}
+
+
+.builder-pc-fan::after {
+
+    transform: translate(-50%, -50%) rotate(-45deg);
+
+}
+
+
+.builder-pc-fan span {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    width: 5px;
+
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #2563eb;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 3;
+
+}
+
+
+.builder-pc-fan.fan-one {
+
+    top: 18px;
+
+}
+
+
+.builder-pc-fan.fan-two {
+
+    top: 64px;
+
+}
+
+
+.builder-pc-fan.fan-three {
+
+    top: 110px;
+
+}
+
+
+/* ============================================================
+
+   PC INTERNAL COMPONENTS
+
+   ============================================================ */
+
+.builder-pc-component {
+
+    position: absolute;
+
+    border-radius: 5px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(59, 130, 246, 0.52),
+            rgba(30, 64, 175, 0.38));
+
+    box-shadow:
+        0 0 12px rgba(37, 99, 235, 0.16);
+
+}
+
+
+.component-gpu {
+
+    width: 82px;
+
+    height: 20px;
+
+    left: 98px;
+
+    bottom: 50px;
+
+    transform: rotate(-8deg);
+
+}
+
+
+.component-cooler {
+
+    width: 32px;
+
+    height: 32px;
+
+    left: 145px;
+
+    bottom: 91px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(96, 165, 250, 0.65) 0 18%,
+            rgba(59, 130, 246, 0.38) 20% 60%,
+            rgba(30, 64, 175, 0.28) 62%);
+
+}
+
+
+.component-mini {
+
+    width: 38px;
+
+    height: 25px;
+
+    left: 132px;
+
+    bottom: 20px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(30, 64, 175, 0.48),
+            rgba(96, 165, 250, 0.28));
+
+}
+
+
+/* ============================================================
+
+   HEADER STATUS / PRICE
+
+   ============================================================ */
+
+.builder-status {
+    width: 270px;
+    min-width: 270px;
+
+    min-height: 150px;
+
+    padding: 22px 24px;
+
+    box-sizing: border-box;
+
+    border: 1px solid rgba(96, 165, 250, 0.24);
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(239, 246, 255, 0.88),
+            rgba(255, 255, 255, 0.76));
+
+    text-align: center;
+
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.90),
+        0 10px 25px rgba(37, 99, 235, 0.055);
+
+    flex-shrink: 0;
+}
+
+
+.builder-status span {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #64748b;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+}
+
+
+.builder-status strong {
+
+    display: block;
+
+    color: var(--builder-blue);
+
+    font-size: 28px;
+
+    font-weight: 850;
+
+    line-height: 1.15;
+
+    letter-spacing: -0.5px;
+
+}
+
+
+.builder-status small {
+
+    display: block;
+
+    margin-top: 6px;
+
+    color: #94a3b8;
+
+    font-size: 10px;
+
+    line-height: 1.2;
+
+}
+
+
+/* ============================================================
+
+   GLOBAL HEADER — BUILDER
+
+   ============================================================ */
+
+.header-builder {
+
+    position: relative;
+
+    z-index: 100;
+
+    background:
+        linear-gradient(180deg,
+            #172338 0%,
+            #101a2b 55%,
+            #0c1524 100%) !important;
+
+    border-bottom-color:
+        rgba(96, 165, 250, 0.18) !important;
+
+}
+
+
+.header-builder .logo {
+
+    color: #f8fafc !important;
+
+    font-size: 26px;
+
+    font-weight: 900;
+
+    letter-spacing: -0.8px;
+
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.45);
+
+}
+
+
+.header-builder .logo span {
+
+    color: #60a5fa !important;
+
+    text-shadow:
+        0 0 12px rgba(96, 165, 250, 0.45);
+
+}
+
+
+.header-builder .search {
+
+    height: 44px;
+
+    background:
+        linear-gradient(180deg,
+            #0b1424,
+            #111d31) !important;
+
+    border:
+        1px solid rgba(148, 163, 184, 0.20) !important;
+
+    border-radius: 11px;
+
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.45),
+        0 3px 8px rgba(0, 0, 0, 0.20);
+
+    overflow: hidden;
+
+}
+
+
+.header-builder .search\:focus-within {
+
+    border-color:
+        rgba(96, 165, 250, 0.55) !important;
+
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.45),
+        0 0 0 2px rgba(37, 99, 235, 0.12),
+        0 0 18px rgba(37, 99, 235, 0.12);
+
+}
+
+
+.header-builder .search input {
+
+    color: #e2e8f0 !important;
+
+    background: transparent !important;
+
+}
+
+
+.header-builder .search input::placeholder {
+
+    color: #7f8ea3 !important;
+
+}
+
+
+.header-builder .search button {
+
+    background:
+        linear-gradient(145deg,
+            #3b82f6,
+            #1d4ed8) !important;
+
+    color: #ffffff !important;
+
+}
+
+
+.header-builder nav {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+}
+
+
+.header-builder nav a {
+
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 9px 12px;
+
+    color: #cbd5e1 !important;
+
+    font-size: 13px;
+
+    font-weight: 750;
+
+    border-radius: 8px;
+
+    border: 1px solid transparent;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+
+.header-builder nav a\:hover {
+
+    color: #ffffff !important;
+
+    background:
+        rgba(59, 130, 246, 0.18);
+
+    border-color:
+        rgba(96, 165, 250, 0.22);
+
+    transform:
+        translateY(-1px);
+
+}
+
+
+.header-builder nav a[href="/builder"] {
+
+    color: #ffffff !important;
+
+    background:
+        linear-gradient(145deg,
+            rgba(37, 99, 235, 0.28),
+            rgba(30, 64, 175, 0.20));
+
+    border:
+        1px solid rgba(96, 165, 250, 0.25);
+
+}
+
+
+/* ============================================================
+
+   RESPONSIVE
+
+   ============================================================ */
+
+@media (max-width: 1200px) {
+
+    .builder-header {
+
+        gap: 20px;
+
+    }
+
+    .builder-header-main {
+
+        grid-template-columns:
+            minmax(320px, 1fr) 300px;
+
+    }
+
+    .builder-header-visual {
+
+        width: 300px;
+
+    }
+
+    .builder-pc-illustration {
+
+        transform: scale(0.80);
+
+    }
+
+    .builder-benefits {
+
+        gap: 22px;
+
+    }
+
+    .builder-benefit span {
+
+        font-size: 9px;
+
+    }
+
+}
+
+
+
+@media (max-width: 1000px) {
+
+    .builder-header {
+
+        display: block;
+
+        min-height: auto;
+
+        padding: 26px;
+
+    }
+
+    .builder-header-main {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .builder-header-visual {
+
+        display: none;
+
+    }
+
+    .builder-status {
+
+        width: 100%;
+
+        min-width: 0;
+
+        margin-top: 18px;
+
+        text-align: left;
+
+    }
+
+    .builder-status span,
+
+    .builder-status strong,
+
+    .builder-status small {
+
+        display: inline-block;
+
+        margin-right: 12px;
+
+    }
+
+}
+
+
+
+@media (max-width: 700px) {
+
+    .builder-header {
+
+        padding: 22px 20px;
+
+        border-radius: 16px;
+
+    }
+
+    .builder-header h1 {
+
+        font-size: 32px;
+
+    }
+
+    .builder-header p {
+
+        font-size: 13px;
+
+    }
+
+    .builder-benefits {
+
+        flex-wrap: wrap;
+
+        gap: 14px 24px;
+
+    }
+
+    .builder-benefit-icon {
+
+        width: 36px;
+
+        height: 36px;
+
+        min-width: 36px;
+
+    }
+
+    .builder-benefit-icon svg {
+
+        width: 18px;
+
+        height: 18px;
+
+    }
+
+}
+
+
+
+@media (max-width: 480px) {
+
+    .builder-header {
+
+        padding: 20px 16px;
+
+    }
+
+    .builder-header h1 {
+
+        font-size: 29px;
+
+    }
+
+    .builder-header p {
+
+        font-size: 13px;
+
+    }
+
+    .builder-benefits {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+    .builder-status {
+
+        padding: 13px 15px;
+
+    }
+
+    .builder-status strong {
+
+        font-size: 21px;
+
+    }
+
+}
+
+/* ============================================================
+   BUILDER — BENEFICIOS HERO
+   ============================================================ */
+
+.builder-benefits {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 38px;
+
+    width: 100%;
+    max-width: 720px;
+
+    margin: 28px auto 0;
+
+    position: relative;
+    z-index: 3;
+}
+
+
+/* ============================================================
+   BENEFICIO INDIVIDUAL
+   ============================================================ */
+
+.builder-benefit {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    min-width: 0;
+    flex: 0 1 auto;
+}
+
+
+/* ============================================================
+   ICONO
+   ============================================================ */
+
+.builder-benefit-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+
+    border-radius: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(96, 165, 250, 0.22);
+
+    background:
+        linear-gradient(145deg,
+            #eff6ff,
+            #dbeafe);
+
+    color: var(--builder-blue);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 6px 16px rgba(37, 99, 235, 0.08);
+}
+
+
+/* ICONO SVG */
+
+.builder-benefit-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+
+/* ============================================================
+   TEXTO DEL BENEFICIO
+   ============================================================ */
+
+.builder-benefit>div:last-child {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+
+    min-width: 0;
+}
+
+
+/* TITULO */
+
+.builder-benefit strong {
+    display: block;
+
+    color: #1e293b;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    line-height: 1.25;
+
+    white-space: nowrap;
+}
+
+
+/* DESCRIPCIÓN */
+
+.builder-benefit span {
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+
+    line-height: 1.35;
+
+    white-space: nowrap;
+}

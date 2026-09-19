@@ -1,0 +1,765 @@
+/* ============================================================
+   ARMA TU PC — BUILDER
+   RESPONSIVE
+   ============================================================ */
+
+
+/* ============================================================
+   RESPONSIVE — 1200px
+   ============================================================ */
+
+@media (max-width: 1200px) {
+
+    .builder-container {
+        width:
+            min(1360px,
+                calc(100% - 36px));
+    }
+
+
+    .builder-layout {
+        grid-template-columns:
+            minmax(0, 1fr) 340px;
+
+        gap: 18px;
+    }
+
+
+    .component-row {
+        grid-template-columns:
+            32px 46px 150px minmax(0, 1fr);
+
+        column-gap: 11px;
+    }
+
+
+    .component-row.component-selected .selected-product {
+        grid-template-columns:
+            minmax(120px, 1fr) 225px 34px;
+
+        column-gap: 8px;
+    }
+
+
+    .component-row.component-selected .selected-product-commercial {
+        grid-template-columns:
+            65px 75px 85px;
+    }
+
+}
+
+
+/* ============================================================
+   RESPONSIVE — 1000px
+   ============================================================ */
+
+@media (max-width: 1000px) {
+
+    .builder-container {
+        width:
+            calc(100% - 32px);
+
+        padding:
+            30px 0 55px;
+    }
+
+
+    .builder-layout {
+        grid-template-columns:
+            minmax(0, 1fr) !important;
+
+        gap: 22px;
+    }
+
+
+    .build-summary {
+        position:
+            static !important;
+
+        top:
+            auto !important;
+    }
+
+
+    .component-row {
+        grid-template-columns:
+            34px 50px 145px minmax(0, 1fr) !important;
+
+        column-gap:
+            12px;
+    }
+
+
+    .component-row.component-selected .selected-product {
+        grid-template-columns:
+            minmax(120px, 1fr) 205px 34px !important;
+
+        column-gap:
+            7px;
+    }
+
+
+    .component-row.component-selected .selected-product-commercial {
+        width:
+            205px;
+
+        min-width:
+            205px;
+
+        grid-template-columns:
+            65px 75px 65px;
+    }
+
+}
+
+
+/* ============================================================
+   RESPONSIVE — 700px
+   ============================================================ */
+
+@media (max-width: 700px) {
+
+    .builder-page {
+        width: 100%;
+
+        overflow-x:
+            hidden;
+    }
+
+
+    .builder-container {
+        width:
+            calc(100% - 24px);
+
+        padding:
+            24px 0 45px;
+    }
+
+
+    /* ========================================================
+       HEADER
+       ======================================================== */
+
+    .builder-header {
+        flex-direction:
+            column;
+
+        align-items:
+            stretch;
+
+        gap:
+            17px;
+
+        padding:
+            24px 20px;
+
+        margin-bottom:
+            20px;
+
+        border-radius:
+            18px;
+    }
+
+
+    .builder-header h1 {
+        font-size:
+            clamp(29px,
+                8vw,
+                38px);
+    }
+
+
+    .builder-header p {
+        max-width:
+            100%;
+
+        font-size:
+            14px;
+    }
+
+
+    .builder-status {
+        width:
+            100%;
+
+        min-width:
+            0;
+
+        text-align:
+            left;
+
+        padding:
+            14px 17px;
+    }
+
+
+    .builder-status strong {
+        font-size:
+            23px;
+    }
+
+
+    /* ========================================================
+       PANELS
+       ======================================================== */
+
+    .builder-components,
+    .build-summary {
+        border-radius:
+            18px;
+    }
+
+
+    .builder-section-title {
+        padding:
+            22px 20px;
+    }
+
+
+    .builder-section-title h2 {
+        font-size:
+            21px;
+    }
+
+
+    /* ========================================================
+       COMPONENT LIST
+       ======================================================== */
+
+    .component-list {
+        padding:
+            0 18px;
+    }
+
+
+    .component-row {
+        display:
+            grid !important;
+
+        grid-template-columns:
+            34px 45px minmax(0, 1fr) !important;
+
+        column-gap:
+            10px;
+
+        row-gap:
+            9px;
+
+        padding:
+            14px 0;
+
+        min-height:
+            0;
+    }
+
+
+    .component-number {
+        margin-left:
+            0;
+    }
+
+
+    .component-icon {
+        width:
+            45px;
+
+        height:
+            45px;
+    }
+
+
+    .component-info {
+        width:
+            100%;
+    }
+
+
+    .select-component-button {
+        grid-column:
+            3 !important;
+
+        width:
+            100%;
+    }
+
+
+    /* ========================================================
+       SELECTED COMPONENT
+       ======================================================== */
+
+    .component-row.component-selected {
+        grid-template-columns:
+            34px 45px minmax(0, 1fr) !important;
+
+        column-gap:
+            10px;
+
+        row-gap:
+            9px;
+    }
+
+
+    .component-row.component-selected .selected-products-container {
+        grid-column:
+            3 !important;
+
+        width:
+            100%;
+    }
+
+
+    .component-row.component-selected .selected-product {
+        grid-template-columns:
+            minmax(0, 1fr) !important;
+
+        gap:
+            9px;
+
+        padding:
+            11px;
+    }
+
+
+    .component-row.component-selected .selected-product-commercial {
+        width:
+            100%;
+
+        min-width:
+            0;
+
+        grid-template-columns:
+            repeat(3,
+                minmax(0, 1fr));
+
+        gap:
+            5px;
+    }
+
+
+    .component-row.component-selected .selected-product-commercial-item {
+        height:
+            47px;
+
+        padding:
+            5px 3px;
+    }
+
+
+    .component-row.component-selected .selected-product-price {
+        font-size:
+            13px;
+    }
+
+
+    .component-row.component-selected .availability-value {
+        font-size:
+            10px;
+    }
+
+
+    .component-row.component-selected .selected-product-store {
+        max-width:
+            100%;
+    }
+
+
+    .component-row.component-selected .selected-product-actions {
+        width:
+            100%;
+
+        min-width:
+            0;
+
+        justify-content:
+            flex-start;
+    }
+
+
+    /* ========================================================
+       SUMMARY
+       ======================================================== */
+
+    .summary-header {
+        padding:
+            21px 20px;
+    }
+
+
+    .summary-status {
+        margin:
+            14px 16px;
+    }
+
+
+    .summary-components {
+        padding:
+            0 16px;
+    }
+
+
+    .summary-group-title {
+        padding-left:
+            16px;
+
+        padding-right:
+            16px;
+    }
+
+
+    .summary-price-breakdown {
+        margin-left:
+            16px;
+
+        margin-right:
+            16px;
+    }
+
+
+    .summary-total {
+        margin-left:
+            16px;
+
+        margin-right:
+            16px;
+    }
+
+
+    .summary-total strong {
+        font-size:
+            23px;
+    }
+
+
+    .power-estimate {
+        margin-left:
+            16px;
+
+        margin-right:
+            16px;
+    }
+
+
+    .finish-build-button {
+        width:
+            calc(100% - 32px);
+
+        margin-left:
+            16px;
+
+        margin-right:
+            16px;
+    }
+
+}
+
+
+/* ============================================================
+   RESPONSIVE — 480px
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    .builder-container {
+        width:
+            calc(100% - 16px);
+
+        padding-top:
+            18px;
+    }
+
+
+    /* ========================================================
+       HEADER
+       ======================================================== */
+
+    .builder-header {
+        padding:
+            20px 16px;
+
+        border-radius:
+            16px;
+    }
+
+
+    .builder-header h1 {
+        font-size:
+            29px;
+    }
+
+
+    .builder-header p {
+        font-size:
+            13px;
+    }
+
+
+    .builder-status {
+        padding:
+            13px 15px;
+    }
+
+
+    .builder-status strong {
+        font-size:
+            21px;
+    }
+
+
+    /* ========================================================
+       SECTION TITLE
+       ======================================================== */
+
+    .builder-section-title {
+        padding:
+            20px 16px;
+    }
+
+
+    .builder-section-title h2 {
+        font-size:
+            20px;
+    }
+
+
+    /* ========================================================
+       COMPONENTS
+       ======================================================== */
+
+    .component-list {
+        padding:
+            0 14px;
+    }
+
+
+    .component-row {
+        grid-template-columns:
+            30px 42px minmax(0, 1fr) !important;
+
+        column-gap:
+            8px;
+    }
+
+
+    .component-number {
+        width:
+            28px;
+
+        height:
+            28px;
+
+        font-size:
+            11px;
+    }
+
+
+    .component-icon {
+        width:
+            42px;
+
+        height:
+            42px;
+    }
+
+
+    .component-row.component-selected .selected-product-commercial {
+        grid-template-columns:
+            repeat(2,
+                minmax(0, 1fr));
+    }
+
+
+    .component-row.component-selected .selected-product-commercial-item:nth-child(3) {
+        grid-column:
+            1 / -1;
+    }
+
+
+    .component-row.component-selected .selected-product {
+        padding:
+            10px;
+    }
+
+
+    /* ========================================================
+       SUMMARY
+       ======================================================== */
+
+    .summary-header {
+        padding:
+            20px 16px;
+    }
+
+
+    .summary-status {
+        margin:
+            13px 14px;
+    }
+
+
+    .summary-components {
+        padding:
+            0 14px;
+    }
+
+
+    .summary-group-title {
+        padding-left:
+            14px;
+
+        padding-right:
+            14px;
+    }
+
+
+    .summary-total {
+        margin-left:
+            14px;
+
+        margin-right:
+            14px;
+    }
+
+
+    .power-estimate {
+        margin-left:
+            14px;
+
+        margin-right:
+            14px;
+
+        padding:
+            13px;
+    }
+
+
+    .finish-build-button {
+        width:
+            calc(100% - 28px);
+
+        margin-left:
+            14px;
+
+        margin-right:
+            14px;
+    }
+
+
+    /* ========================================================
+       RESULT MODAL
+       ======================================================== */
+
+    .save-build-result-modal {
+        width:
+            calc(100vw - 32px);
+
+        padding:
+            26px 20px;
+
+        border-radius:
+            18px;
+    }
+
+}
+
+
+/* ============================================================
+   RESPONSIVE — 360px
+   ============================================================ */
+
+@media (max-width: 360px) {
+
+    .builder-container {
+        width:
+            calc(100% - 12px);
+    }
+
+
+    .builder-header {
+        padding:
+            18px 14px;
+    }
+
+
+    .builder-header h1 {
+        font-size:
+            27px;
+    }
+
+
+    .component-list {
+        padding:
+            0 10px;
+    }
+
+
+    .component-row {
+        grid-template-columns:
+            28px 40px minmax(0, 1fr) !important;
+
+        column-gap:
+            7px;
+    }
+
+
+    .component-icon {
+        width:
+            40px;
+
+        height:
+            40px;
+    }
+
+
+    .component-name {
+        font-size:
+            13px;
+    }
+
+
+    .component-description {
+        font-size:
+            10px;
+    }
+
+
+    .selected-product-commercial-item {
+        padding-left:
+            2px !important;
+
+        padding-right:
+            2px !important;
+    }
+
+}
+
+
+/* ============================================================
+   MOBILE SAVE RESULT
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    .save-build-result-overlay {
+        padding:
+            18px;
+    }
+
+
+    .save-build-result-modal {
+        width:
+            100%;
+
+        padding:
+            27px 21px;
+
+        border-radius:
+            18px;
+    }
+
+
+    .save-build-result-content h2 {
+        font-size:
+            20px;
+    }
+
+}

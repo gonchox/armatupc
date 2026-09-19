@@ -1,0 +1,473 @@
+/* ============================================================
+   ARMA TU PC — BUILDER
+   MODALS / SAVE CONFIGURATION
+   ============================================================ */
+
+
+/* ============================================================
+   SAVE BUILD MODAL
+   ============================================================ */
+
+.save-build-modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: 10000;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        rgba(15, 23, 42, 0.50);
+
+    backdrop-filter:
+        blur(5px);
+}
+
+
+/* ============================================================
+   SAVE BUILD MODAL
+   ============================================================ */
+
+.save-build-modal {
+    width:
+        min(420px,
+            calc(100% - 32px));
+
+    padding: 24px;
+
+    border-radius: 16px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 25px 70px rgba(15, 23, 42, 0.20);
+}
+
+
+/* ============================================================
+   MODAL HEADER
+   ============================================================ */
+
+.save-build-modal-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+}
+
+
+.save-build-modal-header h2 {
+    margin: 0;
+
+    color: #111827;
+
+    font-size: 20px;
+}
+
+
+/* ============================================================
+   CLOSE BUTTON
+   ============================================================ */
+
+.save-build-modal-close {
+    border: none;
+
+    background: transparent;
+
+    color: #64748b;
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+
+/* ============================================================
+   LABEL
+   ============================================================ */
+
+.save-build-modal label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #334155;
+
+    font-size: 13px;
+
+    font-weight: 650;
+}
+
+
+/* ============================================================
+   INPUT
+   ============================================================ */
+
+.save-build-modal input {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding:
+        10px 11px;
+
+    border:
+        1px solid #d8dee8;
+
+    border-radius: 8px;
+
+    color: #111827;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+
+.save-build-modal input:focus {
+    border-color:
+        #60a5fa;
+
+    box-shadow:
+        0 0 0 3px rgba(59, 130, 246, 0.10);
+}
+
+
+/* ============================================================
+   MODAL ACTIONS
+   ============================================================ */
+
+.save-build-modal-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 9px;
+
+    margin-top: 18px;
+}
+
+
+/* ============================================================
+   ACTION BUTTONS
+   ============================================================ */
+
+.save-build-cancel-button,
+.save-build-confirm-button {
+    padding:
+        9px 14px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* ============================================================
+   CANCEL
+   ============================================================ */
+
+.save-build-cancel-button {
+    border:
+        1px solid #d8dee8;
+
+    background:
+        #ffffff;
+
+    color:
+        #475569;
+}
+
+
+/* ============================================================
+   CONFIRM
+   ============================================================ */
+
+.save-build-confirm-button {
+    border: none;
+
+    background:
+        #2563eb;
+
+    color:
+        #ffffff;
+}
+
+
+.save-build-confirm-button:disabled {
+    opacity: 0.5;
+
+    cursor:
+        not-allowed;
+}
+
+
+/* ============================================================
+   SAVE RESULT MODAL
+   ============================================================ */
+
+.save-build-result-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 10001;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background:
+        rgba(15, 23, 42, 0.55);
+
+    backdrop-filter:
+        blur(5px);
+
+    animation:
+        saveBuildResultOverlayIn 0.2s ease;
+}
+
+
+/* ============================================================
+   RESULT MODAL
+   ============================================================ */
+
+.save-build-result-modal {
+    width:
+        min(390px,
+            calc(100vw - 48px));
+
+    padding: 30px;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    border:
+        1px solid #e2e8f0;
+
+    border-radius: 20px;
+
+    background:
+        #ffffff;
+
+    box-shadow:
+        0 25px 70px rgba(15, 23, 42, 0.24);
+
+    animation:
+        saveBuildResultModalIn 0.25s ease;
+}
+
+
+/* ============================================================
+   RESULT ICON
+   ============================================================ */
+
+.save-build-result-icon {
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin:
+        0 auto 18px;
+
+    border-radius: 50%;
+
+    font-size: 27px;
+
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   SUCCESS
+   ============================================================ */
+
+.save-build-result-success .save-build-result-icon {
+    background:
+        #ecfdf5;
+
+    border:
+        1px solid #bbf7d0;
+
+    color:
+        #16a34a;
+}
+
+
+/* ============================================================
+   ERROR
+   ============================================================ */
+
+.save-build-result-error .save-build-result-icon {
+    background:
+        #fef2f2;
+
+    border:
+        1px solid #fecaca;
+
+    color:
+        #dc2626;
+}
+
+
+/* ============================================================
+   RESULT LABEL
+   ============================================================ */
+
+.save-build-result-label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color:
+        #2563eb;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.10em;
+}
+
+
+/* ============================================================
+   RESULT TITLE
+   ============================================================ */
+
+.save-build-result-content h2 {
+    margin: 0;
+
+    color: #172033;
+
+    font-size: 21px;
+
+    line-height: 1.3;
+
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   RESULT MESSAGE
+   ============================================================ */
+
+.save-build-result-content p {
+    max-width: 300px;
+
+    margin:
+        9px auto 0;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   RESULT BUTTON
+   ============================================================ */
+
+.save-build-result-button {
+    width: 100%;
+
+    height: 42px;
+
+    margin-top: 23px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background:
+        #2563eb;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 14px rgba(37, 99, 235, 0.20);
+
+    transition:
+        background 0.15s ease,
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+
+.save-build-result-button:hover {
+    background:
+        #1d4ed8;
+
+    transform:
+        translateY(-1px);
+
+    box-shadow:
+        0 7px 18px rgba(37, 99, 235, 0.25);
+}
+
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+
+@keyframes saveBuildResultOverlayIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes saveBuildResultModalIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(12px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0) scale(1);
+    }
+
+}

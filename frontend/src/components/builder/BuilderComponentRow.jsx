@@ -117,20 +117,32 @@ function BuilderComponentRow({
             ================================================= */}
 
             <div className="component-icon">
-                {typeof component.icon === "string" &&
-                    component.icon.startsWith("/images/") ? (
-                    <img
-                        src={component.icon}
-                        alt={component.name}
-                    />
-                ) : (
-                    component.icon
-                )}
+
+                {
+                    typeof component.icon === "string" &&
+                        component.icon.startsWith("/images/")
+
+                        ? (
+
+                            <img
+                                src={component.icon}
+                                alt={component.name}
+                            />
+
+                        )
+
+                        : (
+
+                            component.icon
+
+                        )
+                }
+
             </div>
 
 
             {/* =================================================
-                INFORMACION
+                INFORMACION DEL COMPONENTE
             ================================================= */}
 
             <div className="component-info">
@@ -138,7 +150,6 @@ function BuilderComponentRow({
                 <span className="component-name">
 
                     {component.name}
-
 
                     {
                         isOptional && (
@@ -162,6 +173,40 @@ function BuilderComponentRow({
                 </span>
 
             </div>
+
+
+            {/* =================================================
+                CHECK DE COMPONENTE SELECCIONADO
+                ESTÁ ENTRE COMPONENT-INFO Y PRODUCTO
+            ================================================= */}
+
+            {
+                hasProducts && (
+
+                    <span
+                        className="component-selected-check"
+                        title="Componente seleccionado"
+                        aria-label="Componente seleccionado"
+                    >
+
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        >
+
+                            <path d="M5 12l4 4L19 6" />
+
+                        </svg>
+
+                    </span>
+
+                )
+            }
 
 
             {/* =================================================

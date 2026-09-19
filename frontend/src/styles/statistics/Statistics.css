@@ -3,8 +3,11 @@
 ========================================================= */
 
 .estadisticas-page {
+
     width: 100%;
-    min-height: calc(100vh - 80px);
+
+    min-height:
+        calc(100vh - 80px);
 
     background:
         radial-gradient(circle at 78% 12%,
@@ -15,9 +18,11 @@
             transparent 25%),
         #f5f8fd;
 
-    padding: 68px 0 100px;
+    padding:
+        55px 0 100px;
 
-    overflow: hidden;
+    overflow:
+        hidden;
 }
 
 
@@ -26,20 +31,29 @@
 ========================================================= */
 
 .estadisticas-hero {
+
     width: 100%;
-    max-width: 1480px;
 
-    margin: 0 auto 42px;
+    max-width:
+        1480px;
 
-    padding: 0 55px;
+    margin:
+        0 auto 18px;
 
-    display: flex;
+    padding:
+        0 55px;
 
-    align-items: flex-start;
+    display:
+        flex;
 
-    justify-content: space-between;
+    align-items:
+        flex-start;
 
-    gap: 60px;
+    justify-content:
+        space-between;
+
+    gap:
+        55px;
 }
 
 
@@ -48,47 +62,32 @@
 ========================================================= */
 
 .estadisticas-hero-content {
-    max-width: 760px;
+
+    flex:
+        1;
+
+    min-width:
+        0;
+
+    max-width:
+        980px;
 }
 
 
 /* =========================================================
-   EYEBROW
+   TITLE ROW
 ========================================================= */
 
-.estadisticas-eyebrow {
-    position: relative;
+.estadisticas-title-row {
 
-    display: inline-flex;
+    display:
+        flex;
 
-    align-items: center;
+    align-items:
+        center;
 
-    gap: 14px;
-
-    margin-bottom: 18px;
-
-    font-size: 11px;
-
-    font-weight: 800;
-
-    letter-spacing: 0.18em;
-
-    color: #2563eb;
-}
-
-
-.estadisticas-eyebrow::before {
-    content: "";
-
-    width: 38px;
-
-    height: 3px;
-
-    flex-shrink: 0;
-
-    border-radius: 999px;
-
-    background: #2563eb;
+    gap:
+        32px;
 }
 
 
@@ -97,31 +96,124 @@
 ========================================================= */
 
 .estadisticas-hero h1 {
-    margin: 0;
 
-    font-size: clamp(52px,
+    margin:
+        0;
+
+    font-size:
+        clamp(52px,
             5vw,
             72px);
 
-    line-height: 1;
+    line-height:
+        1;
 
-    font-weight: 850;
+    font-weight:
+        850;
 
-    letter-spacing: -0.055em;
+    letter-spacing:
+        -0.055em;
 
-    color: #101828;
+    color:
+        #101828;
 }
 
 
-/*
-   El span corresponde a:
-
-   Estadís + ticas
-              └── azul
-*/
-
 .estadisticas-hero h1 span {
-    color: #1677ff;
+
+    color:
+        #1677ff;
+}
+
+
+/* =========================================================
+   LIVE BADGE
+========================================================= */
+
+.estadisticas-live-badge {
+
+    height:
+        38px;
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap:
+        8px;
+
+    padding:
+        0 13px;
+
+    border:
+        1px solid rgba(37,
+            99,
+            235,
+            0.13);
+
+    border-radius:
+        999px;
+
+    background:
+        rgba(255,
+            255,
+            255,
+            0.60);
+
+    box-shadow:
+        0 6px 18px rgba(37,
+            99,
+            235,
+            0.06);
+
+    color:
+        #1769e0;
+
+    font-size:
+        11px;
+
+    font-weight:
+        600;
+
+    white-space:
+        nowrap;
+}
+
+
+.estadisticas-live-badge svg {
+
+    width:
+        15px;
+
+    height:
+        15px;
+}
+
+
+.estadisticas-live-badge i {
+
+    width:
+        7px;
+
+    height:
+        7px;
+
+    display:
+        block;
+
+    border-radius:
+        50%;
+
+    background:
+        #16b364;
+
+    box-shadow:
+        0 0 0 3px rgba(22,
+            179,
+            100,
+            0.10);
 }
 
 
@@ -130,41 +222,319 @@
 ========================================================= */
 
 .estadisticas-hero-content>p {
-    max-width: 720px;
 
-    margin: 18px 0 0;
+    max-width:
+        720px;
 
-    font-size: 18px;
+    margin:
+        15px 0 0;
 
-    line-height: 1.55;
+    font-size:
+        17px;
 
-    color: #344767;
+    line-height:
+        1.55;
+
+    color:
+        #526b8f;
 }
 
 
 /* =========================================================
-   TAGS
+   METRICS
 ========================================================= */
 
-.estadisticas-tags {
-    display: flex;
+.estadisticas-metrics {
 
-    align-items: center;
+    width:
+        100%;
 
-    gap: 10px;
+    display:
+        grid;
 
-    margin-top: 20px;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
 
-    font-size: 14px;
+    gap:
+        12px;
 
-    color: #607394;
+    margin-top:
+        26px;
 }
 
 
-.estadisticas-tags span:nth-child(even) {
-    color: #2563eb;
+/* =========================================================
+   METRIC CARD
+========================================================= */
 
-    font-size: 18px;
+.estadisticas-metric-card {
+
+    min-width:
+        0;
+
+    min-height:
+        88px;
+
+    padding:
+        14px 13px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    border:
+        1px solid rgba(255,
+            255,
+            255,
+            0.88);
+
+    border-radius:
+        17px;
+
+    background:
+        rgba(255,
+            255,
+            255,
+            0.62);
+
+    box-shadow:
+        0 8px 25px rgba(30,
+            64,
+            175,
+            0.045);
+
+    backdrop-filter:
+        blur(10px);
+
+    -webkit-backdrop-filter:
+        blur(10px);
+}
+
+
+/* =========================================================
+   METRIC ICON
+========================================================= */
+
+.estadisticas-metric-icon {
+
+    width:
+        43px;
+
+    height:
+        43px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    flex-shrink:
+        0;
+
+    border-radius:
+        13px;
+}
+
+
+.estadisticas-metric-icon svg {
+
+    width:
+        21px;
+
+    height:
+        21px;
+}
+
+
+.estadisticas-metric-icon.blue {
+
+    background:
+        #e7f0ff;
+
+    color:
+        #1677ff;
+}
+
+
+.estadisticas-metric-icon.purple {
+
+    background:
+        #f0eaff;
+
+    color:
+        #8b5cf6;
+}
+
+
+.estadisticas-metric-icon.green {
+
+    background:
+        #e6f8f0;
+
+    color:
+        #13a86b;
+}
+
+
+.estadisticas-metric-icon.orange {
+
+    background:
+        #fff2df;
+
+    color:
+        #f59e0b;
+}
+
+
+/* =========================================================
+   METRIC INFO
+========================================================= */
+
+.estadisticas-metric-info {
+
+    min-width:
+        0;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    flex:
+        1;
+}
+
+
+.estadisticas-metric-info span {
+
+    overflow:
+        hidden;
+
+    text-overflow:
+        ellipsis;
+
+    white-space:
+        nowrap;
+
+    font-size:
+        10px;
+
+    line-height:
+        1.3;
+
+    color:
+        #627796;
+}
+
+
+.estadisticas-metric-info strong {
+
+    margin-top:
+        3px;
+
+    font-size:
+        20px;
+
+    line-height:
+        1;
+
+    font-weight:
+        850;
+
+    letter-spacing:
+        -0.035em;
+
+    color:
+        #101828;
+}
+
+
+/* =========================================================
+   METRIC CHANGE
+========================================================= */
+
+.estadisticas-metric-change {
+
+    align-self:
+        flex-end;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        3px;
+
+    margin-bottom:
+        1px;
+
+    font-size:
+        9px;
+
+    font-weight:
+        700;
+
+    white-space:
+        nowrap;
+}
+
+
+.estadisticas-metric-change svg {
+
+    width:
+        12px;
+
+    height:
+        12px;
+}
+
+
+.estadisticas-metric-change.positive {
+
+    color:
+        #0e9f6e;
+}
+
+
+.estadisticas-metric-change.neutral {
+
+    color:
+        #94a3b8;
+}
+
+
+/* =========================================================
+   HERO RIGHT
+========================================================= */
+
+.estadisticas-hero-right {
+
+    width:
+        410px;
+
+    flex-shrink:
+        0;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        32px;
 }
 
 
@@ -173,30 +543,36 @@
 ========================================================= */
 
 .estadisticas-info-card {
-    width: 410px;
 
-    min-height: 122px;
+    width:
+        100%;
 
-    margin-top: 0;
+    min-height:
+        122px;
 
-    padding: 22px 25px;
+    padding:
+        22px 25px;
 
-    display: flex;
+    display:
+        flex;
 
-    align-items: center;
+    align-items:
+        center;
 
-    gap: 20px;
+    gap:
+        20px;
 
-    flex-shrink: 0;
-
-    border: 1px solid rgba(255,
+    border:
+        1px solid rgba(255,
             255,
             255,
             0.9);
 
-    border-radius: 22px;
+    border-radius:
+        22px;
 
-    background: rgba(255,
+    background:
+        rgba(255,
             255,
             255,
             0.72);
@@ -207,9 +583,11 @@
             175,
             0.07);
 
-    backdrop-filter: blur(15px);
+    backdrop-filter:
+        blur(15px);
 
-    -webkit-backdrop-filter: blur(15px);
+    -webkit-backdrop-filter:
+        blur(15px);
 }
 
 
@@ -218,30 +596,43 @@
 ========================================================= */
 
 .estadisticas-info-icon {
-    width: 74px;
 
-    height: 74px;
+    width:
+        74px;
 
-    display: flex;
+    height:
+        74px;
 
-    align-items: center;
+    display:
+        flex;
 
-    justify-content: center;
+    align-items:
+        center;
 
-    flex-shrink: 0;
+    justify-content:
+        center;
 
-    border-radius: 22px;
+    flex-shrink:
+        0;
 
-    background: #e6f0ff;
+    border-radius:
+        22px;
 
-    color: #1478ff;
+    background:
+        #e6f0ff;
+
+    color:
+        #1478ff;
 }
 
 
 .estadisticas-info-icon svg {
-    width: 36px;
 
-    height: 36px;
+    width:
+        36px;
+
+    height:
+        36px;
 }
 
 
@@ -250,28 +641,364 @@
 ========================================================= */
 
 .estadisticas-info-card strong {
-    display: block;
 
-    margin-bottom: 6px;
+    display:
+        block;
 
-    font-size: 15px;
+    margin-bottom:
+        6px;
 
-    font-weight: 800;
+    font-size:
+        15px;
 
-    color: #101828;
+    font-weight:
+        800;
+
+    color:
+        #101828;
 }
 
 
 .estadisticas-info-card p {
-    margin: 0;
 
-    max-width: 250px;
+    margin:
+        0;
 
-    font-size: 13px;
+    max-width:
+        250px;
 
-    line-height: 1.5;
+    font-size:
+        13px;
 
-    color: #64748b;
+    line-height:
+        1.5;
+
+    color:
+        #64748b;
+}
+
+
+/* =========================================================
+   DECORATIVE GRAPH
+========================================================= */
+
+.estadisticas-decoration {
+
+    position:
+        relative;
+
+    height:
+        145px;
+
+    overflow:
+        hidden;
+
+    display:
+        flex;
+
+    align-items:
+        flex-end;
+
+    justify-content:
+        flex-end;
+
+    padding:
+        0 8px 5px;
+}
+
+
+/* =========================================================
+   DECORATION LABEL
+========================================================= */
+
+.estadisticas-decoration-label {
+
+    position:
+        absolute;
+
+    left:
+        20px;
+
+    top:
+        16px;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    font-size:
+        17px;
+
+    line-height:
+        1.15;
+
+    font-style:
+        italic;
+
+    font-weight:
+        700;
+
+    color:
+        #1478ff;
+
+    transform:
+        rotate(-5deg);
+}
+
+
+.estadisticas-decoration-label span:last-child {
+
+    margin-left:
+        14px;
+}
+
+
+/* =========================================================
+   ARROW
+========================================================= */
+
+.estadisticas-decoration-arrow {
+
+    position:
+        absolute;
+
+    top:
+        20px;
+
+    left:
+        160px;
+
+    font-size:
+        34px;
+
+    line-height:
+        1;
+
+    color:
+        #1478ff;
+
+    transform:
+        rotate(-18deg);
+}
+
+
+/* =========================================================
+   CHART
+========================================================= */
+
+.estadisticas-chart {
+
+    position:
+        absolute;
+
+    right:
+        75px;
+
+    bottom:
+        5px;
+
+    width:
+        115px;
+
+    height:
+        105px;
+
+    border-bottom:
+        2px solid rgba(22,
+            119,
+            255,
+            0.18);
+}
+
+
+/* =========================================================
+   CHART LINE
+========================================================= */
+
+.estadisticas-chart .chart-line {
+
+    position:
+        absolute;
+
+    left:
+        -5px;
+
+    top:
+        55px;
+
+    width:
+        125px;
+
+    height:
+        55px;
+
+    border-top:
+        2px solid rgba(22,
+            119,
+            255,
+            0.18);
+
+    border-radius:
+        50%;
+
+    transform:
+        rotate(-20deg);
+}
+
+
+/* =========================================================
+   CHART POINT
+========================================================= */
+
+.estadisticas-chart .chart-point {
+
+    position:
+        absolute;
+
+    top:
+        24px;
+
+    right:
+        28px;
+
+    width:
+        13px;
+
+    height:
+        13px;
+
+    border:
+        2px solid #1478ff;
+
+    border-radius:
+        50%;
+
+    background:
+        #dcecff;
+
+    box-shadow:
+        0 0 0 5px rgba(20,
+            120,
+            255,
+            0.08);
+}
+
+
+/* =========================================================
+   CHART BARS
+========================================================= */
+
+.estadisticas-chart .chart-bar {
+
+    position:
+        absolute;
+
+    bottom:
+        0;
+
+    width:
+        15px;
+
+    border-radius:
+        8px 8px 0 0;
+
+    background:
+        rgba(20,
+            120,
+            255,
+            0.10);
+}
+
+
+.estadisticas-chart .bar-1 {
+
+    right:
+        55px;
+
+    height:
+        38px;
+}
+
+
+.estadisticas-chart .bar-2 {
+
+    right:
+        32px;
+
+    height:
+        62px;
+}
+
+
+.estadisticas-chart .bar-3 {
+
+    right:
+        9px;
+
+    height:
+        88px;
+}
+
+
+/* =========================================================
+   DECORATION TEXT
+========================================================= */
+
+.estadisticas-decoration-text {
+
+    position:
+        absolute;
+
+    right:
+        0;
+
+    bottom:
+        15px;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        flex-start;
+
+    gap:
+        3px;
+
+    font-size:
+        10px;
+
+    line-height:
+        1.15;
+
+    letter-spacing:
+        0.11em;
+
+    color:
+        #7084a2;
+}
+
+
+.estadisticas-decoration-text b {
+
+    width:
+        36px;
+
+    height:
+        3px;
+
+    margin-top:
+        7px;
+
+    border-radius:
+        999px;
+
+    background:
+        #1677ff;
 }
 
 
@@ -280,32 +1007,46 @@
 ========================================================= */
 
 .estadisticas-loading {
-    min-height: 60vh;
 
-    display: flex;
+    min-height:
+        60vh;
 
-    flex-direction: column;
+    display:
+        flex;
 
-    align-items: center;
+    flex-direction:
+        column;
 
-    justify-content: center;
+    align-items:
+        center;
 
-    gap: 15px;
+    justify-content:
+        center;
 
-    color: #64748b;
+    gap:
+        15px;
+
+    color:
+        #64748b;
 }
 
 
 .estadisticas-spinner {
-    width: 36px;
 
-    height: 36px;
+    width:
+        36px;
 
-    border: 3px solid #dbeafe;
+    height:
+        36px;
 
-    border-top-color: #2563eb;
+    border:
+        3px solid #dbeafe;
 
-    border-radius: 50%;
+    border-top-color:
+        #2563eb;
+
+    border-radius:
+        50%;
 
     animation:
         estadisticas-spin 0.8s linear infinite;
@@ -313,8 +1054,10 @@
 
 
 @keyframes estadisticas-spin {
+
     to {
-        transform: rotate(360deg);
+        transform:
+            rotate(360deg);
     }
 }
 
@@ -324,33 +1067,47 @@
 ========================================================= */
 
 .estadisticas-error {
-    max-width: 600px;
 
-    margin: 100px auto;
+    max-width:
+        600px;
 
-    padding: 40px;
+    margin:
+        100px auto;
 
-    text-align: center;
+    padding:
+        40px;
 
-    background: #ffffff;
+    text-align:
+        center;
 
-    border: 1px solid #e2e8f0;
+    background:
+        #ffffff;
 
-    border-radius: 20px;
+    border:
+        1px solid #e2e8f0;
+
+    border-radius:
+        20px;
 }
 
 
 .estadisticas-error h2 {
-    margin: 0 0 10px;
 
-    color: #101828;
+    margin:
+        0 0 10px;
+
+    color:
+        #101828;
 }
 
 
 .estadisticas-error p {
-    margin: 0;
 
-    color: #64748b;
+    margin:
+        0;
+
+    color:
+        #64748b;
 }
 
 
@@ -361,9 +1118,12 @@
 @media (min-width: 1500px) {
 
     .estadisticas-hero {
-        max-width: 1650px;
 
-        padding: 0 70px;
+        max-width:
+            1650px;
+
+        padding:
+            0 70px;
     }
 }
 
@@ -372,26 +1132,66 @@
    TABLET
 ========================================================= */
 
+@media (max-width: 1200px) {
+
+    .estadisticas-hero {
+
+        gap:
+            35px;
+    }
+
+
+    .estadisticas-hero-right {
+
+        width:
+            360px;
+    }
+
+
+    .estadisticas-metrics {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
 @media (max-width: 1000px) {
 
     .estadisticas-page {
-        padding-top: 50px;
+
+        padding-top:
+            50px;
     }
 
 
     .estadisticas-hero {
-        padding: 0 35px;
 
-        flex-direction: column;
+        padding:
+            0 35px;
 
-        gap: 35px;
+        flex-direction:
+            column;
+
+        gap:
+            35px;
     }
 
 
-    .estadisticas-info-card {
-        width: 100%;
+    .estadisticas-hero-right {
 
-        max-width: 450px;
+        width:
+            100%;
+
+        max-width:
+            500px;
+    }
+
+
+    .estadisticas-decoration {
+
+        display:
+            none;
     }
 }
 
@@ -403,75 +1203,137 @@
 @media (max-width: 650px) {
 
     .estadisticas-page {
-        padding-top: 35px;
+
+        padding-top:
+            35px;
     }
 
 
     .estadisticas-hero {
-        padding: 0 20px;
 
-        margin-bottom: 25px;
+        padding:
+            0 20px;
 
-        gap: 28px;
+        margin-bottom:
+            25px;
+
+        gap:
+            28px;
+    }
+
+
+    .estadisticas-title-row {
+
+        align-items:
+            flex-start;
+
+        flex-direction:
+            column;
+
+        gap:
+            14px;
     }
 
 
     .estadisticas-hero h1 {
-        font-size: 44px;
 
-        letter-spacing: -0.05em;
+        font-size:
+            44px;
+
+        letter-spacing:
+            -0.05em;
+    }
+
+
+    .estadisticas-live-badge {
+
+        height:
+            34px;
+
+        font-size:
+            10px;
     }
 
 
     .estadisticas-hero-content>p {
-        font-size: 15px;
 
-        margin-top: 15px;
+        font-size:
+            15px;
+
+        margin-top:
+            15px;
     }
 
 
-    .estadisticas-tags {
-        margin-top: 16px;
+    .estadisticas-metrics {
 
-        font-size: 12px;
+        grid-template-columns:
+            1fr;
+
+        gap:
+            10px;
+
+        margin-top:
+            22px;
+    }
+
+
+    .estadisticas-metric-card {
+
+        min-height:
+            76px;
     }
 
 
     .estadisticas-info-card {
-        width: 100%;
 
-        min-height: 105px;
+        min-height:
+            105px;
 
-        padding: 18px;
+        padding:
+            18px;
 
-        gap: 15px;
+        gap:
+            15px;
 
-        border-radius: 18px;
+        border-radius:
+            18px;
     }
 
 
     .estadisticas-info-icon {
-        width: 58px;
 
-        height: 58px;
+        width:
+            58px;
 
-        border-radius: 17px;
+        height:
+            58px;
+
+        border-radius:
+            17px;
     }
 
 
     .estadisticas-info-icon svg {
-        width: 28px;
 
-        height: 28px;
+        width:
+            28px;
+
+        height:
+            28px;
     }
 
 
     .estadisticas-info-card strong {
-        font-size: 14px;
+
+        font-size:
+            14px;
     }
 
 
     .estadisticas-info-card p {
-        font-size: 12px;
+
+        font-size:
+            12px;
     }
 }

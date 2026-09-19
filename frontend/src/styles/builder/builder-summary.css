@@ -1,0 +1,704 @@
+/* ============================================================
+   ARMA TU PC — BUILDER
+   BUILD SUMMARY
+   ============================================================ */
+
+
+/* ============================================================
+   BUILD SUMMARY
+   ============================================================ */
+
+.build-summary {
+    position: sticky;
+    top: 22px;
+
+    overflow: hidden;
+
+    border:
+        1px solid rgba(96, 165, 250, 0.24);
+
+    border-radius: var(--builder-radius);
+
+    background:
+        linear-gradient(145deg,
+            rgba(255, 255, 255, 0.97),
+            rgba(248, 250, 252, 0.90));
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 20px 55px rgba(15, 23, 42, 0.075),
+        0 0 30px rgba(37, 99, 235, 0.035),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+
+/* ============================================================
+   SUMMARY GLOW
+   ============================================================ */
+
+.build-summary::before {
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    right: -135px;
+    top: -140px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(59, 130, 246, 0.10),
+            transparent 70%);
+
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   SUMMARY HEADER
+   ============================================================ */
+
+.summary-header {
+    position: relative;
+
+    padding: 23px 24px;
+
+    border-bottom:
+        1px solid rgba(148, 163, 184, 0.14);
+
+    background:
+        linear-gradient(135deg,
+            rgba(239, 246, 255, 0.66),
+            rgba(255, 255, 255, 0.40));
+}
+
+
+.summary-header span {
+    color: var(--builder-blue);
+
+    font-size: 9px;
+
+    font-weight: 900;
+
+    letter-spacing: 1.8px;
+
+    text-transform: uppercase;
+}
+
+
+.summary-header h2 {
+    margin: 5px 0 0;
+
+    color: #111827;
+
+    font-size: 22px;
+
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.5px;
+}
+
+
+/* ============================================================
+   SUMMARY STATUS
+   ============================================================ */
+
+.summary-status {
+    margin: 16px 20px;
+
+    padding: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    border:
+        1px solid rgba(74, 222, 128, 0.23);
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(240, 253, 244, 0.94),
+            rgba(236, 253, 245, 0.68));
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.80);
+}
+
+
+.summary-status strong {
+    display: block;
+
+    color: #166534;
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+
+.summary-status p {
+    margin: 2px 0 0;
+
+    color: #64748b;
+
+    font-size: 10px;
+
+    line-height: 1.4;
+}
+
+
+/* ============================================================
+   STATUS ICON
+   ============================================================ */
+
+.status-icon {
+    width: 30px;
+    height: 30px;
+
+    min-width: 30px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #16a34a;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    box-shadow:
+        0 0 12px rgba(34, 197, 94, 0.20);
+}
+
+
+/* ============================================================
+   ERROR STATUS
+   ============================================================ */
+
+.summary-status-error {
+    border-color:
+        rgba(248, 113, 113, 0.25);
+
+    background:
+        linear-gradient(135deg,
+            rgba(255, 247, 247, 0.96),
+            rgba(254, 226, 226, 0.54));
+}
+
+
+.summary-status-error .status-icon {
+    background: #dc2626;
+}
+
+
+.summary-status-error strong {
+    color: #b91c1c;
+}
+
+
+/* ============================================================
+   SUMMARY GROUP
+   ============================================================ */
+
+.summary-group {
+    padding-bottom: 5px;
+}
+
+
+.summary-group-title {
+    padding:
+        9px 20px 4px;
+
+    color: var(--builder-blue);
+
+    font-size: 9px;
+
+    font-weight: 850;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+}
+
+
+.summary-components {
+    padding:
+        0 20px;
+}
+
+
+/* ============================================================
+   SUMMARY ITEM
+   ============================================================ */
+
+.summary-item {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding:
+        9px 0;
+
+    border-bottom:
+        1px solid #f1f5f9;
+
+    transition:
+        background 0.15s ease,
+        padding-left 0.15s ease;
+}
+
+
+.summary-item:hover {
+    padding-left: 4px;
+
+    background:
+        rgba(239, 246, 255, 0.28);
+}
+
+
+.summary-item span {
+    color: #64748b;
+
+    font-size: 11px;
+
+    line-height: 1.3;
+}
+
+
+.summary-item strong {
+    color: #0f172a;
+
+    font-size: 11px;
+
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   OPTIONAL SUMMARY
+   ============================================================ */
+
+.optional-summary {
+    margin-top: 3px;
+
+    padding-top: 6px;
+
+    border-top:
+        1px solid #e5e7eb;
+}
+
+
+/* ============================================================
+   PRICE BREAKDOWN
+   ============================================================ */
+
+.summary-price-breakdown {
+    margin:
+        10px 20px 0;
+
+    padding:
+        10px 0;
+
+    border-top:
+        1px solid rgba(148, 163, 184, 0.17);
+
+    border-bottom:
+        1px solid rgba(148, 163, 184, 0.17);
+}
+
+
+.summary-price-breakdown div {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 4px 0;
+}
+
+
+.summary-price-breakdown span {
+    color: #64748b;
+
+    font-size: 11px;
+}
+
+
+.summary-price-breakdown strong {
+    color: #111827;
+
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   TOTAL
+   ============================================================ */
+
+.summary-total {
+    margin:
+        15px 20px 0;
+
+    padding-top:
+        15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    border-top:
+        1px solid rgba(96, 165, 250, 0.18);
+}
+
+
+.summary-total span {
+    color: #475569;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+.summary-total strong {
+    color: var(--builder-blue);
+
+    font-size: 24px;
+
+    font-weight: 900;
+
+    line-height: 1;
+
+    letter-spacing: -0.7px;
+
+    text-shadow:
+        0 0 14px rgba(37, 99, 235, 0.13);
+}
+
+
+/* ============================================================
+   POWER ESTIMATE
+   ============================================================ */
+
+.power-estimate {
+    margin:
+        15px 20px;
+
+    padding:
+        13px 14px;
+
+    border:
+        1px solid rgba(147, 197, 253, 0.18);
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(239, 246, 255, 0.68),
+            rgba(248, 250, 252, 0.60));
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+
+/* ============================================================
+   POWER HEADER
+   ============================================================ */
+
+.power-estimate-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin: 0;
+}
+
+
+.power-estimate-header span {
+    color: #475569;
+
+    font-size: 11px;
+
+    line-height: 1.3;
+}
+
+
+.power-estimate-header strong {
+    color: var(--builder-blue);
+
+    font-size: 16px;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   PSU INFO
+   ============================================================ */
+
+.power-psu-info {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1fr);
+
+    gap: 12px;
+
+    margin-top: 10px;
+
+    padding-top: 9px;
+
+    border-top:
+        1px solid #e5e7eb;
+}
+
+
+.power-psu-info>div {
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+    gap: 3px;
+}
+
+
+.power-psu-info span {
+    color: #64748b;
+
+    font-size: 9px;
+
+    line-height: 1.3;
+}
+
+
+.power-psu-info strong {
+    color: #111827;
+
+    font-size: 14px;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+}
+
+
+.psu-margin-ok strong {
+    color: #111827;
+}
+
+
+.psu-margin-error strong {
+    color: #dc2626;
+}
+
+
+/* ============================================================
+   POWER DESCRIPTION
+   ============================================================ */
+
+.power-estimate>p {
+    margin:
+        6px 0 0;
+
+    color: #94a3b8;
+
+    font-size: 9px;
+
+    line-height: 1.45;
+}
+
+
+/* ============================================================
+   POWER WARNING
+   ============================================================ */
+
+.power-warning {
+    margin-top: 9px;
+
+    padding:
+        8px 9px;
+
+    border-radius: 7px;
+
+    background: #fff1f2;
+
+    color: #dc2626;
+
+    font-size: 9px;
+
+    line-height: 1.4;
+}
+
+
+/* ============================================================
+   FINISH BUILD BUTTON
+   ============================================================ */
+
+.finish-build-button {
+    position: relative;
+
+    width:
+        calc(100% - 40px);
+
+    margin:
+        0 20px 20px;
+
+    padding:
+        12px 14px;
+
+    overflow: hidden;
+
+    border:
+        1px solid rgba(96, 165, 250, 0.34);
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #1d4ed8);
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 9px 22px rgba(37, 99, 235, 0.18);
+
+    transition:
+        transform 0.20s ease,
+        box-shadow 0.20s ease,
+        filter 0.20s ease;
+}
+
+
+/* ============================================================
+   FINISH BUTTON SHINE
+   ============================================================ */
+
+.finish-build-button::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(110deg,
+            transparent 25%,
+            rgba(255, 255, 255, 0.20),
+            transparent 75%);
+
+    transform:
+        translateX(-120%);
+
+    transition:
+        transform 0.5s ease;
+}
+
+
+.finish-build-button:hover::before {
+    transform:
+        translateX(120%);
+}
+
+
+.finish-build-button:hover {
+    background:
+        linear-gradient(135deg,
+            #1d4ed8,
+            #1e40af);
+
+    transform:
+        translateY(-1px);
+
+    filter:
+        brightness(1.04);
+
+    box-shadow:
+        0 13px 28px rgba(37, 99, 235, 0.24);
+}
+
+
+/* ============================================================
+   DISABLED BUTTON
+   ============================================================ */
+
+.finish-build-button:disabled {
+    background:
+        #cbd5e1;
+
+    border-color:
+        #cbd5e1;
+
+    color:
+        #64748b;
+
+    cursor:
+        not-allowed;
+
+    opacity:
+        0.9;
+
+    box-shadow:
+        none;
+}
+
+
+.finish-build-button:disabled:hover {
+    background:
+        #cbd5e1;
+
+    transform:
+        none;
+
+    filter:
+        none;
+
+    box-shadow:
+        none;
+}

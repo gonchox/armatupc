@@ -65,12 +65,14 @@ function ScrollReveal({
 }) {
 
     const directions = {
+
         up: {
             initial: {
                 opacity: 0,
                 y: 45,
                 scale: 0.98
             },
+
             animate: {
                 opacity: 1,
                 y: 0,
@@ -84,6 +86,7 @@ function ScrollReveal({
                 x: -45,
                 scale: 0.98
             },
+
             animate: {
                 opacity: 1,
                 x: 0,
@@ -97,6 +100,7 @@ function ScrollReveal({
                 x: 45,
                 scale: 0.98
             },
+
             animate: {
                 opacity: 1,
                 x: 0,
@@ -148,12 +152,6 @@ function Builder() {
         ]
     });
 
-    /*
-     * Inspirado en el efecto del código que pasaste:
-     *
-     * al comenzar el scroll el título tiene una pequeña
-     * separación y rotación, y luego vuelve a su posición.
-     */
 
     const titleY = useTransform(
         scrollYProgress,
@@ -181,7 +179,8 @@ function Builder() {
     const {
         build,
         handleSelect,
-        handleRemove
+        handleRemove,
+        handleClear
     } = useBuilder();
 
 
@@ -248,102 +247,321 @@ function Builder() {
                     }}
                 >
 
-                    <motion.div
-                        initial={{
-                            opacity: 0,
-                            x: -35
-                        }}
-                        animate={{
-                            opacity: 1,
-                            x: 0
-                        }}
-                        transition={{
-                            duration: 0.8,
-                            ease: [0.22, 1, 0.36, 1]
-                        }}
-                    >
 
-                        <motion.span
-                            className="builder-label"
+                    {/* =================================================
+                        CONTENIDO PRINCIPAL
+                    ================================================= */}
+
+                    <div className="builder-header-main">
+
+
+                        {/* =================================================
+                            TEXTO
+                        ================================================= */}
+
+                        <motion.div
+                            className="builder-header-copy"
+
                             initial={{
                                 opacity: 0,
-                                y: 10
+                                x: -30
                             }}
+
                             animate={{
                                 opacity: 1,
-                                y: 0
+                                x: 0
                             }}
-                            transition={{
-                                duration: 0.5,
-                                delay: 0.1
-                            }}
-                        >
-                            CONSTRUCTOR DE PC
-                        </motion.span>
 
-
-                        <motion.h1
-                            initial={{
-                                opacity: 0,
-                                y: 25,
-                                letterSpacing: "0.04em"
-                            }}
-                            animate={{
-                                opacity: 1,
-                                y: 0,
-                                letterSpacing: "-0.02em"
-                            }}
-                            transition={{
-                                duration: 0.8,
-                                delay: 0.15,
-                                ease: [0.22, 1, 0.36, 1]
-                            }}
-                        >
-                            Construye tu PC
-                        </motion.h1>
-
-
-                        <motion.p
-                            initial={{
-                                opacity: 0,
-                                y: 18
-                            }}
-                            animate={{
-                                opacity: 1,
-                                y: 0
-                            }}
                             transition={{
                                 duration: 0.7,
-                                delay: 0.28,
                                 ease: [0.22, 1, 0.36, 1]
                             }}
                         >
-                            Selecciona tus componentes y
-                            encuentra la mejor combinación
-                            de precio y rendimiento.
-                        </motion.p>
 
-                    </motion.div>
+                            <motion.span
+                                className="builder-label"
+
+                                initial={{
+                                    opacity: 0,
+                                    y: 10
+                                }}
+
+                                animate={{
+                                    opacity: 1,
+                                    y: 0
+                                }}
+
+                                transition={{
+                                    duration: 0.5,
+                                    delay: 0.1
+                                }}
+                            >
+
+                                CONSTRUCTOR DE PC
+
+                            </motion.span>
+
+
+                            <motion.h1
+                                initial={{
+                                    opacity: 0,
+                                    y: 18
+                                }}
+
+                                animate={{
+                                    opacity: 1,
+                                    y: 0
+                                }}
+
+                                transition={{
+                                    duration: 0.7,
+                                    delay: 0.15,
+                                    ease: [0.22, 1, 0.36, 1]
+                                }}
+                            >
+
+                                Construye tu{" "}
+
+                                <span>
+                                    PC
+                                </span>
+
+                            </motion.h1>
+
+
+                            <motion.p
+                                initial={{
+                                    opacity: 0,
+                                    y: 12
+                                }}
+
+                                animate={{
+                                    opacity: 1,
+                                    y: 0
+                                }}
+
+                                transition={{
+                                    duration: 0.6,
+                                    delay: 0.25
+                                }}
+                            >
+
+                                Selecciona tus componentes y
+                                encuentra la mejor combinación
+                                de precio y rendimiento.
+
+                            </motion.p>
+
+
+                            {/* =================================================
+                                BENEFICIOS
+                            ================================================= */}
+
+                            <div className="builder-benefits">
+
+
+                                {/* =================================================
+                                    BENEFICIO 1
+                                ================================================= */}
+
+                                <div className="builder-benefit">
+
+                                    <div className="builder-benefit-icon">
+
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        >
+                                            <rect
+                                                width="8"
+                                                height="4"
+                                                x="8"
+                                                y="2"
+                                                rx="1"
+                                                ry="1"
+                                            />
+
+                                            <path
+                                                d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+                                            />
+
+                                            <path
+                                                d="m9 14 2 2 4-4"
+                                            />
+
+                                        </svg>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <strong>
+                                            Compatibilidad verificada
+                                        </strong>
+
+                                        <span>
+                                            Evitamos errores en tu build
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                {/* =================================================
+                                    BENEFICIO 2
+                                ================================================= */}
+
+                                <div className="builder-benefit">
+
+                                    <div className="builder-benefit-icon">
+
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        >
+
+                                            <line
+                                                x1="12"
+                                                x2="12"
+                                                y1="2"
+                                                y2="22"
+                                            />
+
+                                            <path
+                                                d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+                                            />
+
+                                        </svg>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <strong>
+                                            Mejores precios
+                                        </strong>
+
+                                        <span>
+                                            Compara y ahorra
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                {/* =================================================
+                                    BENEFICIO 3
+                                ================================================= */}
+
+                                <div className="builder-benefit">
+
+                                    <div className="builder-benefit-icon">
+
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        >
+
+                                            <path d="M4 19V9" />
+
+                                            <path d="M10 19V5" />
+
+                                            <path d="M16 19v-8" />
+
+                                            <path d="M22 19H2" />
+
+                                            <path d="M14 7l3-3 3 3" />
+
+                                        </svg>
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <strong>
+                                            Rendimiento optimizado
+                                        </strong>
+
+                                        <span>
+                                            Para tu uso y presupuesto
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+                        </motion.div>
+
+
+                        {/* =================================================
+                            IMAGEN DECORATIVA
+                        ================================================= */}
+
+                        <div className="builder-header-visual">
+
+                            <img
+                                src="/images/pc con slogan.svg"
+                                alt="PC gaming"
+                                className="builder-pc-image"
+                                draggable={false}
+                                onDragStart={(e) => e.preventDefault()}
+                                onMouseDown={(e) => e.preventDefault()}
+                            />
+
+                        </div>
+
+
+                    </div>
 
 
                     {/* =================================================
-                        ESTADO / PRECIO
+                        PRECIO
                     ================================================= */}
 
                     <motion.div
                         className="builder-status"
+
                         initial={{
                             opacity: 0,
-                            x: 40,
+                            x: 30,
                             scale: 0.96
                         }}
+
                         animate={{
                             opacity: 1,
                             x: 0,
                             scale: 1
                         }}
+
                         transition={{
-                            duration: 0.75,
+                            duration: 0.7,
                             delay: 0.2,
                             ease: [0.22, 1, 0.36, 1]
                         }}
@@ -356,22 +574,33 @@ function Builder() {
 
                         <motion.strong
                             key={total}
+
                             initial={{
                                 opacity: 0,
                                 scale: 0.9
                             }}
+
                             animate={{
                                 opacity: 1,
                                 scale: 1
                             }}
+
                             transition={{
                                 duration: 0.25
                             }}
                         >
+
                             S/ {total.toFixed(2)}
+
                         </motion.strong>
 
+
+                        <small>
+                            Precio estimado
+                        </small>
+
                     </motion.div>
+
 
                 </motion.section>
 
@@ -401,15 +630,19 @@ function Builder() {
 
                             <motion.div
                                 className="builder-section-title"
+
                                 initial={{
                                     opacity: 0,
                                     y: 25
                                 }}
+
                                 whileInView={{
                                     opacity: 1,
                                     y: 0
                                 }}
+
                                 viewport={sectionViewport}
+
                                 transition={{
                                     duration: 0.6,
                                     ease: [0.22, 1, 0.36, 1]
@@ -428,6 +661,43 @@ function Builder() {
 
                                 </div>
 
+
+                                <button
+                                    type="button"
+                                    className="clear-build-button"
+                                    onClick={handleClear}
+                                >
+
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="24"
+                                        height="24"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    >
+
+                                        <path d="M10 11v6" />
+
+                                        <path d="M14 11v6" />
+
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+
+                                        <path d="M3 6h18" />
+
+                                        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+
+                                    </svg>
+
+                                    <span>
+                                        Limpiar selección
+                                    </span>
+
+                                </button>
+
                             </motion.div>
 
 
@@ -442,17 +712,21 @@ function Builder() {
 
                                             <motion.div
                                                 key={component.key}
+
                                                 initial={{
                                                     opacity: 0,
                                                     x: -35,
                                                     y: 15
                                                 }}
+
                                                 whileInView={{
                                                     opacity: 1,
                                                     x: 0,
                                                     y: 0
                                                 }}
+
                                                 viewport={rowViewport}
+
                                                 transition={{
                                                     duration: 0.6,
                                                     delay: index * 0.06,
@@ -510,15 +784,19 @@ function Builder() {
 
                             <motion.div
                                 className="builder-section-title optional-section-title"
+
                                 initial={{
                                     opacity: 0,
                                     y: 35
                                 }}
+
                                 whileInView={{
                                     opacity: 1,
                                     y: 0
                                 }}
+
                                 viewport={sectionViewport}
+
                                 transition={{
                                     duration: 0.7,
                                     ease: [0.22, 1, 0.36, 1]
@@ -556,17 +834,21 @@ function Builder() {
 
                                             <motion.div
                                                 key={component.key}
+
                                                 initial={{
                                                     opacity: 0,
                                                     x: -30,
                                                     y: 15
                                                 }}
+
                                                 whileInView={{
                                                     opacity: 1,
                                                     x: 0,
                                                     y: 0
                                                 }}
+
                                                 viewport={rowViewport}
+
                                                 transition={{
                                                     duration: 0.6,
                                                     delay: index * 0.07,
@@ -699,17 +981,21 @@ function Builder() {
 
                         <motion.div
                             className="tip-icon"
+
                             initial={{
                                 scale: 0.7,
                                 rotate: -8,
                                 opacity: 0
                             }}
+
                             whileInView={{
                                 scale: 1,
                                 rotate: 0,
                                 opacity: 1
                             }}
+
                             viewport={sectionViewport}
+
                             transition={{
                                 duration: 0.6,
                                 ease: [0.22, 1, 0.36, 1]
@@ -728,29 +1014,42 @@ function Builder() {
                                 strokeLinejoin="round"
                                 className="lucide lucide-brick-wall-shield"
                             >
+
                                 <path d="M12 9v1.258" />
+
                                 <path d="M16 3v5.46" />
+
                                 <path d="M21 9.118V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5.75" />
+
                                 <path d="M22 17.5c0 2.499-1.75 3.749-3.83 4.474a.5.5 0 0 1-.335-.005c-2.085-.72-3.835-1.97-3.835-4.47V14a.5.5 0 0 1 .5-.499c1 0 2.25-.6 3.12-1.36a.6.6 0 0 1 .76-.001c.875.765 2.12 1.36 3.12 1.36a.5.5 0 0 1 .5.5z" />
+
                                 <path d="M3 15h7" />
+
                                 <path d="M3 9h12.142" />
+
                                 <path d="M8 15v6" />
+
                                 <path d="M8 3v6" />
+
                             </svg>
 
                         </motion.div>
 
 
                         <motion.div
+
                             initial={{
                                 opacity: 0,
                                 x: 20
                             }}
+
                             whileInView={{
                                 opacity: 1,
                                 x: 0
                             }}
+
                             viewport={sectionViewport}
+
                             transition={{
                                 duration: 0.6,
                                 delay: 0.12

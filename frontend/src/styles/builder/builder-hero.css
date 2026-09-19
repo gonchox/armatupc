@@ -1,0 +1,105 @@
+/* ============================================================
+   ARMA TU PC — BUILDER
+   HERO / BUILDER TIP
+   ============================================================ */
+
+
+/* ============================================================
+   BUILDER TIP
+   ============================================================ */
+
+.builder-tip {
+    margin-top: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding:
+        15px 18px;
+
+    border:
+        1px solid rgba(147, 197, 253, 0.22);
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(239, 246, 255, 0.78),
+            rgba(255, 255, 255, 0.70));
+
+    position: relative;
+
+    overflow: hidden;
+
+    backdrop-filter:
+        blur(12px);
+
+    box-shadow:
+        0 9px 25px rgba(37, 99, 235, 0.04);
+}
+
+
+/* ============================================================
+   DECORACIÓN
+   ============================================================ */
+
+.builder-tip::after {
+    content: "";
+
+    position: absolute;
+
+    width: 140px;
+    height: 140px;
+
+    right: -65px;
+    bottom: -80px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(59, 130, 246, 0.10),
+            transparent 70%);
+
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   TIP TITLE
+   ============================================================ */
+
+.builder-tip strong {
+    color: #1e3a8a;
+
+    font-size: 12px;
+}
+
+
+/* ============================================================
+   TIP DESCRIPTION
+   ============================================================ */
+
+.builder-tip p {
+    margin:
+        3px 0 0;
+
+    color: #64748b;
+
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   TIP ICON
+   ============================================================ */
+
+.tip-icon {
+    font-size: 21px;
+
+    filter:
+        drop-shadow(0 0 7px rgba(251, 191, 36, 0.20));
+}

@@ -39,3 +39,65 @@ export const getRecentPriceDrops = async () => {
 
     return response.data;
 };
+
+
+/* =========================================================
+   PRODUCTS
+========================================================= */
+
+export const getProducts = async ({
+    query = "",
+    category = null,
+    brand = null,
+    minPrice = null,
+    maxPrice = null,
+    available = false,
+    page = 0,
+    size = 20,
+    sort = "name",
+    direction = "asc"
+} = {}) => {
+
+    const response = await api.get(
+        "v1/products",
+        {
+            params: {
+
+                query:
+                    query || undefined,
+
+                category:
+                    category !== null
+                        ? category
+                        : undefined,
+
+                brand:
+                    brand !== null
+                        ? brand
+                        : undefined,
+
+                minPrice:
+                    minPrice !== null
+                        ? minPrice
+                        : undefined,
+
+                maxPrice:
+                    maxPrice !== null
+                        ? maxPrice
+                        : undefined,
+
+                available:
+                    available
+                        ? true
+                        : undefined,
+
+                page,
+                size,
+                sort,
+                direction
+            }
+        }
+    );
+
+    return response.data.data;
+};
