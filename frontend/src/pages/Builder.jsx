@@ -547,7 +547,7 @@ function Builder() {
                         >
 
                             <img
-                                src="/images/pc con slogan.svg"
+                                src="/images/sloganPC.webp"
                                 alt="PC gaming"
                                 className="builder-pc-image"
                                 draggable={false}

@@ -103,3 +103,60 @@
     filter:
         drop-shadow(0 0 7px rgba(251, 191, 36, 0.20));
 }
+
+/* =========================================================
+   BUILDER HERO — PC IMAGE
+========================================================= */
+
+.builder-pc-image {
+
+    position: relative;
+
+    z-index: 1;
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 430px;
+
+    height: auto;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    user-select: none;
+
+    pointer-events: none;
+
+    /*
+     * Transparencia general
+     */
+    opacity: 0.58;
+
+    /*
+     * Hace que los colores se integren
+     * mejor con el fondo claro.
+     */
+    filter:
+        saturate(0.78) brightness(1.12) contrast(0.88);
+
+    /*
+     * Desvanecido alrededor de la imagen.
+     */
+    -webkit-mask-image:
+        radial-gradient(ellipse 78% 78% at 50% 48%,
+            #000 30%,
+            rgba(0, 0, 0, 0.92) 50%,
+            rgba(0, 0, 0, 0.55) 72%,
+            transparent 100%);
+
+    mask-image:
+        radial-gradient(ellipse 78% 78% at 50% 48%,
+            #000 30%,
+            rgba(0, 0, 0, 0.92) 50%,
+            rgba(0, 0, 0, 0.55) 72%,
+            transparent 100%);
+
+}

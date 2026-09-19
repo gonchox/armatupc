@@ -9,6 +9,11 @@ import {
 } from "react-router-dom";
 
 
+import {
+    motion
+} from "framer-motion";
+
+
 import Header
     from "../components/Header";
 
@@ -86,6 +91,79 @@ import "../styles/builds/DeleteBuildModal.css";
 // =========================================================
 
 function SavedBuilds() {
+
+    // =====================================================
+    // ANIMACIONES
+    // =====================================================
+
+    const pageTransition = {
+        hidden: { opacity: 0, y: 20 },
+        visible: {
+            opacity: 1,
+            y: 0,
+            transition: {
+                duration: 0.65,
+                ease: [0.22, 1, 0.36, 1]
+            }
+        }
+    };
+
+    // =====================================================
+    // ANIMACIÓN — ESTADÍSTICAS
+    // IMPORTANTE:
+    // No usar transform (y / scale) porque SavedBuildsStats
+    // utiliza posicionamiento propio dentro del header.
+    // =====================================================
+
+    const statsTransition = {
+
+        hidden: {
+            opacity: 0
+        },
+
+        visible: {
+
+            opacity: 1,
+
+            transition: {
+                duration: 0.55,
+                ease: [0.22, 1, 0.36, 1]
+            }
+
+        }
+
+    };
+
+    const listTransition = {
+        hidden: { opacity: 0, y: 20 },
+        visible: {
+            opacity: 1,
+            y: 0,
+            transition: {
+                duration: 0.6,
+                ease: [0.22, 1, 0.36, 1]
+            }
+        }
+    };
+
+    const cardTransition = {
+        hidden: {
+            opacity: 0,
+            y: 22,
+            scale: 0.985
+        },
+        visible: (index) => ({
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            transition: {
+                duration: 0.55,
+                delay: index * 0.07,
+                ease: [0.22, 1, 0.36, 1]
+            }
+        })
+    };
+
 
     const navigate =
         useNavigate();
@@ -722,7 +800,13 @@ function SavedBuilds() {
                         HEADER
                     ================================================= */}
 
-                    <SavedBuildsHeader />
+                    <motion.div
+                        variants={pageTransition}
+                        initial="hidden"
+                        animate="visible"
+                    >
+                        <SavedBuildsHeader />
+                    </motion.div>
 
 
                     {/* =================================================
@@ -732,21 +816,17 @@ function SavedBuilds() {
                     {
                         savedBuilds.length > 0 && (
 
-                            <SavedBuildsStats
-
-                                count={
-                                    savedBuilds.length
-                                }
-
-                                configuredComponents={
-                                    configuredComponents
-                                }
-
-                                lastConfiguration={
-                                    lastConfiguration
-                                }
-
-                            />
+                            <motion.div
+                                variants={statsTransition}
+                                initial="hidden"
+                                animate="visible"
+                            >
+                                <SavedBuildsStats
+                                    count={savedBuilds.length}
+                                    configuredComponents={configuredComponents}
+                                    lastConfiguration={lastConfiguration}
+                                />
+                            </motion.div>
 
                         )
                     }
@@ -783,33 +863,41 @@ function SavedBuilds() {
                                     TOOLBAR
                                 ====================================== */}
 
-                                <SavedBuildsToolbar
+                                <motion.div
+                                    variants={listTransition}
+                                    initial="hidden"
+                                    animate="visible"
+                                >
 
-                                    searchTerm={
-                                        searchTerm
-                                    }
+                                    <SavedBuildsToolbar
 
-                                    onSearchChange={
-                                        setSearchTerm
-                                    }
+                                        searchTerm={
+                                            searchTerm
+                                        }
 
-                                    sortBy={
-                                        sortBy
-                                    }
+                                        onSearchChange={
+                                            setSearchTerm
+                                        }
 
-                                    onSortChange={
-                                        setSortBy
-                                    }
+                                        sortBy={
+                                            sortBy
+                                        }
 
-                                    viewMode={
-                                        viewMode
-                                    }
+                                        onSortChange={
+                                            setSortBy
+                                        }
 
-                                    onViewModeChange={
-                                        setViewMode
-                                    }
+                                        viewMode={
+                                            viewMode
+                                        }
 
-                                />
+                                        onViewModeChange={
+                                            setViewMode
+                                        }
+
+                                    />
+
+                                </motion.div>
 
 
                                 {/* =====================================
@@ -835,33 +923,46 @@ function SavedBuilds() {
                                                         index
                                                     ) => (
 
-                                                        <SavedBuildCard
+                                                        <motion.div
+                                                            custom={index}
+                                                            variants={cardTransition}
+                                                            initial="hidden"
+                                                            whileInView="visible"
+                                                            viewport={{
+                                                                once: true,
+                                                                amount: 0.15
+                                                            }}
+                                                        >
 
-                                                            key={
-                                                                saved.id
-                                                            }
+                                                            <SavedBuildCard
 
-                                                            saved={
-                                                                saved
-                                                            }
+                                                                key={
+                                                                    saved.id
+                                                                }
 
-                                                            index={
-                                                                index
-                                                            }
+                                                                saved={
+                                                                    saved
+                                                                }
 
-                                                            onLoad={
-                                                                handleLoad
-                                                            }
+                                                                index={
+                                                                    index
+                                                                }
 
-                                                            onDelete={
-                                                                handleDelete
-                                                            }
+                                                                onLoad={
+                                                                    handleLoad
+                                                                }
 
-                                                            onViewComponents={
-                                                                setSelectedBuildForDetails
-                                                            }
+                                                                onDelete={
+                                                                    handleDelete
+                                                                }
 
-                                                        />
+                                                                onViewComponents={
+                                                                    setSelectedBuildForDetails
+                                                                }
+
+                                                            />
+
+                                                        </motion.div>
 
                                                     )
                                                 )
@@ -954,11 +1055,23 @@ function SavedBuilds() {
                                 {
                                     !isSearching && (
 
-                                        <SavedBuildsCreate
-                                            onCreate={
-                                                handleCreate
-                                            }
-                                        />
+                                        <motion.div
+                                            variants={listTransition}
+                                            initial="hidden"
+                                            whileInView="visible"
+                                            viewport={{
+                                                once: true,
+                                                amount: 0.15
+                                            }}
+                                        >
+
+                                            <SavedBuildsCreate
+                                                onCreate={
+                                                    handleCreate
+                                                }
+                                            />
+
+                                        </motion.div>
 
                                     )
                                 }

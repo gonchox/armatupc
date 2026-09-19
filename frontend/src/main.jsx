@@ -5,7 +5,7 @@ import App from './App.jsx'
 import { preloadImage } from "./utils/imagePreloader";
 
 preloadImage(
-  "/images/pc con slogan.svg"
+  "/images/sloganPC.webp"
 );
 
 createRoot(document.getElementById('root')).render(
