@@ -37,6 +37,8 @@ public final class Selectors {
 
         public static final String PRICE = "span.product-price.current-price-value";
 
+        public static final String STOCK = "[data-stock]";
+
     }
 
     public static final class Cybercat {

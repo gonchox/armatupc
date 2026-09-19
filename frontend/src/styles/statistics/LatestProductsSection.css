@@ -3,8 +3,30 @@
 ========================================================= */
 
 .latest-products-section {
+
     width: 100%;
-    margin-bottom: 30px;
+
+    margin-top: 55px;
+
+    margin-bottom: 35px;
+
+    position: relative;
+}
+
+
+/* =========================================================
+   HEADER CONTAINER
+========================================================= */
+
+.latest-products-header-container {
+
+    width: 100%;
+
+    position: relative;
+
+    z-index: 10;
+
+    margin-bottom: 45px;
 }
 
 
@@ -13,8 +35,13 @@
 ========================================================= */
 
 .latest-products-header {
+
+    width: 100%;
+
     display: flex;
-    align-items: flex-end;
+
+    align-items: center;
+
     justify-content: space-between;
 
     gap: 40px;
@@ -23,395 +50,273 @@
 }
 
 
+/* =========================================================
+   LEFT
+========================================================= */
+
 .latest-products-title-wrapper {
+
     display: flex;
+
     align-items: center;
 
     gap: 14px;
+
+    flex-shrink: 0;
 }
 
 
+/* =========================================================
+   ICON
+========================================================= */
+
 .latest-products-icon {
+
     width: 46px;
+
     height: 46px;
 
     display: flex;
+
     align-items: center;
+
     justify-content: center;
 
     flex-shrink: 0;
 
     border-radius: 13px;
 
-    background: #f1f5f9;
+    background:
+        rgba(255, 255, 255, 0.60);
 
-    color: #334155;
+    color:
+        #1769e0;
 }
 
 
 .latest-products-icon svg {
+
     width: 23px;
+
     height: 23px;
 }
 
 
+/* =========================================================
+   EYEBROW
+========================================================= */
+
 .latest-products-eyebrow {
+
     display: block;
 
     margin-bottom: 4px;
 
     font-size: 10px;
+
     font-weight: 800;
 
     letter-spacing: 0.16em;
 
-    color: #94a3b8;
+    color: #1769e0;
+
+    text-transform: uppercase;
 }
 
 
+/* =========================================================
+   TITLE
+========================================================= */
+
 .latest-products-header h2 {
+
     margin: 0;
 
-    font-size: 26px;
-    line-height: 1.15;
+    font-size: 27px;
 
-    font-weight: 800;
+    line-height: 1.05;
 
-    letter-spacing: -0.025em;
+    font-weight: 850;
+
+    letter-spacing: -0.035em;
 
     color: #101828;
 }
 
 
+/* =========================================================
+   MOBILE DESCRIPTION
+========================================================= */
+
+.latest-products-description-mobile {
+
+    display: none;
+
+    margin: 4px 0 0;
+
+    font-size: 12px;
+
+    line-height: 1.4;
+
+    color: #58708f;
+}
+
+
+/* =========================================================
+   RIGHT SIDE
+========================================================= */
+
+.latest-products-header-right {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 14px;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
 .latest-products-description {
-    max-width: 430px;
+
+    max-width: 470px;
 
     margin: 0;
 
     font-size: 13px;
-    line-height: 1.6;
 
-    color: #64748b;
+    line-height: 1.5;
+
+    color: #58708f;
 
     text-align: right;
+
+    white-space: nowrap;
 }
 
 
 /* =========================================================
-   CYLINDER
+   VIEW ALL
 ========================================================= */
 
-.latest-products-section .cylinder-carousel {
-    margin-top: -5px;
-}
+.latest-products-view-all {
 
-
-/* =========================================================
-   PRODUCT CARD
-========================================================= */
-
-.latest-product-card {
-
-    width: 100%;
-    height: 100%;
-
-    display: flex;
-    flex-direction: column;
-
-    overflow: hidden;
-
-    /*
-     * DARK NAVY
-     */
-    background:
-        linear-gradient(160deg,
-            #1e293b 0%,
-            #17233a 45%,
-            #0f172a 100%);
-
-    border: 1px solid rgba(148, 163, 184, 0.20);
-
-    border-radius: 22px;
-
-    /*
-     * Sombra normal + brillo azul.
-     */
-    box-shadow:
-        0 20px 45px rgba(15, 23, 42, 0.25),
-        0 0 35px rgba(37, 99, 235, 0.06);
-
-    color: #ffffff;
-}
-
-
-/* =========================================================
-   IMAGE
-========================================================= */
-
-.latest-product-image-wrapper {
-
-    position: relative;
-
-    width: 100%;
-    height: 245px;
-
-    flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 25px;
-
-    overflow: hidden;
-
-    /*
-     * Zona superior ligeramente más clara.
-     */
-    background:
-        radial-gradient(circle at 50% 45%,
-            rgba(59, 130, 246, 0.10),
-            transparent 60%),
-        linear-gradient(180deg,
-            #24324a 0%,
-            #1b2940 100%);
-
-    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
-}
-
-
-.latest-product-image {
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: contain;
-
-    /*
-     * Ayuda a que las imágenes de producto
-     * destaquen sobre el fondo oscuro.
-     */
-    filter:
-        contrast(1.04) saturate(1.05);
-}
-
-
-/* =========================================================
-   NEW BADGE
-========================================================= */
-
-.latest-product-badge {
-
-    position: absolute;
-
-    top: 16px;
-    left: 16px;
-
-    padding: 6px 9px;
-
-    border-radius: 7px;
-
-    background:
-        rgba(37, 99, 235, 0.16);
-
-    border: 1px solid rgba(96, 165, 250, 0.30);
-
-    font-size: 9px;
-
-    font-weight: 800;
-
-    letter-spacing: 0.1em;
-
-    color: #60a5fa;
-
-    box-shadow:
-        0 0 15px rgba(37, 99, 235, 0.10);
-}
-
-
-/* =========================================================
-   IMAGE PLACEHOLDER
-========================================================= */
-
-.latest-product-image-placeholder {
-
-    width: 70px;
-    height: 70px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 16px;
-
-    background: rgba(148, 163, 184, 0.10);
-
-    color: #64748b;
-
-    font-size: 10px;
-
-    font-weight: 700;
-}
-
-
-/* =========================================================
-   CONTENT
-========================================================= */
-
-.latest-product-content {
-
-    flex: 1;
-
-    display: flex;
-    flex-direction: column;
-
-    padding: 20px 21px 18px;
-}
-
-
-/* =========================================================
-   BRAND
-========================================================= */
-
-.latest-product-brand {
-
-    margin-bottom: 8px;
-
-    font-size: 10px;
-
-    font-weight: 800;
-
-    letter-spacing: 0.08em;
-
-    color: #60a5fa;
-
-    text-transform: uppercase;
-}
-
-
-/* =========================================================
-   PRODUCT NAME
-========================================================= */
-
-.latest-product-content h3 {
-
-    min-height: 42px;
-
-    margin: 0;
-
-    display: -webkit-box;
-
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-
-    overflow: hidden;
-
-    font-size: 17px;
-
-    line-height: 1.3;
-
-    font-weight: 750;
-
-    letter-spacing: -0.015em;
-
-    color: #f8fafc;
-}
-
-
-/* =========================================================
-   CATEGORY
-========================================================= */
-
-.latest-product-category {
-
-    margin-top: 8px;
-
-    font-size: 10px;
-
-    font-weight: 600;
-
-    color: #94a3b8;
-
-    text-transform: uppercase;
-
-    letter-spacing: 0.05em;
-}
-
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-.latest-product-footer {
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    gap: 12px;
-
-    margin-top: auto;
-
-    padding-top: 13px;
-
-    border-top: 1px solid rgba(148, 163, 184, 0.14);
-}
-
-
-.latest-product-footer span {
-
-    font-size: 10px;
-
-    color: #94a3b8;
-}
-
-
-.latest-product-link {
-
-    width: 30px;
-    height: 30px;
+    height: 44px;
 
     display: inline-flex;
 
     align-items: center;
+
     justify-content: center;
+
+    gap: 9px;
+
+    padding: 0 19px;
 
     flex-shrink: 0;
 
-    border: 1px solid rgba(148, 163, 184, 0.25);
+    border: none;
 
-    border-radius: 8px;
+    border-radius: 999px;
 
-    background: rgba(15, 23, 42, 0.25);
+    background:
+        rgba(224, 238, 255, 0.85);
 
-    color: #cbd5e1;
+    color:
+        #1268e8;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    cursor: pointer;
 
     transition:
         background 0.2s ease,
-        color 0.2s ease,
-        border-color 0.2s ease,
         transform 0.2s ease;
 }
 
 
-.latest-product-link:hover {
+.latest-products-view-all:hover {
 
-    background: rgba(37, 99, 235, 0.20);
+    background:
+        #dbeafe;
 
-    border-color: rgba(96, 165, 250, 0.45);
-
-    color: #60a5fa;
-
-    transform: translateX(2px);
+    transform:
+        translateX(2px);
 }
 
 
-.latest-product-link svg {
+.latest-products-view-all svg {
 
     width: 15px;
+
     height: 15px;
+}
+
+
+/* =========================================================
+   CAROUSEL WRAPPER
+========================================================= */
+
+.latest-products-carousel-wrapper {
+
+    width: 100vw;
+
+    margin-left:
+        calc(50% - 50vw);
+
+    margin-top:
+        0;
+
+    position:
+        relative;
+
+    background:
+        transparent;
+
+    border:
+        none;
+
+    box-shadow:
+        none;
+}
+
+
+/* =========================================================
+   DESKTOP GRANDE
+========================================================= */
+
+@media (min-width: 1500px) {
+
+    .latest-products-header-container {
+
+        max-width:
+            1650px;
+
+        padding:
+            0 70px;
+
+        margin-left:
+            auto;
+
+        margin-right:
+            auto;
+
+        margin-bottom:
+            45px;
+    }
 }
 
 
@@ -419,25 +324,46 @@
    TABLET
 ========================================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
+
+    .latest-products-section {
+
+        margin-top:
+            45px;
+
+        margin-bottom:
+            30px;
+    }
+
+
+    .latest-products-header-container {
+
+        padding:
+            0 35px;
+
+        margin-bottom:
+            40px;
+    }
+
 
     .latest-products-header {
-        gap: 25px;
+
+        gap:
+            20px;
+    }
+
+
+    .latest-products-header-right {
+
+        gap:
+            10px;
     }
 
 
     .latest-products-description {
-        max-width: 360px;
-    }
 
-
-    .latest-product-image-wrapper {
-        height: 215px;
-    }
-
-
-    .latest-product-content {
-        padding: 18px;
+        display:
+            none;
     }
 }
 
@@ -449,36 +375,95 @@
 @media (max-width: 650px) {
 
     .latest-products-section {
-        margin-bottom: 10px;
+
+        margin-top:
+            35px;
+
+        margin-bottom:
+            25px;
+    }
+
+
+    .latest-products-header-container {
+
+        padding:
+            0 20px;
+
+        margin-bottom:
+            30px;
     }
 
 
     .latest-products-header {
 
-        align-items: flex-start;
+        flex-direction:
+            column;
 
-        flex-direction: column;
+        align-items:
+            flex-start;
 
-        gap: 10px;
+        gap:
+            15px;
+    }
+
+
+    .latest-products-header-right {
+
+        width:
+            100%;
+
+        justify-content:
+            flex-end;
+    }
+
+
+    .latest-products-description-mobile {
+
+        display:
+            block;
     }
 
 
     .latest-products-description {
 
-        max-width: 100%;
-
-        text-align: left;
+        display:
+            none;
     }
 
 
-    .latest-product-image-wrapper {
+    .latest-products-icon {
 
-        height: 190px;
+        width:
+            40px;
+
+        height:
+            40px;
+
+        border-radius:
+            12px;
     }
 
 
-    .latest-product-content {
+    .latest-products-header h2 {
 
-        padding: 16px;
+        font-size:
+            22px;
+    }
+
+
+    .latest-products-eyebrow {
+
+        font-size:
+            8px;
+    }
+
+
+    .latest-products-view-all {
+
+        height:
+            38px;
+
+        padding:
+            0 14px;
     }
 }

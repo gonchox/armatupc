@@ -415,5 +415,48 @@ export const categoryColumns = {
             label: "Frecuencia",
             type: "text"
         }
+
+
+    ],
+
+    // =========================
+    // TECLADO
+    // =========================
+    teclado: [
+        {
+            key: "rgb",
+            label: "RGB",
+            type: "boolean"
+        },
+        {
+            key: "switch",
+            label: "Switch",
+            type: "text"
+        },
+        {
+            key: "weight",
+            label: "Peso",
+            type: "text"
+        },
+        {
+            key: "connection",
+            label: "Conexión",
+            type: "text"
+        },
+        {
+            key: "dimensions",
+            label: "Dimensiones",
+            type: "text"
+        },
+        {
+            key: "formFactor",
+            label: "Factor de forma",
+            type: "text"
+        },
+        {
+            key: "switchType",
+            label: "Tipo de switch",
+            type: "text"
+        }
     ]
 };

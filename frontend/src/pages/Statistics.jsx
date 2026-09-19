@@ -143,28 +143,25 @@ function Statistics() {
 
 
     return (
-
         <>
-
             <Header />
 
             <main className="estadisticas-page">
 
-                <div className="estadisticas-container">
+                {/* =================================================
+                HERO
+            ================================================= */}
 
+                <section className="estadisticas-hero">
 
-                    {/* =================================================
-                        HEADER DE LA PÁGINA
-                    ================================================= */}
-
-                    <section className="estadisticas-header">
+                    <div className="estadisticas-hero-content">
 
                         <span className="estadisticas-eyebrow">
                             ARMATUPC
                         </span>
 
                         <h1>
-                            Estadísticas
+                            Estadís<span>ticas</span>
                         </h1>
 
                         <p>
@@ -172,41 +169,76 @@ function Statistics() {
                             mejores ofertas y novedades del catálogo.
                         </p>
 
-                    </section>
-                    {/* =================================================
-                        PRODUCTOS RECIENTES
-                    ================================================= */}
 
-                    <LatestProductsSection
-                        products={latestProducts}
-                    />
-
-                    {/* =================================================
-                        MEJORES OFERTAS
-                    ================================================= */}
-
-                    <BestDealsSection
-                        deals={bestDeals}
-                    />
+                    </div>
 
 
-                    {/* =================================================
-                        BAJADAS DE PRECIO
-                    ================================================= */}
+                    {/* =============================================
+                    INFO CARD
+                ============================================= */}
 
-                    <PriceDropsSection
-                        priceDrops={priceDrops}
-                    />
+                    <div className="estadisticas-info-card">
+
+                        <div className="estadisticas-info-icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                            >
+                                <path d="M4 19V5" />
+                                <path d="M4 19H20" />
+                                <path d="M8 17V10" />
+                                <path d="M12 17V6" />
+                                <path d="M16 17V8" />
+                            </svg>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Datos actualizados diariamente
+                            </strong>
+
+                            <p>
+                                Analizamos miles de precios
+                                para ofrecerte la mejor
+                                información del mercado.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </section>
 
 
+                {/* =================================================
+                LATEST PRODUCTS
+            ================================================= */}
+
+                <LatestProductsSection
+                    products={latestProducts}
+                />
 
 
-                </div>
+                {/* =================================================
+                BEST DEALS
+            ================================================= */}
+
+                <BestDealsSection
+                    deals={bestDeals}
+                />
+
+
+                {/* =================================================
+                PRICE DROPS
+            ================================================= */}
+
+                <PriceDropsSection
+                    priceDrops={priceDrops}
+                />
 
             </main>
-
         </>
-
     );
 
 }

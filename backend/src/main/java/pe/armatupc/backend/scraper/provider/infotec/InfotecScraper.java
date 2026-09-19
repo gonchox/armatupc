@@ -50,11 +50,16 @@ public class InfotecScraper extends AbstractPlaywrightScraper {
     @Override
     protected Integer extractStock(Page page) {
 
-        // Infotec no publica stock.
-        // Si el producto existe asumimos disponible.
+        String rawStock = ScraperUtils.getRequiredLocator(
+                page,
+                Selectors.Infotec.STOCK,
+                "Stock").getAttribute("data-stock");
 
-        return 1;
+        System.out.println("---------------- STOCK ----------------");
+        System.out.println(rawStock);
+        System.out.println("---------------------------------------");
 
+        return Integer.valueOf(rawStock);
     }
 
 }

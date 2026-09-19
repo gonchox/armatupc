@@ -1,5 +1,5 @@
 /* =========================================================
-   ESTADISTICAS
+   PAGE
 ========================================================= */
 
 .estadisticas-page {
@@ -7,46 +7,68 @@
     min-height: calc(100vh - 80px);
 
     background:
-        radial-gradient(circle at 0% 18%,
-            rgba(59, 130, 246, 0.07),
-            transparent 28%),
-        radial-gradient(circle at 100% 45%,
-            rgba(59, 130, 246, 0.05),
+        radial-gradient(circle at 78% 12%,
+            rgba(59, 130, 246, 0.09),
+            transparent 27%),
+        radial-gradient(circle at 5% 45%,
+            rgba(59, 130, 246, 0.045),
             transparent 25%),
         #f5f8fd;
 
-    padding: 78px 24px 100px;
-}
+    padding: 68px 0 100px;
 
-
-.estadisticas-container {
-    width: 100%;
-    max-width: 1230px;
-
-    margin: 0 auto;
+    overflow: hidden;
 }
 
 
 /* =========================================================
-   HEADER DE LA PÁGINA
+   HERO
 ========================================================= */
 
-.estadisticas-header {
-    margin-bottom: 58px;
+.estadisticas-hero {
+    width: 100%;
+    max-width: 1480px;
+
+    margin: 0 auto 42px;
+
+    padding: 0 55px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 60px;
 }
 
+
+/* =========================================================
+   HERO CONTENT
+========================================================= */
+
+.estadisticas-hero-content {
+    max-width: 760px;
+}
+
+
+/* =========================================================
+   EYEBROW
+========================================================= */
 
 .estadisticas-eyebrow {
     position: relative;
 
     display: inline-flex;
+
     align-items: center;
 
-    gap: 12px;
+    gap: 14px;
 
-    margin-bottom: 17px;
+    margin-bottom: 18px;
 
     font-size: 11px;
+
     font-weight: 800;
 
     letter-spacing: 0.18em;
@@ -58,62 +80,198 @@
 .estadisticas-eyebrow::before {
     content: "";
 
-    width: 26px;
-    height: 2px;
+    width: 38px;
 
-    background: #3b82f6;
+    height: 3px;
+
+    flex-shrink: 0;
 
     border-radius: 999px;
+
+    background: #2563eb;
 }
 
 
-.estadisticas-header h1 {
+/* =========================================================
+   MAIN TITLE
+========================================================= */
+
+.estadisticas-hero h1 {
     margin: 0;
 
-    font-size: clamp(42px, 5vw, 60px);
-    line-height: 1.02;
+    font-size: clamp(52px,
+            5vw,
+            72px);
 
-    font-weight: 800;
-    letter-spacing: -0.045em;
+    line-height: 1;
+
+    font-weight: 850;
+
+    letter-spacing: -0.055em;
 
     color: #101828;
 }
 
 
-.estadisticas-header p {
-    max-width: 680px;
+/*
+   El span corresponde a:
 
-    margin: 18px 0 0;
+   Estadís + ticas
+              └── azul
+*/
 
-    font-size: 16px;
-    line-height: 1.65;
-
-    color: #64748b;
+.estadisticas-hero h1 span {
+    color: #1677ff;
 }
 
 
 /* =========================================================
-   SEPARADOR DECORATIVO
+   HERO DESCRIPTION
 ========================================================= */
 
-.estadisticas-header::after {
-    content: "PRECIOS · OFERTAS · TENDENCIAS";
+.estadisticas-hero-content>p {
+    max-width: 720px;
 
+    margin: 18px 0 0;
+
+    font-size: 18px;
+
+    line-height: 1.55;
+
+    color: #344767;
+}
+
+
+/* =========================================================
+   TAGS
+========================================================= */
+
+.estadisticas-tags {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+    font-size: 14px;
+
+    color: #607394;
+}
+
+
+.estadisticas-tags span:nth-child(even) {
+    color: #2563eb;
+
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   INFO CARD
+========================================================= */
+
+.estadisticas-info-card {
+    width: 410px;
+
+    min-height: 122px;
+
+    margin-top: 0;
+
+    padding: 22px 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    flex-shrink: 0;
+
+    border: 1px solid rgba(255,
+            255,
+            255,
+            0.9);
+
+    border-radius: 22px;
+
+    background: rgba(255,
+            255,
+            255,
+            0.72);
+
+    box-shadow:
+        0 15px 40px rgba(30,
+            64,
+            175,
+            0.07);
+
+    backdrop-filter: blur(15px);
+
+    -webkit-backdrop-filter: blur(15px);
+}
+
+
+/* =========================================================
+   INFO ICON
+========================================================= */
+
+.estadisticas-info-icon {
+    width: 74px;
+
+    height: 74px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 22px;
+
+    background: #e6f0ff;
+
+    color: #1478ff;
+}
+
+
+.estadisticas-info-icon svg {
+    width: 36px;
+
+    height: 36px;
+}
+
+
+/* =========================================================
+   INFO TEXT
+========================================================= */
+
+.estadisticas-info-card strong {
     display: block;
 
-    width: fit-content;
+    margin-bottom: 6px;
 
-    margin-top: 25px;
-    padding-top: 15px;
+    font-size: 15px;
 
-    border-top: 1px solid #dbe5f1;
-
-    font-size: 9px;
     font-weight: 800;
 
-    letter-spacing: 0.2em;
+    color: #101828;
+}
 
-    color: #94a3b8;
+
+.estadisticas-info-card p {
+    margin: 0;
+
+    max-width: 250px;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    color: #64748b;
 }
 
 
@@ -122,15 +280,17 @@
 ========================================================= */
 
 .estadisticas-loading {
-    min-height: 500px;
+    min-height: 60vh;
 
     display: flex;
+
     flex-direction: column;
 
     align-items: center;
+
     justify-content: center;
 
-    gap: 16px;
+    gap: 15px;
 
     color: #64748b;
 }
@@ -138,9 +298,11 @@
 
 .estadisticas-spinner {
     width: 36px;
+
     height: 36px;
 
-    border: 3px solid #dbe5f1;
+    border: 3px solid #dbeafe;
+
     border-top-color: #2563eb;
 
     border-radius: 50%;
@@ -151,15 +313,9 @@
 
 
 @keyframes estadisticas-spin {
-
-    from {
-        transform: rotate(0deg);
-    }
-
     to {
         transform: rotate(360deg);
     }
-
 }
 
 
@@ -172,27 +328,20 @@
 
     margin: 100px auto;
 
-    padding: 38px;
+    padding: 40px;
 
     text-align: center;
 
     background: #ffffff;
 
-    border: 1px solid #dce5f0;
+    border: 1px solid #e2e8f0;
 
-    border-radius: 18px;
-
-    box-shadow:
-        0 12px 35px rgba(15, 23, 42, 0.06);
+    border-radius: 20px;
 }
 
 
 .estadisticas-error h2 {
-    margin: 0 0 9px;
-
-    font-size: 21px;
-
-    font-weight: 750;
+    margin: 0 0 10px;
 
     color: #101828;
 }
@@ -201,62 +350,128 @@
 .estadisticas-error p {
     margin: 0;
 
-    font-size: 14px;
-    line-height: 1.6;
-
     color: #64748b;
 }
 
 
 /* =========================================================
-   RESPONSIVE
+   LARGE DESKTOP
 ========================================================= */
 
-@media (max-width: 768px) {
+@media (min-width: 1500px) {
+
+    .estadisticas-hero {
+        max-width: 1650px;
+
+        padding: 0 70px;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
 
     .estadisticas-page {
-        padding: 50px 18px 70px;
+        padding-top: 50px;
     }
 
 
-    .estadisticas-header {
-        margin-bottom: 42px;
+    .estadisticas-hero {
+        padding: 0 35px;
+
+        flex-direction: column;
+
+        gap: 35px;
     }
 
 
-    .estadisticas-header h1 {
-        font-size: 42px;
+    .estadisticas-info-card {
+        width: 100%;
+
+        max-width: 450px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .estadisticas-page {
+        padding-top: 35px;
     }
 
 
-    .estadisticas-header p {
-        margin-top: 14px;
+    .estadisticas-hero {
+        padding: 0 20px;
 
+        margin-bottom: 25px;
+
+        gap: 28px;
+    }
+
+
+    .estadisticas-hero h1 {
+        font-size: 44px;
+
+        letter-spacing: -0.05em;
+    }
+
+
+    .estadisticas-hero-content>p {
+        font-size: 15px;
+
+        margin-top: 15px;
+    }
+
+
+    .estadisticas-tags {
+        margin-top: 16px;
+
+        font-size: 12px;
+    }
+
+
+    .estadisticas-info-card {
+        width: 100%;
+
+        min-height: 105px;
+
+        padding: 18px;
+
+        gap: 15px;
+
+        border-radius: 18px;
+    }
+
+
+    .estadisticas-info-icon {
+        width: 58px;
+
+        height: 58px;
+
+        border-radius: 17px;
+    }
+
+
+    .estadisticas-info-icon svg {
+        width: 28px;
+
+        height: 28px;
+    }
+
+
+    .estadisticas-info-card strong {
         font-size: 14px;
     }
 
 
-    .estadisticas-header::after {
-        margin-top: 20px;
+    .estadisticas-info-card p {
+        font-size: 12px;
     }
-
-}
-
-
-@media (max-width: 480px) {
-
-    .estadisticas-page {
-        padding: 38px 15px 60px;
-    }
-
-
-    .estadisticas-header h1 {
-        font-size: 36px;
-    }
-
-
-    .estadisticas-eyebrow {
-        font-size: 10px;
-    }
-
 }

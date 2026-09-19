@@ -3,33 +3,64 @@
 ========================================================= */
 
 .cylinder-carousel {
-    position: relative;
 
-    width: 100%;
-    height: 570px;
+    width: 100vw;
 
-    display: grid;
-    place-items: center;
+    margin-left:
+        calc(50% - 50vw);
 
-    overflow: hidden;
+    height:
+        370px;
 
-    perspective: 35em;
+    position:
+        relative;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    overflow:
+        hidden;
+
+    background:
+        transparent;
+
+    border:
+        none;
+
+    box-shadow:
+        none;
 
     /*
-     * Fade lateral.
-     * Las tarjetas del extremo desaparecen
-     * progresivamente.
+     * =====================================================
+     * PERSPECTIVA
+     * =====================================================
      */
-    mask-image: linear-gradient(90deg,
+
+    perspective:
+        35em;
+
+
+    /*
+     * =====================================================
+     * FADE LATERAL
+     * =====================================================
+     */
+
+    -webkit-mask-image:
+        linear-gradient(90deg,
             transparent 0%,
-            #000 14%,
-            #000 86%,
+            #000 4%,
+            #000 96%,
             transparent 100%);
 
-    -webkit-mask-image: linear-gradient(90deg,
+    mask-image:
+        linear-gradient(90deg,
             transparent 0%,
-            #000 14%,
-            #000 86%,
+            #000 4%,
+            #000 96%,
             transparent 100%);
 }
 
@@ -39,50 +70,567 @@
 ========================================================= */
 
 .cylinder-carousel-container {
-    position: relative;
 
-    width: var(--w);
-    height: 430px;
+    /*
+     * El contenedor lógico sigue siendo del ancho
+     * de una tarjeta.
+     *
+     * Las cards salen de aquí mediante translateZ().
+     */
 
-    display: grid;
-    place-items: center;
+    width:
+        var(--w);
 
-    transform-style: preserve-3d;
+    height:
+        330px;
 
-    will-change: transform;
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    position:
+        relative;
+
+    transform-style:
+        preserve-3d;
+
+    background:
+        transparent;
+
+    border:
+        none;
+
+    box-shadow:
+        none;
+
+    will-change:
+        transform;
+
+    animation:
+        ry var(--anim-dur) linear infinite;
 }
 
 
 /* =========================================================
-   CYLINDER ITEM
+   CARD ITEM
 ========================================================= */
 
 .cylinder-carousel-item {
-    position: absolute;
 
-    grid-area: 1 / 1;
+    position:
+        absolute;
 
-    height: 430px;
+    grid-area:
+        1 / 1;
 
-    overflow: hidden;
+    width:
+        var(--w);
 
-    border-radius: 22px;
+    height:
+        330px;
 
-    transform-style: preserve-3d;
+    overflow:
+        visible;
 
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+    background:
+        transparent;
+
+    border:
+        none;
+
+    box-shadow:
+        none;
+
+    transform-style:
+        preserve-3d;
+
+    backface-visibility:
+        hidden;
+
+    -webkit-backface-visibility:
+        hidden;
+
+
+    /*
+     * =====================================================
+     * POSICIÓN 3D
+     * =====================================================
+     */
+
+    transform:
+        rotateY(calc(var(--i) * var(--ba))) translateZ(calc(-1 * var(--radius)));
 }
 
 
 /* =========================================================
-   ROTATION
+   PRODUCT CARD
 ========================================================= */
 
-@keyframes ry {
-    to {
-        transform: rotateY(1turn);
-    }
+.latest-product-card {
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    /*
+     * Aumentamos el tamaño visual de la tarjeta
+     * sin modificar el radio del cilindro.
+     */
+
+    transform:
+        scale(1.18);
+
+    transform-origin:
+        center center;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    overflow:
+        hidden;
+
+    background:
+        linear-gradient(145deg,
+            #172947 0%,
+            #101f38 55%,
+            #0d1a30 100%);
+
+    border:
+        1px solid rgba(117,
+            157,
+            213,
+            0.28);
+
+    border-radius:
+        18px;
+
+    box-shadow:
+        0 18px 38px rgba(15,
+            23,
+            42,
+            0.20);
+
+    backface-visibility:
+        hidden;
+
+    -webkit-backface-visibility:
+        hidden;
+}
+
+
+/* =========================================================
+   IMAGE AREA
+========================================================= */
+
+.latest-product-image-wrapper {
+
+    position:
+        relative;
+
+    width:
+        100%;
+
+    height:
+        190px;
+
+    flex-shrink:
+        0;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    padding:
+        18px;
+
+    /*
+     * Nada de blanco.
+     * La imagen está sobre el card oscuro.
+     */
+
+    background:
+        linear-gradient(145deg,
+            #172947 0%,
+            #142640 55%,
+            #10203a 100%);
+
+    border-bottom:
+        1px solid rgba(117,
+            157,
+            213,
+            0.18);
+}
+
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.latest-product-image {
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    object-fit:
+        contain;
+
+    display:
+        block;
+
+    user-select:
+        none;
+
+    pointer-events:
+        none;
+}
+
+
+/* =========================================================
+   BADGE
+========================================================= */
+
+.latest-product-badge {
+
+    position:
+        absolute;
+
+    top:
+        12px;
+
+    left:
+        12px;
+
+    z-index:
+        3;
+
+    padding:
+        6px 9px;
+
+    border-radius:
+        7px;
+
+    background:
+        #1683ff;
+
+    color:
+        #ffffff;
+
+    font-size:
+        8px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        0.08em;
+
+    line-height:
+        1;
+}
+
+
+/* =========================================================
+   PLACEHOLDER
+========================================================= */
+
+.latest-product-image-placeholder {
+
+    width:
+        60px;
+
+    height:
+        60px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border-radius:
+        14px;
+
+    background:
+        #1d3150;
+
+    color:
+        #91a4c1;
+
+    font-size:
+        9px;
+
+    font-weight:
+        700;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.latest-product-content {
+
+    flex:
+        1;
+
+    min-height:
+        0;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    padding:
+        14px 16px 13px;
+
+    color:
+        #ffffff;
+
+    background:
+        transparent;
+}
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.latest-product-brand {
+
+    margin-bottom:
+        5px;
+
+    font-size:
+        8px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        0.08em;
+
+    color:
+        #3d9bff;
+
+    text-transform:
+        uppercase;
+
+    line-height:
+        1;
+}
+
+
+/* =========================================================
+   NAME
+========================================================= */
+
+.latest-product-content h3 {
+
+    min-height:
+        36px;
+
+    margin:
+        0;
+
+    display:
+        -webkit-box;
+
+    -webkit-line-clamp:
+        2;
+
+    -webkit-box-orient:
+        vertical;
+
+    overflow:
+        hidden;
+
+    font-size:
+        14px;
+
+    line-height:
+        1.25;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        -0.015em;
+
+    color:
+        #ffffff;
+}
+
+
+/* =========================================================
+   CATEGORY
+========================================================= */
+
+.latest-product-category {
+
+    margin-top:
+        6px;
+
+    font-size:
+        8px;
+
+    font-weight:
+        600;
+
+    color:
+        #91a4c1;
+
+    text-transform:
+        uppercase;
+
+    letter-spacing:
+        0.05em;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.latest-product-footer {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        10px;
+
+    margin-top:
+        auto;
+
+    padding-top:
+        9px;
+
+    border-top:
+        1px solid rgba(148,
+            163,
+            184,
+            0.16);
+}
+
+
+/* =========================================================
+   PRICE
+========================================================= */
+
+.latest-product-price {
+
+    font-size:
+        17px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        -0.02em;
+
+    color:
+        #ffffff;
+}
+
+
+/* =========================================================
+   CART
+========================================================= */
+
+.latest-product-cart {
+
+    width:
+        32px;
+
+    height:
+        32px;
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    flex-shrink:
+        0;
+
+    border:
+        1px solid rgba(91,
+            146,
+            220,
+            0.45);
+
+    border-radius:
+        8px;
+
+    background:
+        #147cff;
+
+    color:
+        #ffffff;
+
+    cursor:
+        pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.latest-product-cart:hover {
+
+    background:
+        #3190ff;
+
+    transform:
+        translateY(-1px);
+
+    box-shadow:
+        0 5px 14px rgba(20,
+            124,
+            255,
+            0.30);
+}
+
+
+.latest-product-cart svg {
+
+    width:
+        15px;
+
+    height:
+        15px;
 }
 
 
@@ -90,20 +638,36 @@
    TABLET
 ========================================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
 
     .cylinder-carousel {
-        height: 500px;
 
-        perspective: 30em;
+        height:
+            340px;
+
+        perspective:
+            35em;
     }
+
 
     .cylinder-carousel-container {
-        height: 380px;
+
+        height:
+            305px;
     }
 
+
     .cylinder-carousel-item {
-        height: 380px;
+
+        height:
+            305px;
+    }
+
+
+    .latest-product-image-wrapper {
+
+        height:
+            175px;
     }
 }
 
@@ -115,29 +679,57 @@
 @media (max-width: 650px) {
 
     .cylinder-carousel {
-        height: 450px;
 
-        perspective: 25em;
+        height:
+            320px;
 
-        mask-image: linear-gradient(90deg,
-                transparent 0%,
-                #000 5%,
-                #000 95%,
-                transparent 100%);
-
-        -webkit-mask-image: linear-gradient(90deg,
-                transparent 0%,
-                #000 5%,
-                #000 95%,
-                transparent 100%);
+        perspective:
+            30em;
     }
+
 
     .cylinder-carousel-container {
-        height: 330px;
+
+        height:
+            280px;
     }
 
+
     .cylinder-carousel-item {
-        height: 330px;
+
+        height:
+            280px;
+    }
+
+
+    .latest-product-image-wrapper {
+
+        height:
+            150px;
+
+        padding:
+            14px;
+    }
+
+
+    .latest-product-content {
+
+        padding:
+            12px 13px;
+    }
+
+
+    .latest-product-content h3 {
+
+        font-size:
+            13px;
+    }
+
+
+    .latest-product-price {
+
+        font-size:
+            15px;
     }
 }
 
@@ -149,6 +741,8 @@
 @media (prefers-reduced-motion: reduce) {
 
     .cylinder-carousel-container {
-        animation-duration: 128s !important;
+
+        animation-duration:
+            128s !important;
     }
 }
