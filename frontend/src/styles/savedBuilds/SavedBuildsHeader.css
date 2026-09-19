@@ -1,0 +1,136 @@
+/* =========================================================
+   SAVED BUILDS — HEADER
+========================================================= */
+
+.saved-builds-header {
+    position: relative;
+
+    max-width: 780px;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   EYEBROW
+========================================================= */
+
+.saved-builds-header .saved-builds-eyebrow {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    color: #2563eb;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 0.18em;
+}
+
+
+.saved-builds-header .saved-builds-eyebrow::before {
+    content: "";
+
+    width: 24px;
+    height: 2px;
+
+    border-radius: 999px;
+
+    background:
+        linear-gradient(90deg,
+            #2563eb,
+            #60a5fa);
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.saved-builds-header h1 {
+    margin:
+        14px 0 8px;
+
+    color: #0f172a;
+
+    font-size: clamp(42px,
+            5vw,
+            62px);
+
+    line-height: 0.98;
+
+    font-weight: 850;
+
+    letter-spacing: -0.045em;
+}
+
+
+.saved-builds-header p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 16px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   DECORATIVE LINE
+========================================================= */
+
+.saved-builds-header-line {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-top: 22px;
+}
+
+
+.saved-builds-header-line span {
+    display: block;
+
+    width: 64px;
+    height: 2px;
+
+    background:
+        linear-gradient(90deg,
+            #2563eb,
+            rgba(37, 99, 235, 0));
+}
+
+
+.saved-builds-header-line small {
+    color: #94a3b8;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.22em;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .saved-builds-header h1 {
+        font-size: 42px;
+    }
+
+
+    .saved-builds-header p {
+        font-size: 14px;
+    }
+
+}

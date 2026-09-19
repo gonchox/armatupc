@@ -521,10 +521,30 @@ function Builder() {
 
 
                         {/* =================================================
-                            IMAGEN DECORATIVA
-                        ================================================= */}
+    IMAGEN DECORATIVA
+================================================= */}
 
-                        <div className="builder-header-visual">
+                        <motion.div
+                            className="builder-header-visual"
+
+                            initial={{
+                                opacity: 0,
+                                x: 30,
+                                scale: 0.96
+                            }}
+
+                            animate={{
+                                opacity: 1,
+                                x: 0,
+                                scale: 1
+                            }}
+
+                            transition={{
+                                duration: 0.7,
+                                delay: 0.2,
+                                ease: [0.22, 1, 0.36, 1]
+                            }}
+                        >
 
                             <img
                                 src="/images/pc con slogan.svg"
@@ -535,7 +555,7 @@ function Builder() {
                                 onMouseDown={(e) => e.preventDefault()}
                             />
 
-                        </div>
+                        </motion.div>
 
 
                     </div>

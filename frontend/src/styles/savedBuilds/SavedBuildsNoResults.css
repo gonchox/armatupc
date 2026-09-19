@@ -1,0 +1,258 @@
+/* =========================================================
+   SAVED BUILDS — NO RESULTS
+========================================================= */
+
+.saved-builds-no-results {
+    position: relative;
+
+    width: 100%;
+    min-height: 280px;
+
+    margin-top: 14px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 28px;
+
+    padding: 45px 40px;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    border:
+        1px solid rgba(148, 163, 184, 0.16);
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(255, 255, 255, 0.96),
+            rgba(248, 251, 255, 0.92));
+
+    box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.035);
+
+}
+
+
+/* =========================================================
+   DECORACIÓN
+========================================================= */
+
+.saved-builds-no-results::before {
+    content: "";
+
+    position: absolute;
+
+    width: 260px;
+    height: 260px;
+
+    left: -90px;
+    bottom: -150px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(59, 130, 246, 0.10),
+            rgba(59, 130, 246, 0));
+
+    pointer-events: none;
+}
+
+
+.saved-builds-no-results::after {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    right: -130px;
+    top: -180px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle,
+            rgba(96, 165, 250, 0.08),
+            rgba(96, 165, 250, 0));
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.saved-builds-no-results-icon {
+    position: relative;
+
+    z-index: 2;
+
+    width: 82px;
+    height: 82px;
+
+    min-width: 82px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 22px;
+
+    color: #2563eb;
+
+    background:
+        linear-gradient(145deg,
+            #eff6ff,
+            #dbeafe);
+
+    border:
+        1px solid rgba(96, 165, 250, 0.18);
+
+    box-shadow:
+        0 10px 25px rgba(37, 99, 235, 0.08),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+
+.saved-builds-no-results-icon svg {
+    width: 38px;
+    height: 38px;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.saved-builds-no-results-content {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    min-width: 0;
+}
+
+
+.saved-builds-no-results-content strong {
+    margin: 0;
+
+    color: #0f172a;
+
+    font-size: 20px;
+
+    line-height: 1.2;
+
+    font-weight: 850;
+
+    letter-spacing: -0.02em;
+}
+
+
+.saved-builds-no-results-content span {
+    margin-top: 7px;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+.saved-builds-no-results-content span b {
+    color: #2563eb;
+
+    font-weight: 750;
+}
+
+
+/* =========================================================
+   CLEAR BUTTON
+========================================================= */
+
+.saved-builds-no-results-content button {
+    margin-top: 16px;
+
+    padding: 10px 18px;
+
+    border: 0;
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #1d4ed8);
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    font-weight: 750;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 18px rgba(37, 99, 235, 0.18);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.saved-builds-no-results-content button:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 10px 22px rgba(37, 99, 235, 0.24);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .saved-builds-no-results {
+        min-height: 240px;
+
+        flex-direction: column;
+
+        text-align: center;
+
+        padding: 35px 24px;
+    }
+
+
+    .saved-builds-no-results-content {
+        align-items: center;
+    }
+
+
+    .saved-builds-no-results-content strong {
+        font-size: 18px;
+    }
+
+}

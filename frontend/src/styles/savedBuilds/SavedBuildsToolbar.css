@@ -1,0 +1,520 @@
+/* =========================================================
+   SAVED BUILDS — TOOLBAR
+========================================================= */
+
+.saved-builds-toolbar {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 66px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 9px 14px;
+
+    box-sizing: border-box;
+
+    border:
+        1px solid rgba(148, 163, 184, 0.16);
+
+    border-radius: 16px;
+
+    background:
+        rgba(255, 255, 255, 0.78);
+
+    box-shadow:
+        0 10px 28px rgba(15, 23, 42, 0.045);
+
+    backdrop-filter: blur(14px);
+
+    margin-top: 34px;
+
+    /*
+        IMPORTANTE:
+        permite que el dropdown salga
+        fuera del toolbar.
+    */
+    overflow: visible;
+
+    z-index: 20;
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.saved-builds-search {
+
+    flex: 1;
+
+    min-width: 220px;
+
+    height: 44px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 0 15px;
+
+    box-sizing: border-box;
+
+    border:
+        1px solid rgba(96, 165, 250, 0.22);
+
+    border-radius: 11px;
+
+    background:
+        rgba(248, 250, 252, 0.70);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+
+.saved-builds-search:focus-within {
+
+    border-color:
+        rgba(37, 99, 235, 0.45);
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.07);
+
+}
+
+
+.saved-builds-search svg {
+
+    width: 19px;
+
+    height: 19px;
+
+    flex-shrink: 0;
+
+    color: #64748b;
+
+}
+
+
+.saved-builds-search input {
+
+    width: 100%;
+
+    border: 0;
+
+    outline: 0;
+
+    background: transparent;
+
+    color: #1e293b;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+}
+
+
+.saved-builds-search input::placeholder {
+
+    color: #94a3b8;
+
+}
+
+
+/* =========================================================
+   SORT
+========================================================= */
+
+.saved-builds-sort {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    white-space: nowrap;
+
+    z-index: 100;
+
+}
+
+
+.saved-builds-sort>span {
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================================
+   SORT DROPDOWN WRAPPER
+========================================================= */
+
+.saved-builds-sort-dropdown {
+
+    position: relative;
+
+    min-width: 142px;
+
+    z-index: 200;
+
+}
+
+
+/* =========================================================
+   SORT BUTTON
+========================================================= */
+
+.saved-builds-sort-button {
+
+    position: relative;
+
+    z-index: 201;
+
+    width: 100%;
+
+    min-width: 142px;
+
+    height: 44px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    border:
+        1px solid #dbe7f5;
+
+    border-radius: 11px;
+
+    background:
+        rgba(255, 255, 255, 0.96);
+
+    color: #334155;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+
+}
+
+
+.saved-builds-sort-button:hover {
+
+    border-color: #93c5fd;
+
+    box-shadow:
+        0 4px 12px rgba(37, 99, 235, 0.08);
+
+}
+
+
+.saved-builds-sort-button svg {
+
+    width: 15px;
+
+    height: 15px;
+
+    color: #64748b;
+
+    flex-shrink: 0;
+
+}
+
+
+/* =========================================================
+   SORT MENU
+========================================================= */
+
+.saved-builds-sort-menu {
+
+    position: absolute;
+
+    top: calc(100% + 7px);
+
+    right: 0;
+
+    z-index: 9999;
+
+    width: 190px;
+
+    padding: 6px;
+
+    box-sizing: border-box;
+
+    border:
+        1px solid rgba(148, 163, 184, 0.20);
+
+    border-radius: 12px;
+
+    background:
+        rgba(255, 255, 255, 0.99);
+
+    box-shadow:
+        0 14px 35px rgba(15, 23, 42, 0.14),
+
+        0 3px 10px rgba(37, 99, 235, 0.06);
+
+    backdrop-filter: blur(14px);
+
+}
+
+
+/* =========================================================
+   SORT OPTIONS
+========================================================= */
+
+.saved-builds-sort-menu button {
+
+    width: 100%;
+
+    min-height: 36px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 10px 11px;
+
+    box-sizing: border-box;
+
+    border: 0;
+
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: #475569;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    font-weight: 650;
+
+    line-height: 1.2;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background 0.18s ease,
+        color 0.18s ease;
+
+}
+
+
+.saved-builds-sort-menu button:hover {
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+}
+
+
+.saved-builds-sort-menu button.active {
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    font-weight: 800;
+
+}
+
+
+.saved-builds-sort-menu button svg {
+
+    width: 14px;
+
+    height: 14px;
+
+    flex-shrink: 0;
+
+}
+
+
+/* =========================================================
+   VIEW TOGGLE
+========================================================= */
+
+.saved-builds-view-toggle {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 4px;
+
+    border:
+        1px solid rgba(96, 165, 250, 0.16);
+
+    border-radius: 11px;
+
+    background: #f8fafc;
+
+}
+
+
+.saved-builds-view-toggle button {
+
+    width: 39px;
+
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 0;
+
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: #94a3b8;
+
+    cursor: pointer;
+
+    transition:
+        background 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease;
+
+}
+
+
+.saved-builds-view-toggle button.active {
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #3b82f6);
+
+    box-shadow:
+        0 5px 12px rgba(37, 99, 235, 0.22);
+
+}
+
+
+.saved-builds-view-toggle svg {
+
+    width: 18px;
+
+    height: 18px;
+
+}
+
+
+/* =========================================================
+   LIST / CARDS
+   Mantener por debajo del dropdown.
+========================================================= */
+
+.saved-builds-list {
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .saved-builds-toolbar {
+
+        flex-wrap: wrap;
+
+        align-items: center;
+
+        padding: 12px;
+
+    }
+
+
+    .saved-builds-search {
+
+        width: 100%;
+
+        flex-basis: 100%;
+
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .saved-builds-sort>span {
+
+        display: none;
+
+    }
+
+
+    .saved-builds-sort-button {
+
+        gap: 10px;
+
+    }
+
+
+    .saved-builds-sort-dropdown {
+
+        min-width: 140px;
+
+    }
+
+}

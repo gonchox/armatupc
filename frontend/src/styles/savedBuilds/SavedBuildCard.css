@@ -1,0 +1,931 @@
+/* =========================================================
+   SAVED BUILD CARD
+========================================================= */
+
+.saved-build-card {
+    position: relative;
+    display: grid;
+
+    grid-template-columns:
+        72px minmax(280px, 0.95fr) minmax(500px, 1.65fr) 165px 250px;
+
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 145px;
+
+    padding: 18px 20px 18px 18px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(255, 255, 255, 0.98),
+            rgba(248, 251, 255, 0.96));
+
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 16px;
+
+    box-shadow:
+        0 8px 24px rgba(15, 23, 42, 0.035),
+        0 2px 8px rgba(59, 130, 246, 0.025);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.saved-build-card:hover {
+    transform: translateY(-2px);
+
+    border-color: rgba(59, 130, 246, 0.22);
+
+    box-shadow:
+        0 14px 32px rgba(15, 23, 42, 0.07),
+        0 4px 14px rgba(59, 130, 246, 0.06);
+}
+
+
+/* =========================================================
+   DECORATIVE ELEMENTS
+========================================================= */
+
+.saved-build-card-glow {
+    position: absolute;
+
+    top: -80px;
+    right: 18%;
+
+    width: 220px;
+    height: 180px;
+
+    background:
+        radial-gradient(circle,
+            rgba(59, 130, 246, 0.07),
+            transparent 70%);
+
+    pointer-events: none;
+}
+
+.saved-build-card-line {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 3px;
+
+    background:
+        linear-gradient(180deg,
+            #3b82f6,
+            #60a5fa);
+
+    border-radius: 0 4px 4px 0;
+}
+
+
+/* =========================================================
+   NUMBER
+========================================================= */
+
+.saved-build-card-number {
+    position: relative;
+    z-index: 2;
+
+    width: 56px;
+    height: 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-left: 2px;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(145deg,
+            #f0f6ff,
+            #e7f0ff);
+
+    border: 1px solid #c9defd;
+
+    color: #1764e8;
+
+    font-size: 17px;
+    font-weight: 800;
+
+    letter-spacing: -0.02em;
+}
+
+
+/* =========================================================
+   INFORMATION
+========================================================= */
+
+.saved-build-card-info {
+    position: relative;
+    z-index: 2;
+
+    min-width: 0;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    padding-right: 20px;
+}
+
+.saved-build-card-label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #2563eb;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.saved-build-card-info h2 {
+    margin: 0;
+
+    max-width: 100%;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #0f172a;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    line-height: 1.15;
+}
+
+.saved-build-card-id {
+    margin: 5px 0 0;
+
+    max-width: 100%;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #64748b;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    line-height: 1.2;
+}
+
+.saved-build-card-date {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    margin: 5px 0 0;
+
+    color: #64748b;
+
+    font-size: 10px;
+    line-height: 1.2;
+}
+
+.saved-build-card-date svg {
+    width: 12px;
+    height: 12px;
+
+    flex-shrink: 0;
+
+    stroke: currentColor;
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.saved-build-progress {
+    width: 100%;
+
+    margin-top: 10px;
+}
+
+.saved-build-progress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 5px;
+
+    color: #475569;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.saved-build-progress-top strong {
+    color: #2563eb;
+
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.saved-build-progress-bar {
+    position: relative;
+
+    width: 100%;
+    height: 5px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background: #e8eef8;
+}
+
+.saved-build-progress-bar span {
+    display: block;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(90deg,
+            #2563eb,
+            #3b82f6,
+            #60a5fa);
+
+    transition: width 0.35s ease;
+}
+
+
+/* =========================================================
+   COMPONENTS
+========================================================= */
+
+.saved-build-components {
+    position: relative;
+    z-index: 2;
+
+    min-width: 0;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 0 8px 0 28px;
+}
+
+.saved-build-components-list {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 9px;
+
+    overflow: hidden;
+}
+
+/* =========================================================
+   COMPONENT
+========================================================= */
+
+.saved-build-component {
+
+    width: 60px;
+    height: 60px;
+
+    min-width: 60px;
+    min-height: 60px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    padding: 0;
+
+    margin: 0;
+
+    border:
+        1px solid #d9e7fa;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(145deg,
+            #ffffff,
+            #f5f9ff);
+
+    color: inherit;
+
+    font-family: inherit;
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.saved-build-component:hover {
+
+    transform:
+        translateY(-2px);
+
+    border-color:
+        #9fc5ff;
+
+    box-shadow:
+        0 5px 12px rgba(37, 99, 235, 0.08);
+}
+
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+.saved-build-component:focus-visible {
+
+    outline:
+        2px solid rgba(37, 99, 235, 0.45);
+
+    outline-offset:
+        2px;
+}
+
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.saved-build-component img {
+
+    display: block;
+
+    width: 52px;
+    height: 52px;
+
+    max-width: 92%;
+    max-height: 92%;
+
+    margin: auto;
+
+    object-fit: contain;
+
+    object-position:
+        center center;
+
+    user-select: none;
+
+    pointer-events: none;
+
+    transform:
+        scale(1.08);
+}
+
+
+/* =========================================================
+   EMPTY SLOT
+========================================================= */
+
+.saved-build-component span {
+
+    color:
+        #cbd5e1;
+
+    font-size:
+        14px;
+
+    font-weight:
+        700;
+
+    pointer-events:
+        none;
+}
+
+
+/* =========================================================
+   COMPONENTS BUTTON
+========================================================= */
+
+.saved-build-components-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    margin-top: 8px;
+    padding: 0;
+
+    border: 0;
+    background: transparent;
+
+    color: #64748b;
+
+    font-family: inherit;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.saved-build-components-button:hover {
+    color: #2563eb;
+}
+
+.saved-build-components-button svg {
+    width: 11px;
+    height: 11px;
+
+    stroke: currentColor;
+
+    transition: transform 0.2s ease;
+}
+
+.saved-build-components-button:hover svg {
+    transform: translateY(2px);
+}
+
+.saved-build-components-button:hover {
+    color: #2563eb;
+}
+
+.saved-build-components-button svg {
+    width: 10px;
+    height: 10px;
+
+    stroke: currentColor;
+
+    transition: transform 0.2s ease;
+}
+
+.saved-build-components-button:hover svg {
+    transform: translateY(2px);
+}
+
+
+/* =========================================================
+   PRICE
+========================================================= */
+
+.saved-build-card-price {
+    position: relative;
+    z-index: 2;
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding-left: 50px;
+
+    border-left: 1px solid #e2e8f0;
+}
+
+.saved-build-card-price span {
+    margin-bottom: 3px;
+
+    color: #94a3b8;
+
+    font-size: 8px;
+    font-weight: 800;
+
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.saved-build-card-price strong {
+    display: block;
+
+    color: #2563eb;
+
+    font-size: 22px;
+    font-weight: 900;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.03em;
+
+    white-space: nowrap;
+}
+
+.saved-build-card-price small {
+    margin-top: 3px;
+
+    color: #94a3b8;
+
+    font-size: 8px;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.saved-build-card-actions {
+    position: relative;
+    z-index: 3;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 9px;
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   LOAD BUTTON
+========================================================= */
+
+.saved-build-load-button {
+    height: 43px;
+
+    min-width: 128px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 0 15px;
+
+    border: 0;
+    border-radius: 10px;
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #1d5be0);
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 16px rgba(37, 99, 235, 0.18);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.saved-build-load-button:hover {
+    transform: translateY(-1px);
+
+    background:
+        linear-gradient(135deg,
+            #1d5be0,
+            #174fc9);
+
+    box-shadow:
+        0 10px 20px rgba(37, 99, 235, 0.24);
+}
+
+.saved-build-load-button:active {
+    transform: translateY(0);
+}
+
+.saved-build-load-button svg {
+    width: 15px;
+    height: 15px;
+
+    stroke: currentColor;
+
+    flex-shrink: 0;
+}
+
+.saved-build-load-button strong {
+    margin-left: 2px;
+
+    font-size: 15px;
+    line-height: 1;
+}
+
+
+/* =========================================================
+   DELETE BUTTON
+========================================================= */
+
+.saved-build-delete-button {
+    width: 43px;
+    height: 43px;
+
+    min-width: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #ef4444;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.saved-build-delete-button:hover {
+    background: #fef2f2;
+
+    border-color: #fca5a5;
+
+    color: #dc2626;
+
+    transform: translateY(-1px);
+}
+
+.saved-build-delete-button svg {
+    width: 16px;
+    height: 16px;
+
+    stroke: currentColor;
+}
+
+
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media (max-width: 1250px) {
+    .saved-build-card {
+        grid-template-columns:
+            64px minmax(220px, 0.9fr) minmax(330px, 1.25fr) 170px 200px;
+
+        padding-right: 16px;
+    }
+
+    .saved-build-components {
+        padding: 0 6px;
+    }
+
+    .saved-build-component {
+        width: 52px;
+        height: 52px;
+
+        min-width: 52px;
+        min-height: 52px;
+    }
+
+    .saved-build-component img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .saved-build-card-price {
+        padding-left: 20px;
+    }
+
+    .saved-build-card-price strong {
+        font-size: 20px;
+    }
+
+    .saved-build-load-button {
+        min-width: 112px;
+
+        padding: 0 12px;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+    .saved-build-card {
+        grid-template-columns:
+            60px minmax(210px, 1fr) minmax(250px, 1fr) 150px;
+
+        row-gap: 12px;
+
+        padding: 18px;
+    }
+
+    .saved-build-card-actions {
+        grid-column: 4;
+        grid-row: 1;
+
+        justify-content: flex-end;
+    }
+
+    .saved-build-card-price {
+        grid-column: 3;
+        grid-row: 2;
+
+        border-left: 0;
+
+        padding-left: 0;
+    }
+
+    .saved-build-components {
+        grid-column: 2 / 4;
+        grid-row: 2;
+
+        padding: 0 10px;
+    }
+
+    .saved-build-component {
+        width: 50px;
+        height: 50px;
+
+        min-width: 50px;
+        min-height: 50px;
+    }
+
+    .saved-build-component img {
+        width: 43px;
+        height: 43px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+    .saved-build-card {
+        display: grid;
+
+        grid-template-columns:
+            56px minmax(0, 1fr);
+
+        gap: 14px;
+
+        padding: 18px;
+
+        min-height: auto;
+    }
+
+    .saved-build-card-number {
+        width: 48px;
+        height: 48px;
+    }
+
+    .saved-build-card-info {
+        padding-right: 0;
+    }
+
+    .saved-build-card-info h2 {
+        font-size: 18px;
+    }
+
+    .saved-build-components {
+        grid-column: 1 / -1;
+
+        padding: 4px 0 0;
+
+        align-items: flex-start;
+    }
+
+    .saved-build-components-list {
+        overflow-x: auto;
+
+        padding-bottom: 3px;
+
+        scrollbar-width: thin;
+    }
+
+    .saved-build-component {
+        width: 52px;
+        height: 52px;
+
+        min-width: 52px;
+        min-height: 52px;
+    }
+
+    .saved-build-component img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .saved-build-card-price {
+        grid-column: 1 / -1;
+
+        padding: 12px 0 0;
+
+        border-left: 0;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .saved-build-card-actions {
+        grid-column: 1 / -1;
+
+        justify-content: stretch;
+    }
+
+    .saved-build-load-button {
+        flex: 1;
+    }
+
+    .saved-build-delete-button {
+        width: 43px;
+        min-width: 43px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+    .saved-build-card {
+        grid-template-columns:
+            48px minmax(0, 1fr);
+
+        padding: 14px;
+    }
+
+    .saved-build-card-number {
+        width: 44px;
+        height: 44px;
+
+        font-size: 14px;
+    }
+
+    .saved-build-card-info h2 {
+        font-size: 16px;
+    }
+
+    .saved-build-component {
+        width: 48px;
+        height: 48px;
+
+        min-width: 48px;
+        min-height: 48px;
+    }
+
+    .saved-build-component img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .saved-build-card-price strong {
+        font-size: 20px;
+    }
+}

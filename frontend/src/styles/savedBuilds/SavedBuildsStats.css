@@ -1,0 +1,316 @@
+/* =========================================================
+   SAVED BUILDS — STATS
+========================================================= */
+
+.saved-builds-stats {
+    position: absolute;
+
+    top: 20px;
+    right: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    height: 106px;
+
+    gap: 0;
+}
+
+
+/* =========================================================
+   SMALL STAT
+========================================================= */
+
+.saved-build-stat {
+    display: flex;
+
+    align-items: center;
+
+    width: 230px;
+    min-width: 230px;
+
+    height: 64px;
+
+    padding: 0 20px;
+
+    box-sizing: border-box;
+
+    border-right:
+        1px solid #dbe4ef;
+}
+
+
+/* =========================================================
+   SMALL STAT ICON
+========================================================= */
+
+.saved-build-stat-icon {
+    width: 48px;
+    height: 48px;
+
+    min-width: 48px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-right: 12px;
+
+    border-radius: 13px;
+
+    color: #2563eb;
+
+    background:
+        linear-gradient(145deg,
+            #eff6ff,
+            #dbeafe);
+
+    box-shadow:
+        inset 0 0 0 1px rgba(96, 165, 250, 0.15);
+}
+
+
+.saved-build-stat-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+
+/* =========================================================
+   SMALL STAT CONTENT
+========================================================= */
+
+.saved-build-stat-content {
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+
+.saved-build-stat-content strong {
+    color: #0f172a;
+
+    font-size: 20px;
+
+    line-height: 1.05;
+
+    font-weight: 850;
+
+    white-space: nowrap;
+}
+
+
+.saved-build-stat-content span {
+    margin-top: 4px;
+
+    color: #64748b;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    line-height: 1.25;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   SAVED BUILDS MAIN CARD
+========================================================= */
+
+.saved-builds-stats-main {
+    width: 280px;
+    height: 106px;
+
+    margin-left: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 14px 20px;
+
+    box-sizing: border-box;
+
+    border:
+        1px solid rgba(96, 165, 250, 0.24);
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(255, 255, 255, 0.96),
+            rgba(248, 251, 255, 0.88));
+
+    box-shadow:
+        0 12px 30px rgba(37, 99, 235, 0.07),
+
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    backdrop-filter: blur(14px);
+}
+
+
+/* =========================================================
+   MAIN ICON
+========================================================= */
+
+.saved-builds-stats-main .saved-builds-stats-icon {
+    width: 58px;
+    height: 58px;
+
+    min-width: 58px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    color: #2563eb;
+
+    background:
+        linear-gradient(145deg,
+            #eff6ff,
+            #dbeafe);
+
+    box-shadow:
+        inset 0 0 0 1px rgba(96, 165, 250, 0.15);
+}
+
+
+.saved-builds-stats-main .saved-builds-stats-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.saved-builds-stats-content {
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+
+.saved-builds-stats-content strong {
+    color: #0f172a;
+
+    font-size: 28px;
+
+    line-height: 1;
+
+    font-weight: 850;
+}
+
+
+.saved-builds-stats-content span {
+    margin-top: 5px;
+
+    color: #334155;
+
+    font-size: 12px;
+
+    font-weight: 750;
+
+    white-space: nowrap;
+}
+
+
+.saved-builds-stats-content small {
+    margin-top: 3px;
+
+    color: #94a3b8;
+
+    font-size: 9px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1250px) {
+
+    .saved-builds-stats {
+        position: relative;
+
+        top: auto;
+        right: auto;
+
+        width: 100%;
+        height: auto;
+
+        margin-top: 24px;
+
+        justify-content: flex-end;
+    }
+
+}
+
+
+@media (max-width: 900px) {
+
+    .saved-builds-stats {
+        flex-wrap: wrap;
+
+        justify-content: flex-start;
+
+        gap: 12px;
+    }
+
+
+    .saved-build-stat {
+        width: auto;
+        min-width: 175px;
+
+        border-right: 0;
+
+        border:
+            1px solid rgba(148, 163, 184, 0.16);
+
+        border-radius: 14px;
+
+        background:
+            rgba(255, 255, 255, 0.7);
+    }
+
+
+    .saved-builds-stats-main {
+        margin-left: 0;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .saved-builds-stats {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+
+    .saved-build-stat,
+    .saved-builds-stats-main {
+        width: 100%;
+        min-width: 0;
+    }
+
+}

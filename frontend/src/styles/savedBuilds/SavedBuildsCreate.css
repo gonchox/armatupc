@@ -1,0 +1,178 @@
+/* =========================================================
+   SAVED BUILDS — CREATE
+========================================================= */
+
+.saved-builds-create {
+    min-height: 76px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    margin-top: 12px;
+
+    padding: 12px 18px;
+
+    box-sizing: border-box;
+
+    border:
+        1px dashed rgba(59, 130, 246, 0.38);
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(90deg,
+            rgba(239, 246, 255, 0.62),
+            rgba(255, 255, 255, 0.78));
+}
+
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.saved-builds-create-icon {
+    width: 46px;
+    height: 46px;
+
+    min-width: 46px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid rgba(96, 165, 250, 0.22);
+
+    border-radius: 10px;
+
+    background:
+        #eff6ff;
+
+    color: #2563eb;
+}
+
+
+.saved-builds-create-icon span {
+    font-size: 27px;
+
+    font-weight: 400;
+
+    line-height: 1;
+}
+
+
+/* =========================================================
+   TEXT
+========================================================= */
+
+.saved-builds-create-text {
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+    flex: 1;
+}
+
+
+.saved-builds-create-text strong {
+    color: #1e293b;
+
+    font-size: 13px;
+
+    font-weight: 800;
+}
+
+
+.saved-builds-create-text span {
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.saved-builds-create>button {
+    height: 42px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 0 20px;
+
+    border: 0;
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #1d4ed8);
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 16px rgba(37, 99, 235, 0.18);
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+
+.saved-builds-create>button:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 10px 20px rgba(37, 99, 235, 0.24);
+}
+
+
+.saved-builds-create>button strong {
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .saved-builds-create {
+        align-items: flex-start;
+
+        flex-wrap: wrap;
+    }
+
+
+    .saved-builds-create>button {
+        width: 100%;
+
+        justify-content: center;
+    }
+
+}

@@ -3,21 +3,55 @@ import {
     useState
 } from "react";
 
+
 import {
     useNavigate
 } from "react-router-dom";
 
+
 import Header
     from "../components/Header";
+
 
 import Footer
     from "../components/Footer";
 
+
 import LoadBuildModal
     from "../components/builds/LoadBuildModal";
 
+
 import DeleteBuildModal
     from "../components/builds/DeleteBuildModal";
+
+
+import SavedBuildsHeader
+    from "../components/savedBuilds/SavedBuildsHeader";
+
+
+import SavedBuildsStats
+    from "../components/savedBuilds/SavedBuildsStats";
+
+
+import SavedBuildsToolbar
+    from "../components/savedBuilds/SavedBuildsToolbar";
+
+
+import SavedBuildCard
+    from "../components/savedBuilds/SavedBuildCard";
+
+
+import SavedBuildsEmpty
+    from "../components/savedBuilds/SavedBuildsEmpty";
+
+
+import SavedBuildsCreate
+    from "../components/savedBuilds/SavedBuildsCreate";
+
+import SavedBuildDetailsModal from "../components/savedBuilds/SavedBuildDetailsModal";
+
+import "../styles/savedBuilds/SavedBuildDetailsModal.css";
+
 
 import {
     getSavedBuilds,
@@ -26,25 +60,30 @@ import {
     saveBuild
 } from "../utils/builder/buildStorage";
 
+
 import {
     calculateBuildSummary
 } from "../utils/builder/buildCalculations";
+
 
 import {
     mainComponents,
     optionalComponents
 } from "../config/builderComponents";
 
+
 import "../styles/SavedBuilds.css";
 
+
 import "../styles/builds/LoadBuildModal.css";
+
 
 import "../styles/builds/DeleteBuildModal.css";
 
 
-/* =========================================================
-   SAVED BUILDS
-========================================================= */
+// =========================================================
+// SAVED BUILDS
+// =========================================================
 
 function SavedBuilds() {
 
@@ -52,9 +91,9 @@ function SavedBuilds() {
         useNavigate();
 
 
-    /* =====================================================
-       ESTADOS
-    ===================================================== */
+    // =====================================================
+    // CONFIGURACIONES
+    // =====================================================
 
     const [
         savedBuilds,
@@ -62,9 +101,39 @@ function SavedBuilds() {
     ] = useState([]);
 
 
-    /* =====================================================
-       MODAL CARGAR
-    ===================================================== */
+    // =====================================================
+    // BÚSQUEDA
+    // =====================================================
+
+    const [
+        searchTerm,
+        setSearchTerm
+    ] = useState("");
+
+
+    // =====================================================
+    // ORDENAMIENTO
+    // =====================================================
+
+    const [
+        sortBy,
+        setSortBy
+    ] = useState("recent");
+
+
+    // =====================================================
+    // MODO DE VISTA
+    // =====================================================
+
+    const [
+        viewMode,
+        setViewMode
+    ] = useState("list");
+
+
+    // =====================================================
+    // MODAL CARGAR
+    // =====================================================
 
     const [
         showLoadModal,
@@ -78,9 +147,9 @@ function SavedBuilds() {
     ] = useState(null);
 
 
-    /* =====================================================
-       MODAL ELIMINAR
-    ===================================================== */
+    // =====================================================
+    // MODAL ELIMINAR
+    // =====================================================
 
     const [
         showDeleteModal,
@@ -94,9 +163,19 @@ function SavedBuilds() {
     ] = useState(null);
 
 
-    /* =====================================================
-       CARGAR CONFIGURACIONES
-    ===================================================== */
+    // =====================================================
+    // MODAL — VER COMPONENTES
+    // =====================================================
+
+    const [
+        selectedBuildForDetails,
+        setSelectedBuildForDetails
+    ] = useState(null);
+
+
+    // =====================================================
+    // CARGAR CONFIGURACIONES
+    // =====================================================
 
     useEffect(() => {
 
@@ -107,9 +186,258 @@ function SavedBuilds() {
     }, []);
 
 
-    /* =====================================================
-       ELIMINAR CONFIGURACIÓN
-    ===================================================== */
+    // =====================================================
+    // ESTADÍSTICAS
+    // =====================================================
+
+    const configuredComponents =
+        savedBuilds.reduce(
+            (total, saved) => {
+
+                if (!saved?.build) {
+                    return total;
+                }
+
+
+                const components =
+                    Object.values(
+                        saved.build
+                    ).filter(
+                        (component) =>
+                            component !== null &&
+                            component !== undefined
+                    );
+
+
+                return (
+                    total +
+                    components.length
+                );
+
+            },
+            0
+        );
+
+
+    // =====================================================
+    // CONFIGURACIÓN MÁS RECIENTE
+    // =====================================================
+
+    const latestBuild =
+        savedBuilds.length > 0
+            ? [...savedBuilds].sort(
+                (a, b) => {
+
+                    const dateA =
+                        new Date(
+                            a.updatedAt ||
+                            a.createdAt ||
+                            0
+                        ).getTime();
+
+
+                    const dateB =
+                        new Date(
+                            b.updatedAt ||
+                            b.createdAt ||
+                            0
+                        ).getTime();
+
+
+                    return dateB - dateA;
+
+                }
+            )[0]
+            : null;
+
+
+    // =====================================================
+    // FECHA DE ÚLTIMA CONFIGURACIÓN
+    // =====================================================
+
+    const lastConfiguration =
+        latestBuild
+            ? new Intl.DateTimeFormat(
+                "es-PE",
+                {
+                    day: "numeric",
+                    month: "short"
+                }
+            ).format(
+                new Date(
+                    latestBuild.updatedAt ||
+                    latestBuild.createdAt
+                )
+            )
+            : "—";
+
+
+    // =====================================================
+    // CONFIGURACIONES FILTRADAS
+    // =====================================================
+
+    const normalizedSearch =
+        searchTerm
+            .trim()
+            .toLowerCase();
+
+
+    const filteredBuilds =
+        savedBuilds.filter(
+            (saved) => {
+
+                // =============================================
+                // SIN BÚSQUEDA
+                // =============================================
+
+                if (!normalizedSearch) {
+                    return true;
+                }
+
+
+                // =============================================
+                // NOMBRE
+                // =============================================
+
+                const name =
+                    String(
+                        saved?.name || ""
+                    ).toLowerCase();
+
+
+                // =============================================
+                // ID
+                // =============================================
+
+                const id =
+                    String(
+                        saved?.id || ""
+                    ).toLowerCase();
+
+
+                // =============================================
+                // RESULTADO
+                // =============================================
+
+                return (
+                    name.includes(
+                        normalizedSearch
+                    ) ||
+                    id.includes(
+                        normalizedSearch
+                    )
+                );
+
+            }
+        );
+
+
+    // =====================================================
+    // CONFIGURACIONES ORDENADAS
+    // =====================================================
+
+    const sortedBuilds =
+        [...filteredBuilds].sort(
+            (a, b) => {
+
+                // =============================================
+                // MÁS RECIENTE
+                // =============================================
+
+                if (sortBy === "recent") {
+
+                    const dateA =
+                        new Date(
+                            a.updatedAt ||
+                            a.createdAt ||
+                            0
+                        ).getTime();
+
+
+                    const dateB =
+                        new Date(
+                            b.updatedAt ||
+                            b.createdAt ||
+                            0
+                        ).getTime();
+
+
+                    return dateB - dateA;
+
+                }
+
+
+                // =============================================
+                // PRECIO CONFIGURACIÓN A
+                // =============================================
+
+                const priceA =
+                    Number(
+                        calculateBuildSummary(
+                            a.build || {},
+                            mainComponents,
+                            optionalComponents
+                        ).total
+                    ) || 0;
+
+
+                // =============================================
+                // PRECIO CONFIGURACIÓN B
+                // =============================================
+
+                const priceB =
+                    Number(
+                        calculateBuildSummary(
+                            b.build || {},
+                            mainComponents,
+                            optionalComponents
+                        ).total
+                    ) || 0;
+
+
+                // =============================================
+                // PRECIO MÁS BAJO
+                // =============================================
+
+                if (sortBy === "priceLow") {
+
+                    return priceA - priceB;
+
+                }
+
+
+                // =============================================
+                // PRECIO MÁS ALTO
+                // =============================================
+
+                if (sortBy === "priceHigh") {
+
+                    return priceB - priceA;
+
+                }
+
+
+                return 0;
+
+            }
+        );
+
+
+    // =====================================================
+    // ESTADO DE BÚSQUEDA
+    // =====================================================
+
+    const isSearching =
+        normalizedSearch.length > 0;
+
+
+    const hasSearchResults =
+        sortedBuilds.length > 0;
+
+
+    // =====================================================
+    // ELIMINAR CONFIGURACIÓN
+    // =====================================================
 
     const handleDelete =
         (saved) => {
@@ -118,9 +446,11 @@ function SavedBuilds() {
                 return;
             }
 
+
             setPendingDelete(
                 saved
             );
+
 
             setShowDeleteModal(
                 true
@@ -129,9 +459,9 @@ function SavedBuilds() {
         };
 
 
-    /* =====================================================
-       CANCELAR ELIMINACIÓN
-    ===================================================== */
+    // =====================================================
+    // CANCELAR ELIMINACIÓN
+    // =====================================================
 
     const handleCancelDelete =
         () => {
@@ -140,6 +470,7 @@ function SavedBuilds() {
                 false
             );
 
+
             setPendingDelete(
                 null
             );
@@ -147,9 +478,9 @@ function SavedBuilds() {
         };
 
 
-    /* =====================================================
-       CONFIRMAR ELIMINACIÓN
-    ===================================================== */
+    // =====================================================
+    // CONFIRMAR ELIMINACIÓN
+    // =====================================================
 
     const handleConfirmDelete =
         () => {
@@ -181,9 +512,9 @@ function SavedBuilds() {
         };
 
 
-    /* =====================================================
-       CARGAR CONFIGURACIÓN
-    ===================================================== */
+    // =====================================================
+    // CARGAR CONFIGURACIÓN
+    // =====================================================
 
     const handleLoad =
         (saved) => {
@@ -198,9 +529,9 @@ function SavedBuilds() {
             }
 
 
-            /* =============================================
-               BUILD ACTUAL
-            ============================================= */
+            // =============================================
+            // BUILD ACTUAL
+            // =============================================
 
             const currentBuild =
                 getSavedBuild();
@@ -220,9 +551,9 @@ function SavedBuilds() {
                 );
 
 
-            /* =============================================
-               SI YA EXISTE UNA CONFIGURACIÓN
-            ============================================= */
+            // =============================================
+            // SI YA EXISTE UNA CONFIGURACIÓN
+            // =============================================
 
             if (hasCurrentBuild) {
 
@@ -230,19 +561,21 @@ function SavedBuilds() {
                     saved
                 );
 
+
                 setShowLoadModal(
                     true
                 );
+
 
                 return;
 
             }
 
 
-            /* =============================================
-               SI NO EXISTE BUILD:
-               CARGAR DIRECTAMENTE
-            ============================================= */
+            // =============================================
+            // SI NO EXISTE BUILD
+            // CARGAR DIRECTAMENTE
+            // =============================================
 
             saveBuild(
                 saved.build
@@ -256,9 +589,9 @@ function SavedBuilds() {
         };
 
 
-    /* =====================================================
-       CANCELAR CARGA
-    ===================================================== */
+    // =====================================================
+    // CANCELAR CARGA
+    // =====================================================
 
     const handleCancelLoad =
         () => {
@@ -267,6 +600,7 @@ function SavedBuilds() {
                 false
             );
 
+
             setPendingBuild(
                 null
             );
@@ -274,38 +608,22 @@ function SavedBuilds() {
         };
 
 
-    /* =====================================================
-       CONFIRMAR CARGA
-    ===================================================== */
+    // =====================================================
+    // CONFIRMAR CARGA
+    // =====================================================
 
     const handleConfirmLoad =
         () => {
 
             if (!pendingBuild) {
-
                 return;
-
             }
 
-
-            console.log(
-                "Cargando configuración guardada:",
-                pendingBuild
-            );
-
-
-            /* =============================================
-               GUARDAR COMO BUILD ACTUAL
-            ============================================= */
 
             saveBuild(
                 pendingBuild.build
             );
 
-
-            /* =============================================
-               CERRAR MODAL
-            ============================================= */
 
             setShowLoadModal(
                 false
@@ -317,9 +635,19 @@ function SavedBuilds() {
             );
 
 
-            /* =============================================
-               IR AL BUILDER
-            ============================================= */
+            navigate(
+                "/builder"
+            );
+
+        };
+
+
+    // =====================================================
+    // CREAR NUEVA CONFIGURACIÓN
+    // =====================================================
+
+    const handleCreate =
+        () => {
 
             navigate(
                 "/builder"
@@ -328,34 +656,21 @@ function SavedBuilds() {
         };
 
 
-    /* =====================================================
-       CANTIDAD DE COMPONENTES
-    ===================================================== */
+    // =====================================================
+    // LIMPIAR BÚSQUEDA
+    // =====================================================
 
-    const getComponentCount =
-        (build) => {
+    const handleClearSearch =
+        () => {
 
-            if (!build) {
-
-                return 0;
-
-            }
-
-
-            return Object.values(
-                build
-            ).filter(
-                (product) =>
-                    product !== null &&
-                    product !== undefined
-            ).length;
+            setSearchTerm("");
 
         };
 
 
-    /* =====================================================
-       RENDER
-    ===================================================== */
+    // =====================================================
+    // RENDER
+    // =====================================================
 
     return (
 
@@ -363,21 +678,21 @@ function SavedBuilds() {
 
 
             {/* =================================================
-                HEADER
+                HEADER GLOBAL
             ================================================= */}
 
             <Header />
 
 
             {/* =================================================
-                PAGE
+                PÁGINA
             ================================================= */}
 
             <main className="saved-builds-page">
 
 
                 {/* =================================================
-                    BACKGROUND DECORATION
+                    DECORACIÓN DE FONDO
                 ================================================= */}
 
                 <div
@@ -385,7 +700,7 @@ function SavedBuilds() {
                         saved-builds-orb
                         saved-builds-orb-one
                     "
-                ></div>
+                />
 
 
                 <div
@@ -393,53 +708,48 @@ function SavedBuilds() {
                         saved-builds-orb
                         saved-builds-orb-two
                     "
-                ></div>
+                />
 
+
+                {/* =================================================
+                    CONTENIDO
+                ================================================= */}
 
                 <div className="saved-builds-content">
 
 
                     {/* =================================================
-                        HEADER DE LA PÁGINA
+                        HEADER
                     ================================================= */}
 
-                    <header className="saved-builds-header">
-
-                        <span className="saved-builds-eyebrow">
-
-                            CONFIGURACIONES
-
-                        </span>
+                    <SavedBuildsHeader />
 
 
-                        <h1>
+                    {/* =================================================
+                        ESTADÍSTICAS
+                    ================================================= */}
 
-                            Mis configuraciones
+                    {
+                        savedBuilds.length > 0 && (
 
-                        </h1>
+                            <SavedBuildsStats
 
+                                count={
+                                    savedBuilds.length
+                                }
 
-                        <p>
+                                configuredComponents={
+                                    configuredComponents
+                                }
 
-                            Tus PCs guardadas, listas para volver
-                            a construir cuando quieras.
+                                lastConfiguration={
+                                    lastConfiguration
+                                }
 
-                        </p>
+                            />
 
-
-                        <div className="saved-builds-header-line">
-
-                            <span></span>
-
-                            <small>
-
-                                ARMA · GUARDA · RECUPERA
-
-                            </small>
-
-                        </div>
-
-                    </header>
+                        )
+                    }
 
 
                     {/* =================================================
@@ -449,383 +759,233 @@ function SavedBuilds() {
                     {
                         savedBuilds.length === 0 && (
 
-                            <section className="saved-builds-empty">
-
-
-                                <div className="saved-builds-empty-glow"></div>
-
-
-                                <div className="saved-builds-empty-icon">
-
-                                    <span>
-                                        ◈
-                                    </span>
-
-                                </div>
-
-
-                                <div className="saved-builds-empty-content">
-
-                                    <span className="saved-builds-empty-label">
-
-                                        SIN CONFIGURACIONES
-
-                                    </span>
-
-
-                                    <h2>
-
-                                        Tu espacio está esperando una PC
-
-                                    </h2>
-
-
-                                    <p>
-
-                                        Arma tu primera configuración y
-                                        guárdala para poder recuperarla
-                                        cuando quieras.
-
-                                    </p>
-
-
-                                    <button
-                                        type="button"
-                                        className="saved-builds-create-button"
-                                        onClick={() =>
-                                            navigate("/builder")
-                                        }
-                                    >
-
-                                        <span>
-                                            ⚡
-                                        </span>
-
-                                        Armar mi PC
-
-                                        <strong>
-                                            →
-                                        </strong>
-
-                                    </button>
-
-                                </div>
-
-                            </section>
+                            <SavedBuildsEmpty
+                                onCreate={
+                                    handleCreate
+                                }
+                            />
 
                         )
                     }
 
 
                     {/* =================================================
-                        LISTA
+                        CONFIGURACIONES
                     ================================================= */}
 
                     {
                         savedBuilds.length > 0 && (
 
-                            <section className="saved-builds-list">
+                            <>
+
+
+                                {/* =====================================
+                                    TOOLBAR
+                                ====================================== */}
+
+                                <SavedBuildsToolbar
+
+                                    searchTerm={
+                                        searchTerm
+                                    }
+
+                                    onSearchChange={
+                                        setSearchTerm
+                                    }
+
+                                    sortBy={
+                                        sortBy
+                                    }
+
+                                    onSortChange={
+                                        setSortBy
+                                    }
+
+                                    viewMode={
+                                        viewMode
+                                    }
+
+                                    onViewModeChange={
+                                        setViewMode
+                                    }
+
+                                />
+
+
+                                {/* =====================================
+                                    RESULTADOS
+                                ====================================== */}
 
                                 {
-                                    savedBuilds.map(
-                                        (
-                                            saved
-                                        ) => {
+                                    hasSearchResults ? (
 
-                                            const build =
-                                                saved.build || {};
+                                        <section
+                                            className={
+                                                `saved-builds-list ${viewMode === "grid"
+                                                    ? "saved-builds-list-grid"
+                                                    : "saved-builds-list-list"
+                                                }`
+                                            }
+                                        >
 
+                                            {
+                                                sortedBuilds.map(
+                                                    (
+                                                        saved,
+                                                        index
+                                                    ) => (
 
-                                            /* =============================================
-                                               COMPONENTES
-                                            ============================================= */
+                                                        <SavedBuildCard
 
-                                            const componentCount =
-                                                getComponentCount(
-                                                    build
-                                                );
+                                                            key={
+                                                                saved.id
+                                                            }
 
+                                                            saved={
+                                                                saved
+                                                            }
 
-                                            /* =============================================
-                                               PRECIO
-                                            ============================================= */
+                                                            index={
+                                                                index
+                                                            }
 
-                                            const summary =
-                                                calculateBuildSummary(
+                                                            onLoad={
+                                                                handleLoad
+                                                            }
 
-                                                    build,
+                                                            onDelete={
+                                                                handleDelete
+                                                            }
 
-                                                    mainComponents,
+                                                            onViewComponents={
+                                                                setSelectedBuildForDetails
+                                                            }
 
-                                                    optionalComponents
+                                                        />
 
-                                                );
+                                                    )
+                                                )
+                                            }
 
+                                        </section>
 
-                                            const total =
-                                                summary.total;
+                                    ) : (
 
+                                        <section className="saved-builds-no-results">
 
-                                            const completion =
-                                                Math.round(
-                                                    (componentCount / 8) * 100
-                                                );
+                                            <div className="saved-builds-no-results-icon">
 
-
-                                            return (
-
-                                                <article
-
-                                                    key={
-                                                        saved.id
-                                                    }
-
-                                                    className="saved-build-card"
-
+                                                <svg
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    strokeWidth="1.8"
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
                                                 >
 
+                                                    <circle
+                                                        cx="11"
+                                                        cy="11"
+                                                        r="7"
+                                                    />
 
-                                                    {/* =================================
-                                                        DECORACIÓN
-                                                    ================================= */}
+                                                    <path
+                                                        d="m20 20-4-4"
+                                                    />
 
-                                                    <div className="saved-build-card-glow"></div>
+                                                    <path
+                                                        d="M8.5 8.5 13.5 13.5"
+                                                    />
 
+                                                    <path
+                                                        d="M13.5 8.5 8.5 13.5"
+                                                    />
 
-                                                    <div className="saved-build-card-line"></div>
+                                                </svg>
 
+                                            </div>
 
-                                                    {/* =================================
-                                                        ICONO
-                                                    ================================= */}
 
-                                                    <div className="saved-build-card-icon">
+                                            <div className="saved-builds-no-results-content">
 
-                                                        <span>
-                                                            PC
-                                                        </span>
+                                                <strong>
+                                                    No encontramos configuraciones
+                                                </strong>
 
-                                                    </div>
 
+                                                <span>
 
-                                                    {/* =================================
-                                                        INFORMACIÓN
-                                                    ================================= */}
+                                                    No hay ninguna configuración
+                                                    que coincida con
 
-                                                    <div className="saved-build-card-info">
+                                                    <b>
+                                                        {" "}
+                                                        "{searchTerm}"
+                                                    </b>
 
-                                                        <span className="saved-build-card-label">
+                                                </span>
 
-                                                            CONFIGURACIÓN
 
-                                                        </span>
+                                                <button
+                                                    type="button"
+                                                    onClick={
+                                                        handleClearSearch
+                                                    }
+                                                >
 
+                                                    Limpiar búsqueda
 
-                                                        <h2>
+                                                </button>
 
-                                                            {
-                                                                saved.name
-                                                            }
+                                            </div>
 
-                                                        </h2>
+                                        </section>
 
-
-                                                        <p>
-
-                                                            Configuración guardada
-                                                            · ID #{saved.id}
-
-                                                        </p>
-
-
-                                                        {/* PROGRESO */}
-
-                                                        <div className="saved-build-progress">
-
-                                                            <div className="saved-build-progress-top">
-
-                                                                <span>
-
-                                                                    Componentes
-
-                                                                </span>
-
-
-                                                                <strong>
-
-                                                                    {componentCount}/8
-
-                                                                </strong>
-
-                                                            </div>
-
-
-                                                            <div className="saved-build-progress-bar">
-
-                                                                <span
-
-                                                                    style={{
-                                                                        width:
-                                                                            `${completion}%`
-                                                                    }}
-
-                                                                ></span>
-
-                                                            </div>
-
-                                                        </div>
-
-                                                    </div>
-
-
-                                                    {/* =================================
-                                                        PRECIO
-                                                    ================================= */}
-
-                                                    <div className="saved-build-card-price">
-
-                                                        <span>
-
-                                                            PRECIO ESTIMADO
-
-                                                        </span>
-
-
-                                                        <strong>
-
-                                                            S/{" "}
-
-                                                            {
-                                                                total.toFixed(2)
-                                                            }
-
-                                                        </strong>
-
-
-                                                        <small>
-
-                                                            configuración completa
-
-                                                        </small>
-
-                                                    </div>
-
-
-                                                    {/* =================================
-                                                        ACCIONES
-                                                    ================================= */}
-
-                                                    <div className="saved-build-card-actions">
-
-
-                                                        {/* ================================
-                                                            CARGAR
-                                                        ================================= */}
-
-                                                        <button
-
-                                                            type="button"
-
-                                                            className="saved-build-load-button"
-
-                                                            onClick={() =>
-                                                                handleLoad(
-                                                                    saved
-                                                                )
-                                                            }
-
-                                                        >
-
-                                                            <span>
-
-                                                                <svg
-                                                                    xmlns="http://www.w3.org/2000/svg"
-                                                                    width="24"
-                                                                    height="24"
-                                                                    viewBox="0 0 24 24"
-                                                                    fill="none"
-                                                                    stroke="currentColor"
-                                                                    strokeWidth="2"
-                                                                    strokeLinecap="round"
-                                                                    strokeLinejoin="round"
-                                                                >
-                                                                    <path d="M12 3v12" />
-                                                                    <path d="m17 8-5-5-5 5" />
-                                                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                                                </svg>
-
-                                                            </span>
-
-                                                            Cargar
-
-                                                            <strong>
-                                                                →
-                                                            </strong>
-
-                                                        </button>
-
-
-                                                        {/* ================================
-                                                            ELIMINAR
-                                                        ================================= */}
-
-                                                        <button
-
-                                                            type="button"
-
-                                                            className="saved-build-delete-button"
-
-                                                            onClick={() =>
-                                                                handleDelete(
-                                                                    saved
-                                                                )
-                                                            }
-
-                                                        >
-
-                                                            <svg
-                                                                xmlns="http://www.w3.org/2000/svg"
-                                                                width="24"
-                                                                height="24"
-                                                                viewBox="0 0 24 24"
-                                                                fill="none"
-                                                                stroke="currentColor"
-                                                                strokeWidth="2"
-                                                                strokeLinecap="round"
-                                                                strokeLinejoin="round"
-                                                            >
-                                                                <path d="M18 6 6 18" />
-                                                                <path d="m6 6 12 12" />
-                                                            </svg>
-
-                                                        </button>
-
-                                                    </div>
-
-                                                </article>
-
-                                            );
-
-                                        }
                                     )
                                 }
 
-                            </section>
+
+                                {/* =====================================
+                                    CREAR NUEVA
+                                ====================================== */}
+
+                                {
+                                    !isSearching && (
+
+                                        <SavedBuildsCreate
+                                            onCreate={
+                                                handleCreate
+                                            }
+                                        />
+
+                                    )
+                                }
+
+
+                            </>
 
                         )
                     }
 
+
                 </div>
+
 
             </main>
 
 
+            {/* =================================================
+                FOOTER
+            ================================================= */}
+
             <Footer />
 
 
-            {/* =========================================================
-                MODAL CARGAR CONFIGURACIÓN
-            ========================================================= */}
+            {/* =================================================
+                MODAL — CARGAR
+            ================================================= */}
 
             {
                 showLoadModal && (
@@ -850,9 +1010,9 @@ function SavedBuilds() {
             }
 
 
-            {/* =========================================================
-                MODAL ELIMINAR CONFIGURACIÓN
-            ========================================================= */}
+            {/* =================================================
+                MODAL — ELIMINAR
+            ================================================= */}
 
             {
                 showDeleteModal && (
@@ -875,6 +1035,34 @@ function SavedBuilds() {
 
                 )
             }
+
+
+            {/* =================================================
+                MODAL — VER COMPONENTES
+            ================================================= */}
+
+            {
+                selectedBuildForDetails && (
+
+                    <SavedBuildDetailsModal
+
+                        savedBuild={
+                            selectedBuildForDetails
+                        }
+
+                        onClose={
+                            () => setSelectedBuildForDetails(null)
+                        }
+
+                        onLoad={
+                            handleLoad
+                        }
+
+                    />
+
+                )
+            }
+
 
         </div>
 
