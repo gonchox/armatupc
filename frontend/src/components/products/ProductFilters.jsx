@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./ProductFilters.css";
 
-
 function ProductFilters({
     categories = [],
     brands = [],
@@ -30,7 +29,7 @@ function ProductFilters({
 }) {
 
     // =========================================================
-    // VALORES ACTUALES APLICADOS
+    // VALORES ACTUALES
     // =========================================================
 
     const currentMinPrice =
@@ -52,7 +51,7 @@ function ProductFilters({
 
 
     // =========================================================
-    // SLIDER REF
+    // REFERENCIA DEL SLIDER
     // =========================================================
 
     const sliderRef =
@@ -60,7 +59,7 @@ function ProductFilters({
 
 
     // =========================================================
-    // THUMB QUE SE ESTÁ ARRASTRANDO
+    // THUMB ACTUALMENTE ARRASTRADO
     // =========================================================
 
     const draggingThumb =
@@ -68,7 +67,7 @@ function ProductFilters({
 
 
     // =========================================================
-    // SINCRONIZAR CUANDO CAMBIAN LOS FILTROS DESDE AFUERA
+    // SINCRONIZAR SLIDER
     // =========================================================
 
     useEffect(() => {
@@ -106,7 +105,7 @@ function ProductFilters({
 
 
     // =========================================================
-    // OBTENER PRECIO SEGÚN POSICIÓN
+    // OBTENER PRECIO DESDE POSICIÓN
     // =========================================================
 
     const getPriceFromPosition = (clientX) => {
@@ -115,15 +114,12 @@ function ProductFilters({
             return 0;
         }
 
-
         const rect =
             sliderRef.current.getBoundingClientRect();
-
 
         let percentage =
             (clientX - rect.left) /
             rect.width;
-
 
         percentage =
             Math.max(
@@ -134,27 +130,21 @@ function ProductFilters({
                 )
             );
 
-
         let value =
             percentage *
             maxPriceLimit;
-
-
-        // Redondear de S/ 10 en S/ 10
 
         value =
             Math.round(
                 value / 10
             ) * 10;
 
-
         return value;
-
     };
 
 
     // =========================================================
-    // APLICAR PRECIO CUANDO SE SUELTA
+    // APLICAR PRECIO
     // =========================================================
 
     const applyPriceFilter = () => {
@@ -192,10 +182,8 @@ function ProductFilters({
 
         }
 
-
         draggingThumb.current =
             null;
-
     };
 
 
@@ -213,20 +201,18 @@ function ProductFilters({
                 return;
             }
 
-
             const value =
                 getPriceFromPosition(
                     event.clientX
                 );
 
 
-            // =============================================
+            // =====================================================
             // MÍNIMO
-            // =============================================
+            // =====================================================
 
             if (
-                draggingThumb.current ===
-                "min"
+                draggingThumb.current === "min"
             ) {
 
                 const newValue =
@@ -238,7 +224,6 @@ function ProductFilters({
                         )
                     );
 
-
                 setTempMinPrice(
                     newValue
                 );
@@ -246,13 +231,12 @@ function ProductFilters({
             }
 
 
-            // =============================================
+            // =====================================================
             // MÁXIMO
-            // =============================================
+            // =====================================================
 
             if (
-                draggingThumb.current ===
-                "max"
+                draggingThumb.current === "max"
             ) {
 
                 const newValue =
@@ -263,7 +247,6 @@ function ProductFilters({
                             tempMinPrice + 10
                         )
                     );
-
 
                 setTempMaxPrice(
                     newValue
@@ -328,13 +311,10 @@ function ProductFilters({
     const handleMinPointerDown = (event) => {
 
         event.preventDefault();
-
         event.stopPropagation();
-
 
         draggingThumb.current =
             "min";
-
 
         setTempMinPrice(
             currentMinPrice
@@ -350,13 +330,10 @@ function ProductFilters({
     const handleMaxPointerDown = (event) => {
 
         event.preventDefault();
-
         event.stopPropagation();
-
 
         draggingThumb.current =
             "max";
-
 
         setTempMaxPrice(
             currentMaxPrice
@@ -366,7 +343,7 @@ function ProductFilters({
 
 
     // =========================================================
-    // CLICK DIRECTO SOBRE LA BARRA
+    // CLICK SOBRE SLIDER
     // =========================================================
 
     const handleSliderPointerDown = (event) => {
@@ -376,27 +353,21 @@ function ProductFilters({
                 ".range-thumb"
             )
         ) {
-
             return;
-
         }
 
-
         event.preventDefault();
-
 
         const value =
             getPriceFromPosition(
                 event.clientX
             );
 
-
         const distanceToMin =
             Math.abs(
                 value -
                 tempMinPrice
             );
-
 
         const distanceToMax =
             Math.abs(
@@ -405,9 +376,9 @@ function ProductFilters({
             );
 
 
-        // =============================================
+        // =====================================================
         // MOVER MÍNIMO
-        // =============================================
+        // =====================================================
 
         if (
             distanceToMin <=
@@ -423,11 +394,9 @@ function ProductFilters({
                     )
                 );
 
-
             setTempMinPrice(
                 newValue
             );
-
 
             onMinPriceChange(
                 newValue
@@ -436,9 +405,9 @@ function ProductFilters({
         }
 
 
-        // =============================================
+        // =====================================================
         // MOVER MÁXIMO
-        // =============================================
+        // =====================================================
 
         else {
 
@@ -451,11 +420,9 @@ function ProductFilters({
                     )
                 );
 
-
             setTempMaxPrice(
                 newValue
             );
-
 
             onMaxPriceChange(
                 newValue
@@ -476,13 +443,16 @@ function ProductFilters({
             maxPriceLimit
         ) * 100;
 
-
     const maxPercentage =
         (
             tempMaxPrice /
             maxPriceLimit
         ) * 100;
 
+
+    // =========================================================
+    // RENDER
+    // =========================================================
 
     return (
 
@@ -495,15 +465,22 @@ function ProductFilters({
 
             <div className="filters-header">
 
-                <div>
+                <div className="filters-title">
 
-                    <span>
-                        FILTROS
+                    <span className="filters-icon">
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M4 5h16M7 12h10M10 19h4"
+                            />
+                        </svg>
                     </span>
 
-                    <h2>
-                        Filtrar productos
-                    </h2>
+                    <span>
+                        Filtros
+                    </span>
 
                 </div>
 
@@ -515,7 +492,7 @@ function ProductFilters({
                         className="clear-filters"
                         onClick={onClearFilters}
                     >
-                        Limpiar
+                        Limpiar todo
                     </button>
 
                 )}
@@ -529,20 +506,25 @@ function ProductFilters({
 
             <div className="filter-section">
 
-                <div className="filter-section-header">
+                <button
+                    type="button"
+                    className="filter-section-header"
+                >
 
                     <span>
-                        CATEGORÍA
+                        Categoría
                     </span>
 
-                    <span>
-                        −
+                    <span className="filter-chevron">
+                        ⌃
                     </span>
 
-                </div>
+                </button>
 
 
                 <div className="filter-options">
+
+                    {/* TODAS */}
 
                     <label className="filter-option">
 
@@ -559,12 +541,14 @@ function ProductFilters({
 
                         <span className="custom-checkbox"></span>
 
-                        <span>
+                        <span className="filter-option-name">
                             Todas
                         </span>
 
                     </label>
 
+
+                    {/* CATEGORÍAS */}
 
                     {categories.map(category => (
 
@@ -589,9 +573,18 @@ function ProductFilters({
 
                             <span className="custom-checkbox"></span>
 
-                            <span>
+                            <span className="filter-option-name">
                                 {category.name}
                             </span>
+
+                            {category.count !== undefined &&
+                                category.count !== null && (
+
+                                    <span className="filter-option-count">
+                                        {category.count}
+                                    </span>
+
+                                )}
 
                         </label>
 
@@ -608,20 +601,25 @@ function ProductFilters({
 
             <div className="filter-section">
 
-                <div className="filter-section-header">
+                <button
+                    type="button"
+                    className="filter-section-header"
+                >
 
                     <span>
-                        MARCA
+                        Marca
                     </span>
 
-                    <span>
-                        −
+                    <span className="filter-chevron">
+                        ⌃
                     </span>
 
-                </div>
+                </button>
 
 
                 <div className="filter-options">
+
+                    {/* TODAS */}
 
                     <label className="filter-option">
 
@@ -638,12 +636,14 @@ function ProductFilters({
 
                         <span className="custom-checkbox"></span>
 
-                        <span>
+                        <span className="filter-option-name">
                             Todas
                         </span>
 
                     </label>
 
+
+                    {/* MARCAS */}
 
                     {brands.map(brand => (
 
@@ -668,9 +668,18 @@ function ProductFilters({
 
                             <span className="custom-checkbox"></span>
 
-                            <span>
+                            <span className="filter-option-name">
                                 {brand.name}
                             </span>
+
+                            {brand.count !== undefined &&
+                                brand.count !== null && (
+
+                                    <span className="filter-option-count">
+                                        {brand.count}
+                                    </span>
+
+                                )}
 
                         </label>
 
@@ -687,17 +696,20 @@ function ProductFilters({
 
             <div className="filter-section">
 
-                <div className="filter-section-header">
+                <button
+                    type="button"
+                    className="filter-section-header"
+                >
 
                     <span>
-                        PRECIO
+                        Precio
                     </span>
 
-                    <span>
-                        −
+                    <span className="filter-chevron">
+                        ⌃
                     </span>
 
-                </div>
+                </button>
 
 
                 <div className="price-range">
@@ -730,8 +742,7 @@ function ProductFilters({
 
                         <div
                             className="range-track"
-                        ></div>
-
+                        />
 
                         <div
                             className="range-progress"
@@ -741,7 +752,7 @@ function ProductFilters({
                                 right:
                                     `${100 - maxPercentage}%`
                             }}
-                        ></div>
+                        />
 
 
                         {/* MÍNIMO */}
@@ -755,7 +766,7 @@ function ProductFilters({
                             onPointerDown={
                                 handleMinPointerDown
                             }
-                        ></div>
+                        />
 
 
                         {/* MÁXIMO */}
@@ -769,7 +780,7 @@ function ProductFilters({
                             onPointerDown={
                                 handleMaxPointerDown
                             }
-                        ></div>
+                        />
 
                     </div>
 
@@ -799,17 +810,20 @@ function ProductFilters({
 
             <div className="filter-section">
 
-                <div className="filter-section-header">
+                <button
+                    type="button"
+                    className="filter-section-header"
+                >
 
                     <span>
-                        DISPONIBILIDAD
+                        Disponibilidad
                     </span>
 
-                    <span>
-                        −
+                    <span className="filter-chevron">
+                        ⌃
                     </span>
 
-                </div>
+                </button>
 
 
                 <div className="filter-options">
@@ -828,108 +842,8 @@ function ProductFilters({
 
                         <span className="custom-checkbox"></span>
 
-                        <span>
+                        <span className="filter-option-name">
                             Solo disponibles
-                        </span>
-
-                    </label>
-
-                </div>
-
-            </div>
-
-
-            {/* =================================================
-                ORDENAR
-            ================================================= */}
-
-            <div className="filter-section">
-
-                <div className="filter-section-header">
-
-                    <span>
-                        ORDENAR POR
-                    </span>
-
-                    <span>
-                        −
-                    </span>
-
-                </div>
-
-
-                <div className="filter-options">
-
-                    <label className="filter-option">
-
-                        <input
-                            type="radio"
-                            name="sort"
-                            checked={
-                                sort === "name" &&
-                                direction === "asc"
-                            }
-                            onChange={() =>
-                                onSortChange(
-                                    "name-asc"
-                                )
-                            }
-                        />
-
-                        <span className="custom-checkbox"></span>
-
-                        <span>
-                            Nombre: A → Z
-                        </span>
-
-                    </label>
-
-
-                    <label className="filter-option">
-
-                        <input
-                            type="radio"
-                            name="sort"
-                            checked={
-                                sort === "name" &&
-                                direction === "desc"
-                            }
-                            onChange={() =>
-                                onSortChange(
-                                    "name-desc"
-                                )
-                            }
-                        />
-
-                        <span className="custom-checkbox"></span>
-
-                        <span>
-                            Nombre: Z → A
-                        </span>
-
-                    </label>
-
-
-                    <label className="filter-option">
-
-                        <input
-                            type="radio"
-                            name="sort"
-                            checked={
-                                sort === "createdAt" &&
-                                direction === "desc"
-                            }
-                            onChange={() =>
-                                onSortChange(
-                                    "newest"
-                                )
-                            }
-                        />
-
-                        <span className="custom-checkbox"></span>
-
-                        <span>
-                            Más recientes
                         </span>
 
                     </label>
@@ -947,10 +861,12 @@ function ProductFilters({
 
                 <div className="active-filters">
 
-                    <span>
+                    <span className="active-filters-title">
                         FILTROS ACTIVOS
                     </span>
 
+
+                    {/* CATEGORÍA */}
 
                     {selectedCategory !== null && (
 
@@ -978,6 +894,8 @@ function ProductFilters({
                     )}
 
 
+                    {/* MARCA */}
+
                     {selectedBrand !== null && (
 
                         <div className="active-filter">
@@ -1004,12 +922,16 @@ function ProductFilters({
                     )}
 
 
+                    {/* PRECIO */}
+
                     {(minPrice !== null ||
                         maxPrice !== null) && (
 
                             <div className="active-filter">
 
-                                Precio: S/ {currentMinPrice}
+                                Precio:
+                                {" "}
+                                S/ {currentMinPrice}
                                 {" - "}
                                 S/ {currentMaxPrice}
 
@@ -1018,7 +940,6 @@ function ProductFilters({
                                     onClick={() => {
 
                                         onMinPriceChange(null);
-
                                         onMaxPriceChange(null);
 
                                     }}
@@ -1030,6 +951,8 @@ function ProductFilters({
 
                         )}
 
+
+                    {/* DISPONIBILIDAD */}
 
                     {available && (
 
@@ -1057,6 +980,5 @@ function ProductFilters({
         </aside>
     );
 }
-
 
 export default ProductFilters;

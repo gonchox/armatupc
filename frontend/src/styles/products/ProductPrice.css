@@ -1,0 +1,92 @@
+/* =========================================
+   PRODUCT PRICE
+   ========================================= */
+
+.product-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin-top: 14px;
+}
+
+
+/* =========================================
+   PRICE LABEL
+   ========================================= */
+
+.product-price-label {
+    color: #365b88;
+
+    font-size: 12px;
+
+    font-weight: 500;
+}
+
+
+
+/* =========================================
+   PRICE VALUE
+   ========================================= */
+
+.product-price-value {
+    color: #1264ed;
+
+    font-size: 24px;
+
+    font-weight: 900;
+
+    line-height: 1;
+
+    letter-spacing: -0.035em;
+}
+
+
+/* =========================================
+   UNAVAILABLE
+   ========================================= */
+
+.product-price-unavailable {
+    color: #94a3b8;
+
+    font-size: 14px;
+
+    font-weight: 750;
+}
+
+.product-price-unavailable .product-price-value {
+    color: #94a3b8;
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 650px) {
+    .product-price {
+        margin-top: 16px;
+    }
+
+    .product-price-value {
+        font-size: 22px;
+    }
+
+    .product-price-unavailable .product-price-value {
+        font-size: 16px;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .product-price-value {
+        font-size: 21px;
+    }
+
+}

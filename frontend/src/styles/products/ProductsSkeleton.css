@@ -1,0 +1,166 @@
+/* =========================================
+   PRODUCTS SKELETON
+   ========================================= */
+
+.products-skeleton-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+
+    width: 100%;
+}
+
+
+/* =========================================
+   SKELETON CARD
+   ========================================= */
+
+.product-skeleton-card {
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    border-radius: 22px;
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+}
+
+
+/* =========================================
+   IMAGE
+   ========================================= */
+
+.product-skeleton-image {
+    width: 100%;
+    height: 250px;
+
+    background: linear-gradient(90deg,
+            #f1f5f9 25%,
+            #e2e8f0 50%,
+            #f1f5f9 75%);
+
+    background-size: 200% 100%;
+
+    animation: product-skeleton-loading 1.5s infinite;
+}
+
+
+/* =========================================
+   CONTENT
+   ========================================= */
+
+.product-skeleton-content {
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px 22px 22px;
+}
+
+
+/* =========================================
+   ELEMENTS
+   ========================================= */
+
+.product-skeleton-category,
+.product-skeleton-name,
+.product-skeleton-brand,
+.product-skeleton-price,
+.product-skeleton-button {
+    background: linear-gradient(90deg,
+            #f1f5f9 25%,
+            #e2e8f0 50%,
+            #f1f5f9 75%);
+
+    background-size: 200% 100%;
+
+    animation: product-skeleton-loading 1.5s infinite;
+
+    border-radius: 6px;
+}
+
+.product-skeleton-category {
+    width: 30%;
+    height: 10px;
+
+    margin-bottom: 12px;
+}
+
+.product-skeleton-name {
+    width: 90%;
+    height: 17px;
+
+    margin-bottom: 8px;
+}
+
+.product-skeleton-name-short {
+    width: 65%;
+}
+
+.product-skeleton-brand {
+    width: 35%;
+    height: 12px;
+
+    margin-top: 6px;
+}
+
+.product-skeleton-price {
+    width: 40%;
+    height: 25px;
+
+    margin-top: 22px;
+}
+
+.product-skeleton-button {
+    width: 100%;
+    height: 44px;
+
+    margin-top: 18px;
+
+    border-radius: 12px;
+}
+
+
+/* =========================================
+   ANIMATION
+   ========================================= */
+
+@keyframes product-skeleton-loading {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 950px) {
+    .products-skeleton-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product-skeleton-image {
+        height: 220px;
+    }
+}
+
+@media (max-width: 650px) {
+    .products-skeleton-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .product-skeleton-image {
+        height: 210px;
+    }
+
+    .product-skeleton-content {
+        padding: 18px 20px 20px;
+    }
+}

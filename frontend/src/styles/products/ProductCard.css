@@ -1,0 +1,120 @@
+/* =========================================
+   PRODUCT CARD
+   ========================================= */
+
+.product-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(96, 165, 250, 0.18);
+
+    border-radius: 17px;
+
+    background:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, 0.96) 0%,
+            #ffffff 100%);
+
+    box-shadow:
+        0 8px 24px rgba(15, 23, 42, 0.055);
+
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+
+    border-color:
+        rgba(37, 99, 235, 0.25);
+
+    box-shadow:
+        0 16px 34px rgba(37, 99, 235, 0.10);
+}
+
+
+/* =========================================
+   DECORATIVE HALO
+   ========================================= */
+
+.product-card-halo {
+    position: absolute;
+    top: -80px;
+    right: -80px;
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(circle,
+            rgba(34, 197, 94, 0.08) 0%,
+            rgba(34, 197, 94, 0.03) 45%,
+            transparent 70%);
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+/* =========================================
+   CARD REFLECTION
+   ========================================= */
+
+.product-card-reflection {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 1px;
+
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.9),
+            transparent);
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   CARD CONTENT
+   ========================================= */
+
+.product-card-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 13px 16px 14px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    .product-card {
+        border-radius: 15px;
+    }
+
+    .product-card-content {
+        padding: 12px 14px;
+    }
+
+}

@@ -1,0 +1,421 @@
+/* =========================================================
+   PRODUCTS HEADER
+   ========================================================= */
+
+.products-header-wrapper {
+    width: 100%;
+}
+
+
+/* =========================================================
+   TOP BAR
+   ========================================================= */
+
+.products-topbar {
+    display: flex;
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    height: 34px;
+
+    padding: 0 14px;
+
+    border: 1px solid rgba(37, 99, 235, 0.18);
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.72);
+
+    color: #31537f;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 3px 10px rgba(15, 23, 42, 0.04);
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.back-button:hover {
+    color: #1468ff;
+
+    background: #ffffff;
+
+    border-color: rgba(37, 99, 235, 0.35);
+
+    transform: translateX(-2px);
+
+    box-shadow:
+        0 6px 16px rgba(37, 99, 235, 0.08);
+}
+
+.back-arrow {
+    font-size: 14px;
+    line-height: 1;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.products-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 50px;
+
+    width: 100%;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+
+.products-header-main {
+    min-width: 0;
+}
+
+
+/* =========================================================
+   SECTION LABEL
+   ========================================================= */
+
+.products-header .section-label {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 8px;
+
+    color: #1468ff;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    line-height: 1;
+
+    letter-spacing: 0.18em;
+
+    text-transform: uppercase;
+}
+
+.products-header .section-label::before {
+    content: "";
+
+    width: 24px;
+    height: 2px;
+
+    flex-shrink: 0;
+
+    border-radius: 999px;
+
+    background: #1468ff;
+}
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+.products-header h1 {
+    margin: 0;
+
+    color: #08152f;
+
+    font-size: clamp(42px, 4.2vw, 58px);
+
+    font-weight: 850;
+
+    line-height: 0.98;
+
+    letter-spacing: -0.045em;
+}
+
+.products-header h1>span:not(.search-query) {
+    color: #1468ff;
+}
+
+
+/* =========================================================
+   SEARCH QUERY
+   ========================================================= */
+
+.search-query {
+    color: #1468ff;
+}
+
+
+/* =========================================================
+   RESULTS COUNT
+   ========================================================= */
+
+.results-count {
+    margin: 12px 0 0;
+
+    color: #45618b;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   PROMO CARD
+   ========================================================= */
+
+.products-header-promo {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    width: 430px;
+    min-width: 390px;
+
+    min-height: 88px;
+
+    padding: 13px 14px 13px 16px;
+
+    border: 1px solid rgba(59, 130, 246, 0.16);
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(255, 255, 255, 0.92),
+            rgba(239, 246, 255, 0.78));
+
+    box-shadow:
+        0 12px 30px rgba(37, 99, 235, 0.07);
+
+    backdrop-filter: blur(10px);
+}
+
+
+/* =========================================================
+   PROMO ICON
+   ========================================================= */
+
+.promo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    border: 1px solid rgba(37, 99, 235, 0.18);
+
+    border-radius: 14px;
+
+    background: rgba(239, 246, 255, 0.85);
+
+    color: #1468ff;
+
+    font-size: 21px;
+}
+
+.promo-icon span {
+    display: block;
+
+    transform: rotate(-12deg);
+}
+
+
+/* =========================================================
+   PROMO CONTENT
+   ========================================================= */
+
+.promo-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.promo-content strong {
+    color: #17243d;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    line-height: 1.3;
+}
+
+.promo-content span {
+    margin-top: 3px;
+
+    color: #55709a;
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   PROMO ARROW
+   ========================================================= */
+
+.promo-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    color: #1468ff;
+
+    font-family: inherit;
+
+    font-size: 21px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 12px rgba(37, 99, 235, 0.08);
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.promo-arrow:hover {
+    background: #ffffff;
+
+    transform: translateX(3px);
+
+    box-shadow:
+        0 6px 16px rgba(37, 99, 235, 0.14);
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .products-header {
+        gap: 30px;
+    }
+
+    .products-header-promo {
+        width: 360px;
+        min-width: 320px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+    .products-header {
+        flex-direction: column;
+
+        gap: 24px;
+    }
+
+    .products-header-promo {
+        width: 100%;
+        min-width: 0;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .products-topbar {
+        margin-bottom: 18px;
+    }
+
+    .products-header h1 {
+        font-size: 36px;
+
+        letter-spacing: -0.035em;
+    }
+
+    .products-header-promo {
+        min-height: 78px;
+
+        padding: 11px 12px;
+    }
+
+    .promo-icon {
+        width: 42px;
+        height: 42px;
+
+        border-radius: 12px;
+
+        font-size: 18px;
+    }
+
+    .promo-content strong {
+        font-size: 13px;
+    }
+
+    .promo-content span {
+        font-size: 10px;
+    }
+
+    .promo-arrow {
+        width: 36px;
+        height: 36px;
+
+        font-size: 19px;
+    }
+
+}
