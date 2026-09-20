@@ -528,7 +528,7 @@ function ChatbotWindow({
 
                     <div className="chatbot-header-avatar">
                         <img
-                            src="/images/avatar.svg"
+                            src="/images/avatar-2.webp"
                             alt="Xira"
                             className="chatbot-avatar"
                         />

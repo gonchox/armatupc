@@ -150,16 +150,6 @@ function Home() {
 
 
     // =====================================================
-    // IMAGEN DEL HERO
-    // =====================================================
-
-    const [
-        heroImageLoaded,
-        setHeroImageLoaded
-    ] = useState(false);
-
-
-    // =====================================================
     // PROGRESO DEL SCROLL DEL HERO
     // =====================================================
 
@@ -301,94 +291,6 @@ function Home() {
         [0, 1],
         [0, -35]
     );
-
-
-    const cpuY = useTransform(
-        scrollYProgress,
-        [0, 1],
-        [0, -60]
-    );
-
-
-    const cpuX = useTransform(
-        scrollYProgress,
-        [0, 1],
-        [0, 35]
-    );
-
-
-    const ssdY = useTransform(
-        scrollYProgress,
-        [0, 1],
-        [0, 80]
-    );
-
-
-    const ssdX = useTransform(
-        scrollYProgress,
-        [0, 1],
-        [0, -45]
-    );
-
-
-    const ramY = useTransform(
-        scrollYProgress,
-        [0, 1],
-        [0, 120]
-    );
-
-
-    const ramX = useTransform(
-        scrollYProgress,
-        [0, 1],
-        [0, 45]
-    );
-
-
-    const coolerY = useTransform(
-        scrollYProgress,
-        [0, 1],
-        [0, -130]
-    );
-
-
-    const coolerX = useTransform(
-        scrollYProgress,
-        [0, 1],
-        [0, 55]
-    );
-
-
-    const psuY = useTransform(
-        scrollYProgress,
-        [0, 1],
-        [0, 90]
-    );
-
-
-    const psuX = useTransform(
-        scrollYProgress,
-        [0, 1],
-        [0, -55]
-    );
-
-
-    // =====================================================
-    // PRECARGA DE IMAGEN
-    // =====================================================
-
-    useEffect(() => {
-
-        const image = new Image();
-
-        image.src = "/images/hero-pc.webp";
-
-        image.onload = () => {
-            setHeroImageLoaded(true);
-        };
-
-    }, []);
-
 
     // =====================================================
     // RENDER
@@ -913,18 +815,35 @@ function Home() {
                     ================================================= */}
 
                     <motion.div
+
                         className="pc-container"
+
+                        initial={{
+                            opacity: 0
+                        }}
+
+                        animate={{
+                            opacity: 1
+                        }}
+
+                        transition={{
+                            duration: 0.9,
+                            delay: 0.15,
+                            ease: [0.22, 1, 0.36, 1]
+                        }}
+
                         style={{
                             y: pcY,
                             scale: pcScale,
                             rotate: pcRotate
                         }}
+
                     >
 
                         <img
-                            src="/images/hero-pc.webp"
-                            alt=""
-                            className={`hero-pc ${heroImageLoaded ? "is-loaded" : ""}`}
+                            src="/images/hero-pc-1.webp"
+                            alt="PC gaming"
+                            className="hero-pc"
                             draggable="false"
                             loading="eager"
                             decoding="async"
@@ -942,11 +861,30 @@ function Home() {
                     {/* GPU */}
 
                     <motion.div
+
                         className="floating-tech tech-gpu"
+
+                        initial={{
+                            opacity: 0,
+                            scale: 0.85
+                        }}
+
+                        animate={{
+                            opacity: 1,
+                            scale: 1
+                        }}
+
+                        transition={{
+                            duration: 0.7,
+                            delay: 0.55,
+                            ease: [0.22, 1, 0.36, 1]
+                        }}
+
                         style={{
                             y: gpuY,
                             x: gpuX
                         }}
+
                     >
 
                         <span className="tech-dot"></span>
@@ -962,9 +900,25 @@ function Home() {
 
                     <motion.div
                         className="floating-tech tech-cpu"
+                        initial={{
+                            opacity: 0,
+                            scale: 0.85
+                        }}
+
+                        animate={{
+                            opacity: 1,
+                            scale: 1
+                        }}
+
+                        transition={{
+                            duration: 0.7,
+                            delay: 0.55,
+                            ease: [0.22, 1, 0.36, 1]
+                        }}
+
                         style={{
-                            y: cpuY,
-                            x: cpuX
+                            y: gpuY,
+                            x: gpuX
                         }}
                     >
 
@@ -981,9 +935,25 @@ function Home() {
 
                     <motion.div
                         className="floating-tech tech-ssd"
+                        initial={{
+                            opacity: 0,
+                            scale: 0.85
+                        }}
+
+                        animate={{
+                            opacity: 1,
+                            scale: 1
+                        }}
+
+                        transition={{
+                            duration: 0.7,
+                            delay: 0.55,
+                            ease: [0.22, 1, 0.36, 1]
+                        }}
+
                         style={{
-                            y: ssdY,
-                            x: ssdX
+                            y: gpuY,
+                            x: gpuX
                         }}
                     >
 
@@ -1000,9 +970,25 @@ function Home() {
 
                     <motion.div
                         className="floating-tech tech-ram"
+                        initial={{
+                            opacity: 0,
+                            scale: 0.85
+                        }}
+
+                        animate={{
+                            opacity: 1,
+                            scale: 1
+                        }}
+
+                        transition={{
+                            duration: 0.7,
+                            delay: 0.55,
+                            ease: [0.22, 1, 0.36, 1]
+                        }}
+
                         style={{
-                            y: ramY,
-                            x: ramX
+                            y: gpuY,
+                            x: gpuX
                         }}
                     >
 
@@ -1019,9 +1005,25 @@ function Home() {
 
                     <motion.div
                         className="floating-tech tech-cooler"
+                        initial={{
+                            opacity: 0,
+                            scale: 0.85
+                        }}
+
+                        animate={{
+                            opacity: 1,
+                            scale: 1
+                        }}
+
+                        transition={{
+                            duration: 0.7,
+                            delay: 0.55,
+                            ease: [0.22, 1, 0.36, 1]
+                        }}
+
                         style={{
-                            y: coolerY,
-                            x: coolerX
+                            y: gpuY,
+                            x: gpuX
                         }}
                     >
 
@@ -1038,9 +1040,25 @@ function Home() {
 
                     <motion.div
                         className="floating-tech tech-psu"
+                        initial={{
+                            opacity: 0,
+                            scale: 0.85
+                        }}
+
+                        animate={{
+                            opacity: 1,
+                            scale: 1
+                        }}
+
+                        transition={{
+                            duration: 0.7,
+                            delay: 0.55,
+                            ease: [0.22, 1, 0.36, 1]
+                        }}
+
                         style={{
-                            y: psuY,
-                            x: psuX
+                            y: gpuY,
+                            x: gpuX
                         }}
                     >
 
@@ -1069,6 +1087,88 @@ function Home() {
 
 
                 </div>
+
+                {/* =================================================
+    SCROLL INDICATOR
+================================================= */}
+
+                {/* =================================================
+    SCROLL INDICATOR
+================================================= */}
+
+                <motion.div
+
+                    className="hero-scroll-indicator"
+
+                    initial={{
+                        opacity: 0,
+                        y: 12
+                    }}
+
+                    animate={{
+                        opacity: 1,
+                        y: 0
+                    }}
+
+                    transition={{
+                        duration: 0.7,
+                        delay: 1.15,
+                        ease: [0.22, 1, 0.36, 1]
+                    }}
+
+                >
+
+                    <div className="hero-scroll-mouse">
+
+                        <motion.span
+
+                            className="hero-scroll-wheel"
+
+                            animate={{
+                                y: [0, 7, 0],
+                                opacity: [0.35, 1, 0.35]
+                            }}
+
+                            transition={{
+                                duration: 1.7,
+                                repeat: Infinity,
+                                ease: "easeInOut"
+                            }}
+
+                        />
+
+                    </div>
+
+
+                    <span className="hero-scroll-text">
+
+                        Desliza para explorar
+
+                    </span>
+
+
+                    <motion.span
+
+                        className="hero-scroll-arrow"
+
+                        animate={{
+                            y: [0, 4, 0],
+                            opacity: [0.45, 1, 0.45]
+                        }}
+
+                        transition={{
+                            duration: 1.7,
+                            repeat: Infinity,
+                            ease: "easeInOut"
+                        }}
+
+                    >
+
+                        ↓
+
+                    </motion.span>
+
+                </motion.div>
 
 
             </section>

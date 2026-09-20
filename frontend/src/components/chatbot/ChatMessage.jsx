@@ -10,7 +10,7 @@ function ChatMessage({ message, sender }) {
             {isBot && (
                 <div className="chatbot-avatar">
                     <img
-                        src="/images/avatar.svg"
+                        src="/images/avatar-1.webp"
                         alt="Xira"
                         className="chat-message-avatar"
                     />

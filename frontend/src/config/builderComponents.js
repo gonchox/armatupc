@@ -8,7 +8,7 @@ export const mainComponents = [
         key: "cpu",
         name: "CPU",
         description: "Procesador",
-        icon: "/images/cpu-icon.png",
+        icon: "/images/cpu-icon.webp",
         selectorType: "cpu"
     },
 
@@ -16,7 +16,7 @@ export const mainComponents = [
         key: "cooler",
         name: "CPU Cooler",
         description: "Refrigeración",
-        icon: "/images/cooler-icon.png",
+        icon: "/images/cooler-icon.webp",
         selectorType: "cpu-cooler"
     },
 
@@ -24,7 +24,7 @@ export const mainComponents = [
         key: "motherboard",
         name: "Motherboard",
         description: "Placa madre",
-        icon: "/images/mb-icon.png",
+        icon: "/images/mb-icon.webp",
         selectorType: "motherboard"
     },
 
@@ -32,7 +32,7 @@ export const mainComponents = [
         key: "memory",
         name: "Memoria",
         description: "RAM",
-        icon: "/images/ram-icon.png",
+        icon: "/images/ram-icon.webp",
         selectorType: "memoria",
         multiple: true
     },
@@ -41,7 +41,7 @@ export const mainComponents = [
         key: "storage",
         name: "Almacenamiento",
         description: "SSD / NVMe",
-        icon: "/images/ssd-icon.png",
+        icon: "/images/ssd-icon.webp",
         selectorType: "storage",
         multiple: true
     },
@@ -50,7 +50,7 @@ export const mainComponents = [
         key: "gpu",
         name: "Video Card",
         description: "Tarjeta gráfica",
-        icon: "/images/gpu-icon.png",
+        icon: "/images/gpu-icon.webp",
         selectorType: "video-card"
     },
 
@@ -58,7 +58,7 @@ export const mainComponents = [
         key: "case",
         name: "Case",
         description: "Gabinete",
-        icon: "/images/case-icon.png",
+        icon: "/images/case-icon.webp",
         selectorType: "case"
     },
 
@@ -66,7 +66,7 @@ export const mainComponents = [
         key: "psu",
         name: "Power Supply",
         description: "Fuente de poder",
-        icon: "/images/psu-icon.png",
+        icon: "/images/psu-icon.webp",
         selectorType: "power-supply"
     }
 
