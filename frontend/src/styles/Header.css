@@ -1,14 +1,12 @@
 /* =========================================================
-   HEADER — ARMA TUPC
-\========================================================= \*/
+   HEADER — ARMA TUPC
+========================================================= */
 
 .header {
     position: absolute;
 
     top: 0;
-
     left: 0;
-
     right: 0;
 
     z-index: 100;
@@ -21,22 +19,22 @@
 
     pointer-events: none;
 
+    box-sizing: border-box;
+}
+
+.header-builder,
+.header-comparison,
+.header-saved-builds {
+    background: #040c1e;
 }
 
 
-
 /* =========================================================
-
-   HEADER CONTENT
-
-\========================================================= \*/
+   HEADER CONTENT
+========================================================= */
 
 .header-content {
-
-    width:
-
-        min(1360px,
-
+    width: min(1360px,
             calc(100% - 80px));
 
     height: 88px;
@@ -53,18 +51,15 @@
 
     pointer-events: auto;
 
+    box-sizing: border-box;
 }
 
 
-
 /* =========================================================
-
-   LOGO
-
-\========================================================= \*/
+   LOGO
+========================================================= */
 
 .logo {
-
     display: flex;
 
     align-items: center;
@@ -72,7 +67,6 @@
     justify-content: flex-start;
 
     width: 210px;
-
     height: 78px;
 
     flex-shrink: 0;
@@ -80,7 +74,6 @@
     border: none;
 
     padding: 0;
-
     margin: 0;
 
     background: transparent;
@@ -88,17 +81,13 @@
     cursor: pointer;
 
     user-select: none;
-
     -webkit-user-select: none;
-
 }
 
 .logo-image {
-
     display: block;
 
     width: 210px;
-
     height: 78px;
 
     object-fit: contain;
@@ -108,30 +97,22 @@
     pointer-events: none;
 
     user-select: none;
-
     -webkit-user-select: none;
 
     -webkit-user-drag: none;
-
 }
 
 
-
 /* =========================================================
-
-   NAVIGATION
-
-\========================================================= \*/
+   NAVIGATION
+========================================================= */
 
 .header-nav {
-
     position: absolute;
 
     left: 50%;
 
-    transform:
-
-        translateX(-50%);
+    transform: translateX(-50%);
 
     display: flex;
 
@@ -139,27 +120,26 @@
 
     gap: 8px;
 
+    white-space: nowrap;
 }
 
 
+/* =========================================================
+   NAV LINK
+========================================================= */
 
 .nav-link {
-
     position: relative;
 
     border: none;
 
     background: transparent;
 
-    padding:
-
-        10px 16px;
+    padding: 10px 16px;
 
     border-radius: 8px;
 
-    color:
-
-        rgba(226, 232, 240, 0.88);
+    color: rgba(226, 232, 240, 0.88);
 
     font-family: inherit;
 
@@ -170,37 +150,34 @@
     cursor: pointer;
 
     transition:
-
         color 0.25s ease,
-
         background 0.25s ease,
-
         transform 0.25s ease;
-
 }
 
 
+/* =========================================================
+   NAV LINK — HOVER
+========================================================= */
 
-.nav-link\:hover {
-
-    color: white;
+.nav-link:hover {
+    color: #ffffff;
 
     background:
-
         rgba(59, 130, 246, 0.08);
-
 }
 
 
+/* =========================================================
+   NAV LINK — INDICADOR
+========================================================= */
 
 .nav-link::after {
-
     content: "";
 
     position: absolute;
 
     left: 15px;
-
     right: 15px;
 
     bottom: 2px;
@@ -209,40 +186,114 @@
 
     border-radius: 10px;
 
-    background:
-
-        #3b82f6;
+    background: #3b82f6;
 
     box-shadow:
-
         0 0 10px rgba(59, 130, 246, 0.75);
 
-    transform:
+    transform: scaleX(0);
 
-        scaleX(0);
+    transform-origin: center;
 
     transition:
-
         transform 0.25s ease;
-
 }
 
 
+/* =========================================================
+   NAV LINK — HOVER INDICATOR
+========================================================= */
 
-.nav-link\:hover::after {
-
-    transform:
-
-        scaleX(1);
-
+.nav-link:hover::after {
+    transform: scaleX(1);
 }
 
 
+/* =========================================================
+   NAV LINK — ACTIVE
+========================================================= */
 
-/*=========================================================ACTIONS \=========================================================\*/
+.nav-link.active {
+    color: #ffffff;
+
+    background:
+        rgba(59, 130, 246, 0.12);
+}
+
+
+/* =========================================================
+   NAV LINK — ACTIVE INDICATOR
+========================================================= */
+
+.nav-link.active::after {
+    transform: scaleX(1);
+}
+
+
+/* =========================================================
+   NAV LINK — ACTIVE + HOVER
+========================================================= */
+
+.nav-link.active:hover {
+    color: #ffffff;
+
+    background:
+        rgba(59, 130, 246, 0.16);
+}
+
+
+/* =========================================================
+   PRODUCTS NAVIGATION
+========================================================= */
+
+.products-nav {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+}
+
+.products-nav-trigger {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+}
+
+.products-nav-arrow {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 8px;
+
+    line-height: 1;
+
+    opacity: 0.8;
+
+    transform: translateY(1px);
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.products-nav-trigger:hover .products-nav-arrow {
+    opacity: 1;
+}
+
+
+/* =========================================================
+   HEADER ACTIONS
+========================================================= */
 
 .header-actions {
-
     display: flex;
 
     align-items: center;
@@ -250,15 +301,14 @@
     gap: 12px;
 
     margin-left: auto;
-
 }
 
 
-
-/*=========================================================SEARCH \=========================================================\*/
+/* =========================================================
+   HEADER SEARCH
+========================================================= */
 
 .header-search {
-
     width: 255px;
 
     height: 43px;
@@ -269,94 +319,76 @@
 
     gap: 9px;
 
-    padding:
-
-        0 10px 0 14px;
+    padding: 0 10px 0 14px;
 
     border:
-
         1px solid rgba(96, 165, 250, 0.28);
 
     border-radius: 24px;
 
     background:
-
         rgba(15, 23, 42, 0.38);
 
     backdrop-filter:
-
         blur(14px);
 
     -webkit-backdrop-filter:
-
         blur(14px);
 
     box-shadow:
-
         inset 0 1px 0 rgba(255, 255, 255, 0.04),
-
         0 0 25px rgba(37, 99, 235, 0.04);
 
     transition:
-
         border-color 0.25s ease,
-
         background 0.25s ease,
-
         box-shadow 0.25s ease;
 
+    box-sizing: border-box;
 }
 
 
+/* =========================================================
+   SEARCH — FOCUS
+========================================================= */
 
-.header-search\:focus-within {
-
+.header-search:focus-within {
     border-color:
-
         rgba(59, 130, 246, 0.65);
 
     background:
-
         rgba(15, 23, 42, 0.58);
 
     box-shadow:
-
         0 0 0 3px rgba(37, 99, 235, 0.08),
-
         0 0 30px rgba(37, 99, 235, 0.12);
-
 }
 
 
+/* =========================================================
+   SEARCH ICON
+========================================================= */
 
 .search-icon {
+    color: #cbd5e1;
 
-    color:
+    font-size: 22px;
 
-        #cbd5e1;
+    line-height: 1;
 
-    font-size:
+    transform: rotate(-20deg);
 
-        22px;
+    opacity: 0.9;
 
-    line-height:
-
-        1;
-
-    transform:
-
-        rotate(-20deg);
-
-    opacity:
-
-        0.9;
-
+    flex-shrink: 0;
 }
 
 
+/* =========================================================
+   SEARCH INPUT
+========================================================= */
 
 .header-search input {
-
     width: 100%;
 
     min-width: 0;
@@ -369,32 +401,25 @@
 
     background: transparent;
 
-    color: white;
+    color: #ffffff;
 
     font-family: inherit;
 
     font-size: 12px;
-
 }
-
-
 
 .header-search input::placeholder {
-
     color:
-
         rgba(148, 163, 184, 0.8);
-
 }
 
 
-
-/*=========================================================HEADER ICON \=========================================================\*/
+/* =========================================================
+   HEADER ICON
+========================================================= */
 
 .header-icon-button {
-
     width: 39px;
-
     height: 39px;
 
     display: flex;
@@ -404,61 +429,56 @@
     justify-content: center;
 
     border:
-
         1px solid rgba(96, 165, 250, 0.16);
 
     border-radius: 50%;
 
     background:
-
         rgba(15, 23, 42, 0.25);
 
-    color:
-
-        #cbd5e1;
+    color: #cbd5e1;
 
     font-size: 20px;
 
     cursor: pointer;
 
     backdrop-filter:
+        blur(10px);
 
+    -webkit-backdrop-filter:
         blur(10px);
 
     transition:
-
         0.25s ease;
 
+    flex-shrink: 0;
 }
 
 
+/* =========================================================
+   HEADER ICON — HOVER
+========================================================= */
 
-.header-icon-button\:hover {
-
-    color: white;
+.header-icon-button:hover {
+    color: #ffffff;
 
     border-color:
-
         rgba(96, 165, 250, 0.45);
 
     background:
-
         rgba(37, 99, 235, 0.14);
 
     box-shadow:
-
         0 0 20px rgba(37, 99, 235, 0.12);
-
 }
 
 
-
-/*=========================================================USER \=========================================================\*/
+/* =========================================================
+   USER
+========================================================= */
 
 .header-user {
-
     width: 43px;
-
     height: 43px;
 
     display: flex;
@@ -468,85 +488,71 @@
     justify-content: center;
 
     border:
-
         1px solid rgba(96, 165, 250, 0.5);
 
     border-radius: 50%;
 
     background:
-
         radial-gradient(circle at 40% 30%,
-
             rgba(59, 130, 246, 0.35),
-
             rgba(37, 99, 235, 0.12));
 
-    color:
+    color: #bfdbfe;
 
-        #bfdbfe;
+    font-size: 23px;
 
-    font-size:
-
-        23px;
-
-    cursor:
-
-        pointer;
+    cursor: pointer;
 
     box-shadow:
-
         0 0 22px rgba(37, 99, 235, 0.18);
 
     transition:
-
         0.25s ease;
 
+    flex-shrink: 0;
 }
 
 
+/* =========================================================
+   USER — HOVER
+========================================================= */
 
-.header-user\:hover {
-
+.header-user:hover {
     transform:
-
         translateY(-1px) scale(1.04);
 
     border-color:
-
         rgba(96, 165, 250, 0.8);
 
     box-shadow:
-
         0 0 30px rgba(37, 99, 235, 0.35);
-
 }
 
 
-
-/*=========================================================MOBILE \=========================================================\*/
+/* =========================================================
+   MOBILE MENU BUTTON
+========================================================= */
 
 .mobile-menu-button {
-
     display: none;
 
     width: 42px;
-
     height: 42px;
 
     margin-left: auto;
 
     border:
-
         1px solid rgba(96, 165, 250, 0.25);
 
     border-radius: 10px;
 
     background:
-
         rgba(7, 13, 25, 0.35);
 
     backdrop-filter:
+        blur(10px);
 
+    -webkit-backdrop-filter:
         blur(10px);
 
     flex-direction: column;
@@ -559,32 +565,46 @@
 
     cursor: pointer;
 
+    flex-shrink: 0;
 }
 
-
-
 .mobile-menu-button span {
-
     width: 19px;
 
     height: 2px;
 
     border-radius: 10px;
 
-    background:
-
-        #cbd5e1;
+    background: #cbd5e1;
 
     transition:
-
         0.25s ease;
-
 }
 
 
+/* =========================================================
+   MOBILE BUTTON — ACTIVE
+========================================================= */
+
+.mobile-menu-button.active {
+    border-color:
+        rgba(59, 130, 246, 0.55);
+
+    background:
+        rgba(37, 99, 235, 0.14);
+
+    box-shadow:
+        0 0 20px rgba(37, 99, 235, 0.12);
+}
+
+
+/* =========================================================
+   MOBILE BUTTON — ACTIVE ANIMATION
+========================================================= */
 
 .mobile-menu-button.active span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
+    transform:
+        translateY(7px) rotate(45deg);
 }
 
 .mobile-menu-button.active span:nth-child(2) {
@@ -592,303 +612,472 @@
 }
 
 .mobile-menu-button.active span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
+    transform:
+        translateY(-7px) rotate(-45deg);
 }
 
 
-
-/*=========================================================MOBILE MENU \=========================================================\*/
+/* =========================================================
+   MOBILE MENU
+========================================================= */
 
 .mobile-menu {
-
     display: none;
-
 }
 
 
+/* =========================================================
+   MOBILE MENU BUTTONS
+========================================================= */
 
-/*=========================================================RESPONSIVE \=========================================================\*/
+.mobile-menu button {
+    position: relative;
+
+    border: none;
+
+    border-radius: 9px;
+
+    padding: 14px;
+
+    background: transparent;
+
+    color: #cbd5e1;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    pointer-events: auto;
+
+    z-index: 1001;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+
+/* =========================================================
+   MOBILE MENU — HOVER
+========================================================= */
+
+.mobile-menu button:hover {
+    background:
+        rgba(37, 99, 235, 0.12);
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   MOBILE MENU — ACTIVE
+========================================================= */
+
+.mobile-menu button.active {
+    background:
+        rgba(37, 99, 235, 0.16);
+
+    color: #ffffff;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(59, 130, 246, 0.20);
+}
+
+
+/* =========================================================
+   MOBILE MENU — ACTIVE INDICATOR
+========================================================= */
+
+.mobile-menu button.active::before {
+    content: "";
+
+    position: absolute;
+
+    left: 5px;
+    top: 50%;
+
+    width: 3px;
+    height: 20px;
+
+    border-radius: 10px;
+
+    background: #3b82f6;
+
+    box-shadow:
+        0 0 10px rgba(59, 130, 246, 0.65);
+
+    transform:
+        translateY(-50%);
+}
+
+
+/* =========================================================
+   RESPONSIVE — 1100px
+========================================================= */
 
 @media (max-width: 1100px) {
 
     .header-content {
-
         width:
-
             calc(100% - 50px);
-
     }
-
 
 
     .header-nav {
-
         gap: 0;
-
     }
-
 
 
     .nav-link {
-
         padding:
-
             9px 10px;
-
     }
 
 
-
     .header-search {
-
         width:
-
             210px;
-
     }
 
 }
 
 
+/* =========================================================
+   RESPONSIVE — 900px
+========================================================= */
 
 @media (max-width: 900px) {
 
     .header-content {
+        width:
+            calc(100% - 40px);
+
+        max-width: 100%;
+
         height: 76px;
+
+        gap: 16px;
     }
+
 
     .header-nav {
         display: none;
     }
 
-    .mobile-menu-button {
-        display: flex;
-    }
 
     .header-actions {
         margin-left: auto;
+
+        gap: 10px;
     }
+
+
+    .mobile-menu-button {
+        display: flex;
+
+        margin-left: 0;
+    }
+
+
+    .logo {
+        width: 175px;
+        height: 64px;
+    }
+
+
+    .logo-image {
+        width: 175px;
+        height: 64px;
+    }
+
+
+    .header-search {
+        width: 210px;
+
+        max-width: 32vw;
+    }
+
 
     .mobile-menu {
         position: absolute;
+
         top: 76px;
+
         left: 20px;
         right: 20px;
 
         display: flex;
+
         flex-direction: column;
+
         gap: 5px;
 
         padding: 10px;
 
-        border: 1px solid rgba(96, 165, 250, 0.18);
+        border:
+            1px solid rgba(96, 165, 250, 0.18);
+
         border-radius: 14px;
 
-        background: rgba(5, 10, 22, 0.92);
-        backdrop-filter: blur(20px);
+        background:
+            rgba(5, 10, 22, 0.92);
 
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        backdrop-filter:
+            blur(20px);
+
+        -webkit-backdrop-filter:
+            blur(20px);
+
+        box-shadow:
+            0 20px 50px rgba(0, 0, 0, 0.45);
 
         opacity: 0;
-        visibility: hidden;
-        transform: translateY(-10px);
-        transition: 0.25s ease;
 
-        /* IMPORTANTE */
-        pointer-events: auto;
+        visibility: hidden;
+
+        transform:
+            translateY(-10px);
+
+        transition:
+            0.25s ease;
+
+        pointer-events: none;
+
         z-index: 1000;
+
+        box-sizing: border-box;
     }
+
 
     .mobile-menu.open {
         opacity: 1;
+
         visibility: visible;
-        transform: translateY(0);
+
+        transform:
+            translateY(0);
+
         pointer-events: auto;
     }
 
-    .mobile-menu button {
-        border: none;
-        border-radius: 9px;
-        padding: 14px;
-
-        background: transparent;
-        color: #cbd5e1;
-
-        font-family: inherit;
-        font-size: 14px;
-        font-weight: 600;
-        text-align: left;
-
-        cursor: pointer;
-
-        /* IMPORTANTE */
-        pointer-events: auto;
-        position: relative;
-        z-index: 1001;
-    }
-
-    .mobile-menu button:hover {
-        background: rgba(37, 99, 235, 0.12);
-        color: white;
-    }
 }
 
 
+/* =========================================================
+   RESPONSIVE — 650px
+========================================================= */
 
 @media (max-width: 650px) {
 
     .header-content {
-
         width:
+            calc(100% - 28px);
 
-            calc(100% - 30px);
+        max-width: 100%;
 
-        height:
+        height: 70px;
 
-            70px;
-
+        gap: 10px;
     }
 
 
+    .logo {
+        width: 155px;
 
-    .logo-mark {
+        height: 58px;
 
-        font-size:
-
-            30px;
-
+        flex-shrink: 1;
     }
 
 
+    .logo-image {
+        width: 155px;
 
-    .logo-text {
+        height: 58px;
 
-        color: #f8fafc;
-
-        font-size: 22px;
-
-        font-weight: 800;
-
-        letter-spacing: -0.6px;
-
+        max-width: 100%;
     }
-
 
 
     .header-search {
-
-        width:
-
-            180px;
-
-        height:
-
-            40px;
-
+        display: none;
     }
-
 
 
     .header-icon-button {
-
-        display:
-
-            none;
-
+        display: none;
     }
 
+
+    .header-actions {
+        margin-left: auto;
+
+        gap: 8px;
+
+        flex-shrink: 0;
+    }
 
 
     .header-user {
+        width: 39px;
 
-        width:
+        height: 39px;
 
-            39px;
-
-        height:
-
-            39px;
-
+        flex-shrink: 0;
     }
 
+
+    .mobile-menu-button {
+        display: flex;
+
+        width: 40px;
+
+        height: 40px;
+
+        margin-left: 0;
+
+        flex-shrink: 0;
+    }
 
 
     .mobile-menu {
+        top: 70px;
 
-        top:
+        left: 14px;
+        right: 14px;
 
-            70px;
+        width: auto;
 
+        max-width: none;
+
+        box-sizing: border-box;
     }
 
 }
 
 
+/* =========================================================
+   RESPONSIVE — 480px
+========================================================= */
 
 @media (max-width: 480px) {
 
-    .header-search {
-
+    .header-content {
         width:
+            calc(100% - 20px);
 
-            145px;
+        height: 64px;
 
+        gap: 8px;
     }
 
 
+    .logo {
+        width: 145px;
 
-    .header-search input {
-
-        font-size:
-
-            11px;
-
+        height: 54px;
     }
 
 
+    .logo-image {
+        width: 145px;
 
-    .search-icon {
-
-        display:
-
-            none;
-
+        height: 54px;
     }
 
 
+    .header-user {
+        width: 37px;
 
-    .logo-text {
+        height: 37px;
+    }
 
-        font-size:
 
-            17px;
+    .mobile-menu-button {
+        width: 38px;
 
+        height: 38px;
+    }
+
+
+    .mobile-menu {
+        top: 64px;
+
+        left: 10px;
+        right: 10px;
     }
 
 }
 
-.header-comparison {
-
-    background: red !important;
-
-    opacity: 1 !important;
-
-}
 
 /* =========================================================
-   RESPONSIVE FINAL — HEADER
+   RESPONSIVE — 360px
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .header-content {
+        width:
+            calc(100% - 16px);
+
+        gap: 6px;
+    }
+
+
+    .logo {
+        width: 132px;
+
+        height: 50px;
+    }
+
+
+    .logo-image {
+        width: 132px;
+
+        height: 50px;
+    }
+
+
+    .header-user {
+        width: 35px;
+
+        height: 35px;
+    }
+
+
+    .mobile-menu-button {
+        width: 36px;
+
+        height: 36px;
+    }
+
+}
+
+
+/* =========================================================
+   FINAL SAFETY / BOX SIZING
 ========================================================= */
 
 .header {
     width: 100%;
     max-width: 100%;
+
     box-sizing: border-box;
 }
 
+
 .header-content {
     box-sizing: border-box;
+
     min-width: 0;
 }
+
 
 .logo,
 .logo-image,
@@ -898,152 +1087,198 @@
     min-width: 0;
 }
 
+
+/* =========================================================
+   FINAL RESPONSIVE — 900px
+========================================================= */
+
 @media (max-width: 900px) {
+
     .header-content {
-        width: calc(100% - 40px);
+        width:
+            calc(100% - 40px);
+
         max-width: 100%;
+
         height: 76px;
+
         gap: 16px;
     }
 
+
     .logo {
         width: 175px;
+
         height: 64px;
     }
 
+
     .logo-image {
         width: 175px;
+
         height: 64px;
     }
+
 
     .header-actions {
         gap: 10px;
     }
 
+
     .header-search {
         width: 210px;
+
         max-width: 32vw;
     }
+
 
     .mobile-menu-button {
         flex-shrink: 0;
     }
+
 }
 
+
+/* =========================================================
+   FINAL RESPONSIVE — 650px
+========================================================= */
+
 @media (max-width: 650px) {
+
     .header-content {
-        width: calc(100% - 28px);
+        width:
+            calc(100% - 28px);
+
         max-width: 100%;
+
         height: 70px;
+
         gap: 10px;
     }
 
+
     .logo {
         width: 155px;
+
         height: 58px;
+
         flex-shrink: 1;
     }
 
+
     .logo-image {
         width: 155px;
+
         height: 58px;
+
         max-width: 100%;
     }
+
 
     .header-search {
         display: none;
     }
+
 
     .header-icon-button {
         display: none;
     }
 
+
     .header-actions {
         margin-left: auto;
+
         gap: 8px;
+
         flex-shrink: 0;
     }
+
 
     .header-user {
         width: 39px;
+
         height: 39px;
+
         flex-shrink: 0;
     }
 
+
     .mobile-menu-button {
         display: flex;
+
         width: 40px;
+
         height: 40px;
+
         margin-left: 0;
+
         flex-shrink: 0;
     }
+
 
     .mobile-menu {
         left: 14px;
         right: 14px;
+
         width: auto;
+
         max-width: none;
+
         box-sizing: border-box;
     }
+
 }
 
+
+/* =========================================================
+   FINAL RESPONSIVE — 480px
+========================================================= */
+
 @media (max-width: 480px) {
+
     .header-content {
-        width: calc(100% - 20px);
+        width:
+            calc(100% - 20px);
+
         height: 64px;
+
         gap: 8px;
     }
 
+
     .logo {
         width: 145px;
+
         height: 54px;
     }
 
+
     .logo-image {
         width: 145px;
+
         height: 54px;
     }
+
 
     .header-user {
         width: 37px;
+
         height: 37px;
     }
 
+
     .mobile-menu-button {
         width: 38px;
+
         height: 38px;
     }
 
+
     .mobile-menu {
         top: 64px;
+
         left: 10px;
         right: 10px;
     }
-}
 
-@media (max-width: 360px) {
-    .header-content {
-        width: calc(100% - 16px);
-        gap: 6px;
-    }
-
-    .logo {
-        width: 132px;
-        height: 50px;
-    }
-
-    .logo-image {
-        width: 132px;
-        height: 50px;
-    }
-
-    .header-user {
-        width: 35px;
-        height: 35px;
-    }
-
-    .mobile-menu-button {
-        width: 36px;
-        height: 36px;
-    }
 }

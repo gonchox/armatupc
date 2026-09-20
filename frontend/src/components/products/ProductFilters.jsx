@@ -25,23 +25,27 @@ function ProductFilters({
 
     onClearFilters,
 
+    // NUEVO
+    totalElements = 0,
+    categoryCounts = {},
+    brandCounts = {},
+
     maxPriceLimit = 2050
 }) {
 
-    // =========================================================
-    // VALORES ACTUALES
-    // =========================================================
+    /* =========================================================
+       VALORES ACTUALES
+    ========================================================= */
 
-    const currentMinPrice =
-        minPrice ?? 0;
+    const currentMinPrice = minPrice ?? 0;
 
     const currentMaxPrice =
         maxPrice ?? maxPriceLimit;
 
 
-    // =========================================================
-    // VALORES TEMPORALES DEL SLIDER
-    // =========================================================
+    /* =========================================================
+       VALORES TEMPORALES DEL SLIDER
+    ========================================================= */
 
     const [tempMinPrice, setTempMinPrice] =
         useState(currentMinPrice);
@@ -50,38 +54,31 @@ function ProductFilters({
         useState(currentMaxPrice);
 
 
-    // =========================================================
-    // REFERENCIA DEL SLIDER
-    // =========================================================
+    /* =========================================================
+       REFERENCIA DEL SLIDER
+    ========================================================= */
 
-    const sliderRef =
-        useRef(null);
-
-
-    // =========================================================
-    // THUMB ACTUALMENTE ARRASTRADO
-    // =========================================================
-
-    const draggingThumb =
-        useRef(null);
+    const sliderRef = useRef(null);
 
 
-    // =========================================================
-    // SINCRONIZAR SLIDER
-    // =========================================================
+    /* =========================================================
+       THUMB ACTUALMENTE ARRASTRADO
+    ========================================================= */
+
+    const draggingThumb = useRef(null);
+
+
+    /* =========================================================
+       SINCRONIZAR SLIDER
+    ========================================================= */
 
     useEffect(() => {
 
         if (!draggingThumb.current) {
 
-            setTempMinPrice(
-                currentMinPrice
-            );
+            setTempMinPrice(currentMinPrice);
 
-            setTempMaxPrice(
-                currentMaxPrice
-            );
-
+            setTempMaxPrice(currentMaxPrice);
         }
 
     }, [
@@ -90,9 +87,9 @@ function ProductFilters({
     ]);
 
 
-    // =========================================================
-    // FILTROS ACTIVOS
-    // =========================================================
+    /* =========================================================
+       FILTROS ACTIVOS
+    ========================================================= */
 
     const hasFilters =
         selectedCategory !== null ||
@@ -104,9 +101,83 @@ function ProductFilters({
         direction !== "asc";
 
 
-    // =========================================================
-    // OBTENER PRECIO DESDE POSICIÓN
-    // =========================================================
+    /* =========================================================
+       OBTENER CONTEO DE CATEGORÍA
+    ========================================================= */
+
+    const getCategoryCount = (category) => {
+
+        if (
+            category.count !== undefined &&
+            category.count !== null
+        ) {
+            return category.count;
+        }
+
+        if (
+            category.productCount !== undefined &&
+            category.productCount !== null
+        ) {
+            return category.productCount;
+        }
+
+        if (
+            category.total !== undefined &&
+            category.total !== null
+        ) {
+            return category.total;
+        }
+
+        if (
+            categoryCounts[category.id] !== undefined
+        ) {
+            return categoryCounts[category.id];
+        }
+
+        return null;
+    };
+
+
+    /* =========================================================
+       OBTENER CONTEO DE MARCA
+    ========================================================= */
+
+    const getBrandCount = (brand) => {
+
+        if (
+            brand.count !== undefined &&
+            brand.count !== null
+        ) {
+            return brand.count;
+        }
+
+        if (
+            brand.productCount !== undefined &&
+            brand.productCount !== null
+        ) {
+            return brand.productCount;
+        }
+
+        if (
+            brand.total !== undefined &&
+            brand.total !== null
+        ) {
+            return brand.total;
+        }
+
+        if (
+            brandCounts[brand.id] !== undefined
+        ) {
+            return brandCounts[brand.id];
+        }
+
+        return null;
+    };
+
+
+    /* =========================================================
+       OBTENER PRECIO DESDE POSICIÓN
+    ========================================================= */
 
     const getPriceFromPosition = (clientX) => {
 
@@ -143,9 +214,9 @@ function ProductFilters({
     };
 
 
-    // =========================================================
-    // APLICAR PRECIO
-    // =========================================================
+    /* =========================================================
+       APLICAR PRECIO
+    ========================================================= */
 
     const applyPriceFilter = () => {
 
@@ -160,9 +231,7 @@ function ProductFilters({
                 onMinPriceChange(
                     tempMinPrice
                 );
-
             }
-
         }
 
 
@@ -177,19 +246,16 @@ function ProductFilters({
                 onMaxPriceChange(
                     tempMaxPrice
                 );
-
             }
-
         }
 
-        draggingThumb.current =
-            null;
+        draggingThumb.current = null;
     };
 
 
-    // =========================================================
-    // POINTER MOVE GLOBAL
-    // =========================================================
+    /* =========================================================
+       POINTER MOVE GLOBAL
+    ========================================================= */
 
     useEffect(() => {
 
@@ -207,9 +273,9 @@ function ProductFilters({
                 );
 
 
-            // =====================================================
-            // MÍNIMO
-            // =====================================================
+            /* =====================================================
+               MÍNIMO
+            ===================================================== */
 
             if (
                 draggingThumb.current === "min"
@@ -227,13 +293,12 @@ function ProductFilters({
                 setTempMinPrice(
                     newValue
                 );
-
             }
 
 
-            // =====================================================
-            // MÁXIMO
-            // =====================================================
+            /* =====================================================
+               MÁXIMO
+            ===================================================== */
 
             if (
                 draggingThumb.current === "max"
@@ -251,9 +316,7 @@ function ProductFilters({
                 setTempMaxPrice(
                     newValue
                 );
-
             }
-
         };
 
 
@@ -264,9 +327,7 @@ function ProductFilters({
             ) {
 
                 applyPriceFilter();
-
             }
-
         };
 
 
@@ -292,7 +353,6 @@ function ProductFilters({
                 "pointerup",
                 handlePointerUp
             );
-
         };
 
     }, [
@@ -304,47 +364,43 @@ function ProductFilters({
     ]);
 
 
-    // =========================================================
-    // INICIAR DRAG MÍNIMO
-    // =========================================================
+    /* =========================================================
+       INICIAR DRAG MÍNIMO
+    ========================================================= */
 
     const handleMinPointerDown = (event) => {
 
         event.preventDefault();
         event.stopPropagation();
 
-        draggingThumb.current =
-            "min";
+        draggingThumb.current = "min";
 
         setTempMinPrice(
             currentMinPrice
         );
-
     };
 
 
-    // =========================================================
-    // INICIAR DRAG MÁXIMO
-    // =========================================================
+    /* =========================================================
+       INICIAR DRAG MÁXIMO
+    ========================================================= */
 
     const handleMaxPointerDown = (event) => {
 
         event.preventDefault();
         event.stopPropagation();
 
-        draggingThumb.current =
-            "max";
+        draggingThumb.current = "max";
 
         setTempMaxPrice(
             currentMaxPrice
         );
-
     };
 
 
-    // =========================================================
-    // CLICK SOBRE SLIDER
-    // =========================================================
+    /* =========================================================
+       CLICK SOBRE SLIDER
+    ========================================================= */
 
     const handleSliderPointerDown = (event) => {
 
@@ -376,9 +432,9 @@ function ProductFilters({
             );
 
 
-        // =====================================================
-        // MOVER MÍNIMO
-        // =====================================================
+        /* =====================================================
+           MOVER MÍNIMO
+        ===================================================== */
 
         if (
             distanceToMin <=
@@ -401,13 +457,12 @@ function ProductFilters({
             onMinPriceChange(
                 newValue
             );
-
         }
 
 
-        // =====================================================
-        // MOVER MÁXIMO
-        // =====================================================
+        /* =====================================================
+           MOVER MÁXIMO
+        ===================================================== */
 
         else {
 
@@ -427,15 +482,13 @@ function ProductFilters({
             onMaxPriceChange(
                 newValue
             );
-
         }
-
     };
 
 
-    // =========================================================
-    // PORCENTAJES
-    // =========================================================
+    /* =========================================================
+       PORCENTAJES
+    ========================================================= */
 
     const minPercentage =
         (
@@ -450,14 +503,13 @@ function ProductFilters({
         ) * 100;
 
 
-    // =========================================================
-    // RENDER
-    // =========================================================
+    /* =========================================================
+       RENDER
+    ========================================================= */
 
     return (
 
         <aside className="products-sidebar">
-
 
             {/* =================================================
                 HEADER
@@ -468,6 +520,7 @@ function ProductFilters({
                 <div className="filters-title">
 
                     <span className="filters-icon">
+
                         <svg
                             viewBox="0 0 24 24"
                             aria-hidden="true"
@@ -476,6 +529,7 @@ function ProductFilters({
                                 d="M4 5h16M7 12h10M10 19h4"
                             />
                         </svg>
+
                     </span>
 
                     <span>
@@ -545,50 +599,58 @@ function ProductFilters({
                             Todas
                         </span>
 
+                        {totalElements > 0 && (
+                            <span className="filter-option-count">
+                                {totalElements}
+                            </span>
+                        )}
+
                     </label>
 
 
                     {/* CATEGORÍAS */}
 
-                    {categories.map(category => (
+                    {categories.map(category => {
 
-                        <label
-                            className="filter-option"
-                            key={category.id}
-                        >
+                        const count =
+                            getCategoryCount(category);
 
-                            <input
-                                type="radio"
-                                name="category"
-                                checked={
-                                    selectedCategory ===
-                                    category.id
-                                }
-                                onChange={() =>
-                                    onCategoryChange(
+                        return (
+
+                            <label
+                                className="filter-option"
+                                key={category.id}
+                            >
+
+                                <input
+                                    type="radio"
+                                    name="category"
+                                    checked={
+                                        selectedCategory ===
                                         category.id
-                                    )
-                                }
-                            />
+                                    }
+                                    onChange={() =>
+                                        onCategoryChange(
+                                            category.id
+                                        )
+                                    }
+                                />
 
-                            <span className="custom-checkbox"></span>
+                                <span className="custom-checkbox"></span>
 
-                            <span className="filter-option-name">
-                                {category.name}
-                            </span>
+                                <span className="filter-option-name">
+                                    {category.name}
+                                </span>
 
-                            {category.count !== undefined &&
-                                category.count !== null && (
-
+                                {count !== null && (
                                     <span className="filter-option-count">
-                                        {category.count}
+                                        {count}
                                     </span>
-
                                 )}
 
-                        </label>
-
-                    ))}
+                            </label>
+                        );
+                    })}
 
                 </div>
 
@@ -640,50 +702,58 @@ function ProductFilters({
                             Todas
                         </span>
 
+                        {totalElements > 0 && (
+                            <span className="filter-option-count">
+                                {totalElements}
+                            </span>
+                        )}
+
                     </label>
 
 
                     {/* MARCAS */}
 
-                    {brands.map(brand => (
+                    {brands.map(brand => {
 
-                        <label
-                            className="filter-option"
-                            key={brand.id}
-                        >
+                        const count =
+                            getBrandCount(brand);
 
-                            <input
-                                type="radio"
-                                name="brand"
-                                checked={
-                                    selectedBrand ===
-                                    brand.id
-                                }
-                                onChange={() =>
-                                    onBrandChange(
+                        return (
+
+                            <label
+                                className="filter-option"
+                                key={brand.id}
+                            >
+
+                                <input
+                                    type="radio"
+                                    name="brand"
+                                    checked={
+                                        selectedBrand ===
                                         brand.id
-                                    )
-                                }
-                            />
+                                    }
+                                    onChange={() =>
+                                        onBrandChange(
+                                            brand.id
+                                        )
+                                    }
+                                />
 
-                            <span className="custom-checkbox"></span>
+                                <span className="custom-checkbox"></span>
 
-                            <span className="filter-option-name">
-                                {brand.name}
-                            </span>
+                                <span className="filter-option-name">
+                                    {brand.name}
+                                </span>
 
-                            {brand.count !== undefined &&
-                                brand.count !== null && (
-
+                                {count !== null && (
                                     <span className="filter-option-count">
-                                        {brand.count}
+                                        {count}
                                     </span>
-
                                 )}
 
-                        </label>
-
-                    ))}
+                            </label>
+                        );
+                    })}
 
                 </div>
 
@@ -714,9 +784,6 @@ function ProductFilters({
 
                 <div className="price-range">
 
-
-                    {/* VALORES */}
-
                     <div className="price-range-values">
 
                         <span>
@@ -730,8 +797,6 @@ function ProductFilters({
                     </div>
 
 
-                    {/* SLIDER */}
-
                     <div
                         ref={sliderRef}
                         className="range-slider"
@@ -740,9 +805,7 @@ function ProductFilters({
                         }
                     >
 
-                        <div
-                            className="range-track"
-                        />
+                        <div className="range-track" />
 
                         <div
                             className="range-progress"
@@ -784,8 +847,6 @@ function ProductFilters({
 
                     </div>
 
-
-                    {/* LÍMITES */}
 
                     <div className="price-range-labels">
 

@@ -5,6 +5,7 @@ import {
     formatSpecification
 } from "../../utils/productSelector/productSelectorHelpers";
 
+import "../../styles/productSelector/ProductSelectorRow.css";
 
 // =========================================================
 // PRODUCT SELECTOR ROW

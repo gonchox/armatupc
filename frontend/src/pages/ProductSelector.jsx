@@ -752,6 +752,9 @@ function ProductSelector() {
                         componentName={
                             componentName
                         }
+                        productsCount={
+                            products.length
+                        }
                     />
 
 

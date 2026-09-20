@@ -1,0 +1,288 @@
+.selector-product-image-button {
+
+    border: none;
+
+    background: transparent;
+
+    padding: 0;
+
+    margin: 0;
+
+    cursor: pointer;
+
+}
+
+
+.selector-product-image-button:hover .selector-table-image {
+
+    transform: scale(1.04);
+
+}
+
+
+.selector-table-image {
+
+    width: 92px;
+
+    height: 82px;
+
+    padding: 7px;
+
+    border-radius: 13px;
+
+    background:
+        radial-gradient(circle at center,
+            rgba(59, 130, 246, 0.08),
+            #f8fafc 70%);
+
+    border:
+        1px solid rgba(147, 197, 253, 0.18);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+    transition: transform 0.2s ease;
+}
+
+
+.selector-table-image img {
+
+    transition:
+        transform 0.3s ease,
+        filter 0.3s ease;
+}
+
+
+.selector-table-row:hover .selector-table-image img {
+
+    transform:
+        scale(1.08);
+
+    filter:
+        drop-shadow(0 8px 12px rgba(15, 23, 42, 0.12));
+}
+
+.selector-product-name {
+
+    width: 200px;
+
+    min-width: 190px;
+
+    max-width: 210px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+    white-space: normal;
+}
+
+
+.selector-product-name strong {
+
+    display: block;
+
+    max-width: 250px;
+
+    color: #0f172a;
+
+    font-size: 14px;
+
+    font-weight: 850;
+
+    line-height: 1.35;
+}
+
+
+.selector-product-name span {
+
+    color: #2563eb;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.8px;
+}
+
+
+.selector-product-name small {
+
+    color: #94a3b8;
+
+    font-size: 10px;
+
+    line-height: 1.3;
+}
+
+.selector-product-name-button {
+
+    border: none;
+
+    background: transparent;
+
+    padding: 0;
+
+    margin: 0;
+
+    text-align: left;
+
+    cursor: pointer;
+
+}
+
+
+.selector-product-name-button strong {
+
+    transition: color 0.2s ease;
+}
+
+
+.selector-product-name-button:hover strong {
+
+    color: #2563eb;
+}
+
+.selector-table-price {
+
+    min-width: 120px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    white-space: nowrap;
+}
+
+
+.selector-table-price strong {
+
+    color: #2563eb;
+
+    font-size: 16px;
+
+    font-weight: 900;
+
+    text-shadow:
+        0 0 12px rgba(37, 99, 235, 0.08);
+}
+
+.selector-table th.price-column,
+.selector-table td.price-column {
+
+    text-align: center;
+
+    vertical-align: middle;
+}
+
+
+.selector-table td.price-column .selector-table-price {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    width: 100%;
+}
+
+
+.selector-table td.price-column .selector-table-price strong {
+
+    display: block;
+
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+
+.selector-table td.price-column .selector-table-price span {
+
+    display: block;
+
+    margin-top: 4px;
+
+    text-align: center;
+
+    white-space: nowrap;
+
+    color: #64748b;
+
+    font-size: 10px;
+
+    font-weight: 500;
+}
+
+.selector-add-button {
+
+    position: relative;
+
+    min-width: 88px;
+
+    padding:
+        10px 14px;
+
+    border:
+        1px solid rgba(37, 99, 235, 0.30);
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(145deg,
+            #3b82f6,
+            #1d4ed8);
+
+    color: #ffffff;
+
+    font-size: 11px;
+
+    font-weight: 850;
+
+    letter-spacing: 0.3px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 5px 14px rgba(37, 99, 235, 0.18);
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        filter 0.18s ease;
+}
+
+
+.selector-add-button:hover {
+
+    transform:
+        translateY(-2px);
+
+    filter:
+        brightness(1.08);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 9px 22px rgba(37, 99, 235, 0.28),
+        0 0 15px rgba(59, 130, 246, 0.12);
+}
+
+
+.selector-add-button:active {
+
+    transform:
+        translateY(1px);
+
+    box-shadow:
+        inset 0 3px 6px rgba(0, 0, 0, 0.20);
+}

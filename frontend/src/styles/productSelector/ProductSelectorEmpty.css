@@ -1,0 +1,56 @@
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.selector-empty {
+
+    min-height: 300px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 14px;
+
+    text-align: center;
+
+}
+
+
+.selector-empty>div {
+
+    font-size: 36px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.selector-empty h2 {
+
+    margin: 0;
+
+    color: #111827;
+
+    font-size: 21px;
+
+}
+
+
+.selector-empty p {
+
+    margin: 8px 0 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+
+}

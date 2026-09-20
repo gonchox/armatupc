@@ -1,0 +1,226 @@
+/* =========================================================
+   TABLE WRAPPER
+========================================================= */
+
+.selector-table-wrapper {
+
+    width: 100%;
+
+    background: #ffffff;
+
+    border: 1px solid #dfe5ee;
+
+    border-radius: 14px;
+
+    overflow-x: auto;
+
+    overflow-y: hidden;
+
+    box-shadow:
+        0 4px 15px rgba(15, 23, 42, 0.03);
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.selector-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    table-layout: auto;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.selector-table thead {
+
+    background: #f8fafc;
+}
+
+
+.selector-table th {
+
+    height: 48px;
+
+    padding: 0 12px;
+
+    border-bottom: 1px solid #dfe5ee;
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+
+.selector-table th:first-child {
+
+    padding-left: 18px;
+}
+
+
+.selector-table th:last-child {
+
+    padding-right: 18px;
+}
+
+
+/* =========================================================
+   SORTABLE HEADER
+========================================================= */
+
+.selector-table th.sortable {
+
+    cursor: pointer;
+
+    user-select: none;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease;
+}
+
+
+.selector-table th.sortable:hover {
+
+    background: #eff6ff;
+
+    color: #2563eb;
+}
+
+
+.selector-table th.sortable span {
+
+    margin-left: 5px;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+
+.selector-table th.sortable:hover span {
+
+    color: #2563eb;
+}
+
+
+/* =========================================================
+   IMAGE COLUMN
+========================================================= */
+
+.product-image-column {
+
+    width: 100px;
+
+    min-width: 100px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .selector-table {
+
+        min-width: 1050px;
+    }
+
+}
+
+
+/* =========================================================
+   COLUMNA PRECIO
+========================================================= */
+
+.selector-table th.price-column,
+.selector-table td.price-column {
+
+    text-align: center;
+
+    vertical-align: middle;
+}
+
+
+/* =========================================================
+   TABLE WRAPPER — HARDWARE MODULE
+========================================================= */
+
+.selector-table-wrapper {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border:
+        1px solid rgba(148, 163, 184, 0.24);
+
+    border-radius: 20px;
+
+    background:
+        rgba(255, 255, 255, 0.82);
+
+    box-shadow:
+        0 20px 50px rgba(15, 23, 42, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+    backdrop-filter: blur(12px);
+}
+
+
+/* =========================================================
+   TABLE HEADER
+========================================================= */
+
+.selector-table thead {
+
+    background:
+        linear-gradient(180deg,
+            #f8fbff,
+            #eef5ff) !important;
+}
+
+
+.selector-table th {
+
+    height: 54px;
+
+    color: #64748b;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    border-bottom:
+        1px solid #dbeafe;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .selector-table-wrapper {
+
+        border-radius: 16px;
+    }
+
+}

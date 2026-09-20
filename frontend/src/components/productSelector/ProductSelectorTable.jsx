@@ -1,6 +1,8 @@
 import ProductSelectorRow
     from "./ProductSelectorRow";
 
+import "../../styles/productSelector/ProductSelectorTable.css";
+
 
 // =========================================================
 // PRODUCT SELECTOR TABLE

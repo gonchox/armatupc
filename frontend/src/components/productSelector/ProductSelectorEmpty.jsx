@@ -1,3 +1,5 @@
+import "../../styles/productSelector/ProductSelectorEmpty.css";
+
 // =========================================================
 // PRODUCT SELECTOR EMPTY
 // =========================================================

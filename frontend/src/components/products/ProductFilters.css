@@ -627,6 +627,34 @@
         rgba(37, 99, 235, 0.18);
 }
 
+/* =========================================================
+   FILTER OPTION COUNT
+========================================================= */
+
+.filter-option-count {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 22px;
+    height: 20px;
+
+    margin-left: auto;
+    padding: 0 6px;
+
+    border-radius: 7px;
+
+    background: rgba(37, 99, 235, 0.08);
+
+    color: #2563eb;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    line-height: 1;
+}
+
 
 /* =========================================================
    RESPONSIVE

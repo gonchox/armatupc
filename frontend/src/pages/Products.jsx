@@ -1,5 +1,6 @@
 import {
     useEffect,
+    useRef,
     useState
 } from "react";
 
@@ -159,6 +160,36 @@ function Products() {
 
 
     /* =====================================================
+       CONTEOS DE FILTROS
+    ===================================================== */
+
+    const [
+        filterTotalElements,
+        setFilterTotalElements
+    ] = useState(0);
+
+    const [
+        categoryCounts,
+        setCategoryCounts
+    ] = useState({});
+
+    const [
+        brandCounts,
+        setBrandCounts
+    ] = useState({});
+
+
+    /*
+     * IMPORTANTE:
+     *
+     * Evita volver a cargar los conteos cada vez
+     * que categories / brands cambien.
+     */
+    const filterCountsLoaded =
+        useRef(false);
+
+
+    /* =====================================================
        ORDENAMIENTO
     ===================================================== */
 
@@ -219,6 +250,7 @@ function Products() {
 
             };
 
+
         loadCategories();
 
     }, []);
@@ -256,6 +288,7 @@ function Products() {
                 }
 
             };
+
 
         loadBrands();
 
@@ -487,6 +520,375 @@ function Products() {
         available,
         sort,
         direction
+    ]);
+
+
+    /* =====================================================
+       CARGAR CONTEOS DE CATEGORÍAS Y MARCAS
+       
+       IMPORTANTE:
+       Esto se ejecuta DESPUÉS de la carga inicial
+       de productos para no competir con ella.
+    ===================================================== */
+
+    useEffect(() => {
+
+        /*
+         * Mientras los productos estén cargando,
+         * no hacemos las consultas de conteos.
+         */
+        if (loading) {
+            return;
+        }
+
+
+        /*
+         * Necesitamos tener categorías y marcas.
+         */
+        if (
+            categories.length === 0 ||
+            brands.length === 0
+        ) {
+            return;
+        }
+
+
+        /*
+         * Evitar volver a ejecutar todo el proceso.
+         */
+        if (filterCountsLoaded.current) {
+            return;
+        }
+
+
+        /*
+         * Marcamos inmediatamente como cargado
+         * antes de iniciar las consultas.
+         */
+        filterCountsLoaded.current = true;
+
+
+        const loadFilterCounts =
+            async () => {
+
+                console.log(
+                    "================================="
+                );
+
+                console.log(
+                    "CARGANDO CONTEOS DE FILTROS"
+                );
+
+                console.log(
+                    "================================="
+                );
+
+
+                try {
+
+                    /* =============================================
+                       TOTAL GENERAL
+                    ============================================= */
+
+                    const totalPromise =
+                        getProducts({
+
+                            query: "",
+
+                            category: null,
+
+                            brand: null,
+
+                            minPrice: null,
+
+                            maxPrice: null,
+
+                            available: false,
+
+                            page: 0,
+
+                            size: 1,
+
+                            sort: "name",
+
+                            direction: "asc"
+
+                        });
+
+
+                    /* =============================================
+                       CONTEOS DE CATEGORÍAS
+                       
+                       Todas las categorías se consultan
+                       EN PARALELO.
+                    ============================================= */
+
+                    const categoryPromises =
+                        categories.map(
+                            async (category) => {
+
+                                try {
+
+                                    const response =
+                                        await getProducts({
+
+                                            query: "",
+
+                                            category:
+                                                category.id,
+
+                                            brand: null,
+
+                                            minPrice: null,
+
+                                            maxPrice: null,
+
+                                            available: false,
+
+                                            page: 0,
+
+                                            size: 1,
+
+                                            sort: "name",
+
+                                            direction: "asc"
+
+                                        });
+
+
+                                    return {
+
+                                        id:
+                                            category.id,
+
+                                        count:
+                                            response?.totalElements || 0
+
+                                    };
+
+                                } catch (categoryError) {
+
+                                    console.error(
+                                        `Error contando categoría ${category.name}:`,
+                                        categoryError
+                                    );
+
+                                    return {
+
+                                        id:
+                                            category.id,
+
+                                        count: 0
+
+                                    };
+
+                                }
+
+                            }
+                        );
+
+
+                    /* =============================================
+                       CONTEOS DE MARCAS
+                       
+                       Todas las marcas se consultan
+                       EN PARALELO.
+                    ============================================= */
+
+                    const brandPromises =
+                        brands.map(
+                            async (brand) => {
+
+                                try {
+
+                                    const response =
+                                        await getProducts({
+
+                                            query: "",
+
+                                            category: null,
+
+                                            brand:
+                                                brand.id,
+
+                                            minPrice: null,
+
+                                            maxPrice: null,
+
+                                            available: false,
+
+                                            page: 0,
+
+                                            size: 1,
+
+                                            sort: "name",
+
+                                            direction: "asc"
+
+                                        });
+
+
+                                    return {
+
+                                        id:
+                                            brand.id,
+
+                                        count:
+                                            response?.totalElements || 0
+
+                                    };
+
+                                } catch (brandError) {
+
+                                    console.error(
+                                        `Error contando marca ${brand.name}:`,
+                                        brandError
+                                    );
+
+                                    return {
+
+                                        id:
+                                            brand.id,
+
+                                        count: 0
+
+                                    };
+
+                                }
+
+                            }
+                        );
+
+
+                    /* =============================================
+                       ESPERAR TODAS LAS CONSULTAS
+                       
+                       Las categorías y marcas ya se están
+                       ejecutando simultáneamente.
+                    ============================================= */
+
+                    const [
+                        totalResponse,
+                        categoryResults,
+                        brandResults
+                    ] = await Promise.all([
+
+                        totalPromise,
+
+                        Promise.all(
+                            categoryPromises
+                        ),
+
+                        Promise.all(
+                            brandPromises
+                        )
+
+                    ]);
+
+
+                    /* =============================================
+                       TOTAL PRODUCTOS
+                    ============================================= */
+
+                    const total =
+                        totalResponse?.totalElements || 0;
+
+
+                    setFilterTotalElements(
+                        total
+                    );
+
+
+                    console.log(
+                        "TOTAL PRODUCTOS:",
+                        total
+                    );
+
+
+                    /* =============================================
+                       CREAR MAPA DE CATEGORÍAS
+                    ============================================= */
+
+                    const newCategoryCounts = {};
+
+
+                    categoryResults.forEach(
+                        ({ id, count }) => {
+
+                            newCategoryCounts[id] =
+                                count;
+
+                        }
+                    );
+
+
+                    /* =============================================
+                       CREAR MAPA DE MARCAS
+                    ============================================= */
+
+                    const newBrandCounts = {};
+
+
+                    brandResults.forEach(
+                        ({ id, count }) => {
+
+                            newBrandCounts[id] =
+                                count;
+
+                        }
+                    );
+
+
+                    /* =============================================
+                       ACTUALIZAR ESTADOS
+                    ============================================= */
+
+                    setCategoryCounts(
+                        newCategoryCounts
+                    );
+
+                    setBrandCounts(
+                        newBrandCounts
+                    );
+
+
+                    /* =============================================
+                       DEBUG
+                    ============================================= */
+
+                    console.log(
+                        "CONTEOS CATEGORÍAS:",
+                        newCategoryCounts
+                    );
+
+                    console.log(
+                        "CONTEOS MARCAS:",
+                        newBrandCounts
+                    );
+
+                    console.log(
+                        "================================="
+                    );
+
+
+                } catch (err) {
+
+                    console.error(
+                        "Error obteniendo conteos:",
+                        err
+                    );
+
+                }
+
+            };
+
+
+        loadFilterCounts();
+
+    }, [
+        loading,
+        categories,
+        brands
     ]);
 
 
@@ -887,6 +1289,11 @@ function Products() {
                                     brands
                                 }
 
+
+                                /* =====================================
+                                   SELECCIONES
+                                ===================================== */
+
                                 selectedCategory={
                                     selectedCategory
                                 }
@@ -895,6 +1302,7 @@ function Products() {
                                     handleCategoryChange
                                 }
 
+
                                 selectedBrand={
                                     selectedBrand
                                 }
@@ -902,6 +1310,11 @@ function Products() {
                                 onBrandChange={
                                     handleBrandChange
                                 }
+
+
+                                /* =====================================
+                                   PRECIOS
+                                ===================================== */
 
                                 minPrice={
                                     minPrice
@@ -919,6 +1332,11 @@ function Products() {
                                     handleMaxPriceChange
                                 }
 
+
+                                /* =====================================
+                                   DISPONIBILIDAD
+                                ===================================== */
+
                                 available={
                                     available
                                 }
@@ -927,8 +1345,30 @@ function Products() {
                                     handleAvailableChange
                                 }
 
+
+                                /* =====================================
+                                   LIMPIAR
+                                ===================================== */
+
                                 onClearFilters={
                                     handleClearFilters
+                                }
+
+
+                                /* =====================================
+                                   CONTEOS
+                                ===================================== */
+
+                                totalElements={
+                                    filterTotalElements
+                                }
+
+                                categoryCounts={
+                                    categoryCounts
+                                }
+
+                                brandCounts={
+                                    brandCounts
                                 }
 
                             />
@@ -939,12 +1379,6 @@ function Products() {
 
                         {/* =====================================
                             RESULTADOS TOOLBAR
-
-                            IMPORTANTE:
-                            Este bloque está DENTRO del área
-                            de resultados de ProductsLayout.
-                            Por eso el contador queda encima
-                            de las cards y no encima del filtro.
                         ===================================== */}
 
                         <div className="products-results-toolbar">
