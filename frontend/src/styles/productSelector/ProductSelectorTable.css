@@ -4,20 +4,26 @@
 
 .selector-table-wrapper {
 
+    position: relative;
+
     width: 100%;
 
-    background: #ffffff;
-
-    border: 1px solid #dfe5ee;
-
-    border-radius: 14px;
-
     overflow-x: auto;
-
     overflow-y: hidden;
 
+    border:
+        1px solid rgba(148, 163, 184, 0.24);
+
+    border-radius: 20px;
+
+    background:
+        rgba(255, 255, 255, 0.90);
+
     box-shadow:
-        0 4px 15px rgba(15, 23, 42, 0.03);
+        0 18px 45px rgba(15, 23, 42, 0.055),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+    backdrop-filter: blur(12px);
 }
 
 
@@ -29,11 +35,15 @@
 
     width: 100%;
 
-    border-collapse: collapse;
+    border-collapse: separate;
+
+    border-spacing: 0;
 
     table-layout: auto;
 
-    font-size: 13px;
+    font-size: 12px;
+
+    color: #334155;
 }
 
 
@@ -43,7 +53,10 @@
 
 .selector-table thead {
 
-    background: #f8fafc;
+    background:
+        linear-gradient(180deg,
+            #f8fbff,
+            #eef5ff);
 }
 
 
@@ -51,31 +64,58 @@
 
     height: 48px;
 
-    padding: 0 12px;
+    padding:
+        0 11px;
 
-    border-bottom: 1px solid #dfe5ee;
+    border-bottom:
+        1px solid #dbeafe;
 
     color: #64748b;
 
-    font-size: 11px;
+    font-size: 10px;
 
     font-weight: 800;
+
+    letter-spacing:
+        0.55px;
 
     text-align: center;
 
     white-space: nowrap;
+
+    vertical-align: middle;
 }
 
 
-.selector-table th:first-child {
+/* =========================================================
+   CPU HEADER
+========================================================= */
+
+.selector-table th.cpu-column {
+
+    width: 250px;
+
+    min-width: 250px;
 
     padding-left: 18px;
+
+    text-align: left;
 }
 
 
-.selector-table th:last-child {
+.table-header-label {
 
-    padding-right: 18px;
+    display: inline-block;
+}
+
+
+.table-sort-indicator {
+
+    margin-left: 4px;
+
+    color: #94a3b8;
+
+    font-size: 10px;
 }
 
 
@@ -97,56 +137,161 @@
 
 .selector-table th.sortable:hover {
 
-    background: #eff6ff;
+    background:
+        rgba(219, 234, 254, 0.65);
 
     color: #2563eb;
 }
 
 
-.selector-table th.sortable span {
-
-    margin-left: 5px;
-
-    color: #94a3b8;
-
-    font-size: 11px;
-}
-
-
-.selector-table th.sortable:hover span {
+.selector-table th.sortable:hover .table-sort-indicator {
 
     color: #2563eb;
 }
 
 
 /* =========================================================
-   IMAGE COLUMN
+   FIRST / LAST HEADER
 ========================================================= */
 
-.product-image-column {
+.selector-table th:first-child {
+
+    border-top-left-radius: 20px;
+}
+
+
+.selector-table th:last-child {
+
+    border-top-right-radius: 20px;
+
+    padding-right: 18px;
+}
+
+
+/* =========================================================
+   PRICE HEADER
+========================================================= */
+
+.selector-table th.price-column {
+
+    min-width: 125px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   ACTION HEADER
+========================================================= */
+
+.selector-table th.action-column {
+
+    width: 125px;
+
+    min-width: 125px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   ROWS
+========================================================= */
+
+.selector-table tbody tr {
+
+    background: #ffffff;
+
+    transition:
+        background 0.18s ease;
+}
+
+
+.selector-table tbody tr:hover {
+
+    background:
+        #fbfdff;
+}
+
+
+/* =========================================================
+   CELLS
+========================================================= */
+
+.selector-table td {
+
+    height: 76px;
+
+    padding:
+        7px 11px;
+
+    border-bottom:
+        1px solid #e8eef6;
+
+    vertical-align: middle;
+
+    color: #475569;
+
+    font-size: 11px;
+
+    white-space: nowrap;
+}
+
+
+.selector-table tbody tr:last-child td {
+
+    border-bottom: none;
+}
+
+
+/* =========================================================
+   CPU IMAGE AREA
+========================================================= */
+
+.selector-table td:first-child {
 
     width: 100px;
 
     min-width: 100px;
+
+    padding-left: 14px;
+
+    padding-right: 5px;
+
+    text-align: center;
 }
 
 
 /* =========================================================
-   RESPONSIVE
+   CPU NAME AREA
 ========================================================= */
 
-@media (max-width: 1100px) {
+.selector-table td:nth-child(2) {
 
-    .selector-table {
+    width: 150px;
 
-        min-width: 1050px;
-    }
+    min-width: 150px;
 
+    padding-left: 5px;
+
+    padding-right: 12px;
 }
 
 
 /* =========================================================
-   COLUMNA PRECIO
+   SPECIFICATION COLUMNS
+========================================================= */
+
+.selector-table td:not(:first-child):not(:nth-child(2)):not(.price-column) {
+
+    text-align: center;
+
+    color: #475569;
+}
+
+
+/* =========================================================
+   PRICE COLUMN
 ========================================================= */
 
 .selector-table th.price-column,
@@ -158,63 +303,43 @@
 }
 
 
-/* =========================================================
-   TABLE WRAPPER — HARDWARE MODULE
-========================================================= */
+.selector-table td.price-column {
 
-.selector-table-wrapper {
-
-    position: relative;
-
-    overflow: hidden;
-
-    border:
-        1px solid rgba(148, 163, 184, 0.24);
-
-    border-radius: 20px;
-
-    background:
-        rgba(255, 255, 255, 0.82);
-
-    box-shadow:
-        0 20px 50px rgba(15, 23, 42, 0.07),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
-
-    backdrop-filter: blur(12px);
+    min-width: 125px;
 }
 
 
 /* =========================================================
-   TABLE HEADER
+   ACTION COLUMN
 ========================================================= */
 
-.selector-table thead {
+.selector-table td:last-child {
 
-    background:
-        linear-gradient(180deg,
-            #f8fbff,
-            #eef5ff) !important;
-}
+    width: 125px;
 
+    min-width: 125px;
 
-.selector-table th {
+    padding-right: 18px;
 
-    height: 54px;
+    text-align: center;
 
-    color: #64748b;
-
-    font-size: 10px;
-
-    letter-spacing: 1px;
-
-    border-bottom:
-        1px solid #dbeafe;
+    vertical-align: middle;
 }
 
 
 /* =========================================================
    RESPONSIVE
 ========================================================= */
+
+@media (max-width: 1200px) {
+
+    .selector-table {
+
+        min-width: 1120px;
+    }
+
+}
+
 
 @media (max-width: 700px) {
 

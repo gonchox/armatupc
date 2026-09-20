@@ -37,44 +37,25 @@ function ProductSelectorTable({
                     <tr>
 
                         {/* =====================================
-                            IMAGEN
+                            CPU — IMAGEN + NOMBRE
                         ===================================== */}
 
                         <th
-                            className="product-image-column"
-                        >
-
-                            Imagen
-
-                        </th>
-
-
-                        {/* =====================================
-                            NOMBRE
-                        ===================================== */}
-
-                        <th
-
-                            className="sortable"
-
+                            className="cpu-column sortable"
+                            colSpan={2}
                             onClick={() =>
-                                onSort(
-                                    "name"
-                                )
+                                onSort("name")
                             }
-
                         >
 
-                            Nombre
+                            <span className="table-header-label">
+                                CPU
+                            </span>
 
-                            <span>
-
+                            <span className="table-sort-indicator">
                                 {
-                                    getSortIndicator(
-                                        "name"
-                                    )
+                                    getSortIndicator("name")
                                 }
-
                             </span>
 
                         </th>
@@ -88,7 +69,6 @@ function ProductSelectorTable({
                             (column) => (
 
                                 <th
-
                                     key={
                                         column.key
                                     }
@@ -100,21 +80,20 @@ function ProductSelectorTable({
                                             column.key
                                         )
                                     }
-
                                 >
 
-                                    {
-                                        column.label
-                                    }
+                                    <span className="table-header-label">
+                                        {
+                                            column.label
+                                        }
+                                    </span>
 
-                                    <span>
-
+                                    <span className="table-sort-indicator">
                                         {
                                             getSortIndicator(
                                                 column.key
                                             )
                                         }
-
                                     </span>
 
                                 </th>
@@ -128,27 +107,21 @@ function ProductSelectorTable({
                         ===================================== */}
 
                         <th
-
                             className="sortable price-column"
 
                             onClick={() =>
-                                onSort(
-                                    "price"
-                                )
+                                onSort("price")
                             }
-
                         >
 
-                            Precio
+                            <span className="table-header-label">
+                                Precio
+                            </span>
 
-                            <span>
-
+                            <span className="table-sort-indicator">
                                 {
-                                    getSortIndicator(
-                                        "price"
-                                    )
+                                    getSortIndicator("price")
                                 }
-
                             </span>
 
                         </th>
@@ -158,7 +131,7 @@ function ProductSelectorTable({
                             ACCIÓN
                         ===================================== */}
 
-                        <th>
+                        <th className="action-column">
 
                             Acción
 
@@ -175,7 +148,6 @@ function ProductSelectorTable({
                         (product) => (
 
                             <ProductSelectorRow
-
                                 key={
                                     product.id
                                 }

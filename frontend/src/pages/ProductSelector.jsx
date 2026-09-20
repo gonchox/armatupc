@@ -9,7 +9,8 @@ import {
     useState
 } from "react";
 
-import Footer from "../components/Footer";
+import Footer
+    from "../components/Footer";
 
 import {
     useNavigate,
@@ -156,6 +157,16 @@ function ProductSelector() {
 
 
     // =========================================================
+    // FILTROS
+    // =========================================================
+
+    const [
+        selectedFilters,
+        setSelectedFilters
+    ] = useState({});
+
+
+    // =========================================================
     // PRODUCTO SELECCIONADO
     // =========================================================
 
@@ -189,13 +200,6 @@ function ProductSelector() {
 
     // =========================================================
     // EVITAR DOBLE SELECCIÓN DE OFERTA
-    // =========================================================
-    //
-    // Este ref bloquea inmediatamente una segunda ejecución
-    // de handleSelectOffer antes de navegar al Builder.
-    //
-    // Es especialmente útil si el evento "Elegir" termina
-    // ejecutándose dos veces por cualquier motivo.
     // =========================================================
 
     const selectingOfferRef =
@@ -263,6 +267,14 @@ function ProductSelector() {
                             direction: "asc"
 
                         });
+
+
+                        // Limpiar filtros al cambiar
+                        // de categoría.
+
+                        setSelectedFilters(
+                            {}
+                        );
 
 
                         const result =
@@ -452,6 +464,315 @@ function ProductSelector() {
 
 
     // =========================================================
+    // OBTENER VALOR DE PRODUCTO PARA FILTRO
+    // =========================================================
+
+    const getProductFilterValue =
+        (
+            product,
+            key
+        ) => {
+
+            if (
+                key === "price"
+            ) {
+
+                return Number(
+                    product?.bestPrice?.price ??
+                    product?.price ??
+                    NaN
+                );
+
+            }
+
+
+            return (
+                product?.specifications?.[key] ??
+                product?.[key] ??
+                null
+            );
+
+        };
+
+
+    // =========================================================
+    // NORMALIZAR VALOR
+    // =========================================================
+
+    const normalizeFilterValue =
+        (value) => {
+
+            if (
+                value === null ||
+                value === undefined
+            ) {
+
+                return "";
+
+            }
+
+
+            if (
+                typeof value === "object"
+            ) {
+
+                return JSON.stringify(
+                    value
+                )
+                    .trim()
+                    .toLowerCase();
+
+            }
+
+
+            return String(
+                value
+            )
+                .trim()
+                .toLowerCase();
+
+        };
+
+
+    // =========================================================
+    // FILTRADO DE PRODUCTOS
+    // =========================================================
+
+    const filteredProducts =
+        useMemo(
+            () => {
+
+                const activeFilters =
+                    Object.entries(
+                        selectedFilters
+                    ).filter(
+                        (
+                            [
+                                ,
+                                values
+                            ]
+                        ) =>
+                            values &&
+                            values.length > 0
+                    );
+
+
+                if (
+                    activeFilters.length === 0
+                ) {
+
+                    return products;
+
+                }
+
+
+                return products.filter(
+                    (product) => {
+
+                        return activeFilters.every(
+                            (
+                                [
+                                    filterKey,
+                                    selectedValues
+                                ]
+                            ) => {
+
+                                const productValue =
+                                    getProductFilterValue(
+                                        product,
+                                        filterKey
+                                    );
+
+
+                                // =================================================
+                                // PRECIO
+                                // =================================================
+
+                                if (
+                                    filterKey === "price"
+                                ) {
+
+                                    const price =
+                                        Number(
+                                            productValue
+                                        );
+
+
+                                    if (
+                                        !Number.isFinite(
+                                            price
+                                        )
+                                    ) {
+
+                                        return false;
+
+                                    }
+
+
+                                    const prices =
+                                        products
+                                            .map(
+                                                item =>
+                                                    Number(
+                                                        getProductFilterValue(
+                                                            item,
+                                                            "price"
+                                                        )
+                                                    )
+                                            )
+                                            .filter(
+                                                value =>
+                                                    Number.isFinite(
+                                                        value
+                                                    )
+                                            );
+
+
+                                    if (
+                                        prices.length === 0
+                                    ) {
+
+                                        return false;
+
+                                    }
+
+
+                                    const min =
+                                        Math.min(
+                                            ...prices
+                                        );
+
+
+                                    const max =
+                                        Math.max(
+                                            ...prices
+                                        );
+
+
+                                    const step =
+                                        (
+                                            max - min
+                                        ) / 4;
+
+
+                                    return selectedValues.some(
+                                        (
+                                            range
+                                        ) => {
+
+                                            if (
+                                                range ===
+                                                "all"
+                                            ) {
+
+                                                return (
+                                                    price ===
+                                                    min
+                                                );
+
+                                            }
+
+
+                                            if (
+                                                range ===
+                                                "range-1"
+                                            ) {
+
+                                                return (
+                                                    price >= min &&
+                                                    price <=
+                                                    min + step
+                                                );
+
+                                            }
+
+
+                                            if (
+                                                range ===
+                                                "range-2"
+                                            ) {
+
+                                                return (
+                                                    price >
+                                                    min + step &&
+                                                    price <=
+                                                    min + step * 2
+                                                );
+
+                                            }
+
+
+                                            if (
+                                                range ===
+                                                "range-3"
+                                            ) {
+
+                                                return (
+                                                    price >
+                                                    min + step * 2 &&
+                                                    price <=
+                                                    min + step * 3
+                                                );
+
+                                            }
+
+
+                                            if (
+                                                range ===
+                                                "range-4"
+                                            ) {
+
+                                                return (
+                                                    price >
+                                                    min + step * 3
+                                                );
+
+                                            }
+
+
+                                            return false;
+
+                                        }
+                                    );
+
+                                }
+
+
+                                // =================================================
+                                // FILTROS NORMALES
+                                // =================================================
+
+                                const normalizedProductValue =
+                                    normalizeFilterValue(
+                                        productValue
+                                    );
+
+
+                                return selectedValues.some(
+                                    (
+                                        selectedValue
+                                    ) =>
+                                        normalizedProductValue ===
+                                        normalizeFilterValue(
+                                            selectedValue
+                                        )
+                                );
+
+                            }
+                        );
+
+                    }
+                );
+
+            },
+            [
+                products,
+                selectedFilters
+            ]
+        );
+
+
+    // =========================================================
     // ORDENAMIENTO
     // =========================================================
 
@@ -503,19 +824,19 @@ function ProductSelector() {
 
 
     // =========================================================
-    // PRODUCTOS ORDENADOS
+    // PRODUCTOS FILTRADOS Y ORDENADOS
     // =========================================================
 
     const sortedProducts =
         useMemo(
             () =>
                 sortProducts(
-                    products,
+                    filteredProducts,
                     sortConfig,
                     columns
                 ),
             [
-                products,
+                filteredProducts,
                 sortConfig,
                 columns
             ]
@@ -541,10 +862,6 @@ function ProductSelector() {
 
                 // =================================================
                 // NUEVA SELECCIÓN
-                // =================================================
-                //
-                // Al abrir las ofertas de un nuevo producto
-                // liberamos cualquier bloqueo anterior.
                 // =================================================
 
                 selectingOfferRef.current =
@@ -753,7 +1070,7 @@ function ProductSelector() {
                             componentName
                         }
                         productsCount={
-                            products.length
+                            filteredProducts.length
                         }
                     />
 
@@ -769,11 +1086,34 @@ function ProductSelector() {
                         }
 
                         productsCount={
-                            products.length
+                            filteredProducts.length
                         }
 
                         componentName={
                             componentName
+                        }
+
+                        filters={
+                            component.filters || []
+                        }
+
+                        products={
+                            products
+                        }
+
+                        selectedFilters={
+                            selectedFilters
+                        }
+
+                        onFiltersChange={
+                            setSelectedFilters
+                        }
+
+                        onClearFilters={
+                            () =>
+                                setSelectedFilters(
+                                    {}
+                                )
                         }
 
                         search={
@@ -870,7 +1210,7 @@ function ProductSelector() {
 
                             </div>
 
-                        ) : products.length === 0 ? (
+                        ) : filteredProducts.length === 0 ? (
 
                             <ProductSelectorEmpty />
 
