@@ -1,1028 +1,490 @@
-.price-difference {
-    display: block;
-    margin-top: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    color: #64748b;
-}
-
-.best-price-text {
-    display: block;
-    margin-top: 6px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #16a34a;
-}
-
-.product-brand {
-
-    display: block;
-
-    margin-top: 2px;
-
-    font-size: 15px;
-
-    font-weight: 600;
-
-    color: #6b7280;
-
-}
-
 /* =========================================================
-   PRICE COMPARISON — PREMIUM TECH
+   PRODUCT COMPARISON — BASE
 ========================================================= */
 
-.comparison-section {
-    position: relative;
-
-    margin-top: 45px;
-    margin-bottom: 65px;
-    padding: 38px;
-
-    border-radius: 26px;
-
-    background:
-        linear-gradient(145deg,
-            rgba(255, 255, 255, 0.94),
-            rgba(239, 246, 255, 0.82));
-
-    border:
-        1px solid rgba(148, 163, 184, 0.22);
-
-    box-shadow:
-        0 22px 55px rgba(15, 23, 42, 0.07),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
-
-    overflow: hidden;
+.product-comparison-page {
+    width: 100%;
+    min-height: 100vh;
 }
 
 
 /* =========================================================
-   AMBIENT GLOW
+   PRODUCT COMPARISON CONTAINER
 ========================================================= */
 
-.comparison-section::before {
-    content: "";
+/* =========================================================
+   PRODUCT COMPARISON CONTAINER
+========================================================= */
 
-    position: absolute;
+.product-comparison-container {
+    width: min(1485px, calc(100% - 80px));
 
-    width: 320px;
-    height: 320px;
+    margin: 0 auto;
 
-    top: -190px;
-    right: -120px;
-
-    border-radius: 50%;
-
-    background:
-        radial-gradient(circle,
-            rgba(59, 130, 246, 0.13),
-            transparent 70%);
-
-    pointer-events: none;
-}
-
-
-.comparison-section::after {
-    content: "";
-
-    position: absolute;
-
-    left: 10%;
-    right: 10%;
-    bottom: 0;
-
-    height: 1px;
-
-    background:
-        linear-gradient(90deg,
-            transparent,
-            rgba(59, 130, 246, 0.45),
-            transparent);
-
-    box-shadow:
-        0 0 12px rgba(37, 99, 235, 0.20);
-
-    pointer-events: none;
+    /*
+       El Header es fixed y mide aproximadamente 80px.
+       Dejamos espacio para que el breadcrumb no quede
+       debajo del header.
+    */
+    padding-top: 96px;
 }
 
 
 /* =========================================================
-   COMPARISON HEADER
+   BREADCRUMB
 ========================================================= */
 
-.comparison-section .section-header {
-    position: relative;
-    z-index: 2;
-
-    margin-bottom: 30px;
-
-    padding-bottom: 22px;
-
-    border-bottom:
-        1px solid rgba(148, 163, 184, 0.18);
-}
-
-
-.comparison-section .section-header h2 {
-    font-size: 30px;
-    font-weight: 900;
-
-    letter-spacing: -0.8px;
-
-    color: #0f172a;
-}
-
-
-.comparison-section .section-header p {
-    margin-top: 7px;
-
-    color: #64748b;
-
-    font-size: 14px;
-}
-
-
-/* =========================================================
-   SORT SELECT
-========================================================= */
-
-.comparison-section .section-header select {
-    min-width: 205px;
-
-    padding:
-        12px 38px 12px 15px;
-
-    border:
-        1px solid rgba(148, 163, 184, 0.30);
-
-    border-radius: 11px;
-
-    background:
-        linear-gradient(145deg,
-            #ffffff,
-            #eef5ff);
-
-    color: #334155;
-
-    font-size: 13px;
-    font-weight: 750;
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        0 5px 15px rgba(15, 23, 42, 0.05);
-
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-
-.comparison-section .section-header select:hover {
-    border-color:
-        rgba(59, 130, 246, 0.45);
-}
-
-
-.comparison-section .section-header select:focus {
-    outline: none;
-
-    border-color:
-        #3b82f6;
-
-    box-shadow:
-        0 0 0 3px rgba(59, 130, 246, 0.10);
-}
-
-
-/* =========================================================
-   STORE LIST
-========================================================= */
-
-.comparison-section .store-list {
-    position: relative;
-    z-index: 2;
-
-    gap: 15px;
-}
-
-
-/* =========================================================
-   STORE CARD
-========================================================= */
-
-.comparison-section .store-card {
-    position: relative;
-
-    min-height: 100px;
-
-    padding: 19px 20px;
-
-    border:
-        1px solid rgba(148, 163, 184, 0.20);
-
-    border-radius: 16px;
-
-    background:
-        linear-gradient(145deg,
-            rgba(255, 255, 255, 0.92),
-            rgba(248, 250, 252, 0.82));
-
-    box-shadow:
-        0 8px 22px rgba(15, 23, 42, 0.045),
-        inset 0 1px 0 rgba(255, 255, 255, 0.90);
-
-    transition:
-        transform 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease,
-        background 0.25s ease;
-}
-
-
-.comparison-section .store-card:hover {
-    transform:
-        translateY(-4px);
-
-    border-color:
-        rgba(59, 130, 246, 0.30);
-
-    background:
-        linear-gradient(145deg,
-            #ffffff,
-            #eff6ff);
-
-    box-shadow:
-        0 16px 35px rgba(15, 23, 42, 0.09),
-        0 0 18px rgba(59, 130, 246, 0.05);
-}
-
-
-/* =========================================================
-   STORE LOGO
-========================================================= */
-
-.comparison-section .store-logo {
-    width: 62px;
-    height: 62px;
-
-    border-radius: 14px;
-
-    background:
-        linear-gradient(145deg,
-            #ffffff,
-            #edf4fc);
-
-    border:
-        1px solid rgba(148, 163, 184, 0.18);
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        0 6px 15px rgba(15, 23, 42, 0.06);
-
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-
-.comparison-section .store-card:hover .store-logo {
-    transform:
-        scale(1.04);
-
-    box-shadow:
-        0 9px 20px rgba(37, 99, 235, 0.10);
-}
-
-
-/* =========================================================
-   STORE NAME
-========================================================= */
-
-.comparison-section .store-info h3 {
-    color: #0f172a;
-
-    font-size: 16px;
-
-    font-weight: 850;
-}
-
-
-/* =========================================================
-   AVAILABILITY
-========================================================= */
-
-.comparison-section .availability {
-    margin-top: 6px;
-
-    gap: 12px;
-
-    font-size: 12px;
-}
-
-
-.comparison-section .available {
-    color: #16a34a;
-
-    font-weight: 750;
-}
-
-
-.comparison-section .unavailable {
-    color: #dc2626;
-
-    font-weight: 700;
-}
-
-
-/* =========================================================
-   PRICE
-========================================================= */
-
-.comparison-section .store-price {
-    position: relative;
-
-    padding:
-        5px 18px;
-
-    border-left:
-        1px solid rgba(148, 163, 184, 0.16);
-}
-
-
-.comparison-section .store-price span {
-    color: #94a3b8;
-
-    font-size: 10px;
-
-    text-transform: uppercase;
-
-    letter-spacing: 1px;
-}
-
-
-.comparison-section .store-price strong {
-    margin-top: 3px;
-
-    color: #0f172a;
-
-    font-size: 24px;
-
-    font-weight: 900;
-
-    letter-spacing: -0.5px;
-}
-
-
-/* =========================================================
-   PRICE DIFFERENCE
-========================================================= */
-
-.comparison-section .price-difference {
-    display: inline-flex;
-
-    margin-top: 5px;
-
-    padding:
-        3px 7px;
-
-    border-radius: 6px;
-
-    background:
-        rgba(100, 116, 139, 0.08);
-
-    color: #64748b;
-
-    font-size: 11px;
-
-    font-weight: 750;
-}
-
-
-.comparison-section .best-price-text {
-    display: inline-flex;
-
-    margin-top: 5px;
-
-    padding:
-        3px 8px;
-
-    border-radius: 6px;
-
-    background:
-        rgba(22, 163, 74, 0.09);
-
-    color: #16a34a;
-
-    font-size: 11px;
-
-    font-weight: 850;
-}
-
-
-/* =========================================================
-   BEST STORE
-========================================================= */
-
-.comparison-section .best-store {
-    border:
-        1px solid rgba(37, 99, 235, 0.45);
-
-    background:
-        linear-gradient(145deg,
-            #ffffff,
-            #eff6ff);
-
-    box-shadow:
-        0 12px 30px rgba(37, 99, 235, 0.09),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
-}
-
-
-.comparison-section .best-store::before {
-    content: "";
-
-    position: absolute;
-
-    left: 0;
-    top: 12px;
-    bottom: 12px;
-
-    width: 3px;
-
-    border-radius: 10px;
-
-    background:
-        linear-gradient(to bottom,
-            #60a5fa,
-            #2563eb,
-            #1d4ed8);
-
-    box-shadow:
-        0 0 12px rgba(37, 99, 235, 0.45);
-}
-
-
-/* =========================================================
-   BEST LABEL
-========================================================= */
-
-.comparison-section .best-store-label {
-    top: -10px;
-    left: 18px;
-
-    padding:
-        5px 10px;
-
-    border:
-        1px solid rgba(147, 197, 253, 0.25);
-
-    border-radius: 8px;
-
-    background:
-        linear-gradient(145deg,
-            #3b82f6,
-            #1d4ed8);
-
-    color: #ffffff;
-
-    font-size: 9px;
-
-    font-weight: 900;
-
-    letter-spacing: 1px;
-
-    box-shadow:
-        0 6px 15px rgba(37, 99, 235, 0.20);
-}
-
-
-/* =========================================================
-   BEST PRICE
-========================================================= */
-
-.comparison-section .best-store .store-price strong {
-    color: #2563eb;
-
-    text-shadow:
-        0 0 15px rgba(37, 99, 235, 0.12);
-}
-
-
-/* =========================================================
-   STORE BUTTON
-========================================================= */
-
-.comparison-section .store-button {
-    min-width: 105px;
-
-    padding:
-        11px 16px;
-
-    border:
-        1px solid rgba(15, 23, 42, 0.10);
-
-    border-radius: 9px;
-
-    background:
-        linear-gradient(145deg,
-            #172033,
-            #0f172a);
-
-    color: #ffffff;
-
-    font-size: 12px;
-
-    font-weight: 800;
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.08),
-        0 6px 14px rgba(15, 23, 42, 0.14);
-
-    transition:
-        transform 0.2s ease,
-        background 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-
-.comparison-section .store-button:hover {
-    transform:
-        translateY(-2px);
-
-    background:
-        linear-gradient(145deg,
-            #3b82f6,
-            #1d4ed8);
-
-    box-shadow:
-        0 9px 20px rgba(37, 99, 235, 0.24);
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media (max-width: 800px) {
-
-    .comparison-section {
-        padding: 25px 20px;
-    }
-
-    .comparison-section .store-card {
-        grid-template-columns: 1fr;
-
-        gap: 15px;
-    }
-
-    .comparison-section .store-price {
-        border-left: none;
-        padding: 5px 0;
-    }
-
-    .comparison-section .store-button {
-        width: 100%;
-    }
-
-}
-
-/* =========================================================
-   COMPARISON HEADER — DARK SKEUOMORPHIC TECH
-========================================================= */
-
-.header-comparison {
-
-    position: relative;
-    z-index: 100;
-
-    background:
-        linear-gradient(180deg,
-            #172338 0%,
-            #101a2b 55%,
-            #0c1524 100%) !important;
-
-    color: #f8fafc !important;
-
-    border-bottom:
-        1px solid rgba(96, 165, 250, 0.22) !important;
-
-    box-shadow:
-        0 5px 18px rgba(2, 6, 23, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.07),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.45) !important;
-
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-}
-
-
-/* =========================================================
-   REFLEJO SUPERIOR
-========================================================= */
-
-.header-comparison::before {
-
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: 8%;
-    right: 8%;
-
-    height: 1px;
-
-    background:
-        linear-gradient(90deg,
-            transparent,
-            rgba(147, 197, 253, 0.35),
-            transparent);
-
-    pointer-events: none;
-}
-
-
-/* =========================================================
-   GLOW INFERIOR
-========================================================= */
-
-.header-comparison::after {
-
-    content: "";
-
-    position: absolute;
-
-    left: 15%;
-    right: 15%;
-
-    bottom: -1px;
-
-    height: 2px;
-
-    background:
-        linear-gradient(90deg,
-            transparent,
-            rgba(59, 130, 246, 0.65),
-            transparent);
-
-    box-shadow:
-        0 0 12px rgba(37, 99, 235, 0.35);
-
-    pointer-events: none;
-}
-
-
-/* =========================================================
-   LOGO
-========================================================= */
-
-.header-comparison .logo {
-
-    color: #f8fafc !important;
-
-    font-size: 26px;
-    font-weight: 900;
-
-    letter-spacing: -0.8px;
-
-    text-shadow:
-        0 2px 5px rgba(0, 0, 0, 0.45);
-
-    transition:
-        transform 0.2s ease,
-        filter 0.2s ease;
-}
-
-
-.header-comparison .logo:hover {
-
-    transform:
-        translateY(-1px);
-
-    filter:
-        drop-shadow(0 0 10px rgba(96, 165, 250, 0.25));
-}
-
-
-/* TEXTO DEL LOGO */
-
-.header-comparison .logo-text {
-
-    color: #f8fafc !important;
-}
-
-
-/* "Arma" */
-
-.header-comparison .logo-blue {
-
-    color: #60a5fa !important;
-
-    text-shadow:
-        0 0 12px rgba(96, 165, 250, 0.45);
-}
-
-
-/* A */
-
-.header-comparison .logo-mark {
-
-    color: #60a5fa !important;
-
-    text-shadow:
-        0 0 12px rgba(96, 165, 250, 0.45);
-}
-
-
-/* =========================================================
-   NAVIGATION
-========================================================= */
-
-.header-comparison .header-nav {
-
-    display: flex;
-
+.product-comparison-breadcrumb {
+    display: flex !important;
     align-items: center;
 
-    gap: 6px;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 32px;
+
+    margin: 0 0 14px;
+    padding: 0;
+
+    color: #5b78ad;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    position: relative;
+    z-index: 5;
 }
 
 
-/* CADA OPCIÓN */
+/* =========================================================
+   BREADCRUMB — HOME
+========================================================= */
 
-.header-comparison .nav-link {
+.product-comparison-breadcrumb .breadcrumb-home {
+    color: #5274b0;
+    font-weight: 600;
+}
 
-    position: relative;
 
-    display: inline-flex;
+/* =========================================================
+   BREADCRUMB — SEPARATOR
+========================================================= */
 
+.product-comparison-breadcrumb .breadcrumb-separator {
+    color: #8ba4cb;
+
+    font-size: 19px;
+    font-weight: 400;
+
+    line-height: 0.8;
+}
+
+
+/* =========================================================
+   BREADCRUMB — COMPARISON
+========================================================= */
+
+.product-comparison-breadcrumb .breadcrumb-current {
+    color: #5274b0;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   BREADCRUMB — CURRENT PRODUCT
+========================================================= */
+
+.product-comparison-breadcrumb .breadcrumb-product {
+    color: #1769e8;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+    width: 100%;
+
+    margin-top: 70px;
+    padding: 28px 20px;
+
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    border-top:
+        1px solid rgba(148, 163, 184, 0.18);
+}
+
+
+/* =========================================================
+   LOADING / ERROR
+========================================================= */
+
+.page-center {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
 
-    padding:
-        10px 13px;
+    gap: 14px;
 
-    border:
-        1px solid transparent;
+    color: #334155;
+}
 
-    border-radius: 9px;
 
-    background: transparent !important;
+.loader {
+    width: 38px;
+    height: 38px;
 
-    color: #cbd5e1 !important;
+    border: 4px solid #dbeafe;
+    border-top-color: #2563eb;
 
-    font-size: 14px;
-    font-weight: 750;
+    border-radius: 50%;
 
-    text-shadow:
-        0 1px 2px rgba(0, 0, 0, 0.4);
+    animation:
+        comparison-spin 0.8s linear infinite;
+}
 
-    transition:
-        color 0.2s ease,
-        background 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        transform 0.2s ease;
+
+@keyframes comparison-spin {
+
+    to {
+        transform: rotate(360deg);
+    }
+
 }
 
 
 /* =========================================================
-   HOVER
+   RESPONSIVE — TABLET
 ========================================================= */
 
-.header-comparison .nav-link:hover {
+@media (max-width: 1100px) {
 
-    color: #ffffff !important;
+    .product-comparison-container {
+        width: calc(100% - 50px);
+    }
 
-    background:
-        linear-gradient(145deg,
-            rgba(59, 130, 246, 0.20),
-            rgba(30, 64, 175, 0.28)) !important;
-
-    border-color:
-        rgba(96, 165, 250, 0.25);
-
-    box-shadow:
-
-        inset 0 1px 0 rgba(255, 255, 255, 0.08),
-
-        0 4px 12px rgba(0, 0, 0, 0.20),
-
-        0 0 12px rgba(37, 99, 235, 0.08);
-
-    transform:
-        translateY(-1px);
 }
 
 
 /* =========================================================
-   ACTIVE
+   RESPONSIVE — MOBILE
 ========================================================= */
 
-.header-comparison .nav-link.active {
+@media (max-width: 900px) {
 
-    color: #ffffff !important;
+    @media (max-width: 900px) {
 
-    background:
-        linear-gradient(145deg,
-            rgba(37, 99, 235, 0.28),
-            rgba(30, 64, 175, 0.20)) !important;
+        .product-comparison-container {
+            width: calc(100% - 32px);
 
-    border:
-        1px solid rgba(96, 165, 250, 0.25);
+            padding-top: 92px;
+        }
 
-    box-shadow:
+    }
 
-        inset 0 1px 0 rgba(255, 255, 255, 0.08),
 
-        0 4px 12px rgba(15, 23, 42, 0.22);
+    .product-comparison-breadcrumb {
+        min-height: 30px;
+
+        margin-bottom: 12px;
+
+        font-size: 13px;
+    }
+
 }
 
 
 /* =========================================================
-   LÍNEA AZUL
+   RESPONSIVE — SMALL MOBILE
 ========================================================= */
 
-.header-comparison .nav-link::after {
+@media (max-width: 600px) {
 
-    content: "";
+    @media (max-width: 600px) {
 
-    position: absolute;
+        .product-comparison-container {
+            width: calc(100% - 24px);
 
-    left: 50%;
+            padding-top: 88px;
+        }
 
-    bottom: 3px;
+    }
 
-    width: 0;
 
-    height: 2px;
+    .product-comparison-breadcrumb {
+        gap: 7px;
 
-    border-radius: 10px;
+        min-height: 28px;
 
-    background: #60a5fa;
+        margin-bottom: 10px;
 
-    box-shadow:
-        0 0 8px rgba(96, 165, 250, 0.8);
+        font-size: 12px;
+    }
 
-    transform:
-        translateX(-50%);
 
-    transition:
-        width 0.2s ease;
+    .product-comparison-breadcrumb .breadcrumb-separator {
+        font-size: 16px;
+    }
+
+}
+
+.store-selector-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid #dce7f5;
+    border-radius: 14px;
+
+    background: #ffffff;
 }
 
 
-.header-comparison .nav-link:hover::after,
-.header-comparison .nav-link.active::after {
+/* =========================
+   ICONO
+========================= */
 
-    width: 22px;
-}
+.store-selector-icon {
+    width: 40px;
+    height: 40px;
 
+    flex-shrink: 0;
 
-/* =========================================================
-   SEARCH — METAL / INSET
-========================================================= */
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-.header-comparison .header-search {
-
-    height: 44px;
-
-    background:
-        linear-gradient(180deg,
-            #0b1424,
-            #111d31) !important;
-
-    border:
-        1px solid rgba(148, 163, 184, 0.20) !important;
-
+    border: 1px solid #e5edf8;
     border-radius: 11px;
 
-    box-shadow:
+    background: #ffffff;
 
-        inset 0 2px 5px rgba(0, 0, 0, 0.45),
+    color: #2563eb;
 
-        inset 0 0 0 1px rgba(255, 255, 255, 0.025),
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+}
 
-        0 3px 8px rgba(0, 0, 0, 0.20);
-
-    overflow: hidden;
+.store-selector-icon svg {
+    width: 19px;
+    height: 19px;
 }
 
 
-/* INPUT */
+/* =========================
+   CONTENIDO
+========================= */
 
-.header-comparison .header-search input {
+.store-selector-content {
+    flex: 1;
+    min-width: 0;
 
-    color: #e2e8f0 !important;
-
-    background: transparent !important;
-
-    border: none !important;
-
-    outline: none !important;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
 
-.header-comparison .header-search input::placeholder {
+/* =========================
+   LABEL
+========================= */
 
-    color: #7f8ea3 !important;
+.store-selector-label {
+    padding-left: 6px;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+
+    color: #64748b;
 }
 
 
-/* ICONO */
+/* =========================
+   SELECT
+========================= */
 
-.header-comparison .search-icon {
+.store-selector {
+    width: 100%;
+    height: 34px;
 
-    color: #94a3b8 !important;
+    padding: 0 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    border: 1px solid #dbe6f5;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #172554;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
-
-/* =========================================================
-   BOTÓN TEMA
-========================================================= */
-
-.header-comparison .header-icon-button {
-
-    background:
-        linear-gradient(145deg,
-            #172338,
-            #0c1524) !important;
-
-    color: #cbd5e1 !important;
-
-    border:
-        1px solid rgba(148, 163, 184, 0.20) !important;
-
-    box-shadow:
-
-        inset 0 1px 0 rgba(255, 255, 255, 0.07),
-
-        0 4px 10px rgba(0, 0, 0, 0.20);
+.store-selector:hover {
+    border-color: #b9cef0;
 }
 
-
-.header-comparison .header-icon-button:hover {
-
-    color: #ffffff !important;
-
-    border-color:
-        rgba(96, 165, 250, 0.35) !important;
-
-    box-shadow:
-
-        0 0 14px rgba(59, 130, 246, 0.20);
-}
-
-
-/* =========================================================
-   USUARIO
-========================================================= */
-
-.header-comparison .header-user {
-
-    background:
-        linear-gradient(145deg,
-            #172338,
-            #0c1524) !important;
-
-    color: #cbd5e1 !important;
-
-    border:
-        1px solid rgba(148, 163, 184, 0.20) !important;
+.store-selector.is-open {
+    border-color: #2563eb;
 
     box-shadow:
-
-        inset 0 1px 0 rgba(255, 255, 255, 0.07),
-
-        0 4px 10px rgba(0, 0, 0, 0.20);
+        0 0 0 3px rgba(37, 99, 235, 0.08);
 }
 
 
-.header-comparison .header-user:hover {
+/* =========================
+   FLECHA
+========================= */
 
-    color: #ffffff !important;
+.store-selector-arrow {
+    flex-shrink: 0;
 
-    border-color:
-        rgba(96, 165, 250, 0.35) !important;
+    color: #475569;
+
+    transition:
+        transform 0.2s ease,
+        color 0.2s ease;
+}
+
+.store-selector-arrow.rotate {
+    transform: rotate(180deg);
+    color: #2563eb;
+}
+
+
+/* =========================
+   DROPDOWN
+========================= */
+
+.store-selector-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+
+    z-index: 100;
+
+    padding: 5px;
+
+    border: 1px solid #dbe6f5;
+    border-radius: 11px;
+
+    background: #ffffff;
 
     box-shadow:
+        0 10px 25px rgba(15, 23, 42, 0.10),
+        0 3px 8px rgba(15, 23, 42, 0.05);
 
-        0 0 14px rgba(59, 130, 246, 0.20);
+    animation: storeDropdownIn 0.15s ease-out;
 }
 
 
-/* =========================================================
-   MOBILE
-========================================================= */
+/* =========================
+   OPCIONES
+========================= */
 
-@media (max-width: 800px) {
+.store-selector-option {
+    width: 100%;
+    min-height: 34px;
 
-    .header-comparison {
+    padding: 0 9px;
 
-        background:
-            linear-gradient(180deg,
-                #172338,
-                #0c1524) !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: transparent;
+    color: #334155;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease;
+}
+
+.store-selector-option:hover {
+    background: #f1f6ff;
+    color: #2563eb;
+}
+
+.store-selector-option.selected {
+    background: #eff6ff;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.store-selector-option.selected svg {
+    color: #2563eb;
+}
+
+
+/* =========================
+   POSICIONAMIENTO
+========================= */
+
+.store-selector-content {
+    position: relative;
+
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+
+/* =========================
+   ANIMACIÓN
+========================= */
+
+@keyframes storeDropdownIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }

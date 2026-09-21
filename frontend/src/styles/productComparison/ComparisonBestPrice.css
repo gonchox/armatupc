@@ -1,0 +1,247 @@
+/* =========================================================
+   BEST PRICE CONTAINER
+========================================================= */
+
+.comparison-best-price {
+    display: grid;
+
+    grid-template-columns:
+        minmax(230px, 1.1fr) minmax(150px, 0.8fr) minmax(190px, 1fr);
+
+    align-items: center;
+
+    width: 100%;
+    min-height: 94px;
+
+    margin-top: auto;
+
+    border-radius: 17px;
+
+    background:
+        linear-gradient(100deg,
+            #e8fff4,
+            #d8fae9);
+
+    border: 1px solid rgba(34, 197, 94, 0.08);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+
+/* =========================================================
+   BEST PRICE MAIN
+========================================================= */
+
+.best-price-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-width: 0;
+
+    padding: 12px 25px;
+
+    border-right:
+        1px solid rgba(34, 197, 94, 0.18);
+}
+
+
+/* =========================================================
+   CROWN
+========================================================= */
+
+.best-price-icon {
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(145deg,
+            #22c55e,
+            #16a34a);
+
+    color: white;
+
+    font-size: 24px;
+
+    box-shadow:
+        0 7px 18px rgba(22, 163, 74, 0.20);
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.best-price-content {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+
+.best-price-label {
+    color: #5d7ba9;
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+
+.best-price-value {
+    display: block;
+
+    margin-top: 1px;
+
+    color: #16a34a;
+
+    font-size: 30px;
+    line-height: 1;
+
+    font-weight: 900;
+
+    letter-spacing: -1px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   BEST OFFER
+========================================================= */
+
+.best-price-offer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: fit-content;
+
+    margin: 0 auto;
+
+    padding: 10px 18px;
+
+    border-radius: 25px;
+
+    background:
+        rgba(34, 197, 94, 0.11);
+
+    color: #16a34a;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+
+.best-price-offer-icon {
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   SAVING
+========================================================= */
+
+.best-price-saving {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 12px 25px;
+
+    border-left:
+        1px solid rgba(34, 197, 94, 0.18);
+}
+
+
+.best-price-saving-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #16a34a;
+
+    font-size: 31px;
+}
+
+
+.best-price-saving>div:last-child {
+    display: flex;
+    flex-direction: column;
+}
+
+
+.best-price-saving span {
+    color: #16a34a;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+.best-price-saving strong {
+    margin-top: 2px;
+
+    color: #16a34a;
+
+    font-size: 24px;
+    line-height: 1;
+
+    font-weight: 900;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .comparison-best-price {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .best-price-saving {
+        display: none;
+    }
+
+    .best-price-main {
+        border-right: none;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .comparison-best-price {
+        grid-template-columns: 1fr;
+
+        gap: 5px;
+
+        padding: 10px;
+    }
+
+    .best-price-main {
+        padding: 8px;
+    }
+
+    .best-price-offer {
+        margin: 5px auto 10px;
+    }
+
+}

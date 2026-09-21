@@ -1,0 +1,15 @@
+/* =========================================================
+   STORE LIST
+========================================================= */
+
+.store-list {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    width: 100%;
+}

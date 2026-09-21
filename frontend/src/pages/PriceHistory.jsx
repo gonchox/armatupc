@@ -5,18 +5,26 @@ import {
 } from "react";
 
 import {
-    LineChart,
-    Line,
-    XAxis,
-    YAxis,
-    CartesianGrid,
-    Tooltip,
-    ResponsiveContainer
-} from "recharts";
-
-import {
     getPriceHistory
 } from "../services/productService";
+
+import PriceHistoryHeader
+    from "../components/productComparison/priceHistory/PriceHistoryHeader";
+
+import PriceHistoryStoreSelector
+    from "../components/productComparison/priceHistory/PriceHistoryStoreSelector";
+
+import PriceHistoryStats
+    from "../components/productComparison/priceHistory/PriceHistoryStats";
+
+import PriceHistoryPeriod
+    from "../components/productComparison/priceHistory/PriceHistoryPeriod";
+
+import PriceHistoryChart
+    from "../components/productComparison/priceHistory/PriceHistoryChart";
+
+import PriceHistoryBenefits
+    from "../components/productComparison/priceHistory/PriceHistoryBenefits";
 
 import "../styles/PriceHistory.css";
 
@@ -53,10 +61,6 @@ function PriceHistory({
     ] = useState("all");
 
 
-    // =====================================================
-    // TIENDA SELECCIONADA
-    // =====================================================
-
     const [
         selectedStoreId,
         setSelectedStoreId
@@ -69,62 +73,54 @@ function PriceHistory({
 
     useEffect(() => {
 
-        const loadHistory =
-            async () => {
+        const loadHistory = async () => {
 
-                try {
+            try {
 
-                    setLoading(true);
+                setLoading(true);
 
-                    setError(false);
-
-                    const response =
-                        await getPriceHistory(
-                            slug
-                        );
+                setError(false);
 
 
-                    setData(
-                        response
+                const response =
+                    await getPriceHistory(
+                        slug
                     );
 
 
-                    // =====================================
-                    // SELECCIONAR PRIMERA TIENDA
-                    // =====================================
+                setData(
+                    response
+                );
 
-                    if (
-                        response?.stores?.length > 0
-                    ) {
 
-                        setSelectedStoreId(
-                            String(
-                                response.stores[0].listingId
-                            )
-                        );
+                if (
+                    response?.stores?.length > 0
+                ) {
 
-                    }
-
-                } catch (err) {
-
-                    console.error(
-                        "Error obteniendo historial:",
-                        err
-                    );
-
-                    setError(
-                        true
-                    );
-
-                } finally {
-
-                    setLoading(
-                        false
+                    setSelectedStoreId(
+                        String(
+                            response.stores[0].listingId
+                        )
                     );
 
                 }
 
-            };
+            } catch (err) {
+
+                console.error(
+                    "Error obteniendo historial:",
+                    err
+                );
+
+                setError(true);
+
+            } finally {
+
+                setLoading(false);
+
+            }
+
+        };
 
 
         if (slug) {
@@ -155,10 +151,6 @@ function PriceHistory({
             }
 
 
-            // =============================================
-            // SI NO HAY TIENDA SELECCIONADA
-            // =============================================
-
             if (
                 selectedStoreId === null ||
                 selectedStoreId === undefined ||
@@ -170,11 +162,7 @@ function PriceHistory({
             }
 
 
-            // =============================================
-            // BUSCAR TIENDA
-            // =============================================
-
-            const store =
+            return (
                 data.stores.find(
                     store =>
                         String(
@@ -183,11 +171,7 @@ function PriceHistory({
                         String(
                             selectedStoreId
                         )
-                );
-
-
-            return (
-                store ||
+                ) ||
                 data.stores[0]
             );
 
@@ -216,25 +200,33 @@ function PriceHistory({
             return (
                 selectedStore.history || []
             )
-
                 .map(
-                    item => ({
+                    item => {
 
-                        ...item,
-
-                        date:
+                        const date =
                             new Date(
                                 item.scrapedAt
-                            ),
+                            );
 
-                        timestamp:
-                            new Date(
-                                item.scrapedAt
-                            ).getTime()
+                        return {
 
-                    })
+                            ...item,
+
+                            date,
+
+                            timestamp:
+                                date.getTime()
+
+                        };
+
+                    }
                 )
-
+                .filter(
+                    item =>
+                        !Number.isNaN(
+                            item.timestamp
+                        )
+                )
                 .sort(
                     (
                         a,
@@ -271,24 +263,22 @@ function PriceHistory({
 
             const days =
                 period === "24h"
-
                     ? 1
-
                     : period === "7d"
-
                         ? 7
-
                         : 30;
 
 
             const limit =
                 new Date(
                     now.getTime() -
-                    days *
-                    24 *
-                    60 *
-                    60 *
-                    1000
+                    (
+                        days *
+                        24 *
+                        60 *
+                        60 *
+                        1000
+                    )
                 );
 
 
@@ -323,12 +313,31 @@ function PriceHistory({
 
 
             const prices =
-                filteredHistory.map(
-                    item =>
-                        Number(
-                            item.price
-                        )
-                );
+                filteredHistory
+                    .map(
+                        item =>
+                            Number(
+                                item.price
+                            )
+                    )
+                    .filter(
+                        price =>
+                            Number.isFinite(
+                                price
+                            )
+                    );
+
+
+            if (
+                !prices.length
+            ) {
+
+                return [
+                    0,
+                    100
+                ];
+
+            }
 
 
             const min =
@@ -409,9 +418,7 @@ function PriceHistory({
                 <div
                     className="price-history-loading"
                 >
-
                     Cargando historial de precios...
-
                 </div>
 
             </section>
@@ -439,9 +446,7 @@ function PriceHistory({
                 <div
                     className="price-history-error"
                 >
-
                     No se pudo obtener el historial de precios.
-
                 </div>
 
             </section>
@@ -469,9 +474,7 @@ function PriceHistory({
                 <div
                     className="price-history-error"
                 >
-
                     No existen tiendas con historial de precios.
-
                 </div>
 
             </section>
@@ -491,620 +494,133 @@ function PriceHistory({
             className="price-history"
         >
 
-
             {/* =================================================
                 HEADER
             ================================================= */}
 
             <div
-                className="history-header"
+                className="history-top"
             >
 
-                <div>
-
-                    <span
-                        className="section-label"
-                    >
-
-                        EVOLUCIÓN
-
-                    </span>
+                <PriceHistoryHeader />
 
 
-                    <h2>
+                <PriceHistoryStoreSelector
 
-                        Historial de precios
+                    stores={
+                        data.stores
+                    }
 
-                    </h2>
+                    selectedStore={
+                        selectedStore
+                    }
 
+                    onStoreChange={
+                        setSelectedStoreId
+                    }
 
-                    <p>
-
-                        Revisa cómo ha cambiado el precio del producto.
-
-                    </p>
-
-                </div>
-
-
-                {/* =================================================
-                    SELECTOR DE TIENDA
-                ================================================= */}
-
-                <div
-                    className="store-selector-container"
-                >
-
-                    <label
-                        htmlFor="history-store"
-                        className="store-selector-label"
-                    >
-
-                        Tienda
-
-                    </label>
-
-
-                    <select
-
-                        id="history-store"
-
-                        className="store-selector"
-
-                        value={
-                            selectedStore
-                                ? String(
-                                    selectedStore.listingId
-                                )
-                                : ""
-                        }
-
-                        onChange={
-                            event =>
-                                setSelectedStoreId(
-                                    event.target.value
-                                )
-                        }
-
-                    >
-
-                        {
-                            data.stores.map(
-                                store => (
-
-                                    <option
-
-                                        key={
-                                            store.listingId
-                                        }
-
-                                        value={
-                                            String(
-                                                store.listingId
-                                            )
-                                        }
-
-                                    >
-
-                                        {
-                                            store.storeName
-                                        }
-
-                                    </option>
-
-                                )
-                            )
-                        }
-
-                    </select>
-
-                </div>
+                />
 
             </div>
 
 
             <div
                 className="history-divider"
-            ></div>
+            />
 
 
-            {/* =================================================
-                TIENDA SELECCIONADA
-            ================================================= */}
+            {selectedStore && (
 
-            {
-                selectedStore && (
+                <div
+                    className="history-store"
+                >
+
+                    {/* =================================================
+                        TIENDA
+                    ================================================= */}
 
                     <div
-                        className="history-store"
+                        className="selected-history-store"
                     >
 
-
-                        {/* =================================================
-                            NOMBRE TIENDA
-                        ================================================= */}
-
-                        <div
-                            className="selected-history-store"
+                        <span
+                            className="section-label"
                         >
-
-                            <span
-                                className="section-label"
-                            >
-
-                                TIENDA
-
-                            </span>
+                            TIENDA
+                        </span>
 
 
-                            <h3
-                                className="history-store-name"
-                            >
-
-                                {
-                                    selectedStore.storeName
-                                }
-
-                            </h3>
-
-                        </div>
-
-
-                        {/* =================================================
-                            ESTADÍSTICAS
-                        ================================================= */}
-
-                        <div
-                            className="price-stats"
+                        <h3
+                            className="history-store-name"
                         >
-
-                            <div
-                                className="stat-card"
-                            >
-
-                                <span>
-                                    Precio actual
-                                </span>
-
-                                <strong>
-
-                                    S/{" "}
-
-                                    {
-                                        Number(
-                                            selectedStore.stats.currentPrice
-                                        ).toFixed(2)
-                                    }
-
-                                </strong>
-
-                            </div>
-
-
-                            <div
-                                className="stat-card"
-                            >
-
-                                <span>
-                                    Precio mínimo
-                                </span>
-
-                                <strong>
-
-                                    S/{" "}
-
-                                    {
-                                        Number(
-                                            selectedStore.stats.minimumPrice
-                                        ).toFixed(2)
-                                    }
-
-                                </strong>
-
-                            </div>
-
-
-                            <div
-                                className="stat-card"
-                            >
-
-                                <span>
-                                    Precio máximo
-                                </span>
-
-                                <strong>
-
-                                    S/{" "}
-
-                                    {
-                                        Number(
-                                            selectedStore.stats.maximumPrice
-                                        ).toFixed(2)
-                                    }
-
-                                </strong>
-
-                            </div>
-
-
-                            <div
-                                className="stat-card"
-                            >
-
-                                <span>
-                                    Promedio
-                                </span>
-
-                                <strong>
-
-                                    S/{" "}
-
-                                    {
-                                        Number(
-                                            selectedStore.stats.averagePrice
-                                        ).toFixed(2)
-                                    }
-
-                                </strong>
-
-                            </div>
-
-
-                            <div
-                                className="stat-card"
-                            >
-
-                                <span>
-                                    Variación
-                                </span>
-
-                                <strong
-
-                                    className={
-
-                                        Number(
-                                            selectedStore.stats.variationPercent
-                                        ) < 0
-
-                                            ? "variation-negative"
-
-                                            : Number(
-                                                selectedStore.stats.variationPercent
-                                            ) > 0
-
-                                                ? "variation-positive"
-
-                                                : "variation-neutral"
-
-                                    }
-
-                                >
-
-                                    {
-                                        Number(
-                                            selectedStore.stats.variationPercent
-                                        ) > 0
-                                            ? "+"
-                                            : ""
-                                    }
-
-                                    {
-                                        Number(
-                                            selectedStore.stats.variationPercent
-                                        ).toFixed(2)
-                                    }
-
-                                    %
-
-                                </strong>
-
-                            </div>
-
-                        </div>
-
-
-                        {/* =================================================
-                            PERIOD
-                        ================================================= */}
-
-                        <div
-                            className="history-toolbar"
-                        >
-
-                            <span
-                                className="period-title"
-                            >
-
-                                Período
-
-                            </span>
-
-
-                            <div
-                                className="period-buttons"
-                            >
-
-                                <button
-
-                                    className={
-                                        period === "24h"
-                                            ? "active"
-                                            : ""
-                                    }
-
-                                    onClick={() =>
-                                        setPeriod(
-                                            "24h"
-                                        )
-                                    }
-
-                                >
-
-                                    24 horas
-
-                                </button>
-
-
-                                <button
-
-                                    className={
-                                        period === "7d"
-                                            ? "active"
-                                            : ""
-                                    }
-
-                                    onClick={() =>
-                                        setPeriod(
-                                            "7d"
-                                        )
-                                    }
-
-                                >
-
-                                    7 días
-
-                                </button>
-
-
-                                <button
-
-                                    className={
-                                        period === "30d"
-                                            ? "active"
-                                            : ""
-                                    }
-
-                                    onClick={() =>
-                                        setPeriod(
-                                            "30d"
-                                        )
-                                    }
-
-                                >
-
-                                    30 días
-
-                                </button>
-
-
-                                <button
-
-                                    className={
-                                        period === "all"
-                                            ? "active"
-                                            : ""
-                                    }
-
-                                    onClick={() =>
-                                        setPeriod(
-                                            "all"
-                                        )
-                                    }
-
-                                >
-
-                                    Todo
-
-                                </button>
-
-                            </div>
-
-                        </div>
-
-
-                        {/* =================================================
-                            CHART
-                        ================================================= */}
-
-                        <div
-                            className="chart-container"
-                        >
-
                             {
-                                filteredHistory.length === 0
-
-                                    ? (
-
-                                        <div
-                                            className="chart-empty"
-                                        >
-
-                                            No existen registros para este período.
-
-                                        </div>
-
-                                    )
-
-                                    : (
-
-                                        <ResponsiveContainer
-                                            width="100%"
-                                            height={420}
-                                        >
-
-                                            <LineChart
-
-                                                data={
-                                                    filteredHistory
-                                                }
-
-                                                margin={{
-
-                                                    top: 20,
-
-                                                    right: 20,
-
-                                                    left: 10,
-
-                                                    bottom: 20
-
-                                                }}
-
-                                            >
-
-                                                <CartesianGrid
-                                                    strokeDasharray="4 4"
-                                                />
-
-
-                                                <XAxis
-
-                                                    dataKey="timestamp"
-
-                                                    type="number"
-
-                                                    scale="time"
-
-                                                    domain={[
-
-                                                        "dataMin",
-
-                                                        "dataMax"
-
-                                                    ]}
-
-                                                    tickFormatter={
-                                                        value =>
-                                                            new Date(
-                                                                value
-                                                            ).toLocaleDateString(
-                                                                "es-PE",
-                                                                {
-
-                                                                    day:
-                                                                        "2-digit",
-
-                                                                    month:
-                                                                        "short"
-
-                                                                }
-                                                            )
-                                                    }
-
-                                                />
-
-
-                                                <YAxis
-
-                                                    domain={
-                                                        chartDomain
-                                                    }
-
-                                                    tickFormatter={
-                                                        value =>
-                                                            `S/ ${Number(
-                                                                value
-                                                            ).toFixed(0)}`
-                                                    }
-
-                                                />
-
-
-                                                <Tooltip
-
-                                                    labelFormatter={
-                                                        value =>
-                                                            new Date(
-                                                                value
-                                                            ).toLocaleString(
-                                                                "es-PE",
-                                                                {
-
-                                                                    day:
-                                                                        "2-digit",
-
-                                                                    month:
-                                                                        "long",
-
-                                                                    year:
-                                                                        "numeric",
-
-                                                                    hour:
-                                                                        "2-digit",
-
-                                                                    minute:
-                                                                        "2-digit"
-
-                                                                }
-                                                            )
-                                                    }
-
-                                                    formatter={
-                                                        value => [
-
-                                                            `S/ ${Number(
-                                                                value
-                                                            ).toFixed(2)}`,
-
-                                                            "Precio"
-
-                                                        ]
-                                                    }
-
-                                                />
-
-
-                                                <Line
-
-                                                    type="monotone"
-
-                                                    dataKey="price"
-
-                                                    stroke="#2864e6"
-
-                                                    strokeWidth={3}
-
-                                                    dot={{
-
-                                                        r: 4,
-
-                                                        strokeWidth: 2,
-
-                                                        fill: "#ffffff"
-
-                                                    }}
-
-                                                    activeDot={{
-
-                                                        r: 7
-
-                                                    }}
-
-                                                />
-
-                                            </LineChart>
-
-                                        </ResponsiveContainer>
-
-                                    )
+                                selectedStore.storeName
                             }
-
-                        </div>
+                        </h3>
 
                     </div>
 
-                )
-            }
+
+                    {/* =================================================
+                        ESTADÍSTICAS
+                    ================================================= */}
+
+                    <PriceHistoryStats
+
+                        selectedStore={
+                            selectedStore
+                        }
+
+                        storeHistory={
+                            storeHistory
+                        }
+
+                    />
+
+
+                    {/* =================================================
+                        PERÍODO
+                    ================================================= */}
+
+                    <PriceHistoryPeriod
+
+                        period={
+                            period
+                        }
+
+                        onPeriodChange={
+                            setPeriod
+                        }
+
+                    />
+
+
+                    {/* =================================================
+                        GRÁFICO
+                    ================================================= */}
+
+                    <PriceHistoryChart
+
+                        data={
+                            filteredHistory
+                        }
+
+                        chartDomain={
+                            chartDomain
+                        }
+
+                    />
+
+
+                    {/* =================================================
+                        BENEFICIOS
+                    ================================================= */}
+
+                    <PriceHistoryBenefits />
+
+                </div>
+
+            )}
 
         </section>
 

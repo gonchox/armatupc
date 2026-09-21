@@ -1,0 +1,642 @@
+/* =========================================================
+   STORE CARD
+========================================================= */
+
+.pc-store-card {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) 220px 185px;
+
+    align-items: center;
+
+    width: 100%;
+    min-height: 105px;
+
+    box-sizing: border-box;
+
+    padding: 14px 20px 14px 36px;
+
+    border: 1px solid #dce7f7;
+    border-radius: 17px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 5px 16px rgba(15, 23, 42, 0.035);
+
+    overflow: visible;
+}
+
+
+/* =========================================================
+   BEST PRICE CARD
+========================================================= */
+
+.pc-store-card-best {
+    border-color: #4c8df7;
+
+    background:
+        linear-gradient(90deg,
+            #ffffff 0%,
+            #f8fbff 100%);
+}
+
+
+/* =========================================================
+   LEFT BLUE LINE
+========================================================= */
+
+.pc-store-card-best::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 9px;
+    bottom: 9px;
+
+    width: 3px;
+
+    border-radius: 0 5px 5px 0;
+
+    background: #2563eb;
+}
+
+
+/* =========================================================
+   BEST PRICE LABEL
+========================================================= */
+
+.pc-best-price-label {
+    position: absolute;
+
+    /*
+       Importante:
+       queda dentro del límite superior de la card,
+       no fuera de ella.
+    */
+    top: 0;
+    left: 16px;
+
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+
+    height: 23px;
+
+    padding: 0 12px;
+
+    box-sizing: border-box;
+
+    border-radius: 0 0 8px 8px;
+
+    background: #1769e8;
+
+    color: #ffffff;
+
+    font-size: 9px;
+    font-weight: 900;
+
+    line-height: 23px;
+
+    letter-spacing: 0.4px;
+
+    white-space: nowrap;
+}
+
+
+.pc-best-price-label span:first-child {
+    margin-right: 5px;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   STORE MAIN
+========================================================= */
+
+.pc-store-main {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    gap: 18px;
+}
+
+
+/* =========================================================
+   STORE LOGO
+========================================================= */
+
+.pc-store-logo {
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 70px;
+    height: 70px;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    border: 1px solid #e1e8f2;
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 4px 12px rgba(15, 23, 42, 0.07);
+}
+
+
+.pc-store-logo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+.pc-store-logo>span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    color: #2563eb;
+
+    font-size: 24px;
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   STORE INFO
+========================================================= */
+
+.pc-store-info {
+    min-width: 0;
+}
+
+
+.pc-store-info h3 {
+    margin: 0;
+
+    color: #111d45;
+
+    font-size: 17px;
+    line-height: 1.2;
+
+    font-weight: 900;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   AVAILABILITY
+========================================================= */
+
+.pc-availability {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 7px;
+
+    font-size: 13px;
+}
+
+
+.pc-available {
+    color: #16a34a;
+
+    font-weight: 800;
+}
+
+
+.pc-unavailable {
+    color: #dc2626;
+
+    font-weight: 700;
+}
+
+
+.pc-store-stock {
+    color: #5e79a9;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   PRICE COLUMN
+========================================================= */
+
+.pc-store-price {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 72px;
+
+    box-sizing: border-box;
+
+    padding-left: 22px;
+
+    border-left: 1px solid #e2e9f2;
+
+    text-align: left;
+}
+
+
+/* =========================================================
+   PRICE LABEL
+========================================================= */
+
+.pc-price-label {
+    display: block;
+
+    width: auto;
+
+    margin: 0;
+    padding: 0;
+
+    color: #6b86b5;
+
+    font-size: 10px;
+
+    line-height: 1;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.3px;
+}
+
+
+/* =========================================================
+   PRICE VALUE
+========================================================= */
+
+.pc-price-value {
+    display: block;
+
+    width: auto;
+
+    margin: 4px 0 0;
+    padding: 0;
+
+    color: #111d45;
+
+    font-size: 27px;
+
+    line-height: 1;
+
+    font-weight: 900;
+
+    letter-spacing: -0.7px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   BEST PRICE VALUE
+========================================================= */
+
+.pc-store-card-best .pc-price-value {
+    color: #1267e8;
+}
+
+
+/* =========================================================
+   GREEN BEST PRICE BADGE
+========================================================= */
+
+.pc-best-price-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: max-content;
+
+    margin-top: 6px;
+
+    padding: 3px 8px;
+
+    box-sizing: border-box;
+
+    border-radius: 5px;
+
+    background: #dcfce7;
+
+    color: #16a34a;
+
+    font-size: 11px;
+
+    line-height: 1;
+
+    font-weight: 900;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   PRICE DIFFERENCE
+========================================================= */
+
+.pc-price-difference {
+    display: inline-flex;
+
+    align-items: center;
+
+    width: max-content;
+
+    margin-top: 6px;
+
+    padding: 3px 7px;
+
+    box-sizing: border-box;
+
+    border-radius: 5px;
+
+    background: #edf2fa;
+
+    color: #334c7a;
+
+    font-size: 9px;
+
+    line-height: 1;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.pc-store-button {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 13px;
+
+    justify-self: end;
+
+    width: 175px;
+    height: 54px;
+
+    box-sizing: border-box;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(135deg,
+            #1475ef,
+            #1261d8);
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 900;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 7px 17px rgba(37, 99, 235, 0.17);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.pc-store-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 11px 22px rgba(37, 99, 235, 0.24);
+}
+
+
+.pc-store-button-arrow {
+    font-size: 19px;
+
+    line-height: 1;
+
+    transition:
+        transform 0.2s ease;
+}
+
+
+.pc-store-button:hover .pc-store-button-arrow {
+    transform: translateX(3px);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .pc-store-card {
+        grid-template-columns:
+            minmax(0, 1fr) 200px 165px;
+
+        padding-left: 30px;
+        padding-right: 18px;
+    }
+
+
+    .pc-store-price {
+        padding-left: 18px;
+    }
+
+
+    .pc-store-button {
+        width: 150px;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL TABLET
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .pc-store-card {
+        grid-template-columns:
+            minmax(0, 1fr) 180px 145px;
+
+        padding-left: 25px;
+    }
+
+
+    .pc-store-main {
+        gap: 14px;
+    }
+
+
+    .pc-store-logo {
+        width: 64px;
+        height: 64px;
+    }
+
+
+    .pc-store-info h3 {
+        font-size: 15px;
+    }
+
+
+    .pc-store-price {
+        padding-left: 14px;
+    }
+
+
+    .pc-price-value {
+        font-size: 23px;
+    }
+
+
+    .pc-store-button {
+        width: 130px;
+        height: 50px;
+
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .pc-store-card {
+        grid-template-columns:
+            minmax(0, 1fr) 135px;
+
+        grid-template-rows:
+            auto auto;
+
+        row-gap: 12px;
+
+        padding: 24px 16px 16px 20px;
+    }
+
+
+    .pc-store-main {
+        grid-column: 1 / -1;
+    }
+
+
+    .pc-store-price {
+        grid-column: 1;
+
+        width: 100%;
+        height: auto;
+
+        padding: 12px 0 0;
+
+        border-left: none;
+
+        border-top: 1px solid #e2e9f2;
+    }
+
+
+    .pc-price-value {
+        font-size: 24px;
+    }
+
+
+    .pc-store-button {
+        grid-column: 2;
+
+        align-self: end;
+
+        justify-self: stretch;
+
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .pc-store-card {
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 12px;
+
+        padding: 24px 15px 15px;
+    }
+
+
+    .pc-store-main {
+        width: 100%;
+    }
+
+
+    .pc-store-price {
+        width: 100%;
+
+        height: auto;
+
+        padding: 12px 0 0;
+
+        border-left: none;
+
+        border-top: 1px solid #e2e9f2;
+    }
+
+
+    .pc-store-button {
+        width: 100%;
+    }
+
+}

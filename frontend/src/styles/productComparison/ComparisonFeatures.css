@@ -1,0 +1,104 @@
+/* =========================================================
+   PRODUCT FEATURES
+========================================================= */
+
+.comparison-features {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+
+    margin-bottom: 15px;
+}
+
+
+/* =========================================================
+   FEATURE
+========================================================= */
+
+.comparison-feature {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    min-height: 31px;
+
+    padding: 0 20px;
+
+    color: #5572a8;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    border-right: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.comparison-feature:first-child {
+    padding-left: 0;
+}
+
+.comparison-feature:last-child {
+    padding-right: 0;
+    border-right: none;
+}
+
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.comparison-feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+
+    color: #1670ee;
+
+    font-size: 22px;
+    font-weight: 900;
+
+    line-height: 1;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .comparison-features {
+        flex-wrap: wrap;
+        row-gap: 8px;
+    }
+
+    .comparison-feature {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .comparison-feature:first-child {
+        padding-left: 0;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .comparison-features {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .comparison-feature {
+        padding: 5px 10px;
+        border-right: none;
+    }
+
+}

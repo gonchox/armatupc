@@ -1,0 +1,110 @@
+/* =========================================================
+   PRICE HISTORY — BENEFITS
+========================================================= */
+
+.history-benefits {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 0;
+
+    margin-top: 2px;
+    padding: 18px 8px 4px;
+
+    border-top: 1px solid #e1e9f5;
+}
+
+.history-benefit {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    padding: 0 18px;
+
+    border-right: 1px solid #e5ebf4;
+}
+
+.history-benefit:last-child {
+    border-right: none;
+}
+
+.history-benefit-icon {
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid #d7e5fa;
+    border-radius: 12px;
+
+    background: #f5f9ff;
+    color: #2563eb;
+
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.history-benefit>div:last-child {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.history-benefit strong {
+    color: #15213f;
+
+    font-size: 14px;
+    line-height: 1.2;
+    font-weight: 900;
+}
+
+.history-benefit span {
+    color: #7183a2;
+
+    font-size: 12px;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 950px) {
+    .history-benefits {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        row-gap: 18px;
+    }
+
+    .history-benefit:nth-child(2) {
+        border-right: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .history-benefits {
+        grid-template-columns: 1fr;
+
+        gap: 0;
+    }
+
+    .history-benefit {
+        padding: 10px 0;
+
+        border-right: none;
+    }
+}

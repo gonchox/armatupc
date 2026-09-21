@@ -1,0 +1,338 @@
+/* =========================================================
+   PRICE HISTORY — PERIOD / CHART
+========================================================= */
+
+.history-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin: 25px 0 12px;
+}
+
+/* =========================================================
+   PERIOD HEADING
+========================================================= */
+
+.period-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.period-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid #d5e4fb;
+    border-radius: 13px;
+
+    background: #f5f9ff;
+    color: #2563eb;
+
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.period-heading>div:last-child {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.period-heading strong {
+    color: #15213f;
+
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 900;
+}
+
+.period-heading span {
+    color: #7183a2;
+
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+/* =========================================================
+   PERIOD CONTROLS
+========================================================= */
+
+.period-controls {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.period-title {
+    color: #15213f;
+
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 800;
+}
+
+.period-buttons {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.period-buttons button {
+    min-width: 88px;
+    height: 43px;
+
+    padding: 0 16px;
+    box-sizing: border-box;
+
+    border: 1px solid #dce5f1;
+    border-radius: 11px;
+
+    background: #ffffff;
+    color: #334155;
+
+    font-family: inherit;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.period-buttons button:hover {
+    border-color: #91b8f7;
+    color: #2563eb;
+
+    transform: translateY(-1px);
+}
+
+.period-buttons button.active {
+    border-color: #2563eb;
+
+    background:
+        linear-gradient(145deg,
+            #347cf0,
+            #1769e8);
+
+    color: #ffffff;
+
+    box-shadow:
+        0 6px 14px rgba(37, 99, 235, 0.20);
+}
+
+/* =========================================================
+   CHART
+========================================================= */
+
+.chart-container {
+    position: relative;
+
+    width: 100%;
+    height: 420px;
+
+    margin-top: 0;
+
+    padding: 18px 14px 8px;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    border: 1px solid #e2eaf5;
+    border-radius: 19px;
+
+    background:
+        linear-gradient(145deg,
+            #ffffff,
+            #fbfdff);
+
+    box-shadow:
+        0 5px 18px rgba(15, 23, 42, 0.025);
+}
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.chart-container .recharts-cartesian-grid-horizontal line,
+.chart-container .recharts-cartesian-grid-vertical line {
+    stroke: #dbe3ef;
+
+    stroke-dasharray: 4 4;
+
+    opacity: 0.9;
+}
+
+/* =========================================================
+   AXIS
+========================================================= */
+
+.chart-container .recharts-cartesian-axis-tick-value {
+    fill: #7385a3;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.chart-container .recharts-cartesian-axis-line {
+    stroke: #aebbd0;
+}
+
+/* =========================================================
+   LINE
+========================================================= */
+
+.chart-container .recharts-line-curve {
+    filter:
+        drop-shadow(0 3px 5px rgba(37, 99, 235, 0.12));
+}
+
+/* =========================================================
+   TOOLTIP
+========================================================= */
+
+.chart-container .recharts-tooltip-wrapper {
+    outline: none;
+}
+
+.history-tooltip {
+    min-width: 130px;
+
+    padding: 10px 13px;
+
+    border: 1px solid #dbe7f8;
+    border-radius: 12px;
+
+    background:
+        rgba(255, 255, 255, 0.97);
+
+    box-shadow:
+        0 10px 25px rgba(15, 23, 42, 0.10);
+}
+
+.history-tooltip-price {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #1769e8;
+
+    font-size: 15px;
+    line-height: 1;
+    font-weight: 900;
+}
+
+.history-tooltip-dot {
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: #2864e6;
+}
+
+.history-tooltip-date {
+    margin-top: 6px;
+
+    color: #7a8eae;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 750px) {
+    .history-toolbar {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 14px;
+    }
+
+    .period-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .period-buttons {
+        flex: 1;
+    }
+
+    .period-buttons button {
+        flex: 1;
+        min-width: 0;
+
+        padding: 0 10px;
+    }
+
+    .chart-container {
+        height: 350px;
+
+        padding: 12px 5px 5px;
+    }
+}
+
+@media (max-width: 520px) {
+    .period-controls {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        width: 100%;
+    }
+
+    .period-buttons {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        width: 100%;
+    }
+
+    .period-buttons button {
+        width: 100%;
+    }
+
+    .chart-container {
+        height: 300px;
+
+        padding: 5px 0;
+    }
+
+    .chart-container .recharts-cartesian-axis-tick-value {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 380px) {
+    .period-buttons button {
+        font-size: 11px;
+    }
+}

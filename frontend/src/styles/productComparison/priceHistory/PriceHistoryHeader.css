@@ -1,0 +1,132 @@
+/* =========================================================
+   PRICE HISTORY — HEADER
+========================================================= */
+
+.history-header {
+    min-width: 0;
+}
+
+/* =========================================================
+   EVOLUTION LABEL
+========================================================= */
+
+.section-label {
+    display: inline-flex;
+    align-items: center;
+
+    width: max-content;
+    min-height: 32px;
+
+    padding: 0 13px;
+    box-sizing: border-box;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(135deg,
+            #eaf2ff,
+            #e1edff);
+
+    color: #1769e8;
+
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1;
+
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.history-header .section-label::before {
+    content: "↗";
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 17px;
+    height: 17px;
+
+    margin-right: 7px;
+
+    border-radius: 5px;
+
+    background: #ffffff;
+    color: #2563eb;
+
+    font-size: 13px;
+    font-weight: 900;
+
+    letter-spacing: 0;
+}
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.history-header h2 {
+    margin: 12px 0 6px;
+
+    color: #101b3f;
+
+    font-size: 38px;
+    line-height: 1.08;
+    font-weight: 900;
+
+    letter-spacing: -1.2px;
+}
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.history-header p {
+    margin: 0;
+
+    color: #7186a8;
+
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 750px) {
+    .history-header h2 {
+        font-size: 32px;
+    }
+
+    .history-header p {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 520px) {
+    .section-label {
+        min-height: 29px;
+        padding: 0 10px;
+
+        font-size: 10px;
+        letter-spacing: 1.6px;
+    }
+
+    .history-header h2 {
+        margin-top: 10px;
+
+        font-size: 28px;
+        letter-spacing: -0.8px;
+    }
+
+    .history-header p {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+    .history-header h2 {
+        font-size: 25px;
+    }
+}
