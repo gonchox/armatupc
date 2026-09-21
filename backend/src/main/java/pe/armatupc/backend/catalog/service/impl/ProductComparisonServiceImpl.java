@@ -238,6 +238,18 @@ public class ProductComparisonServiceImpl
                                 .brandName(
                                                 product.getBrand().getName())
 
+                                .categoryId(
+                                                product.getCategory().getId())
+
+                                .categoryName(
+                                                product.getCategory().getName())
+
+                                .categorySlug(
+                                                product.getCategory().getSlug())
+
+                                .specifications(
+                                                product.getSpecifications())
+
                                 .build();
         }
 }

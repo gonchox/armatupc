@@ -24,3 +24,16 @@
 
     font-size: 18px;
 }
+
+/* =========================================================
+   HOME — FIX GAP BEFORE FOOTER
+========================================================= */
+
+.home {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.home>footer {
+    margin-top: 0 !important;
+}

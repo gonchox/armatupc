@@ -695,7 +695,11 @@ function ChatbotWindow({
                     <div className="chat-message-row bot">
 
                         <div className="chatbot-avatar">
-                            A
+                            <img
+                                src="/images/avatar-1.webp"
+                                alt="Xira"
+                                className="chatbot-avatar"
+                            />
                         </div>
 
 

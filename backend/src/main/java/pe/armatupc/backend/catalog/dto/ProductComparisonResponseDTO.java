@@ -27,4 +27,12 @@ public class ProductComparisonResponseDTO {
     private Long brandId;
 
     private String brandName;
+
+    private Long categoryId;
+
+    private String categoryName;
+
+    private String categorySlug;
+
+    private Object specifications;
 }
