@@ -202,3 +202,19 @@
     -webkit-user-select: none;
     -webkit-user-drag: none;
 }
+
+.selected-product-name-button {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    border-radius: 0;
+
+    color: #111827;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.2px;
+
+    display: block;
+}
