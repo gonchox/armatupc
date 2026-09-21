@@ -680,10 +680,8 @@
 
 .selector-hero-slogan {
     position: absolute;
-
-    right: 615px;
+    right: 700px;
     top: 38px;
-
     z-index: 4;
 
     color: #2563eb;
@@ -694,9 +692,7 @@
         cursive;
 
     font-size: 20px;
-
     font-weight: 700;
-
     line-height: 1.15;
 
     transform: rotate(-5deg);

@@ -105,7 +105,7 @@ export const optionalComponents = [
 
     {
         key: "ups",
-        name: "Estabilizador",
+        name: "UPS",
         description: "Protección eléctrica",
         icon: "🔌",
         selectorType: "estabilizador-ups"

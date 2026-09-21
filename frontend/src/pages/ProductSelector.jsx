@@ -1066,12 +1066,9 @@ function ProductSelector() {
                     ================================================= */}
 
                     <ProductSelectorHeader
-                        componentName={
-                            componentName
-                        }
-                        productsCount={
-                            filteredProducts.length
-                        }
+                        componentName={componentName}
+                        componentSlug={component.slug}
+                        productsCount={filteredProducts.length}
                     />
 
 
