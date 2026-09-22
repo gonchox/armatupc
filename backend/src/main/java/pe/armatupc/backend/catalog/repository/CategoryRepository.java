@@ -8,6 +8,8 @@ import java.util.Optional;
 
 public interface CategoryRepository extends JpaRepository<Category, Long> {
 
+    Optional<Category> findByName(String name);
+
     Optional<Category> findBySlug(String slug);
 
     boolean existsByName(String name);
@@ -17,5 +19,4 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
     boolean existsByNameAndIdNot(String name, Long id);
 
     boolean existsBySlugAndIdNot(String slug, Long id);
-
 }

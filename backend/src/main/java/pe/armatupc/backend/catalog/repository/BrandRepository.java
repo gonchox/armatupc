@@ -8,6 +8,8 @@ import java.util.Optional;
 
 public interface BrandRepository extends JpaRepository<Brand, Long> {
 
+    Optional<Brand> findByName(String name);
+
     Optional<Brand> findBySlug(String slug);
 
     boolean existsByName(String name);
@@ -17,5 +19,4 @@ public interface BrandRepository extends JpaRepository<Brand, Long> {
     boolean existsByNameAndIdNot(String name, Long id);
 
     boolean existsBySlugAndIdNot(String slug, Long id);
-
 }
